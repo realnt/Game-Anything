@@ -467,3 +467,32 @@ button:focus-visible, summary:focus-visible, #judge-review-title:focus-visible {
 }
 .opponent-cer dt { color: #f8e38c; font-weight: 700; }
 .opponent-cer dd { min-width: 0; overflow-wrap: anywhere; }
+
+/* The expanded deck can exceed a tall desktop viewport too. Keep controls in scroll flow. */
+@media (min-width: 769px) and (min-height: 761px) {
+  html, body {
+    height: auto;
+    min-height: 100%;
+    overflow-x: hidden;
+    overflow-y: auto;
+  }
+
+  header {
+    position: relative;
+    inset: auto;
+    margin: 8px 12px;
+  }
+
+  .confirmed-toast {
+    position: relative;
+    inset: auto;
+    transform: none;
+    margin: 8px 12px;
+  }
+
+  .bottom-dock {
+    position: relative;
+    inset: auto;
+    margin: clamp(8px, 12vh, 110px) 12px 12px;
+  }
+}

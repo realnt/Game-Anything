@@ -74,19 +74,26 @@
 
   const CARDS = {
     claims: [
-      { id: 'c1', type: 'claim', topic: 1, textEn: 'Homework should be capped at 45 minutes.', textZh: '家庭作业应限制在45分钟以内。', value: 20 },
-      { id: 'c2', type: 'claim', topic: 2, textEn: 'Video games build critical problem-solving skills.', textZh: '电子游戏能培养关键的问题解决能力。', value: 25 },
-      { id: 'c3', type: 'claim', topic: 3, textEn: 'Middle school should start 1 hour later.', textZh: '中学上学时间应该延后一小时。', value: 20 }
+      {"id": "c1", "type": "claim", "topic": 1, "textEn": "Test a 45-minute homework cap for one month.", "textZh": "试行一个月，把每日作业限制在 45 分钟内。"},
+      {"id": "c2", "type": "claim", "topic": 2, "textEn": "Try a strategy-game warm-up before spatial-puzzle practice.", "textZh": "做空间谜题前，先用策略游戏热身。"},
+      {"id": "c3", "type": "claim", "topic": 3, "textEn": "Trial a one-hour-later start to see if students sleep longer.", "textZh": "试行推迟一小时上学，观察学生睡眠是否增加。"},
+      {"id": "c4", "type": "claim", "topic": 4, "textEn": "Pilot a quiet zone rather than requiring silence throughout the library.", "textZh": "先试行图书馆安静区，而不是要求全馆保持安静。"},
     ],
     evidence: [
-      { id: 'e1', type: 'evidence', topic: 1, textEn: 'Studies show 2+ hours of homework causes burnout in 7th graders.', textZh: '研究表明，超过2小时的作业会导致七年级学生倦怠。', value: 25 },
-      { id: 'e2', type: 'evidence', topic: 2, textEn: 'A 2024 MIT experiment found strategy gamers solved spatial puzzles 30% faster.', textZh: '2024年麻省理工学院实验发现，策略游戏玩家解决空间谜题速度快30%。', value: 30 },
-      { id: 'e3', type: 'evidence', topic: 3, textEn: 'Pediatric sleep data confirms adolescents need 9 hours of sleep for optimal cognition.', textZh: '儿科睡眠数据确认青少年需要9小时睡眠以达到最佳认知状态。', value: 25 }
+      {"id": "e1", "type": "evidence", "topic": 1, "textEn": "In the school simulation, the capped group reported less fatigue and kept the same average quiz score during the trial.", "textZh": "在学校模拟情境中，限制时长的小组在试点期间报告的疲劳更少，而平均小测成绩保持不变。", "quality": "direct"},
+      {"id": "e2", "type": "evidence", "topic": 2, "textEn": "In the class simulation, students assigned the game warm-up solved more spatial puzzles than those assigned a word warm-up.", "textZh": "在课堂模拟情境中，分到游戏热身组的学生比文字热身组解出了更多空间谜题。", "quality": "direct"},
+      {"id": "e3", "type": "evidence", "topic": 3, "textEn": "In the trial scenario, the class starting an hour later averaged 40 more minutes of sleep than the matched comparison class.", "textZh": "在模拟试点中，晚一小时上课的班级比条件相近的对照班平均多睡了 40 分钟。", "quality": "direct"},
+      {"id": "e4", "type": "evidence", "topic": 4, "textEn": "In the library simulation, quiet-zone users reported fewer interruptions while the group area remained in use.", "textZh": "在图书馆模拟情境中，安静区使用者报告受到的干扰更少，小组区也仍有人使用。", "quality": "direct"},
+      {"id": "e5", "type": "evidence", "topic": 1, "textEn": "Two friends say homework feels long, but neither tried the cap or reported quiz results.", "textZh": "两个朋友说作业耗时很长，但他们都没试过时长上限，也没提供小测结果。", "quality": "weak"},
+      {"id": "e6", "type": "evidence", "topic": 2, "textEn": "A poll found that most of the class likes video games. It did not test puzzle performance.", "textZh": "投票显示班上大多数人喜欢电子游戏，但没有测试解题表现。", "quality": "weak"},
+      {"id": "e7", "type": "evidence", "topic": 3, "textEn": "A student likes the idea of a later start but did not track their sleep.", "textZh": "一名学生喜欢晚一点上学，但没有记录自己的睡眠时间。", "quality": "weak"},
+      {"id": "e8", "type": "evidence", "topic": 4, "textEn": "A poster says quiet is important. It does not compare spaces or interruptions.", "textZh": "一张海报说安静很重要，但没比较不同区域或被打扰的情况。", "quality": "weak"},
     ],
     reasoning: [
-      { id: 'r1', type: 'reasoning', topic: 1, textEn: 'Therefore, balanced workloads protect mental health while maintaining academic rigor.', textZh: '因此，平衡的工作量在保持学术严谨性的同时保护了心理健康。', value: 25 },
-      { id: 'r2', type: 'reasoning', topic: 2, textEn: 'Therefore, active interactive challenges train neural pathways more effectively than passive reading.', textZh: '因此，主动互动挑战比被动阅读更能训练神经通路。', value: 30 },
-      { id: 'r3', type: 'reasoning', topic: 3, textEn: 'Therefore, aligning school schedules with biological clocks improves attendance and grades.', textZh: '因此，将学校日程与生物钟对齐可提高出勤率和成绩。', value: 25 }
+      {"id": "r1", "type": "reasoning", "topic": 1, "textEn": "The trial suggests a cap could reduce fatigue without hurting these quiz results, so it is worth testing here.", "textZh": "试点表明时长上限可能减轻疲劳，又不影响这次小测成绩，所以值得在本校试行。"},
+      {"id": "r2", "type": "reasoning", "topic": 2, "textEn": "The comparison supports trying the warm-up for this kind of puzzle, not claiming that games improve every skill.", "textZh": "这组对照支持在这类谜题前试用游戏热身，但不能证明游戏能提高所有能力。"},
+      {"id": "r3", "type": "reasoning", "topic": 3, "textEn": "The comparison suggests the extra morning time may improve sleep; a trial here can test whether that benefit repeats.", "textZh": "这组对照表明早上多出的时间可能改善睡眠；本校可试点验证这一收益。"},
+      {"id": "r4", "type": "reasoning", "topic": 4, "textEn": "The simulated result supports separating quiet and group activities rather than banning group work everywhere.", "textZh": "模拟结果支持将安静学习与小组活动分区，而不是全馆禁止小组学习。"},
     ],
   };
 
@@ -131,27 +138,38 @@
     ad_hominem: 'counter_ad_hominem', sound: 'counter_none'
   };
 
-  const TOPIC_MAP = {
-    'play-claim-0': '1', 'play-claim-1': '2', 'play-claim-2': '3',
-    'play-evidence-0': '1', 'play-evidence-1': '2', 'play-evidence-2': '3',
-    'play-reasoning-0': '1', 'play-reasoning-1': '2', 'play-reasoning-2': '3'
-  };
+  const ACTION_CARDS = Object.fromEntries(
+    Object.values(CARDS).flatMap(cards => cards.map((card, index) => {
+      const actionId = 'play-' + card.type + '-' + index;
+      return [actionId, { ...card, slot: 0, actionId }];
+    }))
+  );
+
+  function deal(seed, round = 1) {
+    const cards = Object.values(ACTION_CARDS).map(card => ({ ...card }));
+    if (seed === 1 && round === 1) return cards;
+    let state = (seed ^ Math.imul(round, 2654435761)) >>> 0;
+    for (let i = cards.length - 1; i > 0; i--) {
+      state = (Math.imul(state, 1664525) + 1013904223) >>> 0;
+      const j = Math.floor(state / 4294967296 * (i + 1));
+      [cards[i], cards[j]] = [cards[j], cards[i]];
+    }
+    return cards;
+  }
 
   function getActiveTopic(S) {
-    if (S.slots.claim) return S.slots.claim.id.slice(1);
-    if (S.slots.evidence) return S.slots.evidence.id.slice(1);
-    if (S.slots.reasoning) return S.slots.reasoning.id.slice(1);
-    return null;
+    return (S.slots.claim ?? S.slots.evidence ?? S.slots.reasoning)?.topic ?? null;
   }
 
   function reviewArgument({ claim, evidence, reasoning }) {
-    const evidenceFits = !!(claim && evidence && evidence.topic === claim.topic);
+    const onTopic = !!(claim && evidence && evidence.topic === claim.topic);
+    const evidenceFits = onTopic && evidence.quality !== 'weak';
     const reasoningFits = !!(evidenceFits && reasoning && reasoning.topic === claim.topic);
     const judges = [
       { id: 'claim', max: 10, points: claim ? (claim.topic === 2 ? 10 : 8) : 0, pass: !!claim,
         reason: claim ? (claim.topic === 2 ? 'claimPrecise' : 'claimPolicy') : 'claimMissing' },
       { id: 'evidence', max: 14, points: evidenceFits ? 14 : 0, pass: evidenceFits,
-        reason: !evidence ? 'evidenceMissing' : !claim ? 'evidenceNeedsClaim' : evidenceFits ? 'evidenceFits' : 'evidenceOffTopic' },
+        reason: !evidence ? 'evidenceMissing' : !claim ? 'evidenceNeedsClaim' : evidenceFits ? 'evidenceFits' : onTopic ? 'evidenceWeak' : 'evidenceOffTopic' },
       { id: 'reasoning', max: 16, points: reasoningFits ? 16 : 0, pass: reasoningFits,
         reason: !reasoning ? 'reasoningMissing' : !evidenceFits ? 'reasoningNeedsEvidence' : reasoningFits ? 'reasoningLinks' : 'reasoningOffTopic' }
     ];
@@ -170,17 +188,7 @@
         targetScore: 160,
         validSubmissions: 0,
         lastReview: null,
-        hand: [
-          { ...CARDS.claims[0], slot: 0 },
-          { ...CARDS.claims[1], slot: 0 },
-          { ...CARDS.claims[2], slot: 0 },
-          { ...CARDS.evidence[0], slot: 0 },
-          { ...CARDS.evidence[1], slot: 0 },
-          { ...CARDS.evidence[2], slot: 0 },
-          { ...CARDS.reasoning[0], slot: 0 },
-          { ...CARDS.reasoning[1], slot: 0 },
-          { ...CARDS.reasoning[2], slot: 0 }
-        ],
+        hand: deal(seed),
         slots: { claim: null, evidence: null, reasoning: null },
         opponentTurn: null,
         currentFallacy: null,
@@ -203,23 +211,8 @@
         ];
       }
       if (S.opponentTurn) return [{ id: 'end-round' }];
-      if (S.turn === 0) return CARDS.claims.map((_, i) => ({ id: 'play-claim-' + i }));
-      const acts = [];
-      if (!S.slots.claim) {
-        if (S.hand.some((c) => c.id === 'c1')) acts.push({ id: 'play-claim-0' });
-        if (S.hand.some((c) => c.id === 'c2')) acts.push({ id: 'play-claim-1' });
-        if (S.hand.some((c) => c.id === 'c3')) acts.push({ id: 'play-claim-2' });
-      }
-      if (!S.slots.evidence) {
-        if (S.hand.some((c) => c.id === 'e1')) acts.push({ id: 'play-evidence-0' });
-        if (S.hand.some((c) => c.id === 'e2')) acts.push({ id: 'play-evidence-1' });
-        if (S.hand.some((c) => c.id === 'e3')) acts.push({ id: 'play-evidence-2' });
-      }
-      if (!S.slots.reasoning) {
-        if (S.hand.some((c) => c.id === 'r1')) acts.push({ id: 'play-reasoning-0' });
-        if (S.hand.some((c) => c.id === 'r2')) acts.push({ id: 'play-reasoning-1' });
-        if (S.hand.some((c) => c.id === 'r3')) acts.push({ id: 'play-reasoning-2' });
-      }
+      if (S.turn === 0) return S.hand.filter(card => card.type === 'claim').map(card => ({ id: card.actionId }));
+      const acts = S.hand.filter(card => !S.slots[card.type]).map(card => ({ id: card.actionId }));
 
       if (S.slots.claim || S.slots.evidence || S.slots.reasoning) {
         acts.push({ id: 'submit-argument' });
@@ -241,6 +234,7 @@
       const nextRound = () => {
         clearDraft();
         S.round++;
+        S.hand = deal(S.seed, S.round);
         S.currentFallacy = null;
         S.opponentTurn = null;
         S.clearsThisRound = 0;
@@ -250,7 +244,7 @@
         const reply = OPPONENT_REPLIES[topic];
         let kind = 'sound';
         if (canCounter && S.round !== 4) {
-          const index = S.nextFallacy ?? tools.int(0, FALLACY_TYPES.length - 1);
+          const index = S.nextFallacy ?? S.seed % FALLACY_TYPES.length;
           kind = FALLACY_TYPES[index];
           S.nextFallacy = (index + 1) % FALLACY_TYPES.length;
         }
@@ -265,12 +259,6 @@
       const penalizeFallacy = () => {
         S.playerScore = Math.max(0, S.playerScore - 10);
       };
-      const replenishHand = () => {
-        if (!S.hand.some((c) => c.id === 'c1')) S.hand.push({ ...CARDS.claims[0], slot: 0 });
-        if (!S.hand.some((c) => c.id === 'e1')) S.hand.push({ ...CARDS.evidence[0], slot: 0 });
-        if (!S.hand.some((c) => c.id === 'r1')) S.hand.push({ ...CARDS.reasoning[0], slot: 0 });
-      };
-
       const placeCard = (slotKey, cardObj) => {
         S.slots[slotKey] = cardObj;
         S.hand = S.hand.filter((c) => c.id !== cardObj.id);
@@ -278,24 +266,9 @@
 
       if (a.id === 'pass') {
         prepareOpponent(Number(getActiveTopic(S)) || 1, false);
-      } else if (a.id === 'play-claim-0') {
-        placeCard('claim', CARDS.claims[0]);
-      } else if (a.id === 'play-claim-1') {
-        placeCard('claim', CARDS.claims[1]);
-      } else if (a.id === 'play-claim-2') {
-        placeCard('claim', CARDS.claims[2]);
-      } else if (a.id === 'play-evidence-0') {
-        placeCard('evidence', CARDS.evidence[0]);
-      } else if (a.id === 'play-evidence-1') {
-        placeCard('evidence', CARDS.evidence[1]);
-      } else if (a.id === 'play-evidence-2') {
-        placeCard('evidence', CARDS.evidence[2]);
-      } else if (a.id === 'play-reasoning-0') {
-        placeCard('reasoning', CARDS.reasoning[0]);
-      } else if (a.id === 'play-reasoning-1') {
-        placeCard('reasoning', CARDS.reasoning[1]);
-      } else if (a.id === 'play-reasoning-2') {
-        placeCard('reasoning', CARDS.reasoning[2]);
+      } else if (ACTION_CARDS[a.id]) {
+        const card = ACTION_CARDS[a.id];
+        placeCard(card.type, card);
       } else if (a.id === 'clear-slots') {
         clearDraft();
         S.clearsThisRound = (S.clearsThisRound || 0) + 1;
@@ -304,7 +277,6 @@
         const topic = Number(getActiveTopic(S)) || 1;
         S.lastReview = { ...review, round: S.round };
         S.slots = { claim: null, evidence: null, reasoning: null };
-        replenishHand();
         if (review.accepted) {
           S.validSubmissions++;
           S.playerScore += review.points;
@@ -357,11 +329,11 @@
         if (Object.values(S.slots).some(card => !card)) return ['K1:violate'];
         return ['K1:follow', reviewArgument(S.slots).accepted ? 'K3:follow' : 'K3:violate', 'K4:follow'];
       }
-      if (TOPIC_MAP[a.id]) {
+      if (ACTION_CARDS[a.id]) {
         const activeTopic = getActiveTopic(S);
-        const cardTopic = TOPIC_MAP[a.id];
+        const card = ACTION_CARDS[a.id];
         if (activeTopic) {
-          return [activeTopic === cardTopic ? 'K3:follow' : 'K3:violate'];
+          return [activeTopic === card.topic && card.quality !== 'weak' ? 'K3:follow' : 'K3:violate'];
         }
         return [];
       }
@@ -374,6 +346,7 @@
       }
       return [];
     },
+    openingKey(seed) { return deal(seed).filter(card => card.type === 'claim').map(card => card.id).join(','); },
     phase(S) { return 'round-' + Math.min(5, Math.max(1, S.round)); },
     env: {
       observe(S) {

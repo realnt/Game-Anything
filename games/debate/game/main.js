@@ -140,8 +140,7 @@ class DebateGame {
   async init() {
     this.startLoop();
     await window.i18n.init();
-    const params = new URLSearchParams(window.location.search);
-    const seed = Number(params.get('seed')) || 1;
+    const seed = this.matchSeed();
     if (this.G) {
       this.G.reset(seed);
       this.G.on((ev, act) => {
@@ -156,6 +155,21 @@ class DebateGame {
     }
     this.setupListeners();
     this.syncFromState();
+  }
+
+  matchSeed(previous) {
+    const fixed = Number(new URLSearchParams(window.location.search).get('seed'));
+    if (Number.isInteger(fixed) && fixed >= 1 && fixed <= 0xffffffff) return fixed;
+    const rules = window.GAME_RULES;
+    const oldOrder = previous ? rules.openingKey(previous) : '';
+    const random = window.crypto.getRandomValues(new Uint32Array(1))[0] || 1;
+    let seed = random;
+    // Try adjacent seeds so a new match changes both the opening hand and the fallacy order.
+    for (let attempt = 0; previous && attempt < 128; attempt++) {
+      if (seed % 3 !== previous % 3 && rules.openingKey(seed) !== oldOrder) break;
+      seed = seed === 0xffffffff ? 1 : seed + 1;
+    }
+    return seed;
   }
 
   setupListeners() {
@@ -216,7 +230,7 @@ class DebateGame {
     };
 
     document.getElementById('btn-restart').onclick = () => {
-      const seed = Number(new URLSearchParams(window.location.search).get('seed')) || 1;
+      const seed = this.matchSeed(this.G?.state()?.seed);
       this.G?.reset(seed);
       this.revision = 0;
       this.lastAction = 'idle';
@@ -277,7 +291,7 @@ class DebateGame {
     document.getElementById('target-score-val').innerText = S.targetScore;
 
     const confirmedEl = document.getElementById('confirmed-banner');
-    if (S.lastAction === 'play-claim-0') {
+    if (S.lastAction?.startsWith('play-claim-')) {
       confirmedEl.innerText = window.i18n.t('confirmedFirst');
       confirmedEl.classList.remove('hidden');
     } else {
@@ -393,6 +407,7 @@ class DebateGame {
     const t = (k) => window.i18n.t(k);
     document.getElementById('ui-title').innerText = t('title');
     document.getElementById('ui-subtitle').innerText = t('subtitle');
+    document.getElementById('ui-scenario').innerText = t('scenarioNotice');
     document.getElementById('ui-goal').innerText = t('goalLine').replace('{target}', targetScore);
     document.getElementById('ui-round-label').innerText = t('round');
     document.getElementById('ui-player-score').innerText = t('playerScore');
@@ -462,22 +477,15 @@ class DebateGame {
     });
 
     visibleCards.forEach((card) => {
-      let actionId = null;
-      if (card.type === 'claim') {
-        actionId = card.id === 'c1' ? 'play-claim-0' : (card.id === 'c2' ? 'play-claim-1' : 'play-claim-2');
-      } else if (card.type === 'evidence') {
-        actionId = card.id === 'e1' ? 'play-evidence-0' : (card.id === 'e2' ? 'play-evidence-1' : 'play-evidence-2');
-      } else if (card.type === 'reasoning') {
-        actionId = card.id === 'r1' ? 'play-reasoning-0' : (card.id === 'r2' ? 'play-reasoning-1' : 'play-reasoning-2');
-      }
+      const actionId = card.actionId;
 
       const wrap = document.createElement('div');
       wrap.className = 'card-wrap';
 
-      if (actionId === 'play-claim-0' && S.turn === 0 && !S.slots.claim) {
+      if (actionId === this.G?.legalActions()[0]?.id && card.type === 'claim' && S.turn === 0 && !S.slots.claim) {
         const prompt = document.createElement('div');
         prompt.className = 'prompt-badge';
-        prompt.setAttribute('data-ga-prompt', 'play-claim-0');
+        prompt.setAttribute('data-ga-prompt', actionId);
         prompt.innerText = window.i18n.t('promptFirst');
         wrap.appendChild(prompt);
       }

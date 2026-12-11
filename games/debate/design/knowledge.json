@@ -37,7 +37,7 @@
       "statement": "Evidence and reasoning must coherently align with the topic of the claim; matching evidence and reasoning to the same topic yields higher persuasion.",
       "kind": "skill",
       "boundary": "simplified",
-      "boundaryNote": "The game models topical alignment via paired card themes (homework cap c1-e1-r1, video games c2-e2-r2, school start time c3-e3-r3) rather than open natural language semantic evaluation.",
+      "boundaryNote": "Four authored scenarios use topical alignment and a distinction between direct and weak (anecdotal or irrelevant-to-the-outcome) evidence. Examples are fictional; this is not natural-language evaluation.",
       "misconception": "Any factual evidence or valid reasoning is persuasive regardless of whether its subject matter directly aligns with the specific claim.",
       "misconceptionSource": "hypothesised (students often introduce true but off-topic statistics into arguments)",
       "source": "Toulmin, S. E. (2003). The Uses of Argument (Updated Edition). Cambridge University Press.",
@@ -45,7 +45,7 @@
         "K1"
       ],
       "mechanic": "Submitting an argument with matching topic cards (c1-e1-r1, c2-e2-r2, c3-e3-r3) awards thematic coherence bonuses.",
-      "verification": "Submitting an argument with unaligned or misaligned topic cards triggers K3:violate and incurs a heavy penalty.",
+      "verification": "Same-topic weak evidence and mismatched cards cannot earn a valid submission and receive targeted feedback.",
       "asOf": "2026-12-09"
     },
     {

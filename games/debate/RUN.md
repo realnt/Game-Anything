@@ -4,6 +4,8 @@ Run `node harness/cli/ga.mjs serve games/debate` from the repository root and op
 
 Opening `games/debate/game/index.html` directly also works with both languages. When editing locale JSON, run `node games/debate/scripts/bundle-locales.mjs` from the repository root to refresh the offline bundle.
 
+Each match uses fictional evidence, four repeatable topics and alternative evidence cards. Ordinary replays deal a new hand and vary the fallacy order. Add `?seed=1` (or `&seed=1` after the language) when you need a repeatable test.
+
 ## How to Play
 1. **Build Arguments:** Combine a **Claim** (主張), **Evidence** (證據), and **Reasoning** (推理) card to form an airtight CER argument.
 2. **Persuade Judges:** A panel of 3 judges (Logic Larry, Empathy Emma, Fact-Checker Pam) score claim clarity, evidence relevance, and the reasoning link separately. A complete, aligned submission earns the points; the rubric explains gaps on any submission.
@@ -13,3 +15,6 @@ Opening `games/debate/game/index.html` directly also works with both languages. 
 Run the rules tests with `node --test games/debate/tests/*.test.mjs` from the repository root.
 With the game served and Playwright Chromium installed, run the keyboard smoke check with
 `node games/debate/tests/keyboard-smoke.cjs http://127.0.0.1:8000/game/index.html` (use your server's port).
+
+Replay smoke check (also accepts a `file://` game URL):
+`node games/debate/tests/replay-smoke.cjs http://127.0.0.1:8000/game/index.html`.

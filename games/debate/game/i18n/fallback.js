@@ -71,7 +71,8 @@ window.DEBATE_LOCALE_FALLBACK = {
       "reasoningMissing": "Explain why the evidence supports the claim.",
       "reasoningNeedsEvidence": "The link cannot work until the evidence supports the claim.",
       "reasoningLinks": "Connects the evidence and the claim in this card set. In a real debate, check how strong that link is.",
-      "reasoningOffTopic": "This reasoning explains a different issue, not how the chosen evidence supports this claim."
+      "reasoningOffTopic": "This reasoning explains a different issue, not how the chosen evidence supports this claim.",
+      "evidenceWeak": "This card is about the right topic, but does not measure the outcome in your claim."
     },
     "verdictScores": "Your score: {score}. Opponent: {opponent}. Target: {target}.",
     "verdictHasCER": "You submitted at least one valid CER argument.",
@@ -89,7 +90,8 @@ window.DEBATE_LOCALE_FALLBACK = {
     "opponentAwait": "Read the opponent’s response to this debate topic.",
     "opponentEvaluate": "Does the reasoning use a fallacy? Choose the best description.",
     "opponentNoCounter": "Only a valid CER earns a counter opportunity this round.",
-    "counterNone": "No fallacy"
+    "counterNone": "No fallacy",
+    "scenarioNotice": "Fictional practice scenarios."
   },
   "zh-CN": {
     "title": "辩论竞技场",
@@ -162,7 +164,8 @@ window.DEBATE_LOCALE_FALLBACK = {
       "reasoningMissing": "请解释为什么这条证据能支持你的主张。",
       "reasoningNeedsEvidence": "要建立推理，先选出能够支持主张的证据。",
       "reasoningLinks": "在这套卡片中，推理连接了证据与主张。实际辩论中还要判断这条联系有多强。",
-      "reasoningOffTopic": "这段推理解释的是另一个问题，没有说明这条证据如何支持主张。"
+      "reasoningOffTopic": "这段推理解释的是另一个问题，没有说明这条证据如何支持主张。",
+      "evidenceWeak": "这张卡的主题对了，但没有测量主张所关心的结果。"
     },
     "verdictScores": "你的得分：{score}。对手：{opponent}。目标：{target}。",
     "verdictHasCER": "你提交了至少一次有效的 CER 陈词。",
@@ -180,6 +183,7 @@ window.DEBATE_LOCALE_FALLBACK = {
     "opponentAwait": "阅读对手针对当前辩题的回应。",
     "opponentEvaluate": "这段推理有谬误吗？请选择最合适的判断。",
     "opponentNoCounter": "本轮只有提交有效的 CER 陈词后，才能获得识别谬误的机会。",
-    "counterNone": "没有谬误"
+    "counterNone": "没有谬误",
+    "scenarioNotice": "本游戏使用虚构练习情境。"
   }
 };

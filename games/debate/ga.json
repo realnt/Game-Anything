@@ -321,7 +321,7 @@
         "activeTopic": {
           "type": "integer",
           "minimum": 0,
-          "maximum": 3
+          "maximum": 4
         },
         "hasFallacy": {
           "type": "integer",
@@ -352,7 +352,14 @@
       "pass": {},
       "hear-opponent": {},
       "end-round": {},
-      "counter_none": {}
+      "counter_none": {},
+      "play-claim-3": {},
+      "play-evidence-3": {},
+      "play-evidence-4": {},
+      "play-evidence-5": {},
+      "play-evidence-6": {},
+      "play-evidence-7": {},
+      "play-reasoning-3": {}
     },
     "capabilities": [
       {

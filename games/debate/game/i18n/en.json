@@ -69,7 +69,8 @@
     "reasoningMissing": "Explain why the evidence supports the claim.",
     "reasoningNeedsEvidence": "The link cannot work until the evidence supports the claim.",
     "reasoningLinks": "Connects the evidence and the claim in this card set. In a real debate, check how strong that link is.",
-    "reasoningOffTopic": "This reasoning explains a different issue, not how the chosen evidence supports this claim."
+    "reasoningOffTopic": "This reasoning explains a different issue, not how the chosen evidence supports this claim.",
+    "evidenceWeak": "This card is about the right topic, but does not measure the outcome in your claim."
   },
   "verdictScores": "Your score: {score}. Opponent: {opponent}. Target: {target}.",
   "verdictHasCER": "You submitted at least one valid CER argument.",
@@ -87,5 +88,6 @@
   "opponentAwait": "Read the opponent’s response to this debate topic.",
   "opponentEvaluate": "Does the reasoning use a fallacy? Choose the best description.",
   "opponentNoCounter": "Only a valid CER earns a counter opportunity this round.",
-  "counterNone": "No fallacy"
+  "counterNone": "No fallacy",
+  "scenarioNotice": "Fictional practice scenarios."
 }
