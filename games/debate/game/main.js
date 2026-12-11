@@ -165,16 +165,16 @@ class DebateGame {
       this.syncFromState();
     };
 
-    document.getElementById('btn-clear').onclick = () => {
+    document.getElementById('btn-clear').onclick = (event) => {
       window.audio?.playCardPlay();
       runStep('clear-slots', '#fb923c');
+      if (event.detail === 0) this.focusNextCard();
     };
 
     document.getElementById('btn-submit').onclick = () => {
       window.audio?.playSuccess();
       runStep('submit-argument', '#4ecca3');
-      if (this.G?.state()?.currentFallacy) document.getElementById('modal-judge-title').focus();
-      else document.getElementById('judge-review-title').focus();
+      if (!this.activeDialog) document.getElementById('judge-review-title').focus();
     };
 
     document.getElementById('btn-trigger-fallacy').onclick = () => {
@@ -182,8 +182,9 @@ class DebateGame {
       runStep('trigger-fallacy', '#e94560');
     };
 
-    document.getElementById('btn-pass').onclick = () => {
+    document.getElementById('btn-pass').onclick = (event) => {
       runStep('pass', '#38bdf8');
+      if (event.detail === 0 && !this.activeDialog) this.focusNextCard();
     };
 
     const answerFallacy = (actionId) => {
@@ -194,7 +195,6 @@ class DebateGame {
         result: actionId === fallacy.counter ? 'correct' : actionId === 'ignore-fallacy' ? 'skipped' : 'wrong'
       };
       runStep(actionId, actionId === fallacy.counter ? '#4ecca3' : '#e94560');
-      document.getElementById('btn-continue').focus();
     };
     for (const [id, action] of [
       ['btn-counter-strawman', 'counter_strawman'],
@@ -207,9 +207,7 @@ class DebateGame {
     document.getElementById('btn-continue').onclick = () => {
       this.fallacyFeedback = null;
       this.syncFromState();
-      if (['won','lost'].includes(this.G?.status())) document.getElementById('btn-restart').focus();
-      else if (this.G?.state()?.lastReview) document.getElementById('judge-review-title').focus();
-      else document.querySelector('#player-hand button:enabled')?.focus();
+      if (!this.activeDialog) this.focusNextCard();
     };
 
     document.getElementById('btn-restart').onclick = () => {
@@ -218,6 +216,7 @@ class DebateGame {
       this.revision = 0;
       this.lastAction = 'idle';
       this.syncFromState();
+      this.focusNextCard();
     };
 
     document.getElementById('lang').onclick = async () => {
@@ -229,6 +228,35 @@ class DebateGame {
     ['slot-claim', 'slot-evidence', 'slot-reasoning'].forEach((id) => {
       document.getElementById(id).onclick = () => runStep('clear-slots', '#fb923c');
     });
+    for (const dialog of document.querySelectorAll('[role="dialog"]')) {
+      dialog.addEventListener('keydown', (event) => {
+        if (event.key !== 'Tab') return;
+        const controls = this.dialogControls(dialog);
+        if (!controls.length) return;
+        const first = controls[0];
+        const last = controls[controls.length - 1];
+        if (event.shiftKey && (document.activeElement === first || !controls.includes(document.activeElement))) {
+          event.preventDefault();
+          last.focus();
+        } else if (!event.shiftKey && (document.activeElement === last || !controls.includes(document.activeElement))) {
+          event.preventDefault();
+          first.focus();
+        }
+      });
+    }
+  }
+
+  dialogControls(dialog) {
+    return [...dialog.querySelectorAll('button:enabled, summary')]
+      .filter(control => control.getClientRects().length > 0);
+  }
+
+  focusNextCard() {
+    const slots = this.G?.state()?.slots;
+    if (!slots) return;
+    const next = ['claim', 'evidence', 'reasoning'].find(type => !slots[type]);
+    const selector = next ? '#player-hand button.' + next + ':enabled' : '#btn-submit:enabled';
+    (document.querySelector(selector) ?? document.querySelector('#btn-submit:enabled'))?.focus();
   }
 
   syncFromState() {
@@ -298,6 +326,13 @@ class DebateGame {
       } else {
         gameoverModal.classList.add('hidden');
       }
+    }
+
+    const active = [fallacyModal, feedbackModal, gameoverModal]
+      .find(dialog => !dialog.classList.contains('hidden'));
+    if (active !== this.activeDialog) {
+      this.activeDialog = active;
+      if (active) this.dialogControls(active)[0]?.focus();
     }
   }
 
@@ -430,12 +465,13 @@ class DebateGame {
         <div class="card-text">${text}</div>
       `;
 
-      el.onclick = () => {
+      el.onclick = (event) => {
         if (actionId && !el.disabled) {
           window.audio?.playCardPlay();
           this.triggerPulse('#ffd700', actionId);
           this.G?.step(actionId);
           this.syncFromState();
+          if (event.detail === 0 && !this.activeDialog) this.focusNextCard();
         }
       };
 

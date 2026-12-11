@@ -441,3 +441,8 @@ button:disabled {
 @media (max-width: 768px) {
   .judge-review ul { grid-template-columns: 1fr; }
 }
+
+button:focus-visible, summary:focus-visible, #judge-review-title:focus-visible {
+  outline: 3px solid #76ecff;
+  outline-offset: 3px;
+}
