@@ -24,6 +24,7 @@ test('every topic can be submitted again in each of the five rounds', () => {
       assert.equal(g.state().lastReview.accepted,true);
       assert.equal(g.state().opponentTurn.topic,index+1);
       step(g,'hear-opponent',g.state().opponentTurn.counter);
+      if (g.state().evidenceChallenge) step(g, 'challenge-skip');
     }
     assert.equal(g.state().validSubmissions,5);
     assert.equal(g.status(),'won');

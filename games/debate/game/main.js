@@ -242,10 +242,24 @@ class DebateGame {
       this.focusNextCard();
     };
 
-    document.getElementById('lang').onclick = async () => {
+    const switchLanguage = async () => {
       const next = window.i18n.locale === 'en' ? 'zh-CN' : 'en';
       await window.i18n.loadLocale(next);
       this.syncFromState();
+    };
+    document.getElementById('lang').onclick = switchLanguage;
+    document.getElementById('challenge-lang').onclick = switchLanguage;
+    document.getElementById('challenge-actions').onclick = (event) => {
+      const action = event.target.closest('button')?.dataset.gaAction;
+      if (!action) return;
+      runStep(action, '#38bdf8');
+      const next = this.G.state().evidenceChallenge;
+      if (!this.activeDialog) this.focusNextCard();
+      else if (next) {
+        const replacement = [...document.getElementById('challenge-actions').querySelectorAll('button')]
+          .find(button => button.dataset.gaAction === action);
+        (replacement ?? document.getElementById('challenge-title')).focus();
+      }
     };
 
     ['slot-claim', 'slot-evidence', 'slot-reasoning'].forEach((id) => {
@@ -325,6 +339,10 @@ class DebateGame {
 
     const feedbackModal = document.getElementById('modal-fallacy-result');
     feedbackModal.classList.toggle('hidden', !this.fallacyFeedback);
+    const challengeModal = document.getElementById('modal-evidence');
+    const showChallenge = !!S.evidenceChallenge && !this.fallacyFeedback && status === 'playing';
+    challengeModal.classList.toggle('hidden', !showChallenge);
+    if (showChallenge) this.renderChallenge(S.evidenceChallenge, legalIds);
     document.querySelector('header').inert = !!(S.opponentTurn || this.fallacyFeedback || status !== 'playing');
     document.querySelector('.bottom-dock').inert = document.querySelector('header').inert;
     if (this.fallacyFeedback) {
@@ -333,6 +351,9 @@ class DebateGame {
       document.getElementById('fallacy-feedback-title').innerText = t('fallacyResult.' + result);
       document.getElementById('fallacy-feedback').innerText = t('fallacyExplain.' + type);
       document.getElementById('btn-continue').innerText = t('continue');
+      fallacyModal.classList.add('hidden');
+      gameoverModal.classList.add('hidden');
+    } else if (showChallenge) {
       fallacyModal.classList.add('hidden');
       gameoverModal.classList.add('hidden');
     } else if (S.opponentTurn && status === 'playing') {
@@ -359,12 +380,59 @@ class DebateGame {
       }
     }
 
-    const active = [fallacyModal, feedbackModal, gameoverModal]
+    const active = [challengeModal, fallacyModal, feedbackModal, gameoverModal]
       .find(dialog => !dialog.classList.contains('hidden'));
     if (active !== this.activeDialog) {
       this.activeDialog = active;
-      if (active) this.dialogControls(active)[0]?.focus();
+      if (active === challengeModal) document.getElementById('challenge-title').focus();
+      else if (active) this.dialogControls(active)[0]?.focus();
     }
+  }
+
+  challengeRecord(record) {
+    return window.i18n.t('challenge.record')
+      .replace('{before}', record.tutoringBefore ?? '—').replace('{after}', record.tutoringAfter ?? '—');
+  }
+
+  renderChallenge(challenge, legalIds) {
+    const t = key => window.i18n.t('challenge.' + key);
+    document.getElementById('challenge-title').textContent = t('title');
+    document.getElementById('challenge-quote').textContent = t('quote');
+    const language = document.getElementById('challenge-lang');
+    const isEnglish = window.i18n.locale === 'en';
+    language.textContent = isEnglish ? '中文' : 'EN';
+    language.lang = isEnglish ? 'zh-CN' : 'en';
+    const record = document.getElementById('challenge-record');
+    record.classList.toggle('hidden', !challenge.record);
+    record.textContent = challenge.record ? this.challengeRecord(challenge.record) : '';
+    const draft = document.getElementById('challenge-draft');
+    draft.replaceChildren(...['claim','evidence','reasoning'].flatMap(part => {
+      const label = document.createElement('strong');
+      const value = document.createElement('span');
+      label.textContent = window.i18n.t('types.' + part);
+      value.textContent = part === 'reasoning' && challenge.result ? t(challenge.choice) : t('draft.' + part);
+      return [label, value];
+    }));
+    document.getElementById('challenge-prompt').textContent = t(challenge.result ?? (!challenge.record
+      ? challenge.askedAboutBus ? 'busFeedback' : 'ask'
+      : challenge.attempts.length ? 'retry' : 'revise'));
+    const choices = [...legalIds].map(id => {
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.dataset.gaAction = id;
+      button.textContent = t(id);
+      if (id.startsWith('challenge-question-') ||
+          ['challenge-start-proof','challenge-record-caution','challenge-tutoring-proof'].includes(id)) {
+        button.className = 'secondary';
+        if (challenge.record) {
+          button.classList.add('revision-option');
+          button.setAttribute('aria-pressed', String(challenge.choice === id));
+        }
+      }
+      if (id === 'challenge-skip') button.className = 'secondary';
+      return button;
+    });
+    document.getElementById('challenge-actions').replaceChildren(...choices);
   }
 
   renderMotion(S) {
@@ -437,6 +505,23 @@ class DebateGame {
       const reply = entry.opponent;
       item.append(opponent, makeCER([['claim', reply.claim[zh ? 1 : 0]],
         ['evidence', reply.evidence[zh ? 1 : 0]], ['reasoning', zh ? reply.textZh : reply.textEn]]));
+      if (entry.challenge?.record) {
+        const challenge = entry.challenge;
+        const subtitle = document.createElement('h4');
+        subtitle.textContent = t('challenge.title');
+        const record = document.createElement('p');
+        record.textContent = this.challengeRecord(challenge.record);
+        const original = document.createElement('strong');
+        original.textContent = t('challenge.original');
+        const parts = ['claim','evidence','reasoning'];
+        item.append(subtitle, record, original, makeCER(parts.map(part => [part, t('challenge.draft.' + part)])));
+        if (challenge.attempts.length) {
+          const revised = document.createElement('strong');
+          revised.textContent = t('challenge.revised');
+          item.append(revised, makeCER(parts.map(part => [part, t('challenge.' + (part === 'reasoning'
+            ? challenge.attempts.at(-1) : 'draft.' + part))])));
+        }
+      }
       return item;
     }));
     document.getElementById('final-history-list').replaceChildren(...Array.from(list.children, item => item.cloneNode(true)));

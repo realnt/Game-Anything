@@ -556,3 +556,27 @@ button:focus-visible, summary:focus-visible, #judge-review-title:focus-visible {
 /* The document is the only scroll container, so the motion can stick while drafting. */
 html { overflow-x: hidden; overflow-y: auto; }
 body { overflow: visible; }
+
+.evidence-challenge {
+  text-align: left;
+}
+.evidence-challenge #challenge-draft {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
+  gap: 6px 12px;
+}
+#challenge-actions {
+  display: grid;
+  gap: 8px;
+}
+#challenge-actions button {
+  white-space: normal;
+  text-align: left;
+}
+#challenge-actions button[aria-pressed="true"] {
+  outline: 2px solid #ffd700;
+  outline-offset: -3px;
+}
+#challenge-lang {
+  align-self: flex-start;
+}

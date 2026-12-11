@@ -188,6 +188,16 @@
     return { judges, accepted, rebuttalBonus, points: accepted ? judges.reduce((sum, judge) => sum + judge.points, 0) + rebuttalBonus : 0 };
   }
 
+  const REVISIONS = ['challenge-start-proof', 'challenge-record-caution', 'challenge-tutoring-proof'];
+  const CHALLENGE_POINTS = 5;
+
+  function reviewRevision(record, choice) {
+    const before = record?.tutoringBefore;
+    const after = record?.tutoringAfter;
+    const tutoringIncreased = Number.isFinite(before) && Number.isFinite(after) && after > before;
+    return choice === 'challenge-record-caution' && tutoringIncreased;
+  }
+
   const rules = {
     init(seed, tools) {
       return {
@@ -202,6 +212,8 @@
         motionTopic: 1,
         playerTurn: null,
         history: [],
+        evidenceChallenge: null,
+        challengeUsed: false,
         hand: deal(seed),
         slots: { claim: null, evidence: null, reasoning: null },
         opponentTurn: null,
@@ -214,6 +226,17 @@
     },
     actions(S) {
       if (S.round > S.maxRounds) return [];
+      const challenge = S.evidenceChallenge;
+      if (challenge) {
+        if (challenge.result) return [{ id: 'challenge-continue' }];
+        if (!challenge.record) return [
+          ...(S.seed % 2 ? ['challenge-question-scores', 'challenge-question-bus'] : ['challenge-question-bus', 'challenge-question-scores']),
+          'challenge-skip'
+        ].map(id => ({ id }));
+        const offset = S.seed % REVISIONS.length;
+        return [...REVISIONS.slice(offset), ...REVISIONS.slice(0, offset),
+          ...(challenge.choice ? ['challenge-submit'] : []), 'challenge-skip'].map(id => ({ id }));
+      }
       if (S.opponentTurn && !S.opponentTurn.heard) return [{ id: 'hear-opponent' }];
       if (S.currentFallacy) {
         return [
@@ -252,15 +275,25 @@
       const nextRound = () => {
         if (S.opponentTurn && S.playerTurn) {
           S.history.push({ round: S.round, topic: S.motionTopic,
-            player: S.playerTurn, opponent: S.opponentTurn });
+            player: S.playerTurn, opponent: S.opponentTurn, challenge: S.evidenceChallenge });
         }
         S.playerTurn = null;
+        S.evidenceChallenge = null;
         clearDraft();
         S.round++;
         S.hand = deal(S.seed, S.round);
         S.currentFallacy = null;
         S.opponentTurn = null;
         S.clearsThisRound = 0;
+      };
+
+      const finishDebate = () => {
+        if (S.motionTopic !== 3 || S.challengeUsed || !S.playerTurn?.review?.accepted) return nextRound();
+        S.challengeUsed = true;
+        S.currentFallacy = null;
+        S.evidenceChallenge = {
+          record: null, choice: null, attempts: [], result: null, askedAboutBus: false
+        };
       };
 
       const prepareOpponent = (topic, canCounter) => {
@@ -286,6 +319,31 @@
         S.slots[slotKey] = cardObj;
         S.hand = S.hand.filter((c) => c.id !== cardObj.id);
       };
+
+      const challenge = S.evidenceChallenge;
+      if (challenge) {
+        if (a.id === 'challenge-continue' || a.id === 'challenge-skip') {
+          nextRound();
+        } else if (a.id === 'challenge-question-scores') {
+          challenge.record = { tutoringBefore: 0, tutoringAfter: 2 };
+        } else if (a.id === 'challenge-question-bus') {
+          challenge.askedAboutBus = true;
+        } else if (REVISIONS.includes(a.id)) {
+          challenge.choice = a.id;
+        } else if (a.id === 'challenge-submit') {
+          const accepted = reviewRevision(challenge.record, challenge.choice);
+          challenge.attempts.push(challenge.choice);
+          if (accepted) {
+            S.playerScore += CHALLENGE_POINTS;
+            challenge.result = 'accepted';
+          } else if (challenge.attempts.length === 2) {
+            challenge.result = 'rejected';
+          } else {
+            challenge.choice = null;
+          }
+        }
+        return;
+      }
 
       if (a.id.startsWith('select-motion-')) {
         S.motionTopic = Number(a.id.split('-').at(-1));
@@ -315,7 +373,7 @@
         S.opponentScore += S.opponentTurn.points;
         if (S.opponentTurn.canCounter) S.currentFallacy = S.opponentTurn;
       } else if (a.id === 'end-round') {
-        nextRound();
+        finishDebate();
       } else if (Object.values(COUNTER_FOR).includes(a.id)) {
         if (S.currentFallacy?.counter === a.id) {
           S.fallacyNeutralized = true;
@@ -323,10 +381,10 @@
         } else {
           penalizeFallacy();
         }
-        nextRound();
+        finishDebate();
       } else if (a.id === 'ignore-fallacy') {
         penalizeFallacy();
-        nextRound();
+        finishDebate();
       }
     },
     result(S) {
@@ -392,6 +450,7 @@
           activeTopic,
           motionTopic: S.motionTopic,
           hasFallacy: S.currentFallacy ? 1 : 0,
+          challengeStage: !S.evidenceChallenge ? 0 : S.evidenceChallenge.result ? 3 : S.evidenceChallenge.record ? 2 : 1,
           opponentStatement: S.currentFallacy?.textEn ?? ''
         };
       },
@@ -412,6 +471,8 @@
         S.motionTopic = 1;
         S.playerTurn = null;
         S.history = [];
+        S.evidenceChallenge = null;
+        S.challengeUsed = false;
         S.slots = { claim: null, evidence: null, reasoning: null };
         S.currentFallacy = null;
         S.opponentTurn = null;

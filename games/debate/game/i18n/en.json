@@ -99,5 +99,31 @@
   "historyEmpty": "No completed rounds yet.",
   "historyMissing": "Not submitted.",
   "historyPassed": "You passed without presenting a CER.",
-  "judgeRebuttal": "Includes +{points} for directly answering Riley’s objection."
+  "judgeRebuttal": "Includes +{points} for directly answering Riley’s objection.",
+  "challenge": {
+    "title": "Evidence Challenge",
+    "quote": "Riley: “The later start caused scores to rise. What makes you think anything else mattered?”",
+    "draft": {
+      "claim": "Scores rose during the later-start pilot.",
+      "evidence": "The same class averaged 70 before the pilot and 76 during it.",
+      "reasoning": "The scores rose after the change, so starting later must have caused the rise."
+    },
+    "ask": "Your draft makes the same leap. Which part of Riley’s claim should you question before revising it?",
+    "busFeedback": "Riley: “The bus route matters to the motion, but what could explain the score change?”",
+    "record": "Pilot log: extra tutoring each week · before: {before} sessions · during: {after} sessions.",
+    "revise": "Riley: “What can you conclude from the scores and the pilot log together?” Replace the reasoning card; keep the claim and evidence.",
+    "retry": "Riley: “Which change does this comparison test on its own?” Try replacing just the reasoning card once more.",
+    "accepted": "The revised reasoning fits the record. +5 persuasion.",
+    "rejected": "The pilot log doesn’t support that conclusion.",
+    "original": "Original draft",
+    "revised": "Revised draft",
+    "challenge-question-scores": "Question the score comparison: What else changed during the pilot?",
+    "challenge-question-bus": "Question the bus schedule: Did any stops change?",
+    "challenge-skip": "Skip challenge",
+    "challenge-submit": "Submit revision",
+    "challenge-continue": "Continue match",
+    "challenge-start-proof": "The scores rose, so the later start caused the increase.",
+    "challenge-record-caution": "Tutoring also increased, so these scores cannot isolate the effect of the later start.",
+    "challenge-tutoring-proof": "Tutoring increased, so it must have caused the higher scores."
+  }
 }

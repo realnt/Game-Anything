@@ -332,6 +332,7 @@
           "minimum": 0,
           "maximum": 1
         },
+        "challengeStage": { "type": "integer", "minimum": 0, "maximum": 3 },
         "opponentStatement": {
           "type": "string"
         },
@@ -361,6 +362,14 @@
       "pass": {},
       "hear-opponent": {},
       "end-round": {},
+      "challenge-question-scores": {},
+      "challenge-question-bus": {},
+      "challenge-record-caution": {},
+      "challenge-start-proof": {},
+      "challenge-tutoring-proof": {},
+      "challenge-skip": {},
+      "challenge-submit": {},
+      "challenge-continue": {},
       "counter_none": {},
       "play-claim-3": {},
       "play-evidence-3": {},

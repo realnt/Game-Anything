@@ -101,7 +101,33 @@ window.DEBATE_LOCALE_FALLBACK = {
     "historyEmpty": "No completed rounds yet.",
     "historyMissing": "Not submitted.",
     "historyPassed": "You passed without presenting a CER.",
-    "judgeRebuttal": "Includes +{points} for directly answering Riley’s objection."
+    "judgeRebuttal": "Includes +{points} for directly answering Riley’s objection.",
+    "challenge": {
+      "title": "Evidence Challenge",
+      "quote": "Riley: “The later start caused scores to rise. What makes you think anything else mattered?”",
+      "draft": {
+        "claim": "Scores rose during the later-start pilot.",
+        "evidence": "The same class averaged 70 before the pilot and 76 during it.",
+        "reasoning": "The scores rose after the change, so starting later must have caused the rise."
+      },
+      "ask": "Your draft makes the same leap. Which part of Riley’s claim should you question before revising it?",
+      "busFeedback": "Riley: “The bus route matters to the motion, but what could explain the score change?”",
+      "record": "Pilot log: extra tutoring each week · before: {before} sessions · during: {after} sessions.",
+      "revise": "Riley: “What can you conclude from the scores and the pilot log together?” Replace the reasoning card; keep the claim and evidence.",
+      "retry": "Riley: “Which change does this comparison test on its own?” Try replacing just the reasoning card once more.",
+      "accepted": "The revised reasoning fits the record. +5 persuasion.",
+      "rejected": "The pilot log doesn’t support that conclusion.",
+      "original": "Original draft",
+      "revised": "Revised draft",
+      "challenge-question-scores": "Question the score comparison: What else changed during the pilot?",
+      "challenge-question-bus": "Question the bus schedule: Did any stops change?",
+      "challenge-skip": "Skip challenge",
+      "challenge-submit": "Submit revision",
+      "challenge-continue": "Continue match",
+      "challenge-start-proof": "The scores rose, so the later start caused the increase.",
+      "challenge-record-caution": "Tutoring also increased, so these scores cannot isolate the effect of the later start.",
+      "challenge-tutoring-proof": "Tutoring increased, so it must have caused the higher scores."
+    }
   },
   "zh-CN": {
     "title": "辩论竞技场",
@@ -204,6 +230,32 @@ window.DEBATE_LOCALE_FALLBACK = {
     "historyEmpty": "还没有完成的回合。",
     "historyMissing": "未提交。",
     "historyPassed": "你选择跳过，未提交 CER 陈词。",
-    "judgeRebuttal": "其中 +{points} 分来自直接回应陈睿的反对理由。"
+    "judgeRebuttal": "其中 +{points} 分来自直接回应陈睿的反对理由。",
+    "challenge": {
+      "title": "证据挑战",
+      "quote": "陈睿：“成绩提高是因为上学推迟了。你凭什么说还有别的原因？”",
+      "draft": {
+        "claim": "推迟上学的试点期间，成绩提高了。",
+        "evidence": "同一个班，试点前平均 70 分，试点期间平均 76 分。",
+        "reasoning": "推迟上学后成绩提高了，所以成绩提高一定是因为上学推迟了。"
+      },
+      "ask": "你的草稿也直接把先后关系当成了因果关系。修改之前，你想追问陈睿的哪一点？",
+      "busFeedback": "陈睿：“校车线路和辩题有关，但它能解释成绩为什么变化吗？”",
+      "record": "试点记录：每周额外辅导次数 · 试点前 {before} 次 · 试点期间 {after} 次。",
+      "revise": "陈睿：“把成绩和试点记录放在一起，你能得出什么结论？”保留论点和证据，只替换推理卡。",
+      "retry": "陈睿：“这组对比单独检验了哪一项变化？”再试一次，只替换推理卡。",
+      "accepted": "修改后的推理符合记录。说服力 +5。",
+      "rejected": "试点记录不支持这个结论。",
+      "original": "原始草稿",
+      "revised": "修改后的草稿",
+      "challenge-question-scores": "追问成绩对比：试点期间还有什么变化？",
+      "challenge-question-bus": "追问校车时刻：有没有站点变动？",
+      "challenge-skip": "跳过挑战",
+      "challenge-submit": "提交修改",
+      "challenge-continue": "继续比赛",
+      "challenge-start-proof": "成绩提高了，所以是推迟上学让成绩提高的。",
+      "challenge-record-caution": "额外辅导也增加了，因此仅凭这次成绩对比，无法单独判断推迟上学的效果。",
+      "challenge-tutoring-proof": "额外辅导增加了，所以成绩提高一定是辅导造成的。"
+    }
   }
 };
