@@ -1,66 +1,21 @@
 {
   "version": 1,
-  "goal": "Construct valid Claim-Evidence-Reasoning (CER) arguments, match evidence to claims, and spot and counter opponent logical fallacies (Strawman, Slippery Slope, Ad Hominem) to persuade judges.",
+  "goal": "Distinguish evidence that tests a proposal from evidence that describes a problem, then use a record to answer an objection without overgeneralizing.",
   "learner": "A 7th grade student learning critical thinking, evidence appraisal, and formal argumentation.",
-  "player": "A student debater presenting arguments to a panel of judges and countering opponent fallacies.",
+  "player": "A student debater reviewing evidence for a fictional homework policy.",
   "rules": [
     {
       "id": "K1",
-      "statement": "An argument is formed under the Claim-Evidence-Reasoning (CER) framework by combining a specific Claim, supporting empirical Evidence, and logical Reasoning that justifies the link.",
+      "statement": "An item can be about the right topic without answering the exact question. A record supports only the conclusion its observations justify.",
       "kind": "skill",
       "boundary": "exact",
-      "misconception": "A claim alone or an unsupported assertion is sufficient to persuade without empirical evidence or logical reasoning.",
+      "misconception": "Any evidence about homework supports the cap, and a single successful project proves every project can be split.",
       "misconceptionSource": "hypothesised (common middle school misconception that assertions are self-evident)",
       "source": "McNeill, K. L., & Krajcik, J. (2012). Supporting Grade 5-8 Students in Constructing Explanations in Science: The Claim, Evidence, and Reasoning Framework for Talk and Writing. Pearson.",
       "dependsOn": [],
-      "mechanic": "Placing a Claim, Evidence, and Reasoning card into the Argument Builder slots and submitting awards persuasion points.",
-      "verification": "Submitting an incomplete argument (claim alone without evidence or reasoning) triggers K1:violate and incurs a heavy penalty.",
-      "asOf": "2026-12-09"
-    },
-    {
-      "id": "K2",
-      "statement": "Opponent logical fallacies (such as Strawman, Slippery Slope, and Ad Hominem) distort debate and must be identified and neutralized with a targeted counter-fallacy.",
-      "kind": "skill",
-      "boundary": "exact",
-      "misconception": "Logical fallacies are valid debate tactics or can be effectively countered with any random objection rather than diagnosing the specific flaw.",
-      "misconceptionSource": "hypothesised (students often conflate personal disagreement with formal fallacy identification)",
-      "source": "Tindale, C. W. (2007). Fallacies and Argument Appraisal. Cambridge University Press; Walton, D. (2008). Informal Logic: A Pragmatic Approach. Cambridge University Press.",
-      "dependsOn": [
-        "K1"
-      ],
-      "mechanic": "When opponent plays a fallacy card, selecting the matching counter card neutralizes the fallacy and awards player score.",
-      "verification": "Ignoring an opponent fallacy triggers K2:violate and incurs a heavy penalty.",
-      "asOf": "2026-12-09"
-    },
-    {
-      "id": "K3",
-      "statement": "Evidence and reasoning must coherently align with the topic of the claim; matching evidence and reasoning to the same topic yields higher persuasion.",
-      "kind": "skill",
-      "boundary": "simplified",
-      "boundaryNote": "Four authored scenarios use topical alignment and a distinction between direct and weak (anecdotal or irrelevant-to-the-outcome) evidence. Examples are fictional; this is not natural-language evaluation.",
-      "misconception": "Any factual evidence or valid reasoning is persuasive regardless of whether its subject matter directly aligns with the specific claim.",
-      "misconceptionSource": "hypothesised (students often introduce true but off-topic statistics into arguments)",
-      "source": "Toulmin, S. E. (2003). The Uses of Argument (Updated Edition). Cambridge University Press.",
-      "dependsOn": [
-        "K1"
-      ],
-      "mechanic": "Submitting an argument with matching topic cards (c1-e1-r1, c2-e2-r2, c3-e3-r3) awards thematic coherence bonuses.",
-      "verification": "Same-topic weak evidence and mismatched cards cannot earn a valid submission and receive targeted feedback.",
-      "asOf": "2026-12-09"
-    },
-    {
-      "id": "K4",
-      "statement": "Debate judges evaluate arguments according to distinct rubrics and preferences, weighting evidence strength, reasoning coherence, or claim clarity differently.",
-      "kind": "fact",
-      "boundary": "simplified",
-      "boundaryNote": "Three judges assess different authored checks: claim clarity, evidence relevance and the reasoning link. This is not open-language evaluation.",
-      "source": "National Speech & Debate Association (NSDA) Middle School Debate Judging Guide.",
-      "dependsOn": [
-        "K1"
-      ],
-      "mechanic": "The three judge scores combine only on a complete, aligned submission; the UI explains each score.",
-      "verification": "A complete aligned submission earns 38 or 40 points. Off-topic evidence or reasoning cannot earn a valid submission and receives targeted feedback.",
-      "asOf": "2026-12-09"
+      "mechanic": "Use trial evidence for the cap and a project log for the specific objection. Then select a conclusion that keeps the storage condition.",
+      "verification": "The original trial does not clear the project-evidence stage; an overgeneralized conclusion cannot clear the case.",
+      "asOf": "2026-12-11"
     }
   ]
 }

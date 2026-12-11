@@ -1,10 +1,8 @@
-# Debate Arena / 辯論競技場
+# Debate Arena / 辩论竞技场
 
-A turn-based educational card game for 7th graders mastering the Claim-Evidence-Reasoning (CER) framework and logical fallacy detection.
+A two-level bilingual case for middle-school learners. The player first chooses
+evidence that actually tested a proposed homework cap, then responds to a project
+objection with a relevant record and a conclusion that stays within the evidence.
 
-| Setting | Value |
-|---|---|
-| Genre | Turn-Based Card Strategy / Educational |
-| Target Audience | 7th Graders (Middle School) |
-| Languages | English, Simplified Chinese |
-| Core Mechanics | CER argument building, Judge panel scoring, Logical fallacy countering |
+The environment advances by clearing a level, not by point accumulation. Wrong
+answers explain the gap and retry only the current decision. All case records are fictional.

@@ -1,42 +1,44 @@
 {
   "version": 1,
   "frozen": true,
-  "userWords": "Domain: Claim-Evidence-Reasoning (CER) argumentation framework, logical fallacies (Strawman, Slippery Slope, Ad Hominem), judge scoring rubric. Concept: Turn-based debate card game for 7th graders where players build arguments and spot fallacies.",
+  "userWords": "还是应该使用关卡制。旧竞技场玩法不用保留了，只需要里面的议题和内容。",
   "requirements": [
     {
       "id": "R1",
       "source": "user",
-      "quote": "players build arguments",
-      "text": "Players build arguments by combining Claim, Evidence, and Reasoning cards to persuade a panel of judges.",
+      "quote": "还是应该使用关卡制",
+      "text": "Require the evidence milestone before unlocking the next level.",
       "check": {
         "kind": "state",
         "seed": 1,
         "script": [
-          "play-claim-0",
-          "play-evidence-0",
-          "play-reasoning-0",
-          "submit-argument"
+          "choose-cap-trial",
+          "check",
+          "advance"
         ],
-        "expect": "s.playerScore > 0"
+        "expect": "s.level === 1 && s.completed.length === 1"
       }
     },
     {
       "id": "R2",
       "source": "user",
-      "quote": "spot fallacies",
-      "text": "spotting and countering opponent logical fallacies like Strawman, Slippery Slope, and Ad Hominem.",
+      "quote": "旧竞技场玩法不用保留了",
+      "text": "Complete the case with relevant evidence and reasoning instead of accumulating Arena points.",
       "check": {
         "kind": "state",
         "seed": 1,
         "script": [
-          "play-claim-0",
-          "play-evidence-0",
-          "play-reasoning-0",
-          "submit-argument",
-          "hear-opponent",
-          "counter_slippery"
+          "choose-cap-trial",
+          "check",
+          "advance",
+          "choose-project-log",
+          "check",
+          "advance",
+          "choose-no-rebuild",
+          "check",
+          "advance"
         ],
-        "expect": "s.fallacyNeutralized === true"
+        "expect": "s.completed.length === 2"
       }
     }
   ]

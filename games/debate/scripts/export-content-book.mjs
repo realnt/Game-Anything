@@ -1,4 +1,4 @@
-import { execFileSync } from 'node:child_process';
+import { execFileSync, spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 
 const cwd = fileURLToPath(new URL('..', import.meta.url));
@@ -38,7 +38,37 @@ export function renderSnapshot(pack, revision) {
   return lines.concat('', 'End Current Content / 当前发布内容结束').join('\n') + '\n';
 }
 
+
+export function renderLevelSnapshot(pack, revision) {
+  const lines = [marker, 'Source commit: ' + revision,
+    'Active two-level case. Earlier Arena material is editorial reference, not a playable mode. All records are fictional.'];
+  const pair = (label,en,zh) => lines.push(label + ' (EN): ' + en, '简中：' + zh);
+  const base = pack.base;
+  pair('Case',base.en.caseTitle,base['zh-CN'].caseTitle);
+  pair('Proposal',base.en.claim,base['zh-CN'].claim);
+  pair('Opening objection',base.en.opponent,base['zh-CN'].opponent);
+  for (const [i,level] of pack.levels.entries()) {
+    lines.push('', 'Level ' + (i+1) + ' / 第 ' + (i+1) + ' 关');
+    pair('Title',...level.title);
+    if (level.opponent) pair('Opponent',...level.opponent);
+    for (const step of level.steps) {
+      pair('Question',...step.question);
+      for (const choice of step.choices) {
+        pair((choice.id === step.answer ? '[Accepted] ' : '[Rejected] ') + choice.id, ...choice.label);
+        pair('Choice',...choice.text);
+        pair('Feedback',...choice.feedback);
+      }
+    }
+  }
+  pair('Case result',base.en.result,base['zh-CN'].result);
+  return lines.concat('', 'End Current Content / 当前发布内容结束').join('\n') + '\n';
+}
+
 if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
   const revision = git('rev-parse', '--verify', '--end-of-options', (process.argv[2] ?? 'HEAD') + '^{commit}');
-  process.stdout.write(renderSnapshot(JSON.parse(git('show', revision + ':' + path)), revision));
+  const levelRef = revision + ':games/debate/content/homework-levels.json';
+  const hasLevels = spawnSync('git',['cat-file','-e',levelRef],{cwd}).status === 0;
+  process.stdout.write(hasLevels
+    ? renderLevelSnapshot(JSON.parse(git('show',levelRef)),revision)
+    : renderSnapshot(JSON.parse(git('show',revision + ':' + path)),revision));
 }

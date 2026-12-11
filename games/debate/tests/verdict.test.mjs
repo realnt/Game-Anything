@@ -6,7 +6,7 @@ import { test } from 'node:test';
 
 const window = {};
 loadCases(window);
-runInNewContext(readFileSync(new URL('../game/ga-kernel.js', import.meta.url), 'utf8'), { window });
+runInNewContext(readFileSync(new URL('fixtures/legacy-debate-kernel.js', import.meta.url), 'utf8'), { window });
 const rules = window.GAME_RULES;
 const end = (score, opponent, target = 160, validSubmissions = 1) => ({
   playerScore: score, opponentScore: opponent, targetScore: target, validSubmissions, round: 6, maxRounds: 5

@@ -1,82 +1,45 @@
 {
   "version": 1,
-  "sessionMinutes": 8,
+  "sessionMinutes": 4,
   "beats": [
     {
-      "id": "round-1",
+      "id": "trial-evidence",
       "kind": "teach",
       "intendedDifficulty": 1,
       "rules": [
-        "K1",
-        "K4"
+        "K1"
       ],
       "newConcepts": [
-        "CER framework (Claim, Evidence, Reasoning)",
-        "Judge scoring rubric"
+        "A poll differs from evidence from a trial"
       ],
-      "goal": "Build an argument and present it to the judge panel",
+      "goal": "Find the record that actually tested the cap.",
       "minutes": 1.5
     },
     {
-      "id": "round-2",
+      "id": "project-evidence",
       "kind": "practise",
       "intendedDifficulty": 2,
       "rules": [
-        "K1",
-        "K2",
-        "K4"
+        "K1"
       ],
       "newConcepts": [
-        "Opponent Strawman fallacy and counters"
+        "Evidence for the precise objection"
       ],
-      "goal": "Counter the opponent's fallacy and build a strong argument",
-      "minutes": 1.5
+      "goal": "Use the work log to answer whether the group could pause safely.",
+      "minutes": 1.25
     },
     {
-      "id": "round-3",
-      "kind": "practise",
-      "intendedDifficulty": 2,
-      "rules": [
-        "K1",
-        "K2",
-        "K3",
-        "K4"
-      ],
-      "newConcepts": [
-        "Thematic coherence across CER cards"
-      ],
-      "goal": "Align evidence with claim for bonus persuasion",
-      "minutes": 1.5
-    },
-    {
-      "id": "round-4",
+      "id": "project-reasoning",
       "kind": "test",
-      "intendedDifficulty": 3,
+      "intendedDifficulty": 2,
       "rules": [
-        "K1",
-        "K2",
-        "K3",
-        "K4"
+        "K1"
       ],
       "newConcepts": [
-        "Slippery Slope and Ad Hominem fallacies"
+        "A conclusion bounded by its conditions"
       ],
-      "goal": "Identify and counter complex logical fallacies",
-      "minutes": 1.5
-    },
-    {
-      "id": "round-5",
-      "kind": "climax",
-      "intendedDifficulty": 4,
-      "rules": [
-        "K1",
-        "K2",
-        "K3",
-        "K4"
-      ],
-      "newConcepts": [],
-      "goal": "After five rounds, finish with a valid CER submission, meet the persuasion target, and outscore the opponent (standard target: 160).",
-      "minutes": 2
+      "goal": "Choose a conclusion that applies to this project under the documented condition.",
+      "minutes": 1.25
     }
   ]
 }

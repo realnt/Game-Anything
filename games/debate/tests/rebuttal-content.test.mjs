@@ -4,7 +4,7 @@ import { readFileSync } from 'node:fs';
 import { runInNewContext } from 'node:vm';
 import { test } from 'node:test';
 
-const kernel = readFileSync(new URL('../game/ga-kernel.js', import.meta.url), 'utf8');
+const kernel = readFileSync(new URL('fixtures/legacy-debate-kernel.js', import.meta.url), 'utf8');
 const authoredCases = [
   { evidence: [/set up overnight.*no longer than 45 minutes/, /留到第二天.*不超过 45 分钟/],
     reasoning: [/without one uninterrupted block/, /不必连续做完/], objection: [/continuous block/, /必须连续/],

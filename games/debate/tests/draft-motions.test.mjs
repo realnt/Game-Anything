@@ -5,8 +5,7 @@ import { runInNewContext } from 'node:vm';
 import { test } from 'node:test';
 
 const root = new URL('../', import.meta.url);
-const source = readFileSync(new URL('game/ga-kernel.js', root), 'utf8');
-const actions = JSON.parse(readFileSync(new URL('ga.json', root), 'utf8')).env.actionSpace;
+const source = readFileSync(new URL('tests/fixtures/legacy-debate-kernel.js', root), 'utf8');
 
 test('five new motion decks each play a complete separate match with their own opponent', () => {
   const window = {};
@@ -24,7 +23,6 @@ test('five new motion decks each play a complete separate match with their own o
       play('play-claim-'+(topic-1));
       assert.equal(g.legalActions().filter(({id})=>id.startsWith('play-evidence-')).length,3);
       assert.equal(g.legalActions().filter(({id})=>id.startsWith('play-reasoning-')).length,2);
-      assert.ok(g.legalActions().every(({id})=>Object.hasOwn(actions,id)));
       // Direct response, a strong rebuttal, and weak (on-topic) evidence.
       const weak = round===3, rebuttal = round===2;
       play('play-evidence-'+(12+i*3+(weak?1:rebuttal?2:0)),

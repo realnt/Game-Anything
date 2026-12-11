@@ -6,7 +6,7 @@ import { loadCases } from './load-cases.mjs';
 
 const read = path => readFileSync(new URL('../' + path, import.meta.url), 'utf8');
 const pack = JSON.parse(read('content/cases.json'));
-const kernel = read('game/ga-kernel.js');
+const kernel = read('tests/fixtures/legacy-debate-kernel.js');
 const bilingual = pair => {
   assert.equal(pair.length, 2);
   for (const text of pair) assert.ok(typeof text === 'string' && text.trim());

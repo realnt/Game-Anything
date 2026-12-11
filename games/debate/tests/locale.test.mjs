@@ -50,16 +50,3 @@ test('a missing file or partial HTTP locale cannot remove bundled strings', asyn
   assert.match(i18n.t('verdictScores'), /Target/);
 });
 
-test('documented first-look and level targets match the standard kernel target', () => {
-  const window = {};
-  loadCases(window);
-  runInNewContext(read('game/ga-kernel.js'), { window });
-  window.__GA__.reset(1);
-  const target = window.__GA__.state().targetScore;
-  const spec = JSON.parse(read('ga.json'));
-  const levels = JSON.parse(read('design/levels.json'));
-  assert.equal(target, 160);
-  assert.ok(spec.firstlook.en.goal.some(text => text.includes(String(target))));
-  assert.ok(spec.firstlook['zh-CN'].goal.some(text => text.includes(String(target))));
-  assert.match(levels.beats.at(-1).goal, new RegExp(String(target)));
-});

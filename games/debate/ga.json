@@ -1,193 +1,33 @@
 {
   "id": "debate",
   "title": "Debate Arena",
-  "subtitle": "Build airtight arguments and spot logical fallacies to persuade the judges!",
+  "subtitle": "Investigate a school debate in two evidence levels.",
   "pipeline": 2,
-  "tagline": "Combine Claim, Evidence, and Reasoning cards to persuade a panel of judges while countering opponent logical fallacies.",
-  "domain": "Critical thinking, formal argumentation (Claim-Evidence-Reasoning CER framework), logical fallacies (Strawman, Slippery Slope, Ad Hominem), rhetorical persuasion.",
-  "knowledgeGoal": "Construct valid CER arguments, match evidence to claims, and spot/counter opponent logical fallacies to win the debate.",
-  "playerCapability": "Build structured arguments and counter fallacies under round and hand limits.",
-  "genre": "turn-based debate card game / educational strategy",
-  "minutes": 8,
+  "tagline": "Test a homework rule and answer a specific objection with the right record.",
+  "domain": "Evidence appraisal and Claim-Evidence-Reasoning",
+  "knowledgeGoal": "Distinguish evidence that tests a proposal from evidence that describes a problem, then use a record to answer an objection without overgeneralizing.",
+  "playerCapability": "Select relevant evidence, explain what it supports, and clear two levels.",
+  "genre": "Bilingual case-based evidence puzzle",
+  "minutes": 4,
   "entry": "game/index.html",
   "catalogue": {
-    "setting": "middle-school-debate-auditorium",
+    "setting": "school-debate-case-file",
     "era": "present-day-academic",
-    "coreVerb": "build-arguments-and-counter-fallacies",
-    "layout": "frontal-podium-and-card-slots",
-    "paletteFamily": "navy-gold-emerald-crimson"
+    "coreVerb": "select-evidence-and-test-reasoning",
+    "layout": "bilingual-case-file",
+    "paletteFamily": "plum-gold"
   },
   "look": {
     "dimension": "2d",
-    "style": "neon-vector",
-    "stylisation": "Luminous debate cards with sharp neon outlines, vibrant judge podiums, and clear typographic hierarchy against deep indigo auditorium.",
+    "stylisation": "Dark plum case file with high-contrast gold actions and readable, stacked cards.",
+    "camera": "A single case page with a focused question and readable options.",
+    "conceit": "A student works through a school debate with a small set of records.",
+    "style": "art-deco-print",
     "palette": [
-      "#1e1e2f",
-      "#2a2a40",
-      "#ffd700",
-      "#4ecca3",
-      "#e94560",
-      "#a0a0c0"
-    ],
-    "camera": "Direct frontal elevation framing the debate podium, argument builder slots, and the active hand.",
-    "conceit": "An evening televised debate tournament where structured arguments glow under auditorium spotlights."
-  },
-  "anim": {
-    "cases": [
-      {
-        "id": "play-claim-0",
-        "seed": 1,
-        "prefix": [],
-        "action": "play-claim-0"
-      },
-      {
-        "id": "play-claim-1",
-        "seed": 1,
-        "prefix": [
-          "select-motion-2"
-        ],
-        "action": "play-claim-1"
-      },
-      {
-        "id": "play-claim-2",
-        "seed": 1,
-        "prefix": [
-          "select-motion-3"
-        ],
-        "action": "play-claim-2"
-      },
-      {
-        "id": "play-evidence-0",
-        "seed": 1,
-        "prefix": [
-          "play-claim-0"
-        ],
-        "action": "play-evidence-0"
-      },
-      {
-        "id": "play-evidence-1",
-        "seed": 1,
-        "prefix": [
-          "select-motion-2",
-          "play-claim-1"
-        ],
-        "action": "play-evidence-1"
-      },
-      {
-        "id": "play-evidence-2",
-        "seed": 1,
-        "prefix": [
-          "select-motion-3",
-          "play-claim-2"
-        ],
-        "action": "play-evidence-2"
-      },
-      {
-        "id": "play-reasoning-0",
-        "seed": 1,
-        "prefix": [
-          "play-claim-0",
-          "play-evidence-0"
-        ],
-        "action": "play-reasoning-0"
-      },
-      {
-        "id": "play-reasoning-1",
-        "seed": 1,
-        "prefix": [
-          "select-motion-2",
-          "play-claim-1",
-          "play-evidence-1"
-        ],
-        "action": "play-reasoning-1"
-      },
-      {
-        "id": "play-reasoning-2",
-        "seed": 1,
-        "prefix": [
-          "select-motion-3",
-          "play-claim-2",
-          "play-evidence-2"
-        ],
-        "action": "play-reasoning-2"
-      },
-      {
-        "id": "clear-slots",
-        "seed": 1,
-        "prefix": [
-          "play-claim-0"
-        ],
-        "action": "clear-slots"
-      },
-      {
-        "id": "hear-opponent",
-        "seed": 1,
-        "prefix": [
-          "play-claim-0",
-          "play-evidence-0",
-          "play-reasoning-0",
-          "submit-argument"
-        ],
-        "action": "hear-opponent"
-      },
-      {
-        "id": "submit-argument",
-        "seed": 1,
-        "prefix": [
-          "play-claim-0",
-          "play-evidence-0",
-          "play-reasoning-0"
-        ],
-        "action": "submit-argument"
-      },
-      {
-        "id": "counter_slippery",
-        "seed": 1,
-        "prefix": [
-          "play-claim-0",
-          "play-evidence-0",
-          "play-reasoning-0",
-          "submit-argument",
-          "hear-opponent"
-        ],
-        "action": "counter_slippery"
-      },
-      {
-        "id": "counter-strawman",
-        "seed": 1,
-        "prefix": [
-          "play-claim-0",
-          "play-evidence-0",
-          "play-reasoning-0",
-          "submit-argument",
-          "hear-opponent"
-        ],
-        "action": "counter_strawman"
-      },
-      {
-        "id": "counter-slippery",
-        "seed": 1,
-        "prefix": [
-          "play-claim-0",
-          "play-evidence-0",
-          "play-reasoning-0",
-          "submit-argument",
-          "hear-opponent"
-        ],
-        "action": "counter_slippery"
-      },
-      {
-        "id": "counter-ad-hominem",
-        "seed": 1,
-        "prefix": [
-          "play-claim-0",
-          "play-evidence-0",
-          "play-reasoning-0",
-          "submit-argument",
-          "hear-opponent"
-        ],
-        "action": "counter_ad_hominem"
-      }
+      "#1e1929",
+      "#30283d",
+      "#ffe0a0",
+      "#f7f3e9"
     ]
   },
   "viewport": {
@@ -203,7 +43,7 @@
     "rollouts": 2,
     "rolloutDepth": 2
   },
-  "version": "0.1.0",
+  "version": "0.2.0",
   "i18n": {
     "locales": [
       "zh-CN",
@@ -223,69 +63,41 @@
     }
   },
   "onboarding": {
-    "firstAction": "play-claim-0"
+    "firstAction": "choose-fatigue-survey"
   },
   "firstlook": {
     "en": {
       "about": [
-        "a debate card game",
-        "building CER arguments",
-        "turn-based debate tournament",
-        "countering logical fallacies",
-        "persuading judges with claims evidence and reasoning"
+        "can homework fit in 45 minutes"
       ],
       "goal": [
-        "reach 160 persuasion points",
-        "persuade the judges",
-        "win the debate tournament",
-        "outscore opponent persuasion"
+        "which record shows what happened"
       ],
       "firstAction": [
-        "play claim 0",
-        "play claim 1",
-        "play a claim card",
-        "put claim in slot"
+        "student survey"
       ],
       "confirmed": [
-        "claim card placed in slot",
-        "claim ready in argument builder",
-        "claim slot filled"
+        "student survey selected"
       ],
       "nextAction": [
-        "play evidence 0",
-        "add evidence card",
-        "place evidence in slot"
+        "check my answer"
       ]
     },
     "zh-CN": {
       "about": [
-        "辩论卡牌游戏",
-        "构建CER论点",
-        "回合制辩论赛",
-        "识破并反驳逻辑谬误",
-        "用主张证据推理说服裁判"
+        "作业能在 45 分钟内做完吗"
       ],
       "goal": [
-        "达到160分说服力",
-        "说服裁判赢得比赛",
-        "赢得辩论赛",
-        "得分超过对手"
+        "哪条记录能告诉我们"
       ],
       "firstAction": [
-        "放置主张卡0",
-        "放置主张卡1",
-        "出主张卡",
-        "放入主张卡槽"
+        "学生问卷"
       ],
       "confirmed": [
-        "主张卡放入卡槽",
-        "主张已就位",
-        "完成主张放置"
+        "已选：学生问卷"
       ],
       "nextAction": [
-        "放置证据卡0",
-        "出证据卡",
-        "放入证据卡槽"
+        "提交答案"
       ]
     }
   },
@@ -294,146 +106,56 @@
     "observationSpace": {
       "type": "object",
       "properties": {
-        "round": {
-          "type": "integer",
-          "minimum": 1,
-          "maximum": 5
-        },
-        "playerScore": {
-          "type": "integer",
-          "minimum": 0
-        },
-        "opponentScore": {
-          "type": "integer",
-          "minimum": 0
-        },
-        "targetScore": {
-          "type": "integer",
-          "minimum": 100
-        },
-        "hasClaim": {
-          "type": "integer",
-          "minimum": 0,
-          "maximum": 1
-        },
-        "hasEvidence": {
-          "type": "integer",
-          "minimum": 0,
-          "maximum": 1
-        },
-        "hasReasoning": {
-          "type": "integer",
-          "minimum": 0,
-          "maximum": 1
-        },
-        "activeTopic": {
-          "type": "integer",
-          "minimum": 0,
-          "maximum": 9
-        },
-        "hasFallacy": {
-          "type": "integer",
-          "minimum": 0,
-          "maximum": 1
-        },
-        "challengeStage": { "type": "integer", "minimum": 0, "maximum": 3 },
-        "opponentStatement": {
+        "phase": {
           "type": "string"
         },
-        "motionTopic": {
+        "review": {
+          "type": "string"
+        },
+        "question": {
+          "type": "string"
+        },
+        "choices": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string"
+              },
+              "text": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "selected": {
+          "type": "string"
+        },
+        "cleared": {
           "type": "integer",
-          "minimum": 1,
-          "maximum": 9
+          "minimum": 0,
+          "maximum": 2
         }
       }
     },
     "actionSpace": {
-      "select-motion-5": {},
-      "select-motion-6": {},
-      "select-motion-7": {},
-      "select-motion-8": {},
-      "select-motion-9": {},
-      "play-claim-4": {},
-      "play-claim-5": {},
-      "play-claim-6": {},
-      "play-claim-7": {},
-      "play-claim-8": {},
-      "play-evidence-12": {},
-      "play-evidence-13": {},
-      "play-evidence-14": {},
-      "play-evidence-15": {},
-      "play-evidence-16": {},
-      "play-evidence-17": {},
-      "play-evidence-18": {},
-      "play-evidence-19": {},
-      "play-evidence-20": {},
-      "play-evidence-21": {},
-      "play-evidence-22": {},
-      "play-evidence-23": {},
-      "play-evidence-24": {},
-      "play-evidence-25": {},
-      "play-evidence-26": {},
-      "play-reasoning-8": {},
-      "play-reasoning-9": {},
-      "play-reasoning-10": {},
-      "play-reasoning-11": {},
-      "play-reasoning-12": {},
-      "play-reasoning-13": {},
-      "play-reasoning-14": {},
-      "play-reasoning-15": {},
-      "play-reasoning-16": {},
-      "play-reasoning-17": {},
-      "play-claim-0": {},
-      "play-claim-1": {},
-      "play-claim-2": {},
-      "play-evidence-0": {},
-      "play-evidence-1": {},
-      "play-evidence-2": {},
-      "play-reasoning-0": {},
-      "play-reasoning-1": {},
-      "play-reasoning-2": {},
-      "submit-argument": {},
-      "clear-slots": {},
-      "counter_strawman": {},
-      "counter_slippery": {},
-      "counter_ad_hominem": {},
-      "ignore-fallacy": {},
-      "pass": {},
-      "hear-opponent": {},
-      "end-round": {},
-      "challenge-question-scores": {},
-      "challenge-question-bus": {},
-      "challenge-record-caution": {},
-      "challenge-start-proof": {},
-      "challenge-tutoring-proof": {},
-      "challenge-skip": {},
-      "challenge-submit": {},
-      "challenge-continue": {},
-      "counter_none": {},
-      "play-claim-3": {},
-      "play-evidence-3": {},
-      "play-evidence-4": {},
-      "play-evidence-5": {},
-      "play-evidence-6": {},
-      "play-evidence-7": {},
-      "play-reasoning-3": {},
-      "select-motion-1": {},
-      "select-motion-2": {},
-      "select-motion-3": {},
-      "select-motion-4": {},
-      "play-evidence-8": {},
-      "play-evidence-9": {},
-      "play-evidence-10": {},
-      "play-evidence-11": {},
-      "play-reasoning-4": {},
-      "play-reasoning-5": {},
-      "play-reasoning-6": {},
-      "play-reasoning-7": {}
+      "choose-fatigue-survey": {},
+      "choose-cap-trial": {},
+      "choose-parent-poll": {},
+      "choose-teacher-estimate": {},
+      "choose-project-log": {},
+      "choose-all-projects": {},
+      "choose-no-rebuild": {},
+      "choose-fatigue-caused": {},
+      "check": {},
+      "advance": {},
+      "retry": {}
     },
     "capabilities": [
       {
-        "id": "debate-persuasion",
-        "description": "Build structured CER arguments and counter opponent fallacies under round limits.",
+        "id": "evidence-levels",
+        "description": "Clear two levels by choosing relevant evidence and bounded reasoning.",
         "eval": {
           "split": "heldout",
           "difficulties": [
@@ -446,7 +168,7 @@
             "score"
           ]
         },
-        "leakCheck": "Reorder cards in hand without modifying the current observable state."
+        "leakCheck": "Vary unobserved RNG without changing which records are available."
       }
     ],
     "tasks": {
@@ -478,7 +200,7 @@
   "art": {
     "staging": {
       "grounding": "not-applicable",
-      "reason": "Abstract televised debate podium and CER card arena without grounded floor-contact characters."
+      "reason": "Text-first evidence case file without ground-contact actors."
     }
   }
 }

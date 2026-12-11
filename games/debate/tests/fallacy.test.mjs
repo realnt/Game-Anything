@@ -4,7 +4,7 @@ import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
 import { runInNewContext } from 'node:vm';
 
-const kernel = readFileSync(new URL('../game/ga-kernel.js', import.meta.url), 'utf8');
+const kernel = readFileSync(new URL('fixtures/legacy-debate-kernel.js', import.meta.url), 'utf8');
 
 function openFallacy(seed) {
   const window = {};
