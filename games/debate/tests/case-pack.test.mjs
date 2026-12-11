@@ -72,3 +72,32 @@ test('declared accepted and rejected combinations match seeded gameplay on every
     assert.equal(game.state().lastReview.accepted, combo.accepted, [combo.claim, combo.evidence, combo.reasoning].join('/'));
   }
 });
+
+test('the Content Book export includes both languages and reflects a sample case edit', async () => {
+  const {renderSnapshot} = await import('../scripts/export-content-book.mjs');
+  const sample = structuredClone(pack);
+  sample.cards.evidence[0].textEn = 'Sample revision: trial report.';
+  sample.cards.evidence[0].textZh = '示例修订：试点报告。';
+  const snapshot = renderSnapshot(sample, 'sample-revision');
+  assert.match(snapshot, /Source commit: sample-revision/);
+  assert.ok(snapshot.includes(sample.cards.evidence[0].textEn));
+  assert.ok(snapshot.includes(sample.cards.evidence[0].textZh));
+  assert.ok(!snapshot.includes(pack.cards.evidence[0].textEn));
+  assert.equal((snapshot.match(/^Motion \d+ \/ 辩题/gm) ?? []).length, pack.motions.length);
+  assert.ok(snapshot.includes('End Current Content'));
+});
+
+test('a sample content edit reaches the game state in both languages', () => {
+  const window = {};
+  loadCases(window);
+  const evidence = window.DEBATE_CASES.cards.evidence[0];
+  evidence.textEn = 'Sample revision: trial report.';
+  evidence.textZh = '示例修订：试点报告。';
+  runInNewContext(kernel, {window});
+  const game = window.__GA__;
+  game.reset(1);
+  assert.ok(game.step('play-claim-0'));
+  assert.ok(game.step('play-evidence-0'));
+  assert.equal(game.state().slots.evidence.textEn, evidence.textEn);
+  assert.equal(game.state().slots.evidence.textZh, evidence.textZh);
+});

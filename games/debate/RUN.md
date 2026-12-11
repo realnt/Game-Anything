@@ -37,3 +37,20 @@ After editing the pack, run `node games/debate/scripts/bundle-cases.mjs` from th
 repository root and commit the updated `game/cases.bundle.js` with the source.
 The bundle enables direct file play without fetching the source JSON. Then run
 the rules tests above.
+
+### Case review and Content Book refresh
+
+1. Propose copy or fact changes in the Content Book's editorial notes or a GitHub
+   issue. Review whether each evidence card supports the exact claim, not just the
+   topic, and compare both languages with each other.
+2. Edit `content/cases.json`, regenerate its bundle, and run the rules tests.
+   From repo root run `node games/debate/scripts/check-case-ids.mjs origin/main`
+   before merging; it guards the IDs, topic assignments and replay order. Review
+   the diff and try a supported and a rejected argument in both locales.
+3. After a case merge, run
+   `node games/debate/scripts/export-content-book.mjs <merged-commit>`.
+   It reads the committed case pack, not uncommitted edits, and prints the
+   source revision. Replace only the generated **Current Content / 当前发布内容**
+   section through **End Current Content / 当前发布内容结束** in the existing
+   Content Book. Leave earlier snapshots, notes and proposals untouched. Check the
+   commit line and the changed card in both languages after pasting.
