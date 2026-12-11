@@ -4,7 +4,7 @@ Run `node harness/cli/ga.mjs serve games/debate` from the repository root and op
 
 Opening `games/debate/game/index.html` directly also works with both languages. When editing locale JSON, run `node games/debate/scripts/bundle-locales.mjs` from the repository root to refresh the offline bundle.
 
-Each match uses fictional evidence, four repeatable topics and alternative evidence cards. Ordinary replays deal a new hand and vary the fallacy order. Add `?seed=1` (or `&seed=1` after the language) when you need a repeatable test.
+Each match uses fictional evidence, nine repeatable topics and alternative evidence cards. Ordinary replays deal a new hand and vary the fallacy order. Add `?seed=1` (or `&seed=1` after the language) when you need a repeatable test.
 
 ## How to Play
 Read the motion and Riley Chen’s opposing stance before drafting. Choose a different motion before selecting a card. A matching rebuttal evidence/reasoning pair that addresses the objection adds a bonus. Use **Round history** to review both sides during the match or from the verdict.
@@ -23,3 +23,17 @@ Replay smoke check (also accepts a `file://` game URL):
 
 Motion and transcript check:
 `node games/debate/tests/motion-smoke.cjs http://127.0.0.1:8000/game/index.html`.
+
+## Edit the case content
+
+`content/cases.json` is the source for motions, player CER cards, opponent replies,
+and the Evidence Challenge record and dialogue. Edit both languages together.
+Keep motion and card IDs stable, and append new cards rather than reordering them:
+array positions still map to existing replay action IDs. The accepted/rejected
+combinations describe representative behavior checked by tests. General UI strings
+remain in `game/i18n/*.json`.
+
+After editing the pack, run `node games/debate/scripts/bundle-cases.mjs` from the
+repository root and commit the updated `game/cases.bundle.js` with the source.
+The bundle enables direct file play without fetching the source JSON. Then run
+the rules tests above.

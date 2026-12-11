@@ -1,9 +1,11 @@
+import { loadCases } from './load-cases.mjs';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { runInNewContext } from 'node:vm';
 import { test } from 'node:test';
 
 const window = {};
+loadCases(window);
 runInNewContext(readFileSync(new URL('../game/ga-kernel.js', import.meta.url), 'utf8'), { window });
 const rules = window.GAME_RULES;
 const end = (score, opponent, target = 160, validSubmissions = 1) => ({

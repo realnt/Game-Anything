@@ -1,3 +1,4 @@
+import { loadCases } from './load-cases.mjs';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { runInNewContext } from 'node:vm';
@@ -22,6 +23,7 @@ const authoredCases = [
 test('each objection is met by relevant evidence and a bounded rebuttal in both languages', () => {
   authoredCases.forEach((check, i) => {
     const window = {};
+    loadCases(window);
     runInNewContext(kernel,{window});
     const g = window.__GA__;
     g.reset(1);

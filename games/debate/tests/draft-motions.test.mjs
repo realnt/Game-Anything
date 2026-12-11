@@ -1,3 +1,4 @@
+import { loadCases } from './load-cases.mjs';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { runInNewContext } from 'node:vm';
@@ -9,6 +10,7 @@ const actions = JSON.parse(readFileSync(new URL('ga.json', root), 'utf8')).env.a
 
 test('five new motion decks each play a complete separate match with their own opponent', () => {
   const window = {};
+  loadCases(window);
   runInNewContext(source, {window});
   const g = window.__GA__;
   const rules = window.GAME_RULES;

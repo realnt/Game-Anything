@@ -1,3 +1,4 @@
+import { loadCases } from './load-cases.mjs';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
@@ -7,6 +8,7 @@ const kernel = readFileSync(new URL('../game/ga-kernel.js', import.meta.url), 'u
 
 function openFallacy(seed) {
   const window = {};
+  loadCases(window);
   runInNewContext(kernel, { window });
   const game = window.__GA__;
   game.reset(seed);

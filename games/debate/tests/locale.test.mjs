@@ -1,3 +1,4 @@
+import { loadCases } from './load-cases.mjs';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { runInNewContext } from 'node:vm';
@@ -11,6 +12,7 @@ function makeContext(protocol, locale, fetch) {
   const document = { documentElement: {} };
   const window = { location: { protocol, search: '?lang=' + locale } };
   const context = { window, document, navigator: { language: 'en' }, URLSearchParams, fetch };
+  loadCases(window);
   runInNewContext(bundle, context);
   runInNewContext(source, context);
   return { i18n: window.i18n, locales: window.DEBATE_LOCALE_FALLBACK, document };
@@ -50,6 +52,7 @@ test('a missing file or partial HTTP locale cannot remove bundled strings', asyn
 
 test('documented first-look and level targets match the standard kernel target', () => {
   const window = {};
+  loadCases(window);
   runInNewContext(read('game/ga-kernel.js'), { window });
   window.__GA__.reset(1);
   const target = window.__GA__.state().targetScore;

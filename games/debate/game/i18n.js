@@ -37,6 +37,12 @@ class I18n {
   }
 
   t(key) {
+    if (key.startsWith("challenge.")) {
+      const text = window.DEBATE_CASES.challenge.text;
+      const parts = key.slice("challenge.".length).split(".");
+      const resolveChallenge = locale => parts.reduce((value, part) => value?.[part], text[locale]);
+      return resolveChallenge(this.locale) ?? resolveChallenge("en") ?? key;
+    }
     const resolve = strings => key.split('.').reduce((value, part) => value?.[part], strings);
     return resolve(this.strings) ?? resolve(FALLBACK_LOCALES[this.locale]) ?? resolve(FALLBACK_LOCALES.en) ?? key;
   }

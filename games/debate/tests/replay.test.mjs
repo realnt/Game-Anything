@@ -1,3 +1,4 @@
+import { loadCases } from './load-cases.mjs';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { runInNewContext } from 'node:vm';
@@ -6,6 +7,7 @@ import { test } from 'node:test';
 const source = readFileSync(new URL('../game/ga-kernel.js', import.meta.url), 'utf8');
 function game(seed) {
   const window = {};
+  loadCases(window);
   runInNewContext(source, { window });
   window.__GA__.reset(seed);
   return window.__GA__;
