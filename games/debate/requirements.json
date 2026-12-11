@@ -29,7 +29,11 @@
         "kind": "state",
         "seed": 1,
         "script": [
-          "trigger-fallacy",
+          "play-claim-0",
+          "play-evidence-0",
+          "play-reasoning-0",
+          "submit-argument",
+          "hear-opponent",
           "counter_slippery"
         ],
         "expect": "s.fallacyNeutralized === true"

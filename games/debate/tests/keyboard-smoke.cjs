@@ -24,7 +24,7 @@ async function main() {
     }
 
     await tabTo('[data-ga-action="play-claim-0"]');
-    for (const correct of ['slippery', 'adhominem', 'strawman', 'slippery', 'adhominem']) {
+    for (const correct of ['slippery', 'adhominem', 'strawman', 'none', 'slippery']) {
       assert.ok(await focused('#player-hand button.claim:enabled'));
       await tabTo('[data-ga-action="play-claim-0"]');
       await page.keyboard.press('Enter');
@@ -38,11 +38,13 @@ async function main() {
 
       await page.keyboard.press('Enter');
       assert.ok(await focused('#modal-judge-title'));
-      assert.equal(await page.getByRole('dialog', { name: 'Logical Fallacy Alert!' }).count(), 1);
+      assert.equal(await page.getByRole('dialog', { name: 'Opponent’s argument' }).count(), 1);
       await page.keyboard.press('Shift+Tab');
-      assert.ok(await focused('#btn-ignore'));
+      assert.ok(await focused('#btn-hear-opponent'));
       await page.keyboard.press('Tab');
       assert.ok(await focused('#modal-judge-title'));
+      await tabTo('#btn-hear-opponent');
+      await page.keyboard.press('Enter');
       await tabTo('#btn-counter-' + correct);
       await page.keyboard.press('Enter');
       assert.ok(await focused('#btn-continue'));

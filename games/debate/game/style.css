@@ -453,3 +453,17 @@ button:focus-visible, summary:focus-visible, #judge-review-title:focus-visible {
   padding-inline-start: 1.3em;
   text-align: start;
 }
+
+.modal-content {
+  max-height: calc(100dvh - 32px);
+  overflow: auto;
+}
+
+.opponent-cer {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
+  gap: 6px 10px;
+  text-align: start;
+}
+.opponent-cer dt { color: #f8e38c; font-weight: 700; }
+.opponent-cer dd { min-width: 0; overflow-wrap: anywhere; }

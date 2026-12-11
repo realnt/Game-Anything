@@ -47,9 +47,10 @@ window.DEBATE_LOCALE_FALLBACK = {
       "skipped": "Answer revealed"
     },
     "fallacyExplain": {
-      "strawman": "Strawman: the reply replaces a limited homework cap with the exaggerated claim that students will learn nothing.",
-      "slippery_slope": "Slippery slope: the reply jumps from ten minutes of gaming to dropping out without showing the steps between them.",
-      "ad_hominem": "Ad hominem: the reply attacks the speaker as lazy instead of addressing the later start time."
+      "strawman": "Strawman: the opponent replaces the original claim with a more extreme one that is easier to attack.",
+      "slippery_slope": "Slippery slope: the opponent jumps to an extreme outcome without evidence for the steps in between.",
+      "ad_hominem": "Ad hominem: the opponent attacks the speaker rather than addressing the claim.",
+      "sound": "No fallacy: the response draws a limited conclusion from the evidence rather than overstating it."
     },
     "judgeRound": "Judges · Round {round}",
     "judgeAccepted": "+{points} for the submission",
@@ -82,7 +83,13 @@ window.DEBATE_LOCALE_FALLBACK = {
       "led": "You outscored your opponent.",
       "tied": "You tied with your opponent; a win requires a higher score.",
       "trailed": "Your opponent finished with a higher score."
-    }
+    },
+    "opponentTitle": "Opponent’s argument",
+    "opponentHear": "Hear and score opponent",
+    "opponentAwait": "Read the opponent’s response to this debate topic.",
+    "opponentEvaluate": "Does the reasoning use a fallacy? Choose the best description.",
+    "opponentNoCounter": "Only a valid CER earns a counter opportunity this round.",
+    "counterNone": "No fallacy"
   },
   "zh-CN": {
     "title": "辩论竞技场",
@@ -131,9 +138,10 @@ window.DEBATE_LOCALE_FALLBACK = {
       "skipped": "查看答案"
     },
     "fallacyExplain": {
-      "strawman": "稻草人：对方把「限制作业时长」夸大成「学生什么都学不到」，反驳的是被歪曲的主张。",
-      "slippery_slope": "滑坡：对方从玩十分钟游戏直接跳到辍学，却没有说明中间的因果步骤。",
-      "ad_hominem": "人身攻击：对方说发言者懒，却没有回应延迟上学时间的主张。"
+      "strawman": "稻草人：对手把原主张改成更极端、也更容易反驳的说法。",
+      "slippery_slope": "滑坡：对手直接跳到极端结果，却没有证据解释中间的因果步骤。",
+      "ad_hominem": "人身攻击：对手攻击发言者，没有回应主张本身。",
+      "sound": "没有谬误：这个回应依据证据提出有限的结论，没有夸大证据的作用。"
     },
     "judgeRound": "评委 · 第{round}轮",
     "judgeAccepted": "本次陈词得 {points} 分",
@@ -166,6 +174,12 @@ window.DEBATE_LOCALE_FALLBACK = {
       "led": "你的得分超过了对手。",
       "tied": "你和对手同分；获胜需要超过对手。",
       "trailed": "对手的最终得分比你高。"
-    }
+    },
+    "opponentTitle": "对手的陈词",
+    "opponentHear": "听取对手陈词并计分",
+    "opponentAwait": "阅读对手针对当前辩题的回应。",
+    "opponentEvaluate": "这段推理有谬误吗？请选择最合适的判断。",
+    "opponentNoCounter": "本轮只有提交有效的 CER 陈词后，才能获得识别谬误的机会。",
+    "counterNone": "没有谬误"
   }
 };

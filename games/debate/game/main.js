@@ -177,11 +177,6 @@ class DebateGame {
       if (!this.activeDialog) document.getElementById('judge-review-title').focus();
     };
 
-    document.getElementById('btn-trigger-fallacy').onclick = () => {
-      window.audio?.playCardPlay();
-      runStep('trigger-fallacy', '#e94560');
-    };
-
     document.getElementById('btn-pass').onclick = (event) => {
       runStep('pass', '#38bdf8');
       if (event.detail === 0 && !this.activeDialog) this.focusNextCard();
@@ -200,10 +195,20 @@ class DebateGame {
       ['btn-counter-strawman', 'counter_strawman'],
       ['btn-counter-slippery', 'counter_slippery'],
       ['btn-counter-adhominem', 'counter_ad_hominem'],
+      ['btn-counter-none', 'counter_none'],
       ['btn-ignore', 'ignore-fallacy']
     ]) {
       document.getElementById(id).onclick = () => answerFallacy(action);
     }
+    document.getElementById('btn-hear-opponent').onclick = () => {
+      runStep('hear-opponent', '#38bdf8');
+      (document.querySelector('#opponent-answers:not(.hidden) button') ??
+        document.getElementById('btn-end-round')).focus();
+    };
+    document.getElementById('btn-end-round').onclick = () => {
+      runStep('end-round', '#38bdf8');
+      if (!this.activeDialog) this.focusNextCard();
+    };
     document.getElementById('btn-continue').onclick = () => {
       this.fallacyFeedback = null;
       this.syncFromState();
@@ -282,18 +287,16 @@ class DebateGame {
     this.renderSlots(S.slots);
     this.renderHand(S.hand, S);
     this.renderReview(S.lastReview, 'judge-review', 'judge-review-title', 'judge-feedback');
-    this.renderReview(S.currentFallacy && S.lastReview?.round === S.round ? S.lastReview : null,
+    this.renderReview(S.opponentTurn && S.lastReview?.round === S.round ? S.lastReview : null,
       'modal-judge-review', 'modal-judge-title', 'modal-judge-feedback');
 
     const submitBtn = document.getElementById('btn-submit');
     const clearBtn = document.getElementById('btn-clear');
-    const triggerBtn = document.getElementById('btn-trigger-fallacy');
     const passBtn = document.getElementById('btn-pass');
     const legalIds = new Set((this.G?.legalActions() || []).map((a) => a.id));
 
     submitBtn.disabled = !legalIds.has('submit-argument');
     clearBtn.disabled = !legalIds.has('clear-slots');
-    triggerBtn.disabled = !legalIds.has('trigger-fallacy');
     passBtn.disabled = !legalIds.has('pass');
 
     const fallacyModal = document.getElementById('modal-fallacy');
@@ -302,7 +305,7 @@ class DebateGame {
 
     const feedbackModal = document.getElementById('modal-fallacy-result');
     feedbackModal.classList.toggle('hidden', !this.fallacyFeedback);
-    document.querySelector('header').inert = !!(S.currentFallacy || this.fallacyFeedback || status !== 'playing');
+    document.querySelector('header').inert = !!(S.opponentTurn || this.fallacyFeedback || status !== 'playing');
     document.querySelector('.bottom-dock').inert = document.querySelector('header').inert;
     if (this.fallacyFeedback) {
       const { type, result } = this.fallacyFeedback;
@@ -312,11 +315,19 @@ class DebateGame {
       document.getElementById('btn-continue').innerText = t('continue');
       fallacyModal.classList.add('hidden');
       gameoverModal.classList.add('hidden');
-    } else if (S.currentFallacy && status === 'playing') {
+    } else if (S.opponentTurn && status === 'playing') {
+      const turn = S.opponentTurn;
+      const t = (key) => window.i18n.t(key);
+      const locale = window.i18n.locale === 'zh-CN' ? 1 : 0;
       fallacyModal.classList.remove('hidden');
       gameoverModal.classList.add('hidden');
-      const text = window.i18n.locale === 'zh-CN' ? S.currentFallacy.textZh : S.currentFallacy.textEn;
-      document.getElementById('modal-fallacy-text').innerText = text;
+      document.getElementById('opponent-claim').innerText = turn.claim[locale];
+      document.getElementById('opponent-evidence').innerText = turn.evidence[locale];
+      document.getElementById('modal-fallacy-text').innerText = locale ? turn.textZh : turn.textEn;
+      document.getElementById('opponent-prompt').innerText = t(!turn.heard ? 'opponentAwait' : turn.canCounter ? 'opponentEvaluate' : 'opponentNoCounter');
+      document.getElementById('btn-hear-opponent').classList.toggle('hidden', turn.heard);
+      document.getElementById('opponent-answers').classList.toggle('hidden', !turn.heard || !turn.canCounter);
+      document.getElementById('btn-end-round').classList.toggle('hidden', !turn.heard || turn.canCounter);
     } else {
       fallacyModal.classList.add('hidden');
       if (status === 'won' || status === 'lost') {
@@ -389,9 +400,14 @@ class DebateGame {
     document.getElementById('ui-builder-title').innerText = t('argumentBuilder');
     document.getElementById('btn-submit-text').innerText = t('submitArgument');
     document.getElementById('btn-clear-text').innerText = t('clearSlot');
-    document.getElementById('btn-trigger-text').innerText = t('triggerFallacy');
     document.getElementById('ui-hand-title').innerText = t('hand');
-    document.getElementById('modal-fallacy-title').innerText = t('fallacyAlert');
+    document.getElementById('modal-fallacy-title').innerText = t('opponentTitle');
+    document.getElementById('opponent-claim-label').innerText = t('types.claim');
+    document.getElementById('opponent-evidence-label').innerText = t('types.evidence');
+    document.getElementById('opponent-reasoning-label').innerText = t('types.reasoning');
+    document.getElementById('btn-hear-opponent').innerText = t('opponentHear');
+    document.getElementById('btn-end-round').innerText = t('continue');
+    document.getElementById('btn-counter-none').innerText = t('counterNone');
     document.getElementById('btn-strawman-text').innerText = t('counterStrawman');
     document.getElementById('btn-slippery-text').innerText = t('counterSlippery');
     document.getElementById('btn-adhominem-text').innerText = t('counterAdHominem');

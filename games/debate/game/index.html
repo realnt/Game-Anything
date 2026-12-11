@@ -42,10 +42,6 @@
             <svg class="btn-icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
             <span id="btn-submit-text">Present Argument</span>
           </button>
-          <button id="btn-trigger-fallacy" data-ga-action="trigger-fallacy" class="secondary" aria-label="Challenge">
-            <svg class="btn-icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M1 21h22L12 2 1 21zm12-3h-2v-2h2v2zm0-4h-2v-4h2v4z"/></svg>
-            <span id="btn-trigger-text">Challenge</span>
-          </button>
           <button id="btn-pass" data-ga-action="pass" class="secondary" aria-label="Pass Round">
             <svg class="btn-icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4 18l8.5-6L4 6v12zm9-12v12l8.5-6L13 6z"/></svg>
             <span id="btn-pass-text">Pass Round</span>
@@ -73,12 +69,19 @@
   <div class="modal hidden" id="modal-fallacy" role="dialog" aria-modal="true" aria-labelledby="modal-fallacy-title">
     <div class="modal-content">
       <h2 id="modal-fallacy-title">Logical Fallacy Alert!</h2>
-      <p id="modal-fallacy-text">Opponent played a logical fallacy!</p>
+      <dl class="opponent-cer">
+        <dt id="opponent-claim-label">Claim</dt><dd id="opponent-claim"></dd>
+        <dt id="opponent-evidence-label">Evidence</dt><dd id="opponent-evidence"></dd>
+        <dt id="opponent-reasoning-label">Reasoning</dt><dd id="modal-fallacy-text"></dd>
+      </dl>
+      <p id="opponent-prompt"></p>
       <details id="modal-judge-review" class="judge-review hidden">
         <summary id="modal-judge-title"></summary>
         <ul id="modal-judge-feedback"></ul>
       </details>
-      <div class="actions-bar" style="justify-content: center;">
+      <button id="btn-hear-opponent" type="button" data-ga-action="hear-opponent">Hear Opponent</button>
+      <button id="btn-end-round" class="hidden" type="button" data-ga-action="end-round">Continue</button>
+      <div id="opponent-answers" class="actions-bar hidden" style="justify-content: center;">
         <button id="btn-counter-strawman" data-ga-action="counter_strawman" class="secondary" aria-label="Strawman">
           <svg class="btn-icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2L4 20h16L12 2zm0 5l4.5 10h-9L12 7z"/></svg>
           <span id="btn-strawman-text">Strawman</span>
@@ -91,6 +94,7 @@
           <svg class="btn-icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg>
           <span id="btn-adhominem-text">Ad Hominem</span>
         </button>
+        <button id="btn-counter-none" data-ga-action="counter_none" class="secondary">No fallacy</button>
         <button id="btn-ignore" data-ga-action="ignore-fallacy" class="secondary" aria-label="Ignore">
           <svg class="btn-icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
           <span id="btn-ignore-text">Ignore</span>

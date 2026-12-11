@@ -7,12 +7,14 @@ export function reset() {}
 export function act({ observation: o, legal }) {
   const ids = new Set(legal.map((a) => a.id));
 
-  // 1. Neutralize active opponent fallacy first
+  if (ids.has('hear-opponent')) return 'hear-opponent';
+  if (ids.has('end-round')) return 'end-round';
+  // 1. Evaluate an opponent's response before continuing.
   if (o.hasFallacy) {
     const statement = o.opponentStatement || '';
-    const answer = /society will collapse/i.test(statement) ? 'counter_strawman'
-      : /dropping out/i.test(statement) ? 'counter_slippery'
-      : /you are lazy/i.test(statement) ? 'counter_ad_hominem' : 'ignore-fallacy';
+    const answer = /ban all homework|replace every lesson|whenever students|nobody should ever/i.test(statement) ? 'counter_strawman'
+      : /every student will fail|dropping out|skip morning classes|bar all students/i.test(statement) ? 'counter_slippery'
+      : /lazy|like games too much|dislike noise/i.test(statement) ? 'counter_ad_hominem' : 'counter_none';
     if (ids.has(answer)) return answer;
   }
 

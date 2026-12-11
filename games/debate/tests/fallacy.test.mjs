@@ -10,7 +10,7 @@ function openFallacy(seed) {
   runInNewContext(kernel, { window });
   const game = window.__GA__;
   game.reset(seed);
-  for (const action of ['play-claim-0', 'play-evidence-0', 'play-reasoning-0', 'submit-argument']) {
+  for (const action of ['play-claim-0', 'play-evidence-0', 'play-reasoning-0', 'submit-argument', 'hear-opponent']) {
     assert.equal(game.step(action), true, action);
   }
   return game;
@@ -41,7 +41,7 @@ test('an incorrect named counter is still penalized', () => {
   assert.equal(game.step(answer), true);
   const after = game.state();
   assert.ok(after.playerScore < before.playerScore);
-  assert.ok(after.opponentScore > before.opponentScore);
+  assert.equal(after.opponentScore, before.opponentScore);
   assert.equal(after.fallacyNeutralized, false);
 });
 
@@ -54,7 +54,11 @@ test('generic counter is unavailable and each fallacy appears before one repeats
     seen.add(fallacy.fallacyType);
     assert.equal(game.step('counter-fallacy'), false);
     assert.equal(game.step(fallacy.counter), true);
-    if (round < 3) assert.equal(game.step('trigger-fallacy'), true);
+    if (round < 3) {
+      for (const id of ['play-claim-0','play-evidence-0','play-reasoning-0','submit-argument','hear-opponent']) {
+        assert.equal(game.step(id),true,id);
+      }
+    }
   }
   assert.equal(seen.size,3);
 });

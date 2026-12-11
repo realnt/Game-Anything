@@ -35,7 +35,7 @@ test('draft, clear, and replay cannot earn points or win', () => {
 
 test('incomplete and mismatched CER are not valid submissions', () => {
   const game = newGame();
-  act(game, 'play-claim-0', 'submit-argument');
+  act(game, 'play-claim-0', 'submit-argument', 'hear-opponent', 'end-round');
   draft(game, 0, 1, 0);
   act(game, 'submit-argument');
   assert.equal(game.state().validSubmissions, 0);
@@ -49,7 +49,7 @@ test('a valid CER and correct counter each round yield victory after round five'
     draft(game);
     act(game, 'submit-argument');
     assert.equal(game.status(), 'playing');
-    act(game, game.state().currentFallacy.counter);
+    act(game, 'hear-opponent', game.state().opponentTurn.counter);
     assert.equal(game.status(), round === 5 ? 'won' : 'playing');
   }
   assert.equal(game.state().validSubmissions, 5);
@@ -58,9 +58,9 @@ test('a valid CER and correct counter each round yield victory after round five'
 test('passing a draft returns its cards and five passes cannot win', () => {
   const game = newGame();
   draft(game);
-  act(game, 'pass');
+  act(game, 'pass','hear-opponent','end-round');
   assert.ok(game.state().hand.some(c => c.id === 'c1'));
   assert.equal(game.state().slots.claim, null);
-  act(game, 'pass', 'pass', 'pass', 'pass');
+  for(let i=0; i<4; i++) act(game, 'pass','hear-opponent','end-round');
   assert.equal(game.status(), 'lost');
 });

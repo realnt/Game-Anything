@@ -112,12 +112,15 @@
         "action": "clear-slots"
       },
       {
-        "id": "trigger-fallacy",
+        "id": "hear-opponent",
         "seed": 1,
         "prefix": [
-          "play-claim-0"
+          "play-claim-0",
+          "play-evidence-0",
+          "play-reasoning-0",
+          "submit-argument"
         ],
-        "action": "trigger-fallacy"
+        "action": "hear-opponent"
       },
       {
         "id": "submit-argument",
@@ -136,7 +139,8 @@
           "play-claim-0",
           "play-evidence-0",
           "play-reasoning-0",
-          "submit-argument"
+          "submit-argument",
+          "hear-opponent"
         ],
         "action": "counter_slippery"
       },
@@ -147,7 +151,8 @@
           "play-claim-0",
           "play-evidence-0",
           "play-reasoning-0",
-          "submit-argument"
+          "submit-argument",
+          "hear-opponent"
         ],
         "action": "counter_strawman"
       },
@@ -158,7 +163,8 @@
           "play-claim-0",
           "play-evidence-0",
           "play-reasoning-0",
-          "submit-argument"
+          "submit-argument",
+          "hear-opponent"
         ],
         "action": "counter_slippery"
       },
@@ -169,7 +175,8 @@
           "play-claim-0",
           "play-evidence-0",
           "play-reasoning-0",
-          "submit-argument"
+          "submit-argument",
+          "hear-opponent"
         ],
         "action": "counter_ad_hominem"
       }
@@ -338,12 +345,14 @@
       "play-reasoning-2": {},
       "submit-argument": {},
       "clear-slots": {},
-      "trigger-fallacy": {},
       "counter_strawman": {},
       "counter_slippery": {},
       "counter_ad_hominem": {},
       "ignore-fallacy": {},
-      "pass": {}
+      "pass": {},
+      "hear-opponent": {},
+      "end-round": {},
+      "counter_none": {}
     },
     "capabilities": [
       {

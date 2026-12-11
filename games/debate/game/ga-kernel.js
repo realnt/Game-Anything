@@ -88,16 +88,47 @@
       { id: 'r2', type: 'reasoning', topic: 2, textEn: 'Therefore, active interactive challenges train neural pathways more effectively than passive reading.', textZh: '因此，主动互动挑战比被动阅读更能训练神经通路。', value: 30 },
       { id: 'r3', type: 'reasoning', topic: 3, textEn: 'Therefore, aligning school schedules with biological clocks improves attendance and grades.', textZh: '因此，将学校日程与生物钟对齐可提高出勤率和成绩。', value: 25 }
     ],
-    fallacies: [
-      { id: 'f1', type: 'fallacy', fallacyType: 'strawman', textEn: 'If we limit homework, students will never learn anything and society will collapse!', textZh: '如果我们限制作业，学生将永远学不到任何东西，社会将会崩溃！', counter: 'counter_strawman' },
-      { id: 'f2', type: 'fallacy', fallacyType: 'slippery_slope', textEn: 'Playing games for 10 minutes leads straight to dropping out of school entirely!', textZh: '玩10分钟游戏就会直接导致完全辍学！', counter: 'counter_slippery' },
-      { id: 'f3', type: 'fallacy', fallacyType: 'ad_hominem', textEn: 'You only want later school start times because you are lazy and just want to sleep!', textZh: '你想要更晚的上学时间只是因为你懒惰只想睡觉！', counter: 'counter_ad_hominem' }
-    ],
-    counters: [
-      { id: 'counter_strawman', type: 'counter', targets: 'strawman', textEn: 'Strawman Check: That exaggerates the claim beyond what was stated.', textZh: '稻草人谬误检验：这夸大了原先的主张。' },
-      { id: 'counter_slippery', type: 'counter', targets: 'slippery_slope', textEn: 'Slippery Slope Check: There is no causal chain connecting these events.', textZh: '滑坡谬误检验：这些事件之间没有必然的因果链。' },
-      { id: 'counter_ad_hominem', type: 'counter', targets: 'ad_hominem', textEn: 'Ad Hominem Check: Attack the argument, not the speaker!', textZh: '人身攻击谬误检验：请针对论点，而非针对发言者！' }
-    ]
+  };
+
+  // Authored classroom scenarios, not claims about real studies.
+  const OPPONENT_REPLIES = {
+    1: {
+      claim: ['Keep exceptions to a homework cap.', '作业时长上限应该允许例外。'],
+      evidence: ['In this scenario, a science project required more than 45 minutes for setup and cleanup.', '在这个模拟情境中，一个科学项目仅准备和收尾就超过了 45 分钟。'],
+      sound: ['Some projects take longer for practical reasons, so the cap could allow a project exception.', '有些项目由于实际需要会花更久，因此可以为这类项目设置例外。'],
+      strawman: ['You want to ban all homework, so your plan would leave students with no practice.', '你想禁止所有作业，那学生就完全没有练习了。'],
+      slippery_slope: ['Cap homework and soon nobody will study at all, then every student will fail.', '一限制作业时长，很快就没人学习，接着所有学生都会不及格。'],
+      ad_hominem: ['Only a lazy student would want a homework cap, so it is a bad idea.', '只有懒学生才想限制作业时长，所以这个主意不好。']
+    },
+    2: {
+      claim: ['Use strategy games only for the skills they demonstrably practice.', '只把策略游戏用在它确实能练到的技能上。'],
+      evidence: ['In this scenario, the game group improved on spatial puzzles; reading was not measured.', '在这个模拟情境中，游戏组的空间谜题成绩提高了，但没有测量阅读表现。'],
+      sound: ['The result supports using the game for spatial puzzles, but does not establish wider academic gains.', '结果支持用游戏练空间谜题，却不能证明整体学习成绩会提高。'],
+      strawman: ['Your game claim means you want games to replace every lesson.', '你说游戏能练技能，就是想用游戏取代每一节课。'],
+      slippery_slope: ['Play a game for ten minutes and students will end up dropping out of school.', '学生只要玩十分钟游戏，最后就会辍学。'],
+      ad_hominem: ['You like games too much to have a view worth hearing.', '你太喜欢游戏，所以你的意见不值得听。']
+    },
+    3: {
+      claim: ['Pilot a later school start before adopting it widely.', '先试行推迟到校，再决定是否推广。'],
+      evidence: ['In this scenario, a later-start pilot improved sleep, but one bus route needed a new schedule.', '在这个模拟情境中，推迟到校增加了睡眠时间，但一条校车线路需要改时刻。'],
+      sound: ['A short pilot can measure the sleep benefit while checking how the new time affects transport.', '短期试点既能测量睡眠收益，也能检查改时间对交通的影响。'],
+      strawman: ['You want school to start whenever students feel like showing up.', '按照你的想法，学生想什么时候来，学校就什么时候开课。'],
+      slippery_slope: ['Start one hour later and soon everyone will skip morning classes altogether.', '只要推迟一小时，最后所有人都会干脆不上早课。'],
+      ad_hominem: ['You only want a later school start because you are lazy.', '你想推迟上学时间只是因为你懒。']
+    },
+    4: {
+      claim: ['Try quieter library spaces before banning group work across the library.', '先尝试划出安静区，不必在整个图书馆禁止小组学习。'],
+      evidence: ['In this scenario, students in a quiet zone reported fewer interruptions.', '在这个模拟情境中，安静区的学生报告被打扰的次数更少。'],
+      sound: ['A quiet zone can reduce interruptions while keeping another area open for group study.', '安静区能减少干扰，同时还能留出小组学习的地方。'],
+      strawman: ['Your proposal means nobody should ever be allowed to talk at school.', '你的提议等于不准任何人在学校说话。'],
+      slippery_slope: ['Create a quiet zone and the library will eventually bar all students from entering.', '一设安静区，图书馆最后就会不让任何学生进门。'],
+      ad_hominem: ['You dislike noise, so your library argument is not worth considering.', '你讨厌噪音，所以你的图书馆方案不值得考虑。']
+    }
+  };
+  const FALLACY_TYPES = ['strawman', 'slippery_slope', 'ad_hominem'];
+  const COUNTER_FOR = {
+    strawman: 'counter_strawman', slippery_slope: 'counter_slippery',
+    ad_hominem: 'counter_ad_hominem', sound: 'counter_none'
   };
 
   const TOPIC_MAP = {
@@ -151,33 +182,28 @@
           { ...CARDS.reasoning[2], slot: 0 }
         ],
         slots: { claim: null, evidence: null, reasoning: null },
+        opponentTurn: null,
         currentFallacy: null,
         fallacyNeutralized: false,
         nextFallacy: null,
-        fallacyTriggeredThisRound: false,
         clearsThisRound: 0,
         lastAction: null
       };
     },
     actions(S) {
       if (S.round > S.maxRounds) return [];
+      if (S.opponentTurn && !S.opponentTurn.heard) return [{ id: 'hear-opponent' }];
       if (S.currentFallacy) {
         return [
           { id: 'counter_strawman' },
           { id: 'counter_slippery' },
           { id: 'counter_ad_hominem' },
+          { id: 'counter_none' },
           { id: 'ignore-fallacy', idle: true }
         ];
       }
-      // Exactly 4 choices at the start (turn 0): 3 Claims + Challenge (trigger-fallacy)
-      if (S.turn === 0 && !S.slots.claim && !S.slots.evidence && !S.slots.reasoning) {
-        return [
-          { id: 'play-claim-0' },
-          { id: 'play-claim-1' },
-          { id: 'play-claim-2' },
-          { id: 'trigger-fallacy' }
-        ];
-      }
+      if (S.opponentTurn) return [{ id: 'end-round' }];
+      if (S.turn === 0) return CARDS.claims.map((_, i) => ({ id: 'play-claim-' + i }));
       const acts = [];
       if (!S.slots.claim) {
         if (S.hand.some((c) => c.id === 'c1')) acts.push({ id: 'play-claim-0' });
@@ -201,16 +227,11 @@
           acts.push({ id: 'clear-slots' });
         }
       }
-      if (!S.currentFallacy && !S.fallacyTriggeredThisRound) {
-        acts.push({ id: 'trigger-fallacy' });
-      }
       acts.push({ id: 'pass', idle: true });
       return acts;
     },
     apply(S, a, tools) {
       S.lastAction = a.id;
-      const isEasy = S.difficulty === 1;
-      const isRoundOne = S.round === 1;
       const clearDraft = () => {
         for (const card of Object.values(S.slots)) {
           if (card && !S.hand.some((held) => held.id === card.id)) S.hand.push({ ...card, slot: 0 });
@@ -221,20 +242,28 @@
         clearDraft();
         S.round++;
         S.currentFallacy = null;
-        S.fallacyTriggeredThisRound = false;
+        S.opponentTurn = null;
         S.clearsThisRound = 0;
       };
 
-      const openFallacy = () => {
-        const index = S.nextFallacy ?? tools.int(0, CARDS.fallacies.length - 1);
-        S.currentFallacy = CARDS.fallacies[index];
-        S.nextFallacy = (index + 1) % CARDS.fallacies.length;
+      const prepareOpponent = (topic, canCounter) => {
+        const reply = OPPONENT_REPLIES[topic];
+        let kind = 'sound';
+        if (canCounter && S.round !== 4) {
+          const index = S.nextFallacy ?? tools.int(0, FALLACY_TYPES.length - 1);
+          kind = FALLACY_TYPES[index];
+          S.nextFallacy = (index + 1) % FALLACY_TYPES.length;
+        }
+        const [textEn, textZh] = reply[kind];
+        S.opponentTurn = {
+          topic, claim: reply.claim, evidence: reply.evidence, textEn, textZh,
+          fallacyType: kind, counter: COUNTER_FOR[kind], heard: false,
+          canCounter, points: kind === 'sound' ? 30 : 20
+        };
         S.fallacyNeutralized = false;
-        S.fallacyTriggeredThisRound = true;
       };
       const penalizeFallacy = () => {
         S.playerScore = Math.max(0, S.playerScore - 10);
-        S.opponentScore += 10;
       };
       const replenishHand = () => {
         if (!S.hand.some((c) => c.id === 'c1')) S.hand.push({ ...CARDS.claims[0], slot: 0 });
@@ -248,8 +277,7 @@
       };
 
       if (a.id === 'pass') {
-        S.opponentScore += isEasy ? 18 : (isRoundOne ? 10 : 30);
-        nextRound();
+        prepareOpponent(Number(getActiveTopic(S)) || 1, false);
       } else if (a.id === 'play-claim-0') {
         placeCard('claim', CARDS.claims[0]);
       } else if (a.id === 'play-claim-1') {
@@ -273,22 +301,24 @@
         S.clearsThisRound = (S.clearsThisRound || 0) + 1;
       } else if (a.id === 'submit-argument') {
         const review = reviewArgument(S.slots);
+        const topic = Number(getActiveTopic(S)) || 1;
         S.lastReview = { ...review, round: S.round };
         S.slots = { claim: null, evidence: null, reasoning: null };
         replenishHand();
         if (review.accepted) {
           S.validSubmissions++;
           S.playerScore += review.points;
-          S.opponentScore += 8;
-          openFallacy();
         } else {
           S.playerScore = Math.max(0, S.playerScore - 40);
-          S.opponentScore += isEasy ? 30 : (isRoundOne ? 15 : 65);
-          nextRound();
         }
-      } else if (a.id === 'trigger-fallacy') {
-        openFallacy();
-      } else if (a.id === 'counter_strawman' || a.id === 'counter_slippery' || a.id === 'counter_ad_hominem') {
+        prepareOpponent(topic, review.accepted);
+      } else if (a.id === 'hear-opponent') {
+        S.opponentTurn.heard = true;
+        S.opponentScore += S.opponentTurn.points;
+        if (S.opponentTurn.canCounter) S.currentFallacy = S.opponentTurn;
+      } else if (a.id === 'end-round') {
+        nextRound();
+      } else if (Object.values(COUNTER_FOR).includes(a.id)) {
         if (S.currentFallacy?.counter === a.id) {
           S.fallacyNeutralized = true;
           S.playerScore += 15;
@@ -299,9 +329,6 @@
       } else if (a.id === 'ignore-fallacy') {
         penalizeFallacy();
         nextRound();
-      }
-      if (isRoundOne && S.opponentScore >= S.targetScore) {
-        S.opponentScore = S.targetScore - 10;
       }
     },
     result(S) {
@@ -339,7 +366,7 @@
         return [];
       }
       if (a.id === 'ignore-fallacy') return ['K2:violate'];
-      if (a.id === 'counter_strawman' || a.id === 'counter_slippery' || a.id === 'counter_ad_hominem') {
+      if (Object.values(COUNTER_FOR).includes(a.id)) {
         if (S.currentFallacy?.counter === a.id) {
           return ['K2:follow'];
         }
@@ -380,9 +407,9 @@
         S.lastReview = null;
         S.slots = { claim: null, evidence: null, reasoning: null };
         S.currentFallacy = null;
+        S.opponentTurn = null;
         S.fallacyNeutralized = false;
         S.nextFallacy = null;
-        S.fallacyTriggeredThisRound = false;
         S.clearsThisRound = 0;
         S.lastAction = null;
       },
