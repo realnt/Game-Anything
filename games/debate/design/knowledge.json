@@ -53,13 +53,13 @@
       "statement": "Debate judges evaluate arguments according to distinct rubrics and preferences, weighting evidence strength, reasoning coherence, or claim clarity differently.",
       "kind": "fact",
       "boundary": "simplified",
-      "boundaryNote": "Represented by three archetypal judges (Logic Larry preferring evidence, Empathy Emma preferring reasoning, Fact-Checker Pam preferring claims) that modify round scores.",
+      "boundaryNote": "Three judges assess different authored checks: claim clarity, evidence relevance and the reasoning link. This is not open-language evaluation.",
       "source": "National Speech & Debate Association (NSDA) Middle School Debate Judging Guide.",
       "dependsOn": [
         "K1"
       ],
-      "mechanic": "Judge preferences multiply points awarded for their favored card type in the submitted CER argument.",
-      "verification": "Arguments featuring high-value evidence receive bonus evaluation from Logic Larry.",
+      "mechanic": "The three judge scores combine only on a complete, aligned submission; the UI explains each score.",
+      "verification": "A complete aligned submission earns 38 or 40 points. Off-topic evidence or reasoning cannot earn a valid submission and receives targeted feedback.",
       "asOf": "2026-12-09"
     }
   ]

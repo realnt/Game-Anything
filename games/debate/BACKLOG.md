@@ -28,7 +28,7 @@ Status: Fixed. Full matches and restart verified on narrow mobile layouts in bot
 
 ## DA-4: implement distinct judge scoring and explain feedback
 
-Status: Open
+Status: Fixed. Three separate scores and bilingual reasons are shown for each submitted argument.
 
 **Observed on `793a11d`:** Matching-topic combinations receive the same score despite different card values. The three judges are drawn, but do not independently review a submission as described by the design.
 

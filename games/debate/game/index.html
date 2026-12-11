@@ -58,6 +58,10 @@
         <div class="card-slot" id="slot-evidence"><span id="ui-evidence-slot">2. Evidence</span></div>
         <div class="card-slot" id="slot-reasoning"><span id="ui-reasoning-slot">3. Reasoning</span></div>
       </div>
+      <section id="judge-review" class="judge-review hidden" aria-labelledby="judge-review-title">
+        <h2 id="judge-review-title" tabindex="-1"></h2>
+        <ul id="judge-feedback" aria-live="polite"></ul>
+      </section>
     </div>
 
     <div class="hand-section">
@@ -70,6 +74,10 @@
     <div class="modal-content">
       <h2 id="modal-fallacy-title">Logical Fallacy Alert!</h2>
       <p id="modal-fallacy-text">Opponent played a logical fallacy!</p>
+      <details id="modal-judge-review" class="judge-review hidden">
+        <summary id="modal-judge-title"></summary>
+        <ul id="modal-judge-feedback"></ul>
+      </details>
       <div class="actions-bar" style="justify-content: center;">
         <button id="btn-counter-strawman" data-ga-action="counter_strawman" class="secondary" aria-label="Strawman">
           <svg class="btn-icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2L4 20h16L12 2zm0 5l4.5 10h-9L12 7z"/></svg>

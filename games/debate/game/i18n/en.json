@@ -1,7 +1,7 @@
 {
   "title": "Debate Arena",
   "subtitle": "Build airtight CER arguments & spot fallacies!",
-  "goalLine": "Goal: Reach 160 persuasion points to persuade the judges and win!",
+  "goalLine": "Complete five rounds. Win by reaching 160 persuasion points and outscoring your opponent.",
   "promptFirst": "Tap here to play your opening Claim!",
   "confirmedFirst": "Claim placed! Now pick matching Evidence.",
   "round": "Round",
@@ -48,5 +48,26 @@
     "strawman": "Strawman: the reply replaces a limited homework cap with the exaggerated claim that students will learn nothing.",
     "slippery_slope": "Slippery slope: the reply jumps from ten minutes of gaming to dropping out without showing the steps between them.",
     "ad_hominem": "Ad hominem: the reply attacks the speaker as lazy instead of addressing the later start time."
+  },
+  "judgeRound": "Judges · Round {round}",
+  "judgeAccepted": "+{points} for the submission",
+  "judgeRejected": "No persuasion awarded. A complete, connected CER is required.",
+  "judgeRole": {
+    "claim": "Fact-Checker Pam · Claim",
+    "evidence": "Logic Larry · Evidence",
+    "reasoning": "Empathy Emma · Reasoning"
+  },
+  "judgeReason": {
+    "claimMissing": "State the specific point you want to defend.",
+    "claimPrecise": "Names a specific skill the argument can test.",
+    "claimPolicy": "States a clear proposal; the exact policy still needs support.",
+    "evidenceMissing": "Add a piece of evidence that addresses your claim.",
+    "evidenceNeedsClaim": "There is no claim to judge this evidence against.",
+    "evidenceFits": "Addresses the same question. Relevance alone does not prove the full claim.",
+    "evidenceOffTopic": "This evidence is about a different topic, so it does not support this claim.",
+    "reasoningMissing": "Explain why the evidence supports the claim.",
+    "reasoningNeedsEvidence": "The link cannot work until the evidence supports the claim.",
+    "reasoningLinks": "Connects the evidence and the claim in this card set. In a real debate, check how strong that link is.",
+    "reasoningOffTopic": "This reasoning explains a different issue, not how the chosen evidence supports this claim."
   }
 }

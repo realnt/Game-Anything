@@ -173,6 +173,8 @@ class DebateGame {
     document.getElementById('btn-submit').onclick = () => {
       window.audio?.playSuccess();
       runStep('submit-argument', '#4ecca3');
+      if (this.G?.state()?.currentFallacy) document.getElementById('modal-judge-title').focus();
+      else document.getElementById('judge-review-title').focus();
     };
 
     document.getElementById('btn-trigger-fallacy').onclick = () => {
@@ -206,6 +208,7 @@ class DebateGame {
       this.fallacyFeedback = null;
       this.syncFromState();
       if (['won','lost'].includes(this.G?.status())) document.getElementById('btn-restart').focus();
+      else if (this.G?.state()?.lastReview) document.getElementById('judge-review-title').focus();
       else document.querySelector('#player-hand button:enabled')?.focus();
     };
 
@@ -250,6 +253,9 @@ class DebateGame {
 
     this.renderSlots(S.slots);
     this.renderHand(S.hand, S);
+    this.renderReview(S.lastReview, 'judge-review', 'judge-review-title', 'judge-feedback');
+    this.renderReview(S.currentFallacy && S.lastReview?.round === S.round ? S.lastReview : null,
+      'modal-judge-review', 'modal-judge-title', 'modal-judge-feedback');
 
     const submitBtn = document.getElementById('btn-submit');
     const clearBtn = document.getElementById('btn-clear');
@@ -292,6 +298,28 @@ class DebateGame {
       } else {
         gameoverModal.classList.add('hidden');
       }
+    }
+  }
+
+  renderReview(review, regionId, titleId, listId) {
+    const region = document.getElementById(regionId);
+    const list = document.getElementById(listId);
+    region.classList.toggle('hidden', !review);
+    list.replaceChildren();
+    if (!review) return;
+    const t = (key) => window.i18n.t(key);
+    const summary = review.accepted ? t('judgeAccepted').replace('{points}', review.points) : t('judgeRejected');
+    document.getElementById(titleId).innerText = t('judgeRound').replace('{round}', review.round) + ': ' + summary;
+    for (const judge of review.judges) {
+      const li = document.createElement('li');
+      li.dataset.judge = judge.id;
+      li.dataset.pass = String(judge.pass);
+      const label = document.createElement('strong');
+      label.innerText = t('judgeRole.' + judge.id) + ' · ' + judge.points + '/' + judge.max;
+      const reason = document.createElement('span');
+      reason.innerText = t('judgeReason.' + judge.reason);
+      li.append(label, reason);
+      list.append(li);
     }
   }
 
@@ -398,7 +426,6 @@ class DebateGame {
       el.innerHTML = `
         <div class="card-header-row">
           <span class="card-badge">${this.getCardIconSvg(card)}<span>${typeLabel}</span></span>
-          <span class="card-value">+30</span>
         </div>
         <div class="card-text">${text}</div>
       `;

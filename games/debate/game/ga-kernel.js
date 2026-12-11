@@ -113,6 +113,21 @@
     return null;
   }
 
+  function reviewArgument({ claim, evidence, reasoning }) {
+    const evidenceFits = !!(claim && evidence && evidence.topic === claim.topic);
+    const reasoningFits = !!(evidenceFits && reasoning && reasoning.topic === claim.topic);
+    const judges = [
+      { id: 'claim', max: 10, points: claim ? (claim.topic === 2 ? 10 : 8) : 0, pass: !!claim,
+        reason: claim ? (claim.topic === 2 ? 'claimPrecise' : 'claimPolicy') : 'claimMissing' },
+      { id: 'evidence', max: 14, points: evidenceFits ? 14 : 0, pass: evidenceFits,
+        reason: !evidence ? 'evidenceMissing' : !claim ? 'evidenceNeedsClaim' : evidenceFits ? 'evidenceFits' : 'evidenceOffTopic' },
+      { id: 'reasoning', max: 16, points: reasoningFits ? 16 : 0, pass: reasoningFits,
+        reason: !reasoning ? 'reasoningMissing' : !evidenceFits ? 'reasoningNeedsEvidence' : reasoningFits ? 'reasoningLinks' : 'reasoningOffTopic' }
+    ];
+    const accepted = !!(claim && evidenceFits && reasoningFits);
+    return { judges, accepted, points: accepted ? judges.reduce((sum, judge) => sum + judge.points, 0) : 0 };
+  }
+
   const rules = {
     init(seed, tools) {
       return {
@@ -123,6 +138,7 @@
         opponentScore: 25,
         targetScore: 160,
         validSubmissions: 0,
+        lastReview: null,
         hand: [
           { ...CARDS.claims[0], slot: 0 },
           { ...CARDS.claims[1], slot: 0 },
@@ -256,20 +272,13 @@
         clearDraft();
         S.clearsThisRound = (S.clearsThisRound || 0) + 1;
       } else if (a.id === 'submit-argument') {
-        const cId = S.slots.claim?.id;
-        const eId = S.slots.evidence?.id;
-        const rId = S.slots.reasoning?.id;
-        const complete = !!(cId && eId && rId);
-        const aligned = complete && (
-          (cId === 'c1' && eId === 'e1' && rId === 'r1') ||
-          (cId === 'c2' && eId === 'e2' && rId === 'r2') ||
-          (cId === 'c3' && eId === 'e3' && rId === 'r3')
-        );
+        const review = reviewArgument(S.slots);
+        S.lastReview = { ...review, round: S.round };
         S.slots = { claim: null, evidence: null, reasoning: null };
         replenishHand();
-        if (aligned) {
+        if (review.accepted) {
           S.validSubmissions++;
-          S.playerScore += 40;
+          S.playerScore += review.points;
           S.opponentScore += 8;
           openFallacy();
         } else {
@@ -303,22 +312,16 @@
     progress(S) { return Math.max(0, Math.min(1, S.playerScore / S.targetScore)); },
     tags(S, a) {
       if (a.id === 'submit-argument') {
-        const cId = S.slots.claim?.id;
-        const eId = S.slots.evidence?.id;
-        const rId = S.slots.reasoning?.id;
-        if (!cId || !eId || !rId) return ['K1:violate'];
-        const aligned = (cId === 'c1' && eId === 'e1' && rId === 'r1') ||
-                        (cId === 'c2' && eId === 'e2' && rId === 'r2') ||
-                        (cId === 'c3' && eId === 'e3' && rId === 'r3');
-        return ['K1:follow', aligned ? 'K3:follow' : 'K3:violate', 'K4:follow'];
+        if (Object.values(S.slots).some(card => !card)) return ['K1:violate'];
+        return ['K1:follow', reviewArgument(S.slots).accepted ? 'K3:follow' : 'K3:violate', 'K4:follow'];
       }
       if (TOPIC_MAP[a.id]) {
         const activeTopic = getActiveTopic(S);
         const cardTopic = TOPIC_MAP[a.id];
         if (activeTopic) {
-          return [activeTopic === cardTopic ? 'K3:follow' : 'K3:violate', 'K4:follow'];
+          return [activeTopic === cardTopic ? 'K3:follow' : 'K3:violate'];
         }
-        return ['K4:follow'];
+        return [];
       }
       if (a.id === 'ignore-fallacy') return ['K2:violate'];
       if (a.id === 'counter_strawman' || a.id === 'counter_slippery' || a.id === 'counter_ad_hominem') {
@@ -359,6 +362,7 @@
         S.opponentScore = spec?.opponentStartScore ?? 25;
         S.targetScore = spec?.targetScore || 160;
         S.validSubmissions = 0;
+        S.lastReview = null;
         S.slots = { claim: null, evidence: null, reasoning: null };
         S.currentFallacy = null;
         S.fallacyNeutralized = false;

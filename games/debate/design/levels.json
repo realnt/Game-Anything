@@ -6,8 +6,14 @@
       "id": "round-1",
       "kind": "teach",
       "intendedDifficulty": 1,
-      "rules": ["K1", "K4"],
-      "newConcepts": ["CER framework (Claim, Evidence, Reasoning)", "Judge scoring rubric"],
+      "rules": [
+        "K1",
+        "K4"
+      ],
+      "newConcepts": [
+        "CER framework (Claim, Evidence, Reasoning)",
+        "Judge scoring rubric"
+      ],
       "goal": "Build an argument and present it to the judge panel",
       "minutes": 1.5
     },
@@ -15,8 +21,14 @@
       "id": "round-2",
       "kind": "practise",
       "intendedDifficulty": 2,
-      "rules": ["K1", "K2", "K4"],
-      "newConcepts": ["Opponent Strawman fallacy and counters"],
+      "rules": [
+        "K1",
+        "K2",
+        "K4"
+      ],
+      "newConcepts": [
+        "Opponent Strawman fallacy and counters"
+      ],
       "goal": "Counter the opponent's fallacy and build a strong argument",
       "minutes": 1.5
     },
@@ -24,8 +36,15 @@
       "id": "round-3",
       "kind": "practise",
       "intendedDifficulty": 2,
-      "rules": ["K1", "K2", "K3", "K4"],
-      "newConcepts": ["Thematic coherence across CER cards"],
+      "rules": [
+        "K1",
+        "K2",
+        "K3",
+        "K4"
+      ],
+      "newConcepts": [
+        "Thematic coherence across CER cards"
+      ],
       "goal": "Align evidence with claim for bonus persuasion",
       "minutes": 1.5
     },
@@ -33,8 +52,15 @@
       "id": "round-4",
       "kind": "test",
       "intendedDifficulty": 3,
-      "rules": ["K1", "K2", "K3", "K4"],
-      "newConcepts": ["Slippery Slope and Ad Hominem fallacies"],
+      "rules": [
+        "K1",
+        "K2",
+        "K3",
+        "K4"
+      ],
+      "newConcepts": [
+        "Slippery Slope and Ad Hominem fallacies"
+      ],
       "goal": "Identify and counter complex logical fallacies",
       "minutes": 1.5
     },
@@ -42,9 +68,14 @@
       "id": "round-5",
       "kind": "climax",
       "intendedDifficulty": 4,
-      "rules": ["K1", "K2", "K3", "K4"],
+      "rules": [
+        "K1",
+        "K2",
+        "K3",
+        "K4"
+      ],
       "newConcepts": [],
-      "goal": "Reach 100 persuasion points to win the debate tournament",
+      "goal": "After five rounds, finish with a valid CER submission, meet the persuasion target, and outscore the opponent (standard target: 160).",
       "minutes": 2
     }
   ]

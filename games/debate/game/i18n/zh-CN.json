@@ -1,7 +1,7 @@
 {
   "title": "辩论竞技场",
   "subtitle": "构建严密论点，识破逻辑谬误！",
-  "goalLine": "目标：达到 160 分说服力，说服裁判赢得辩论赛！",
+  "goalLine": "完成五轮。说服力达到 160 分且超过对手即可获胜。",
   "promptFirst": "点击这里打出你的第一张主张卡！",
   "confirmedFirst": "主张已放入！请继续选择匹配的证据卡。",
   "round": "回合",
@@ -48,5 +48,26 @@
     "strawman": "稻草人：对方把「限制作业时长」夸大成「学生什么都学不到」，反驳的是被歪曲的主张。",
     "slippery_slope": "滑坡：对方从玩十分钟游戏直接跳到辍学，却没有说明中间的因果步骤。",
     "ad_hominem": "人身攻击：对方说发言者懒，却没有回应延迟上学时间的主张。"
+  },
+  "judgeRound": "评委 · 第{round}轮",
+  "judgeAccepted": "本次陈词得 {points} 分",
+  "judgeRejected": "本次陈词不加分。主张、证据和推理必须完整且相互关联。",
+  "judgeRole": {
+    "claim": "事实核查员帕姆 · 主张",
+    "evidence": "逻辑评委拉里 · 证据",
+    "reasoning": "沟通评委艾玛 · 推理"
+  },
+  "judgeReason": {
+    "claimMissing": "请明确写出你要捍卫的观点。",
+    "claimPrecise": "指出了一项可以检验的具体能力。",
+    "claimPolicy": "提出了明确的方案，但具体做法仍需要证据支持。",
+    "evidenceMissing": "请加入一条能回应主张的证据。",
+    "evidenceNeedsClaim": "没有主张，无法判断这条证据是否相关。",
+    "evidenceFits": "证据回应了同一个问题，但相关不等于能证明整个主张。",
+    "evidenceOffTopic": "这条证据谈的是另一个主题，不能支持这个主张。",
+    "reasoningMissing": "请解释为什么这条证据能支持你的主张。",
+    "reasoningNeedsEvidence": "要建立推理，先选出能够支持主张的证据。",
+    "reasoningLinks": "在这套卡片中，推理连接了证据与主张。实际辩论中还要判断这条联系有多强。",
+    "reasoningOffTopic": "这段推理解释的是另一个问题，没有说明这条证据如何支持主张。"
   }
 }

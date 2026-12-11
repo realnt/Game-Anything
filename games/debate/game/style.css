@@ -407,3 +407,37 @@ button:disabled {
     overflow-wrap: anywhere;
   }
 }
+
+.judge-review {
+  text-align: left;
+  background: #19233a;
+  border: 1px solid #546484;
+  border-radius: 8px;
+  padding: 8px;
+}
+.judge-review h2, .judge-review summary {
+  font-size: .95rem;
+  color: #f8e38c;
+}
+.judge-review summary { cursor: pointer; }
+.judge-review ul {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+  margin-top: 6px;
+}
+.judge-review li {
+  padding: 6px 8px;
+  min-width: 0;
+  border-left: 3px solid #4ecca3;
+  background: #10182a;
+  overflow-wrap: anywhere;
+  font-size: .82rem;
+}
+.judge-review li[data-pass="false"] { border-color: #fb923c; }
+.judge-review li span { display: block; margin-top: 2px; }
+#modal-judge-review ul { grid-template-columns: 1fr; }
+@media (max-width: 768px) {
+  .judge-review ul { grid-template-columns: 1fr; }
+}

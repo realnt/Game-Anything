@@ -4,5 +4,5 @@ Run `node harness/cli/ga.mjs serve games/debate` from the repository root and op
 
 ## How to Play
 1. **Build Arguments:** Combine a **Claim** (主張), **Evidence** (證據), and **Reasoning** (推理) card to form an airtight CER argument.
-2. **Persuade Judges:** A panel of 3 judges (Logic Larry, Empathy Emma, Fact-Checker Pam) will score your argument based on evidence strength and sound reasoning.
+2. **Persuade Judges:** A panel of 3 judges (Logic Larry, Empathy Emma, Fact-Checker Pam) score claim clarity, evidence relevance, and the reasoning link separately. A complete, aligned submission earns the points; the rubric explains gaps on any submission.
 3. **Counter Fallacies:** When your opponent attacks with logical fallacies (*Strawman*, *Slippery Slope*, *Ad Hominem*), spot them and choose the specific fallacy and read the explanation before continuing.
