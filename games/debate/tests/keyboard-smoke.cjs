@@ -52,7 +52,8 @@ async function main() {
       assert.ok(await focused('#btn-continue'));
       await page.keyboard.press('Enter');
     }
-    assert.ok(await focused('#btn-restart'));
+    assert.ok(await focused('#final-history-title'));
+    await tabTo('#btn-restart');
     await page.keyboard.press('Enter');
     assert.ok(await focused('[data-ga-action="play-claim-0"]'));
     assert.equal(await page.locator('#round-val').innerText(), '1');

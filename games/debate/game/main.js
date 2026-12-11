@@ -179,6 +179,10 @@ class DebateGame {
       this.syncFromState();
     };
 
+    document.getElementById('motion-select').onchange = (event) => {
+      runStep('select-motion-' + event.target.value, '#38bdf8');
+    };
+
     document.getElementById('btn-clear').onclick = (event) => {
       window.audio?.playCardPlay();
       runStep('clear-slots', '#fb923c');
@@ -298,6 +302,8 @@ class DebateGame {
       confirmedEl.classList.add('hidden');
     }
 
+    this.renderMotion(S);
+    this.renderHistory(S.history);
     this.renderSlots(S.slots);
     this.renderHand(S.hand, S);
     this.renderReview(S.lastReview, 'judge-review', 'judge-review-title', 'judge-feedback');
@@ -335,6 +341,7 @@ class DebateGame {
       const locale = window.i18n.locale === 'zh-CN' ? 1 : 0;
       fallacyModal.classList.remove('hidden');
       gameoverModal.classList.add('hidden');
+      document.getElementById('opponent-turn-cer').classList.toggle('hidden', !turn.heard);
       document.getElementById('opponent-claim').innerText = turn.claim[locale];
       document.getElementById('opponent-evidence').innerText = turn.evidence[locale];
       document.getElementById('modal-fallacy-text').innerText = locale ? turn.textZh : turn.textEn;
@@ -357,6 +364,89 @@ class DebateGame {
     if (active !== this.activeDialog) {
       this.activeDialog = active;
       if (active) this.dialogControls(active)[0]?.focus();
+    }
+  }
+
+  renderMotion(S) {
+    const locale = window.i18n.locale;
+    const t = (key) => window.i18n.t(key);
+    const select = document.getElementById('motion-select');
+    const rules = window.GAME_RULES;
+    const zh = locale === 'zh-CN';
+    if (select.dataset.locale !== locale) {
+      select.replaceChildren(...[1,2,3,4].map(topic => {
+        const option = document.createElement('option');
+        option.value = topic;
+        const motion = rules.motion(topic);
+        option.textContent = zh ? motion.zh : motion.en;
+        return option;
+      }));
+      select.dataset.locale = locale;
+    }
+    select.value = S.motionTopic;
+    select.disabled = !this.G.legalActions().some(({ id }) => id.startsWith('select-motion-'));
+    const motion = rules.motion(S.motionTopic);
+    document.getElementById('motion-title').innerText = t('motion');
+    document.getElementById('motion-select-label').innerText = t('chooseMotion');
+    document.getElementById('motion-for-label').innerText = t('motionFor');
+    document.getElementById('motion-against-label').innerText = t('motionAgainst');
+    document.getElementById('motion-for-text').innerText = zh ? motion.zh : motion.en;
+    document.getElementById('motion-against-text').innerText = motion.against[zh ? 1 : 0];
+  }
+
+  renderHistory(history) {
+    const locale = window.i18n.locale;
+    const key = locale + ':' + history.length;
+    if (this.historyKey === key) return;
+    this.historyKey = key;
+    const zh = locale === 'zh-CN';
+    const t = (name) => window.i18n.t(name);
+    const list = document.getElementById('round-history-list');
+    const makeCER = (parts) => {
+      const dl = document.createElement('dl');
+      dl.className = 'opponent-cer';
+      for (const [part, value] of parts) {
+        const dt = document.createElement('dt');
+        dt.textContent = t('types.' + part);
+        const dd = document.createElement('dd');
+        dd.textContent = value || t('historyMissing');
+        dl.append(dt, dd);
+      }
+      return dl;
+    };
+    list.replaceChildren(...history.map(entry => {
+      const item = document.createElement('li');
+      item.className = 'history-round';
+      const title = document.createElement('h3');
+      const motion = window.GAME_RULES.motion(entry.topic);
+      title.textContent = t('round') + ' ' + entry.round + ': ' + (zh ? motion.zh : motion.en);
+      item.append(title);
+      const player = document.createElement('strong');
+      player.textContent = t('motionFor');
+      item.append(player);
+      if (entry.player.passed) {
+        const p = document.createElement('p');
+        p.textContent = t('historyPassed');
+        item.append(p);
+      } else {
+        item.append(makeCER(['claim','evidence','reasoning'].map(part =>
+          [part, entry.player.slots[part]?.[zh ? 'textZh' : 'textEn']])));
+      }
+      const opponent = document.createElement('strong');
+      opponent.textContent = t('motionAgainst');
+      const reply = entry.opponent;
+      item.append(opponent, makeCER([['claim', reply.claim[zh ? 1 : 0]],
+        ['evidence', reply.evidence[zh ? 1 : 0]], ['reasoning', zh ? reply.textZh : reply.textEn]]));
+      return item;
+    }));
+    document.getElementById('final-history-list').replaceChildren(...Array.from(list.children, item => item.cloneNode(true)));
+    document.getElementById('round-history-title').innerText = t('history');
+    document.getElementById('final-history-title').innerText = t('history');
+    document.getElementById('round-history-empty').innerText = t('historyEmpty');
+    document.getElementById('round-history-empty').classList.toggle('hidden', history.length > 0);
+    if (!history.length) {
+      document.getElementById('round-history').open = false;
+      document.getElementById('final-history').open = false;
     }
   }
 
@@ -388,7 +478,8 @@ class DebateGame {
     list.replaceChildren();
     if (!review) return;
     const t = (key) => window.i18n.t(key);
-    const summary = review.accepted ? t('judgeAccepted').replace('{points}', review.points) : t('judgeRejected');
+    let summary = review.accepted ? t('judgeAccepted').replace('{points}', review.points) : t('judgeRejected');
+    if (review.rebuttalBonus) summary += ' ' + t('judgeRebuttal').replace('{points}', review.rebuttalBonus);
     document.getElementById(titleId).innerText = t('judgeRound').replace('{round}', review.round) + ': ' + summary;
     for (const judge of review.judges) {
       const li = document.createElement('li');
@@ -468,6 +559,7 @@ class DebateGame {
 
     // Show only currently relevant card tier on small screens or all cards cleanly
     const visibleCards = (hand || []).filter((card) => {
+      if (card.type === 'claim' && card.topic !== S.motionTopic) return false;
       if (window.innerWidth <= 768) {
         if (!S.slots.claim) return card.type === 'claim';
         if (!S.slots.evidence) return card.type === 'evidence';

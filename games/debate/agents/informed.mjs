@@ -24,7 +24,7 @@ export function act({ observation: o, legal }) {
   }
 
   // 3. Pick cards matching the active topic (or start topic 1 -> 2 -> 3)
-  const topics = o.activeTopic ? [o.activeTopic, 1, 2, 3, 4] : [1, 2, 3, 4];
+  const topics = [o.activeTopic || o.motionTopic || 1];
   for (const t of topics) {
     const idx = t - 1;
     if (!o.hasClaim && ids.has(`play-claim-${idx}`)) return `play-claim-${idx}`;

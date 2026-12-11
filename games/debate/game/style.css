@@ -496,3 +496,63 @@ button:focus-visible, summary:focus-visible, #judge-review-title:focus-visible {
     margin: clamp(8px, 12vh, 110px) 12px 12px;
   }
 }
+
+.motion-brief {
+  pointer-events: auto;
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  background: #1b2336;
+  border: 1px solid #64748b;
+  border-radius: 10px;
+  padding: 8px 12px;
+  display: grid;
+  gap: 5px;
+  font-size: clamp(.78rem, 1.65vw, 1rem);
+}
+.motion-picker {
+  display: grid;
+  grid-template-columns: max-content max-content minmax(0,1fr);
+  gap: 8px;
+  align-items: center;
+}
+.motion-picker select {
+  color: white;
+  background: #172239;
+  font: inherit;
+  min-height: 44px;
+  min-width: 0;
+  width: 100%;
+  border: 1px solid #94a3b8;
+  border-radius: 6px;
+  padding: 4px;
+}
+.opponent-avatar {
+  display: inline-grid;
+  place-items: center;
+  width: 1.7em;
+  height: 1.7em;
+  background: #bfdbfe;
+  color: #172239;
+  border-radius: 50%;
+  font-weight: 800;
+}
+.motion-brief strong { color: #f8e38c; }
+.motion-brief select:focus-visible { outline: 3px solid #76ecff; outline-offset: 3px; }
+.match-history { text-align: start; overflow-wrap: anywhere; }
+.match-history summary { cursor: pointer; color: #f8e38c; }
+.match-history ol { list-style: none; }
+.history-round { border-top: 1px solid #64748b; padding-block: 8px; }
+.history-round h3 { font-size: .96em; margin-block: 4px; }
+.history-round dl { margin-block: 4px 10px; }
+@media (max-width: 768px) {
+  .motion-picker { grid-template-columns: max-content minmax(0,1fr); }
+  .motion-picker-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+}
+@media (max-height: 610px) {
+  .motion-brief { position: relative; }
+}
+
+/* The document is the only scroll container, so the motion can stick while drafting. */
+html { overflow-x: hidden; overflow-y: auto; }
+body { overflow: visible; }

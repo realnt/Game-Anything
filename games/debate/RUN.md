@@ -7,6 +7,8 @@ Opening `games/debate/game/index.html` directly also works with both languages. 
 Each match uses fictional evidence, four repeatable topics and alternative evidence cards. Ordinary replays deal a new hand and vary the fallacy order. Add `?seed=1` (or `&seed=1` after the language) when you need a repeatable test.
 
 ## How to Play
+Read the motion and Riley Chen’s opposing stance before drafting. Choose a different motion before selecting a card. A matching rebuttal evidence/reasoning pair that addresses the objection adds a bonus. Use **Round history** to review both sides during the match or from the verdict.
+
 1. **Build Arguments:** Combine a **Claim** (主張), **Evidence** (證據), and **Reasoning** (推理) card to form an airtight CER argument.
 2. **Persuade Judges:** A panel of 3 judges (Logic Larry, Empathy Emma, Fact-Checker Pam) score claim clarity, evidence relevance, and the reasoning link separately. A complete, aligned submission earns the points; the rubric explains gaps on any submission.
 3. **Hear the Opponent:** Every round has a response about your debate topic. After a valid CER, choose the fallacy (or No Fallacy for a sound response) and read the explanation. The opponent earns points only on their turn.
@@ -18,3 +20,6 @@ With the game served and Playwright Chromium installed, run the keyboard smoke c
 
 Replay smoke check (also accepts a `file://` game URL):
 `node games/debate/tests/replay-smoke.cjs http://127.0.0.1:8000/game/index.html`.
+
+Motion and transcript check:
+`node games/debate/tests/motion-smoke.cjs http://127.0.0.1:8000/game/index.html`.

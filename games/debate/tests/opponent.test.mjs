@@ -15,10 +15,11 @@ function step(g, ...actions) {
   for (const a of actions) assert.equal(g.step(a),true,a);
 }
 test('submitted topics receive their own opponent CER and only the opponent turn changes its score', () => {
-  for (const [index, topicWord] of [[0,/homework/i],[1,/games/i],[2,/school start/i]]) {
+  for (const [index, topicWord] of [[0,/trial cap/i],[1,/games/i],[2,/start time/i]]) {
     const g=game();
     const initial=g.state().opponentScore;
     assert.equal(g.step('trigger-fallacy'),false);
+    if(index) step(g,'select-motion-'+(index+1));
     step(g,'play-claim-'+index,'play-evidence-'+index,'play-reasoning-'+index,'submit-argument');
     const turn=g.state().opponentTurn;
     assert.equal(turn.topic,index+1);
@@ -35,7 +36,7 @@ test('submitted topics receive their own opponent CER and only the opponent turn
 });
 test('passing has an opponent turn but cannot earn counter points', () => {
   const g=game();
-  step(g,'play-claim-1','pass','hear-opponent');
+  step(g,'select-motion-2','play-claim-1','pass','hear-opponent');
   assert.equal(g.state().opponentTurn.topic,2);
   assert.equal(g.state().currentFallacy,null);
   assert.equal(g.step('counter_none'),false);

@@ -31,6 +31,16 @@
   <div id="confirmed-banner" class="confirmed-toast hidden" data-ga-confirmed="play-claim-0">Claim placed! Now pick matching Evidence.</div>
 
   <div class="bottom-dock">
+    <section class="motion-brief" aria-labelledby="motion-title">
+      <div class="motion-picker">
+        <strong id="motion-title">Motion</strong>
+        <label class="motion-picker-label" for="motion-select" id="motion-select-label">Choose a motion</label>
+        <select id="motion-select"></select>
+      </div>
+      <p id="motion-player"><strong id="motion-for-label">You · FOR</strong> <span id="motion-for-text"></span></p>
+      <p id="motion-opponent"><span class="opponent-avatar" aria-hidden="true">RC</span>
+        <strong id="motion-against-label">Riley Chen · AGAINST</strong> <span id="motion-against-text"></span></p>
+    </section>
     <div class="arena-board">
       <div class="board-header">
         <span id="ui-builder-title" class="dock-label">CER Argument Builder</span>
@@ -59,6 +69,11 @@
         <h2 id="judge-review-title" tabindex="-1"></h2>
         <ul id="judge-feedback" aria-live="polite"></ul>
       </section>
+      <details class="match-history" id="round-history">
+        <summary id="round-history-title">Round history</summary>
+        <ol id="round-history-list"></ol>
+        <p id="round-history-empty">No completed rounds yet.</p>
+      </details>
     </div>
 
     <div class="hand-section">
@@ -70,7 +85,7 @@
   <div class="modal hidden" id="modal-fallacy" role="dialog" aria-modal="true" aria-labelledby="modal-fallacy-title">
     <div class="modal-content">
       <h2 id="modal-fallacy-title">Logical Fallacy Alert!</h2>
-      <dl class="opponent-cer">
+      <dl class="opponent-cer" id="opponent-turn-cer">
         <dt id="opponent-claim-label">Claim</dt><dd id="opponent-claim"></dd>
         <dt id="opponent-evidence-label">Evidence</dt><dd id="opponent-evidence"></dd>
         <dt id="opponent-reasoning-label">Reasoning</dt><dd id="modal-fallacy-text"></dd>
@@ -80,7 +95,7 @@
         <summary id="modal-judge-title"></summary>
         <ul id="modal-judge-feedback"></ul>
       </details>
-      <button id="btn-hear-opponent" type="button" data-ga-action="hear-opponent">Hear Opponent</button>
+      <button id="btn-hear-opponent" type="button" data-ga-action="hear-opponent">Reveal Opponent’s CER</button>
       <button id="btn-end-round" class="hidden" type="button" data-ga-action="end-round">Continue</button>
       <div id="opponent-answers" class="actions-bar hidden" style="justify-content: center;">
         <button id="btn-counter-strawman" data-ga-action="counter_strawman" class="secondary" aria-label="Strawman">
@@ -117,6 +132,10 @@
       <h2 id="gameover-title">Victory!</h2>
       <p id="gameover-text"></p>
       <ul id="gameover-reasons" class="verdict-reasons"></ul>
+      <details class="match-history" id="final-history">
+        <summary id="final-history-title">Round history</summary>
+        <ol id="final-history-list"></ol>
+      </details>
       <button id="btn-restart" data-ga-ui="restart" aria-label="Play Again">Play Again</button>
     </div>
   </div>

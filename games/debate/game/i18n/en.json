@@ -70,7 +70,8 @@
     "reasoningNeedsEvidence": "The link cannot work until the evidence supports the claim.",
     "reasoningLinks": "Connects the evidence and the claim in this card set. In a real debate, check how strong that link is.",
     "reasoningOffTopic": "This reasoning explains a different issue, not how the chosen evidence supports this claim.",
-    "evidenceWeak": "This card is about the right topic, but does not measure the outcome in your claim."
+    "evidenceWeak": "This card is about the right topic, but does not measure the outcome in your claim.",
+    "reasoningMismatch": "Your reasoning refers to a different piece of evidence, even though the topic matches."
   },
   "verdictScores": "Your score: {score}. Opponent: {opponent}. Target: {target}.",
   "verdictHasCER": "You submitted at least one valid CER argument.",
@@ -84,10 +85,19 @@
     "trailed": "Your opponent finished with a higher score."
   },
   "opponentTitle": "Opponent’s argument",
-  "opponentHear": "Hear and score opponent",
-  "opponentAwait": "Read the opponent’s response to this debate topic.",
+  "opponentHear": "Reveal opponent’s CER",
+  "opponentAwait": "Reveal Riley’s evidence and reasoning, then evaluate the response.",
   "opponentEvaluate": "Does the reasoning use a fallacy? Choose the best description.",
   "opponentNoCounter": "Only a valid CER earns a counter opportunity this round.",
   "counterNone": "No fallacy",
-  "scenarioNotice": "Fictional practice scenarios."
+  "scenarioNotice": "Fictional practice scenarios.",
+  "motion": "Motion",
+  "chooseMotion": "Choose a motion",
+  "motionFor": "You · FOR",
+  "motionAgainst": "Riley Chen · AGAINST",
+  "history": "Round history",
+  "historyEmpty": "No completed rounds yet.",
+  "historyMissing": "Not submitted.",
+  "historyPassed": "You passed without presenting a CER.",
+  "judgeRebuttal": "Includes +{points} for directly answering Riley’s objection."
 }

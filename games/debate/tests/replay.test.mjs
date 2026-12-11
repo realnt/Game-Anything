@@ -12,6 +12,7 @@ function game(seed) {
 }
 function step(g,...ids) { for (const id of ids) assert.equal(g.step(id),true,id); }
 function submit(g,index,evidence=index) {
+  if (g.state().motionTopic !== index + 1) step(g,'select-motion-'+(index+1));
   step(g,'play-claim-'+index,'play-evidence-'+evidence,'play-reasoning-'+index,'submit-argument');
 }
 

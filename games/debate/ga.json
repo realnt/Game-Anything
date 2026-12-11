@@ -43,13 +43,17 @@
       {
         "id": "play-claim-1",
         "seed": 1,
-        "prefix": [],
+        "prefix": [
+          "select-motion-2"
+        ],
         "action": "play-claim-1"
       },
       {
         "id": "play-claim-2",
         "seed": 1,
-        "prefix": [],
+        "prefix": [
+          "select-motion-3"
+        ],
         "action": "play-claim-2"
       },
       {
@@ -330,6 +334,11 @@
         },
         "opponentStatement": {
           "type": "string"
+        },
+        "motionTopic": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 4
         }
       }
     },
@@ -359,7 +368,19 @@
       "play-evidence-5": {},
       "play-evidence-6": {},
       "play-evidence-7": {},
-      "play-reasoning-3": {}
+      "play-reasoning-3": {},
+      "select-motion-1": {},
+      "select-motion-2": {},
+      "select-motion-3": {},
+      "select-motion-4": {},
+      "play-evidence-8": {},
+      "play-evidence-9": {},
+      "play-evidence-10": {},
+      "play-evidence-11": {},
+      "play-reasoning-4": {},
+      "play-reasoning-5": {},
+      "play-reasoning-6": {},
+      "play-reasoning-7": {}
     },
     "capabilities": [
       {

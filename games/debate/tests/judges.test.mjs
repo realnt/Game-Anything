@@ -9,6 +9,8 @@ function review(...actions) {
   runInNewContext(source,{window});
   const g = window.__GA__;
   g.reset(1);
+  const topic = Number(actions[0].split('-').at(-1)) + 1;
+  if (topic !== 1) assert.ok(g.step('select-motion-' + topic));
   for(const id of [...actions,'submit-argument']) assert.ok(g.step(id),id);
   return g.state();
 }

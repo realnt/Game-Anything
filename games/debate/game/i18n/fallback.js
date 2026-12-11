@@ -72,7 +72,8 @@ window.DEBATE_LOCALE_FALLBACK = {
       "reasoningNeedsEvidence": "The link cannot work until the evidence supports the claim.",
       "reasoningLinks": "Connects the evidence and the claim in this card set. In a real debate, check how strong that link is.",
       "reasoningOffTopic": "This reasoning explains a different issue, not how the chosen evidence supports this claim.",
-      "evidenceWeak": "This card is about the right topic, but does not measure the outcome in your claim."
+      "evidenceWeak": "This card is about the right topic, but does not measure the outcome in your claim.",
+      "reasoningMismatch": "Your reasoning refers to a different piece of evidence, even though the topic matches."
     },
     "verdictScores": "Your score: {score}. Opponent: {opponent}. Target: {target}.",
     "verdictHasCER": "You submitted at least one valid CER argument.",
@@ -86,12 +87,21 @@ window.DEBATE_LOCALE_FALLBACK = {
       "trailed": "Your opponent finished with a higher score."
     },
     "opponentTitle": "Opponent’s argument",
-    "opponentHear": "Hear and score opponent",
-    "opponentAwait": "Read the opponent’s response to this debate topic.",
+    "opponentHear": "Reveal opponent’s CER",
+    "opponentAwait": "Reveal Riley’s evidence and reasoning, then evaluate the response.",
     "opponentEvaluate": "Does the reasoning use a fallacy? Choose the best description.",
     "opponentNoCounter": "Only a valid CER earns a counter opportunity this round.",
     "counterNone": "No fallacy",
-    "scenarioNotice": "Fictional practice scenarios."
+    "scenarioNotice": "Fictional practice scenarios.",
+    "motion": "Motion",
+    "chooseMotion": "Choose a motion",
+    "motionFor": "You · FOR",
+    "motionAgainst": "Riley Chen · AGAINST",
+    "history": "Round history",
+    "historyEmpty": "No completed rounds yet.",
+    "historyMissing": "Not submitted.",
+    "historyPassed": "You passed without presenting a CER.",
+    "judgeRebuttal": "Includes +{points} for directly answering Riley’s objection."
   },
   "zh-CN": {
     "title": "辩论竞技场",
@@ -165,7 +175,8 @@ window.DEBATE_LOCALE_FALLBACK = {
       "reasoningNeedsEvidence": "要建立推理，先选出能够支持主张的证据。",
       "reasoningLinks": "在这套卡片中，推理连接了证据与主张。实际辩论中还要判断这条联系有多强。",
       "reasoningOffTopic": "这段推理解释的是另一个问题，没有说明这条证据如何支持主张。",
-      "evidenceWeak": "这张卡的主题对了，但没有测量主张所关心的结果。"
+      "evidenceWeak": "这张卡的主题对了，但没有测量主张所关心的结果。",
+      "reasoningMismatch": "主题虽然相同，但你的推理针对的是另一条证据。"
     },
     "verdictScores": "你的得分：{score}。对手：{opponent}。目标：{target}。",
     "verdictHasCER": "你提交了至少一次有效的 CER 陈词。",
@@ -179,11 +190,20 @@ window.DEBATE_LOCALE_FALLBACK = {
       "trailed": "对手的最终得分比你高。"
     },
     "opponentTitle": "对手的陈词",
-    "opponentHear": "听取对手陈词并计分",
-    "opponentAwait": "阅读对手针对当前辩题的回应。",
+    "opponentHear": "揭示对手的 CER 陈词",
+    "opponentAwait": "查看陈睿的证据和推理，然后判断这段回应。",
     "opponentEvaluate": "这段推理有谬误吗？请选择最合适的判断。",
     "opponentNoCounter": "本轮只有提交有效的 CER 陈词后，才能获得识别谬误的机会。",
     "counterNone": "没有谬误",
-    "scenarioNotice": "本游戏使用虚构练习情境。"
+    "scenarioNotice": "本游戏使用虚构练习情境。",
+    "motion": "辩题",
+    "chooseMotion": "选择辩题",
+    "motionFor": "你 · 正方",
+    "motionAgainst": "陈睿 · 反方",
+    "history": "回合记录",
+    "historyEmpty": "还没有完成的回合。",
+    "historyMissing": "未提交。",
+    "historyPassed": "你选择跳过，未提交 CER 陈词。",
+    "judgeRebuttal": "其中 +{points} 分来自直接回应陈睿的反对理由。"
   }
 };

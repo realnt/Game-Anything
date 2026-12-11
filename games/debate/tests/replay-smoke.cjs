@@ -12,10 +12,10 @@ async function main() {
     const errors = [];
     page.on('pageerror', error => errors.push(error.message));
     await page.goto(url.href);
-    await page.locator('[data-ga-action="play-claim-3"]').waitFor();
+    await page.locator('[data-ga-action="play-claim-0"]').waitFor();
     const click = selector => page.locator(selector).click();
     const opening = () => page.evaluate(() => ({
-      hand: [...document.querySelectorAll('#player-hand .claim:enabled')].map(card => card.dataset.gaAction).join(','),
+      hand: window.__GA__.state().hand.map(card => card.id).join(','),
       seed: window.__GA__.state().seed
     }));
     assert.match(await page.locator('#ui-scenario').innerText(), /虚构/);
@@ -23,6 +23,7 @@ async function main() {
     const starts = [first];
     let previousFallacy;
     for (let match = 0; match < 2; match++) {
+      await page.locator('#motion-select').selectOption('4');
       let leadType;
       for (let round = 1; round <= 5; round++) {
         await click('[data-ga-action="play-claim-3"]');
@@ -47,6 +48,7 @@ async function main() {
       starts.push(next);
     }
 
+    await page.locator('#motion-select').selectOption('4');
     await click('[data-ga-action="play-claim-3"]');
     await click('[data-ga-action="play-evidence-7"]');
     await click('[data-ga-action="play-reasoning-3"]');

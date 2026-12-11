@@ -88,45 +88,53 @@
       {"id": "e6", "type": "evidence", "topic": 2, "textEn": "A poll found that most of the class likes video games. It did not test puzzle performance.", "textZh": "投票显示班上大多数人喜欢电子游戏，但没有测试解题表现。", "quality": "weak"},
       {"id": "e7", "type": "evidence", "topic": 3, "textEn": "A student likes the idea of a later start but did not track their sleep.", "textZh": "一名学生喜欢晚一点上学，但没有记录自己的睡眠时间。", "quality": "weak"},
       {"id": "e8", "type": "evidence", "topic": 4, "textEn": "A poster says quiet is important. It does not compare spaces or interruptions.", "textZh": "一张海报说安静很重要，但没比较不同区域或被打扰的情况。", "quality": "weak"},
+      {"id": "e9", "type": "evidence", "topic": 1, "textEn": "In a simulated trial, teachers split long projects into 45-minute milestones; all but one group finished on time.", "textZh": "模拟试点中，老师把长期项目拆成每次 45 分钟以内的任务，除一组外都按时完成。", "quality": "direct", "rebuttal": true},
+      {"id": "e10", "type": "evidence", "topic": 2, "textEn": "In the simulated class, the game and the usual warm-up each took five minutes; both left 20 minutes for puzzle practice.", "textZh": "模拟课堂中，游戏和常规热身都用了 5 分钟，两组都剩下 20 分钟练谜题。", "quality": "direct", "rebuttal": true},
+      {"id": "e11", "type": "evidence", "topic": 3, "textEn": "In the simulated pilot, the transportation team shifted the affected bus route by one hour without canceling any stops.", "textZh": "模拟试点中，交通团队将受影响的校车线路推迟一小时，没有取消任何站点。", "quality": "direct", "rebuttal": true},
+      {"id": "e12", "type": "evidence", "topic": 4, "textEn": "At simulated peak time, a layout with a quiet zone and a group zone kept the same total number of seats.", "textZh": "模拟高峰时段内，设立安静区和小组区后，座位总数保持不变。", "quality": "direct", "rebuttal": true},
     ],
     reasoning: [
       {"id": "r1", "type": "reasoning", "topic": 1, "textEn": "The trial suggests a cap could reduce fatigue without hurting these quiz results, so it is worth testing here.", "textZh": "试点表明时长上限可能减轻疲劳，又不影响这次小测成绩，所以值得在本校试行。"},
       {"id": "r2", "type": "reasoning", "topic": 2, "textEn": "The comparison supports trying the warm-up for this kind of puzzle, not claiming that games improve every skill.", "textZh": "这组对照支持在这类谜题前试用游戏热身，但不能证明游戏能提高所有能力。"},
       {"id": "r3", "type": "reasoning", "topic": 3, "textEn": "The comparison suggests the extra morning time may improve sleep; a trial here can test whether that benefit repeats.", "textZh": "这组对照表明早上多出的时间可能改善睡眠；本校可试点验证这一收益。"},
       {"id": "r4", "type": "reasoning", "topic": 4, "textEn": "The simulated result supports separating quiet and group activities rather than banning group work everywhere.", "textZh": "模拟结果支持将安静学习与小组活动分区，而不是全馆禁止小组学习。"},
+      {"id": "r5", "type": "reasoning", "topic": 1, "textEn": "Splitting projects into smaller tasks answers the concern that a daily cap would prevent finishing long projects.", "textZh": "把项目分成小任务，回应了「每天限时就做不完长期项目」的质疑。", "rebuttal": true},
+      {"id": "r6", "type": "reasoning", "topic": 2, "textEn": "The comparison answers the concern about lost practice time: the game replaced a warm-up, not puzzle practice.", "textZh": "这个对照回应了练习时间会减少的质疑：游戏替换的是热身，不是谜题练习。", "rebuttal": true},
+      {"id": "r7", "type": "reasoning", "topic": 3, "textEn": "Keeping all stops shows how the trial could address the bus-route objection without removing service.", "textZh": "所有站点都保留了，说明试点可以调整校车时刻，而不必减少服务。", "rebuttal": true},
+      {"id": "r8", "type": "reasoning", "topic": 4, "textEn": "Keeping the same number of seats directly addresses the concern that a quiet zone would reduce capacity.", "textZh": "座位数保持不变，直接回应了安静区会减少座位的担忧。", "rebuttal": true},
     ],
   };
 
   // Authored classroom scenarios, not claims about real studies.
   const OPPONENT_REPLIES = {
     1: {
-      claim: ['Keep exceptions to a homework cap.', '作业时长上限应该允许例外。'],
+      claim: ['Vote against the trial cap: some projects cannot be finished in 45 minutes.', '反对试行作业限时：有些项目需要超过 45 分钟才能完成。'],
       evidence: ['In this scenario, a science project required more than 45 minutes for setup and cleanup.', '在这个模拟情境中，一个科学项目仅准备和收尾就超过了 45 分钟。'],
-      sound: ['Some projects take longer for practical reasons, so the cap could allow a project exception.', '有些项目由于实际需要会花更久，因此可以为这类项目设置例外。'],
+      sound: ['Some projects need a continuous block longer than the proposed cap, so I oppose applying it in this trial.', '有些项目必须连续完成、耗时超过上限，所以我反对在本次试行中实行这个上限。'],
       strawman: ['You want to ban all homework, so your plan would leave students with no practice.', '你想禁止所有作业，那学生就完全没有练习了。'],
       slippery_slope: ['Cap homework and soon nobody will study at all, then every student will fail.', '一限制作业时长，很快就没人学习，接着所有学生都会不及格。'],
       ad_hominem: ['Only a lazy student would want a homework cap, so it is a bad idea.', '只有懒学生才想限制作业时长，所以这个主意不好。']
     },
     2: {
-      claim: ['Use strategy games only for the skills they demonstrably practice.', '只把策略游戏用在它确实能练到的技能上。'],
-      evidence: ['In this scenario, the game group improved on spatial puzzles; reading was not measured.', '在这个模拟情境中，游戏组的空间谜题成绩提高了，但没有测量阅读表现。'],
-      sound: ['The result supports using the game for spatial puzzles, but does not establish wider academic gains.', '结果支持用游戏练空间谜题，却不能证明整体学习成绩会提高。'],
+      claim: ['Keep the usual warm-up: strategy games could take time away from puzzle practice.', '保留常规热身：策略游戏可能挤占谜题练习的时间。'],
+      evidence: ['In this scenario, the prior game warm-up ran ten minutes over its planned time.', '在这个模拟情境中，先前的游戏热身比计划超时了十分钟。'],
+      sound: ['If the overrun repeats, it cuts into puzzle practice, so I favor keeping the existing warm-up.', '如果再次超时，就会挤占谜题练习，因此我支持保留现有热身。'],
       strawman: ['Your game claim means you want games to replace every lesson.', '你说游戏能练技能，就是想用游戏取代每一节课。'],
       slippery_slope: ['Play a game for ten minutes and students will end up dropping out of school.', '学生只要玩十分钟游戏，最后就会辍学。'],
       ad_hominem: ['You like games too much to have a view worth hearing.', '你太喜欢游戏，所以你的意见不值得听。']
     },
     3: {
-      claim: ['Pilot a later school start before adopting it widely.', '先试行推迟到校，再决定是否推广。'],
+      claim: ['Keep the current start time: a later start would disrupt the bus route.', '维持现有上学时间：推迟上学会打乱校车时刻。'],
       evidence: ['In this scenario, a later-start pilot improved sleep, but one bus route needed a new schedule.', '在这个模拟情境中，推迟到校增加了睡眠时间，但一条校车线路需要改时刻。'],
-      sound: ['A short pilot can measure the sleep benefit while checking how the new time affects transport.', '短期试点既能测量睡眠收益，也能检查改时间对交通的影响。'],
+      sound: ['A schedule change has transport costs, so I would keep the current start until a bus plan is ready.', '改时刻会带来交通成本，所以在校车方案就绪前，我主张维持现有时间。'],
       strawman: ['You want school to start whenever students feel like showing up.', '按照你的想法，学生想什么时候来，学校就什么时候开课。'],
       slippery_slope: ['Start one hour later and soon everyone will skip morning classes altogether.', '只要推迟一小时，最后所有人都会干脆不上早课。'],
       ad_hominem: ['You only want a later school start because you are lazy.', '你想推迟上学时间只是因为你懒。']
     },
     4: {
-      claim: ['Try quieter library spaces before banning group work across the library.', '先尝试划出安静区，不必在整个图书馆禁止小组学习。'],
-      evidence: ['In this scenario, students in a quiet zone reported fewer interruptions.', '在这个模拟情境中，安静区的学生报告被打扰的次数更少。'],
-      sound: ['A quiet zone can reduce interruptions while keeping another area open for group study.', '安静区能减少干扰，同时还能留出小组学习的地方。'],
+      claim: ['Do not create a separate quiet zone: it could reduce usable seating at peak time.', '反对单设安静区：高峰时段可用的座位可能会减少。'],
+      evidence: ['In this scenario, marked-off areas in the current layout left six seats unavailable during peak hours.', '在这个模拟情境中，以现有布局划区后，高峰时有六个座位无法使用。'],
+      sound: ['The seating loss makes the current quiet-zone layout a poor choice for busy periods.', '这个安静区布局减少了可用座位，因此不适合高峰时段。'],
       strawman: ['Your proposal means nobody should ever be allowed to talk at school.', '你的提议等于不准任何人在学校说话。'],
       slippery_slope: ['Create a quiet zone and the library will eventually bar all students from entering.', '一设安静区，图书馆最后就会不让任何学生进门。'],
       ad_hominem: ['You dislike noise, so your library argument is not worth considering.', '你讨厌噪音，所以你的图书馆方案不值得考虑。']
@@ -161,20 +169,23 @@
     return (S.slots.claim ?? S.slots.evidence ?? S.slots.reasoning)?.topic ?? null;
   }
 
-  function reviewArgument({ claim, evidence, reasoning }) {
-    const onTopic = !!(claim && evidence && evidence.topic === claim.topic);
+  function reviewArgument({ claim, evidence, reasoning }, motionTopic) {
+    const claimFits = claim?.topic === motionTopic;
+    const onTopic = !!(claimFits && evidence && evidence.topic === motionTopic);
     const evidenceFits = onTopic && evidence.quality !== 'weak';
-    const reasoningFits = !!(evidenceFits && reasoning && reasoning.topic === claim.topic);
+    const reasoningOnTopic = !!(reasoning && reasoning.topic === motionTopic);
+    const reasoningFits = evidenceFits && reasoningOnTopic && !!reasoning.rebuttal === !!evidence.rebuttal;
     const judges = [
-      { id: 'claim', max: 10, points: claim ? (claim.topic === 2 ? 10 : 8) : 0, pass: !!claim,
+      { id: 'claim', max: 10, points: claimFits ? (claim.topic === 2 ? 10 : 8) : 0, pass: claimFits,
         reason: claim ? (claim.topic === 2 ? 'claimPrecise' : 'claimPolicy') : 'claimMissing' },
       { id: 'evidence', max: 14, points: evidenceFits ? 14 : 0, pass: evidenceFits,
         reason: !evidence ? 'evidenceMissing' : !claim ? 'evidenceNeedsClaim' : evidenceFits ? 'evidenceFits' : onTopic ? 'evidenceWeak' : 'evidenceOffTopic' },
       { id: 'reasoning', max: 16, points: reasoningFits ? 16 : 0, pass: reasoningFits,
-        reason: !reasoning ? 'reasoningMissing' : !evidenceFits ? 'reasoningNeedsEvidence' : reasoningFits ? 'reasoningLinks' : 'reasoningOffTopic' }
+        reason: !reasoning ? 'reasoningMissing' : !evidenceFits ? 'reasoningNeedsEvidence' : reasoningFits ? 'reasoningLinks' : reasoningOnTopic ? 'reasoningMismatch' : 'reasoningOffTopic' }
     ];
-    const accepted = !!(claim && evidenceFits && reasoningFits);
-    return { judges, accepted, points: accepted ? judges.reduce((sum, judge) => sum + judge.points, 0) : 0 };
+    const accepted = claimFits && evidenceFits && reasoningFits;
+    const rebuttalBonus = accepted && evidence.rebuttal && reasoning.rebuttal ? 5 : 0;
+    return { judges, accepted, rebuttalBonus, points: accepted ? judges.reduce((sum, judge) => sum + judge.points, 0) + rebuttalBonus : 0 };
   }
 
   const rules = {
@@ -188,6 +199,9 @@
         targetScore: 160,
         validSubmissions: 0,
         lastReview: null,
+        motionTopic: 1,
+        playerTurn: null,
+        history: [],
         hand: deal(seed),
         slots: { claim: null, evidence: null, reasoning: null },
         opponentTurn: null,
@@ -211,8 +225,12 @@
         ];
       }
       if (S.opponentTurn) return [{ id: 'end-round' }];
-      if (S.turn === 0) return S.hand.filter(card => card.type === 'claim').map(card => ({ id: card.actionId }));
-      const acts = S.hand.filter(card => !S.slots[card.type]).map(card => ({ id: card.actionId }));
+      const acts = S.hand
+        .filter(card => !S.slots[card.type] && (S.slots.claim ? card.type !== 'claim' : card.type === 'claim' && card.topic === S.motionTopic))
+        .map(card => ({ id: card.actionId }));
+      if (!S.slots.claim && S.clearsThisRound === 0) {
+        for (const topic of [1,2,3,4]) if (topic !== S.motionTopic) acts.push({ id: 'select-motion-' + topic });
+      }
 
       if (S.slots.claim || S.slots.evidence || S.slots.reasoning) {
         acts.push({ id: 'submit-argument' });
@@ -232,6 +250,11 @@
         S.slots = { claim: null, evidence: null, reasoning: null };
       };
       const nextRound = () => {
+        if (S.opponentTurn && S.playerTurn) {
+          S.history.push({ round: S.round, topic: S.motionTopic,
+            player: S.playerTurn, opponent: S.opponentTurn });
+        }
+        S.playerTurn = null;
         clearDraft();
         S.round++;
         S.hand = deal(S.seed, S.round);
@@ -264,8 +287,11 @@
         S.hand = S.hand.filter((c) => c.id !== cardObj.id);
       };
 
-      if (a.id === 'pass') {
-        prepareOpponent(Number(getActiveTopic(S)) || 1, false);
+      if (a.id.startsWith('select-motion-')) {
+        S.motionTopic = Number(a.id.split('-').at(-1));
+      } else if (a.id === 'pass') {
+        S.playerTurn = { passed: true, slots: null, review: null };
+        prepareOpponent(S.motionTopic, false);
       } else if (ACTION_CARDS[a.id]) {
         const card = ACTION_CARDS[a.id];
         placeCard(card.type, card);
@@ -273,8 +299,8 @@
         clearDraft();
         S.clearsThisRound = (S.clearsThisRound || 0) + 1;
       } else if (a.id === 'submit-argument') {
-        const review = reviewArgument(S.slots);
-        const topic = Number(getActiveTopic(S)) || 1;
+        const review = reviewArgument(S.slots, S.motionTopic);
+        S.playerTurn = { passed: false, slots: S.slots, review };
         S.lastReview = { ...review, round: S.round };
         S.slots = { claim: null, evidence: null, reasoning: null };
         if (review.accepted) {
@@ -283,7 +309,7 @@
         } else {
           S.playerScore = Math.max(0, S.playerScore - 40);
         }
-        prepareOpponent(topic, review.accepted);
+        prepareOpponent(S.motionTopic, review.accepted);
       } else if (a.id === 'hear-opponent') {
         S.opponentTurn.heard = true;
         S.opponentScore += S.opponentTurn.points;
@@ -327,7 +353,7 @@
     tags(S, a) {
       if (a.id === 'submit-argument') {
         if (Object.values(S.slots).some(card => !card)) return ['K1:violate'];
-        return ['K1:follow', reviewArgument(S.slots).accepted ? 'K3:follow' : 'K3:violate', 'K4:follow'];
+        return ['K1:follow', reviewArgument(S.slots, S.motionTopic).accepted ? 'K3:follow' : 'K3:violate', 'K4:follow'];
       }
       if (ACTION_CARDS[a.id]) {
         const activeTopic = getActiveTopic(S);
@@ -346,6 +372,10 @@
       }
       return [];
     },
+    motion(topic) {
+      const claim = CARDS.claims[topic - 1];
+      return { en: claim.textEn, zh: claim.textZh, against: OPPONENT_REPLIES[topic].claim };
+    },
     openingKey(seed) { return deal(seed).filter(card => card.type === 'claim').map(card => card.id).join(','); },
     phase(S) { return 'round-' + Math.min(5, Math.max(1, S.round)); },
     env: {
@@ -360,6 +390,7 @@
           hasEvidence: S.slots.evidence ? 1 : 0,
           hasReasoning: S.slots.reasoning ? 1 : 0,
           activeTopic,
+          motionTopic: S.motionTopic,
           hasFallacy: S.currentFallacy ? 1 : 0,
           opponentStatement: S.currentFallacy?.textEn ?? ''
         };
@@ -378,6 +409,9 @@
         S.targetScore = spec?.targetScore || 160;
         S.validSubmissions = 0;
         S.lastReview = null;
+        S.motionTopic = 1;
+        S.playerTurn = null;
+        S.history = [];
         S.slots = { claim: null, evidence: null, reasoning: null };
         S.currentFallacy = null;
         S.opponentTurn = null;
