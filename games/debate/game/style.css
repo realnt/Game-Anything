@@ -359,15 +359,51 @@ button:disabled {
   line-height: 1.35;
 }
 
-@media (max-width: 768px) {
-  .argument-builder {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+/* Keep the controls reachable when the hand is taller than the viewport. */
+@media (max-width: 768px), (max-height: 760px) {
+  html, body {
+    height: auto;
+    min-height: 100%;
+    overflow-x: hidden;
+    overflow-y: auto;
   }
-  .cards-container {
+
+  header {
+    position: relative;
+    inset: auto;
+    margin: 8px 12px;
+  }
+
+  .confirmed-toast {
+    position: relative;
+    inset: auto;
+    transform: none;
+    margin: 8px 12px;
+  }
+
+  .bottom-dock {
+    position: relative;
+    inset: auto;
+    margin: 8px 12px max(12px, env(safe-area-inset-bottom));
+  }
+
+  .modal-content {
+    max-height: calc(100dvh - 32px);
+    overflow: auto;
+  }
+}
+
+@media (max-width: 768px) {
+  .argument-builder, .cards-container {
     grid-template-columns: 1fr;
   }
+
   .card {
     min-height: 46px;
     padding: 4px 8px;
+  }
+
+  .card-text, .score-pill, .actions-bar button {
+    overflow-wrap: anywhere;
   }
 }

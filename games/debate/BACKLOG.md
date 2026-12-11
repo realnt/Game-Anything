@@ -20,7 +20,7 @@ Status: Fixed. Scored play requires a named counter and explains the result.
 
 ## DA-3: make a full match playable on a narrow phone
 
-Status: Open
+Status: Fixed. Full matches and restart verified on narrow mobile layouts in both languages and on desktop.
 
 **Observed on `793a11d`:** At 390 × 844 in Chromium mobile emulation, selecting cards puts Present Argument above the viewport in English and Chinese. The page cannot scroll to reach it.
 
