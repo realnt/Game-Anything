@@ -36,7 +36,7 @@ test('each motion keeps a weak but relevant evidence choice', () => {
     const g=game(1);
     submit(g,index,index+4);
     const r=g.state().lastReview;
-    assert.equal(r.judges[1].reason,'evidenceWeak');
+    assert.equal(r.judges[1].reason,index===0?'evidenceCapNotTested':'evidenceWeak');
     assert.equal(r.points,0);
     assert.equal(g.state().opponentTurn.canCounter,false);
   }

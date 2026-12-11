@@ -20,7 +20,7 @@ test('the round has a bilingual motion and opposing stance before any card', () 
   const initial = game.state();
   assert.equal(initial.motionTopic, 1);
   assert.match(rules.motion(initial.motionTopic).en, /45-minute homework cap/);
-  assert.match(rules.motion(initial.motionTopic).against[0], /against the trial cap/);
+  assert.match(rules.motion(initial.motionTopic).against[0], /oppose the trial cap.*science project/);
   assert.match(rules.motion(initial.motionTopic).against[1], /反对/);
   assert.equal(game.step('play-claim-2'), false);
   act(game, 'select-motion-3', 'play-claim-2');

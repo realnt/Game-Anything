@@ -11,7 +11,7 @@
   "hand": "Your Hand (Pick Claim → Evidence → Reasoning)",
   "handStep": {
     "claim": "Pick your claim",
-    "evidence": "Choose evidence for this motion",
+    "evidence": "Which evidence best supports your claim?",
     "reasoning": "Choose reasoning that links your evidence to your claim",
     "ready": "Your argument is ready to present"
   },
@@ -76,6 +76,7 @@
     "reasoningNeedsEvidence": "The link cannot work until the evidence supports the claim.",
     "reasoningLinks": "Connects the evidence and the claim in this card set. In a real debate, check how strong that link is.",
     "reasoningOffTopic": "This reasoning explains a different issue, not how the chosen evidence supports this claim.",
+    "evidenceCapNotTested": "The survey tells you students felt tired after long homework. It did not compare what happened with and without a 45-minute cap.",
     "evidenceWeak": "This card is about the right topic, but does not measure the outcome in your claim.",
     "reasoningMismatch": "Your reasoning refers to a different piece of evidence, even though the topic matches."
   },

@@ -85,15 +85,15 @@
       {"id": "c9", "type": "claim", "topic": 9, "textEn": "Give group projects a shared grade for the final product and an individual grade for each student’s work.", "textZh": "小组作品计共同分，每名学生自己的工作另计个人分。"}
     ],
     evidence: [
-      {"id": "e1", "type": "evidence", "topic": 1, "textEn": "In the school simulation, the capped group reported less fatigue and kept the same average quiz score during the trial.", "textZh": "在学校模拟情境中，限制时长的小组在试点期间报告的疲劳更少，而平均小测成绩保持不变。", "quality": "direct"},
+      {"id": "e1", "type": "evidence", "topic": 1, "textEn": "In a fictional trial, the class using the 45-minute cap reported less fatigue than before the trial. Its average quiz score stayed the same.", "textZh": "在一次虚构试点中，实行 45 分钟上限的班级报告说，他们比试点前更少感到疲劳，小测平均分保持不变。", "quality": "direct"},
       {"id": "e2", "type": "evidence", "topic": 2, "textEn": "In the class simulation, students assigned the game warm-up solved more spatial puzzles than those assigned a word warm-up.", "textZh": "在课堂模拟情境中，分到游戏热身组的学生比文字热身组解出了更多空间谜题。", "quality": "direct"},
       {"id": "e3", "type": "evidence", "topic": 3, "textEn": "In the trial scenario, the class starting an hour later averaged 40 more minutes of sleep than the matched comparison class.", "textZh": "在模拟试点中，晚一小时上课的班级比条件相近的对照班平均多睡了 40 分钟。", "quality": "direct"},
       {"id": "e4", "type": "evidence", "topic": 4, "textEn": "In the library simulation, quiet-zone users reported fewer interruptions while the group area remained in use.", "textZh": "在图书馆模拟情境中，安静区使用者报告受到的干扰更少，小组区也仍有人使用。", "quality": "direct"},
-      {"id": "e5", "type": "evidence", "topic": 1, "textEn": "Two friends say homework feels long, but neither tried the cap or reported quiz results.", "textZh": "两个朋友说作业耗时很长，但他们都没试过时长上限，也没提供小测结果。", "quality": "weak"},
+      {"id": "e5", "type": "evidence", "topic": 1, "textEn": "In a fictional class survey, 14 of 20 students said they felt tired after doing more than 45 minutes of homework.", "textZh": "在一次虚构的班级调查中，20 名学生里有 14 人说，做超过 45 分钟的作业后会感到疲劳。", "quality": "weak", "feedback": "evidenceCapNotTested"},
       {"id": "e6", "type": "evidence", "topic": 2, "textEn": "A poll found that most of the class likes video games. It did not test puzzle performance.", "textZh": "投票显示班上大多数人喜欢电子游戏，但没有测试解题表现。", "quality": "weak"},
       {"id": "e7", "type": "evidence", "topic": 3, "textEn": "A student likes the idea of a later start but did not track their sleep.", "textZh": "一名学生喜欢晚一点上学，但没有记录自己的睡眠时间。", "quality": "weak"},
       {"id": "e8", "type": "evidence", "topic": 4, "textEn": "A poster says quiet is important. It does not compare spaces or interruptions.", "textZh": "一张海报说安静很重要，但没比较不同区域或被打扰的情况。", "quality": "weak"},
-      {"id": "e9", "type": "evidence", "topic": 1, "textEn": "In a simulated rerun of Riley’s science project, the group left its equipment set up overnight. It finished on time in two homework sessions, each no longer than 45 minutes.", "textZh": "在陈睿提到的科学项目模拟重做中，小组把装好的器材留到第二天。小组分两次完成作业，每次不超过 45 分钟，并按时交付。", "quality": "direct", "rebuttal": true},
+      {"id": "e9", "type": "evidence", "topic": 1, "textEn": "In a simulated test of a science project that usually took more than 45 minutes at a stretch, the group left its equipment set up overnight. It finished on time in two homework sessions, each no longer than 45 minutes.", "textZh": "在一次模拟测试中，小组把一个通常需要连续做超过 45 分钟的科学项目分成两次完成。器材装好后保留到第二天，每次用时不超过 45 分钟，最后按时交付。", "quality": "direct", "rebuttal": true},
       {"id": "e10", "type": "evidence", "topic": 2, "textEn": "In three simulated sessions with a five-minute timer, the game warm-up ended on time every time. Each class kept all 20 minutes of puzzle practice.", "textZh": "在三次设有五分钟计时的模拟课中，游戏热身每次都准时结束。每节课都保留了完整的 20 分钟谜题练习时间。", "quality": "direct", "rebuttal": true},
       {"id": "e11", "type": "evidence", "topic": 3, "textEn": "In the simulated pilot, the transportation team shifted the affected bus route by one hour without canceling any stops.", "textZh": "模拟试点中，交通团队将受影响的校车线路推迟一小时，没有取消任何站点。", "quality": "direct", "rebuttal": true},
       {"id": "e12", "type": "evidence", "topic": 4, "textEn": "In matched simulated peak periods, staff counted 24 usable seats before the change and 24 usable seats with the proposed quiet-zone layout. The count excluded blocked seats in both layouts.", "textZh": "在条件相近的模拟高峰时段，工作人员发现调整前有 24 个可用座位，拟议的安静区布局也有 24 个可用座位。两种布局的统计都排除了受阻、无法使用的座位。", "quality": "direct", "rebuttal": true},
@@ -138,7 +138,7 @@
   // Authored classroom scenarios, not claims about real studies.
   const OPPONENT_REPLIES = {
     1: {
-      claim: ['Vote against the trial cap: some projects cannot be finished in 45 minutes.', '反对试行作业限时：有些项目需要超过 45 分钟才能完成。'],
+      claim: ['I oppose the trial cap: a science project may need more than 45 uninterrupted minutes for setup and cleanup.', '我反对试行作业限时：有些科学项目的准备和收尾需要连续超过 45 分钟。'],
       evidence: ['In this scenario, a science project required more than 45 minutes for setup and cleanup.', '在这个模拟情境中，一个科学项目的准备和收尾需要超过 45 分钟。'],
       sound: ['Some projects need a continuous block longer than the proposed cap, so I oppose applying it in this trial.', '有些项目必须连续完成、耗时超过上限，所以我反对在本次试行中实行这个上限。'],
       strawman: ['You want to ban all homework, so your plan would leave students with no practice.', '你想禁止所有作业，那学生就完全没有练习了。'],
@@ -249,7 +249,7 @@
       { id: 'claim', max: 10, points: claimFits ? (claim.topic === 2 ? 10 : 8) : 0, pass: claimFits,
         reason: claim ? (claim.topic === 2 ? 'claimPrecise' : 'claimPolicy') : 'claimMissing' },
       { id: 'evidence', max: 14, points: evidenceFits ? 14 : 0, pass: evidenceFits,
-        reason: !evidence ? 'evidenceMissing' : !claim ? 'evidenceNeedsClaim' : evidenceFits ? 'evidenceFits' : onTopic ? 'evidenceWeak' : 'evidenceOffTopic' },
+        reason: !evidence ? 'evidenceMissing' : !claim ? 'evidenceNeedsClaim' : evidenceFits ? 'evidenceFits' : onTopic ? (evidence.feedback ?? 'evidenceWeak') : 'evidenceOffTopic' },
       { id: 'reasoning', max: 16, points: reasoningFits ? 16 : 0, pass: reasoningFits,
         reason: !reasoning ? 'reasoningMissing' : !evidenceFits ? 'reasoningNeedsEvidence' : reasoningFits ? 'reasoningLinks' : reasoningOnTopic ? 'reasoningMismatch' : 'reasoningOffTopic' }
     ];

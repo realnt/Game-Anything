@@ -654,15 +654,14 @@ class DebateGame {
     renderSlot('reasoning', 'slot-reasoning', 'reasoningSlot');
   }
 
-  getCardIconSvg(card) {
-    const topic = Number(card.id.slice(1));
-    if (topic === 1) {
-      return '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#4ecca3" d="M4 6H2v14c0 1.1.9 2 2 2h14v-2H4V6zm16-4H8c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm-1 9H9V9h10v2zm-4 4H9v-2h6v2zm4-8H9V5h10v2z"/></svg>';
-    }
-    if (topic === 2) {
-      return '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#38bdf8" d="M21 6H3c-1.1 0-2 .9-2 2v8c0 1.1.9 2 2 2h18c1.1 0 2-.9 2-2V8c0-1.1-.9-2-2-2zm-10 7H8v3H6v-3H3v-2h3V8h2v3h3v2zm4.5 2c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5zm4-3c-.83 0-1.5-.67-1.5-1.5S18.67 9 19.5 9s1.5.67 1.5 1.5-.67 1.5-1.5 1.5z"/></svg>';
-    }
-    return '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#fb923c" d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zM12 20c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8zm.5-13H11v6l5.25 3.15.75-1.23-4.5-2.67z"/></svg>';
+  getCardIconSvg(type) {
+    const paths = {
+      claim: 'M4 4h16v12H9l-5 4V4zm3 4h10m-10 4h7',
+      evidence: 'M6 3h9l4 4v14H6V3zm8 0v5h5M9 12h7m-7 4h7',
+      reasoning: 'M6 5h5v5H6V5zm7 9h5v5h-5v-5zm-3-4 4 4'
+    };
+    return '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="' + paths[type] +
+      '" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>';
   }
 
   renderHand(hand, S) {
@@ -704,7 +703,7 @@ class DebateGame {
 
       el.innerHTML = `
         <div class="card-header-row">
-          <span class="card-badge">${this.getCardIconSvg(card)}<span>${typeLabel}</span></span>
+          <span class="card-badge">${this.getCardIconSvg(card.type)}<span>${typeLabel}</span></span>
         </div>
         <div class="card-text">${text}</div>
       `;

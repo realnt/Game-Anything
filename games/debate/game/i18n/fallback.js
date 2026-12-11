@@ -13,7 +13,7 @@ window.DEBATE_LOCALE_FALLBACK = {
     "hand": "Your Hand (Pick Claim → Evidence → Reasoning)",
     "handStep": {
       "claim": "Pick your claim",
-      "evidence": "Choose evidence for this motion",
+      "evidence": "Which evidence best supports your claim?",
       "reasoning": "Choose reasoning that links your evidence to your claim",
       "ready": "Your argument is ready to present"
     },
@@ -78,6 +78,7 @@ window.DEBATE_LOCALE_FALLBACK = {
       "reasoningNeedsEvidence": "The link cannot work until the evidence supports the claim.",
       "reasoningLinks": "Connects the evidence and the claim in this card set. In a real debate, check how strong that link is.",
       "reasoningOffTopic": "This reasoning explains a different issue, not how the chosen evidence supports this claim.",
+      "evidenceCapNotTested": "The survey tells you students felt tired after long homework. It did not compare what happened with and without a 45-minute cap.",
       "evidenceWeak": "This card is about the right topic, but does not measure the outcome in your claim.",
       "reasoningMismatch": "Your reasoning refers to a different piece of evidence, even though the topic matches."
     },
@@ -161,7 +162,7 @@ window.DEBATE_LOCALE_FALLBACK = {
     "hand": "你的手牌（依次选择：主张 → 证据 → 推理）",
     "handStep": {
       "claim": "选择你的论点",
-      "evidence": "选择与本场辩题相关的证据",
+      "evidence": "哪条证据最能支持你的论点？",
       "reasoning": "选择能把证据和论点连起来的推理",
       "ready": "可以陈述你的论证了"
     },
@@ -226,6 +227,7 @@ window.DEBATE_LOCALE_FALLBACK = {
       "reasoningNeedsEvidence": "要建立推理，先选出能够支持主张的证据。",
       "reasoningLinks": "在这套卡片中，推理连接了证据与主张。实际辩论中还要判断这条联系有多强。",
       "reasoningOffTopic": "这段推理解释的是另一个问题，没有说明这条证据如何支持主张。",
+      "evidenceCapNotTested": "调查询问了作业做久后是否疲劳，却没有比较实行和不实行 45 分钟上限时的结果。",
       "evidenceWeak": "这张卡的主题对了，但没有测量主张所关心的结果。",
       "reasoningMismatch": "主题虽然相同，但你的推理针对的是另一条证据。"
     },
