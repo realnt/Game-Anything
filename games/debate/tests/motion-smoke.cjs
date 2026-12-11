@@ -52,7 +52,7 @@ async function check(browser, url, language, width, height) {
         await click('#round-history-title');
         const first = await read('#round-history-list');
         assert.ok(first.includes(stance));
-        assert.match(first, zh ? /两组都剩下 20 分钟/ : /both left 20 minutes/);
+        assert.match(first, zh ? /每节课都保留了完整的 20 分钟/ : /Each class kept all 20 minutes/);
         await click('#round-history-title');
       }
     }

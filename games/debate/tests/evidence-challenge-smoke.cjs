@@ -24,6 +24,8 @@ async function check(browser, url, language, width, height) {
     await $('#btn-continue').click();
     const zh = language === 'zh-CN';
     assert.equal(await $('#challenge-title').innerText(), zh ? '证据挑战' : 'Evidence Challenge');
+    assert.match(await $('#challenge-quote').innerText(), zh ? /校车线路的辩论结束了.*同一次试点的成绩/ : /bus-route debate is over.*follow-up about grades/);
+    assert.match(await $('#challenge-prompt').innerText(), zh ? /另一组的草稿/ : /written by another team/);
     assert.equal(await $('#challenge-title:focus').count(), 1);
     if (width >= 700) {
       // Tab from the heading enters the controls, Shift+Tab from first wraps to the language toggle.

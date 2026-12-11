@@ -88,20 +88,20 @@
       {"id": "e6", "type": "evidence", "topic": 2, "textEn": "A poll found that most of the class likes video games. It did not test puzzle performance.", "textZh": "投票显示班上大多数人喜欢电子游戏，但没有测试解题表现。", "quality": "weak"},
       {"id": "e7", "type": "evidence", "topic": 3, "textEn": "A student likes the idea of a later start but did not track their sleep.", "textZh": "一名学生喜欢晚一点上学，但没有记录自己的睡眠时间。", "quality": "weak"},
       {"id": "e8", "type": "evidence", "topic": 4, "textEn": "A poster says quiet is important. It does not compare spaces or interruptions.", "textZh": "一张海报说安静很重要，但没比较不同区域或被打扰的情况。", "quality": "weak"},
-      {"id": "e9", "type": "evidence", "topic": 1, "textEn": "In a simulated trial, teachers split long projects into 45-minute milestones; all but one group finished on time.", "textZh": "模拟试点中，老师把长期项目拆成每次 45 分钟以内的任务，除一组外都按时完成。", "quality": "direct", "rebuttal": true},
-      {"id": "e10", "type": "evidence", "topic": 2, "textEn": "In the simulated class, the game and the usual warm-up each took five minutes; both left 20 minutes for puzzle practice.", "textZh": "模拟课堂中，游戏和常规热身都用了 5 分钟，两组都剩下 20 分钟练谜题。", "quality": "direct", "rebuttal": true},
+      {"id": "e9", "type": "evidence", "topic": 1, "textEn": "In a simulated rerun of Riley’s science project, the group left its equipment set up overnight. It finished on time in two homework sessions, each no longer than 45 minutes.", "textZh": "在陈睿提到的科学项目模拟重做中，小组把装好的器材留到第二天。小组分两次完成作业，每次不超过 45 分钟，并按时交付。", "quality": "direct", "rebuttal": true},
+      {"id": "e10", "type": "evidence", "topic": 2, "textEn": "In three simulated sessions with a five-minute timer, the game warm-up ended on time every time. Each class kept all 20 minutes of puzzle practice.", "textZh": "在三次设有五分钟计时的模拟课中，游戏热身每次都准时结束。每节课都保留了完整的 20 分钟谜题练习时间。", "quality": "direct", "rebuttal": true},
       {"id": "e11", "type": "evidence", "topic": 3, "textEn": "In the simulated pilot, the transportation team shifted the affected bus route by one hour without canceling any stops.", "textZh": "模拟试点中，交通团队将受影响的校车线路推迟一小时，没有取消任何站点。", "quality": "direct", "rebuttal": true},
-      {"id": "e12", "type": "evidence", "topic": 4, "textEn": "At simulated peak time, a layout with a quiet zone and a group zone kept the same total number of seats.", "textZh": "模拟高峰时段内，设立安静区和小组区后，座位总数保持不变。", "quality": "direct", "rebuttal": true},
+      {"id": "e12", "type": "evidence", "topic": 4, "textEn": "In matched simulated peak periods, staff counted 24 usable seats before the change and 24 usable seats with the proposed quiet-zone layout. The count excluded blocked seats in both layouts.", "textZh": "在条件相近的模拟高峰时段，工作人员发现调整前有 24 个可用座位，拟议的安静区布局也有 24 个可用座位。两种布局的统计都排除了受阻、无法使用的座位。", "quality": "direct", "rebuttal": true},
     ],
     reasoning: [
       {"id": "r1", "type": "reasoning", "topic": 1, "textEn": "The trial suggests a cap could reduce fatigue without hurting these quiz results, so it is worth testing here.", "textZh": "试点表明时长上限可能减轻疲劳，又不影响这次小测成绩，所以值得在本校试行。"},
       {"id": "r2", "type": "reasoning", "topic": 2, "textEn": "The comparison supports trying the warm-up for this kind of puzzle, not claiming that games improve every skill.", "textZh": "这组对照支持在这类谜题前试用游戏热身，但不能证明游戏能提高所有能力。"},
       {"id": "r3", "type": "reasoning", "topic": 3, "textEn": "The comparison suggests the extra morning time may improve sleep; a trial here can test whether that benefit repeats.", "textZh": "这组对照表明早上多出的时间可能改善睡眠；本校可试点验证这一收益。"},
       {"id": "r4", "type": "reasoning", "topic": 4, "textEn": "The simulated result supports separating quiet and group activities rather than banning group work everywhere.", "textZh": "模拟结果支持将安静学习与小组活动分区，而不是全馆禁止小组学习。"},
-      {"id": "r5", "type": "reasoning", "topic": 1, "textEn": "Splitting projects into smaller tasks answers the concern that a daily cap would prevent finishing long projects.", "textZh": "把项目分成小任务，回应了「每天限时就做不完长期项目」的质疑。", "rebuttal": true},
-      {"id": "r6", "type": "reasoning", "topic": 2, "textEn": "The comparison answers the concern about lost practice time: the game replaced a warm-up, not puzzle practice.", "textZh": "这个对照回应了练习时间会减少的质疑：游戏替换的是热身，不是谜题练习。", "rebuttal": true},
-      {"id": "r7", "type": "reasoning", "topic": 3, "textEn": "Keeping all stops shows how the trial could address the bus-route objection without removing service.", "textZh": "所有站点都保留了，说明试点可以调整校车时刻，而不必减少服务。", "rebuttal": true},
-      {"id": "r8", "type": "reasoning", "topic": 4, "textEn": "Keeping the same number of seats directly addresses the concern that a quiet zone would reduce capacity.", "textZh": "座位数保持不变，直接回应了安静区会减少座位的担忧。", "rebuttal": true},
+      {"id": "r5", "type": "reasoning", "topic": 1, "textEn": "Keeping the setup intact let the group pause without redoing its work. This project could meet a strict daily cap without one uninterrupted block.", "textZh": "保留已装好的器材，让小组可以暂停而不用返工。这个项目不必连续做完，也能遵守严格的每日限时。", "rebuttal": true},
+      {"id": "r6", "type": "reasoning", "topic": 2, "textEn": "The earlier warm-up overran. None of the three timed sessions overran. That supports trying the timed format while keeping all the practice time.", "textZh": "先前的热身曾经超时。这三次计时热身都没有超时。这支持在不缩短练习时间的前提下，试行计时版热身。", "rebuttal": true},
+      {"id": "r7", "type": "reasoning", "topic": 3, "textEn": "The route did need a new timetable, but the pilot kept every stop. It shows service coverage can be preserved, not that the change is free or disruption-free.", "textZh": "这条线路确实需要调整时刻，但试点保留了所有站点。这说明可以维持服务覆盖，不代表调整没有成本或不会造成不便。", "rebuttal": true},
+      {"id": "r8", "type": "reasoning", "topic": 4, "textEn": "Usable seating was unchanged at simulated peak time under the proposed layout. That answers Riley’s seating concern for this comparison, not for every quiet-zone design.", "textZh": "拟议布局在模拟高峰时段没有减少可用座位。这回应了陈睿对本次布局比较的担忧，但不代表所有安静区设计都不会减少座位。", "rebuttal": true},
     ],
   };
 
@@ -109,7 +109,7 @@
   const OPPONENT_REPLIES = {
     1: {
       claim: ['Vote against the trial cap: some projects cannot be finished in 45 minutes.', '反对试行作业限时：有些项目需要超过 45 分钟才能完成。'],
-      evidence: ['In this scenario, a science project required more than 45 minutes for setup and cleanup.', '在这个模拟情境中，一个科学项目仅准备和收尾就超过了 45 分钟。'],
+      evidence: ['In this scenario, a science project required more than 45 minutes for setup and cleanup.', '在这个模拟情境中，一个科学项目的准备和收尾需要超过 45 分钟。'],
       sound: ['Some projects need a continuous block longer than the proposed cap, so I oppose applying it in this trial.', '有些项目必须连续完成、耗时超过上限，所以我反对在本次试行中实行这个上限。'],
       strawman: ['You want to ban all homework, so your plan would leave students with no practice.', '你想禁止所有作业，那学生就完全没有练习了。'],
       slippery_slope: ['Cap homework and soon nobody will study at all, then every student will fail.', '一限制作业时长，很快就没人学习，接着所有学生都会不及格。'],
@@ -119,22 +119,22 @@
       claim: ['Keep the usual warm-up: strategy games could take time away from puzzle practice.', '保留常规热身：策略游戏可能挤占谜题练习的时间。'],
       evidence: ['In this scenario, the prior game warm-up ran ten minutes over its planned time.', '在这个模拟情境中，先前的游戏热身比计划超时了十分钟。'],
       sound: ['If the overrun repeats, it cuts into puzzle practice, so I favor keeping the existing warm-up.', '如果再次超时，就会挤占谜题练习，因此我支持保留现有热身。'],
-      strawman: ['Your game claim means you want games to replace every lesson.', '你说游戏能练技能，就是想用游戏取代每一节课。'],
+      strawman: ['Your game claim means you want games to replace every lesson.', '你的游戏热身提议等于想用游戏取代每一节课。'],
       slippery_slope: ['Play a game for ten minutes and students will end up dropping out of school.', '学生只要玩十分钟游戏，最后就会辍学。'],
       ad_hominem: ['You like games too much to have a view worth hearing.', '你太喜欢游戏，所以你的意见不值得听。']
     },
     3: {
       claim: ['Keep the current start time: a later start would disrupt the bus route.', '维持现有上学时间：推迟上学会打乱校车时刻。'],
-      evidence: ['In this scenario, a later-start pilot improved sleep, but one bus route needed a new schedule.', '在这个模拟情境中，推迟到校增加了睡眠时间，但一条校车线路需要改时刻。'],
+      evidence: ['In this scenario, a later-start pilot improved sleep, but one bus route needed a new schedule.', '在这个模拟情境中，推迟到校的试点增加了睡眠时间，但一条校车线路需要改时刻。'],
       sound: ['A schedule change has transport costs, so I would keep the current start until a bus plan is ready.', '改时刻会带来交通成本，所以在校车方案就绪前，我主张维持现有时间。'],
       strawman: ['You want school to start whenever students feel like showing up.', '按照你的想法，学生想什么时候来，学校就什么时候开课。'],
       slippery_slope: ['Start one hour later and soon everyone will skip morning classes altogether.', '只要推迟一小时，最后所有人都会干脆不上早课。'],
       ad_hominem: ['You only want a later school start because you are lazy.', '你想推迟上学时间只是因为你懒。']
     },
     4: {
-      claim: ['Do not create a separate quiet zone: it could reduce usable seating at peak time.', '反对单设安静区：高峰时段可用的座位可能会减少。'],
+      claim: ['Do not create the proposed quiet zone: it could reduce usable seating at peak time.', '反对拟议的安静区方案：高峰时段可用的座位可能会减少。'],
       evidence: ['In this scenario, marked-off areas in the current layout left six seats unavailable during peak hours.', '在这个模拟情境中，以现有布局划区后，高峰时有六个座位无法使用。'],
-      sound: ['The seating loss makes the current quiet-zone layout a poor choice for busy periods.', '这个安静区布局减少了可用座位，因此不适合高峰时段。'],
+      sound: ['That seating loss shows why I would hold off on the proposed layout until we check usable seating at peak time.', '这次减少了可用座位，所以我主张先核实拟议布局在高峰时段的可用座位数，再决定是否采用。'],
       strawman: ['Your proposal means nobody should ever be allowed to talk at school.', '你的提议等于不准任何人在学校说话。'],
       slippery_slope: ['Create a quiet zone and the library will eventually bar all students from entering.', '一设安静区，图书馆最后就会不让任何学生进门。'],
       ad_hominem: ['You dislike noise, so your library argument is not worth considering.', '你讨厌噪音，所以你的图书馆方案不值得考虑。']

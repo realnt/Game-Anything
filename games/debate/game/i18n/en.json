@@ -108,14 +108,14 @@
   "judgeRebuttal": "Includes +{points} for directly answering Riley’s objection.",
   "challenge": {
     "title": "Evidence Challenge",
-    "quote": "Riley: “The later start caused scores to rise. What makes you think anything else mattered?”",
+    "quote": "Riley: “The bus-route debate is over. Here’s a follow-up about grades from the same pilot. Does this draft show what caused the increase?”",
     "draft": {
       "claim": "Scores rose during the later-start pilot.",
       "evidence": "The same class averaged 70 before the pilot and 76 during it.",
       "reasoning": "The scores rose after the change, so starting later must have caused the rise."
     },
-    "ask": "Your draft makes the same leap. Which part of Riley’s claim should you question before revising it?",
-    "busFeedback": "Riley: “The bus route matters to the motion, but what could explain the score change?”",
+    "ask": "This draft was written by another team. What would you check before revising its conclusion?",
+    "busFeedback": "Riley: “Bus stops mattered in the debate. For this follow-up, what might have changed the scores?”",
     "record": "Pilot log: extra tutoring each week · before: {before} sessions · during: {after} sessions.",
     "revise": "Riley: “What can you conclude from the scores and the pilot log together?” Replace the reasoning card; keep the claim and evidence.",
     "retry": "Riley: “Which change does this comparison test on its own?” Try replacing just the reasoning card once more.",

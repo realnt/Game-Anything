@@ -110,14 +110,14 @@ window.DEBATE_LOCALE_FALLBACK = {
     "judgeRebuttal": "Includes +{points} for directly answering Riley’s objection.",
     "challenge": {
       "title": "Evidence Challenge",
-      "quote": "Riley: “The later start caused scores to rise. What makes you think anything else mattered?”",
+      "quote": "Riley: “The bus-route debate is over. Here’s a follow-up about grades from the same pilot. Does this draft show what caused the increase?”",
       "draft": {
         "claim": "Scores rose during the later-start pilot.",
         "evidence": "The same class averaged 70 before the pilot and 76 during it.",
         "reasoning": "The scores rose after the change, so starting later must have caused the rise."
       },
-      "ask": "Your draft makes the same leap. Which part of Riley’s claim should you question before revising it?",
-      "busFeedback": "Riley: “The bus route matters to the motion, but what could explain the score change?”",
+      "ask": "This draft was written by another team. What would you check before revising its conclusion?",
+      "busFeedback": "Riley: “Bus stops mattered in the debate. For this follow-up, what might have changed the scores?”",
       "record": "Pilot log: extra tutoring each week · before: {before} sessions · during: {after} sessions.",
       "revise": "Riley: “What can you conclude from the scores and the pilot log together?” Replace the reasoning card; keep the claim and evidence.",
       "retry": "Riley: “Which change does this comparison test on its own?” Try replacing just the reasoning card once more.",
@@ -245,14 +245,14 @@ window.DEBATE_LOCALE_FALLBACK = {
     "judgeRebuttal": "其中 +{points} 分来自直接回应陈睿的反对理由。",
     "challenge": {
       "title": "证据挑战",
-      "quote": "陈睿：“成绩提高是因为上学推迟了。你凭什么说还有别的原因？”",
+      "quote": "陈睿：“校车线路的辩论结束了。接下来看看同一次试点的成绩。这份草稿能说明成绩为什么提高吗？”",
       "draft": {
         "claim": "推迟上学的试点期间，成绩提高了。",
         "evidence": "同一个班，试点前平均 70 分，试点期间平均 76 分。",
         "reasoning": "推迟上学后成绩提高了，所以成绩提高一定是因为上学推迟了。"
       },
-      "ask": "你的草稿也直接把先后关系当成了因果关系。修改之前，你想追问陈睿的哪一点？",
-      "busFeedback": "陈睿：“校车线路和辩题有关，但它能解释成绩为什么变化吗？”",
+      "ask": "这是另一组的草稿。修改结论之前，你会先核实什么？",
+      "busFeedback": "陈睿：“校车站点和刚才的辩题有关。现在要查的是：什么可能影响成绩？”",
       "record": "试点记录：每周额外辅导次数 · 试点前 {before} 次 · 试点期间 {after} 次。",
       "revise": "陈睿：“把成绩和试点记录放在一起，你能得出什么结论？”保留论点和证据，只替换推理卡。",
       "retry": "陈睿：“这组对比单独检验了哪一项变化？”再试一次，只替换推理卡。",
