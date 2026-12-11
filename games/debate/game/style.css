@@ -446,3 +446,10 @@ button:focus-visible, summary:focus-visible, #judge-review-title:focus-visible {
   outline: 3px solid #76ecff;
   outline-offset: 3px;
 }
+
+.verdict-reasons {
+  display: grid;
+  gap: 6px;
+  padding-inline-start: 1.3em;
+  text-align: start;
+}

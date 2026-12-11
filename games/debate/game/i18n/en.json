@@ -29,7 +29,7 @@
   "pass": "Pass Round",
   "langSwitch": "中文",
   "victory": "Victory! You persuaded the judges!",
-  "defeat": "Defeat! Your opponent won the debate.",
+  "defeat": "Debate not won",
   "restart": "Play Again",
   "types": {
     "claim": "Claim",
@@ -69,5 +69,16 @@
     "reasoningNeedsEvidence": "The link cannot work until the evidence supports the claim.",
     "reasoningLinks": "Connects the evidence and the claim in this card set. In a real debate, check how strong that link is.",
     "reasoningOffTopic": "This reasoning explains a different issue, not how the chosen evidence supports this claim."
+  },
+  "verdictScores": "Your score: {score}. Opponent: {opponent}. Target: {target}.",
+  "verdictHasCER": "You submitted at least one valid CER argument.",
+  "verdictNoCER": "You didn’t submit a valid CER argument.",
+  "verdictShortOne": "You needed 1 more point to reach the target.",
+  "verdictShort": "You needed {points} more points to reach the target.",
+  "verdictTargetMet": "You reached the persuasion target.",
+  "verdictComparison": {
+    "led": "You outscored your opponent.",
+    "tied": "You tied with your opponent; a win requires a higher score.",
+    "trailed": "Your opponent finished with a higher score."
   }
 }

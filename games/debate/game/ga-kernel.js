@@ -304,10 +304,25 @@
         S.opponentScore = S.targetScore - 10;
       }
     },
+    result(S) {
+      if (S.round <= S.maxRounds) return null;
+      const shortfall = Math.max(0, S.targetScore - S.playerScore);
+      const comparison = S.playerScore > S.opponentScore ? 'led'
+        : S.playerScore === S.opponentScore ? 'tied' : 'trailed';
+      const hasValidCER = S.validSubmissions > 0;
+      return {
+        won: hasValidCER && shortfall === 0 && comparison === 'led',
+        score: S.playerScore,
+        opponent: S.opponentScore,
+        target: S.targetScore,
+        shortfall,
+        comparison,
+        hasValidCER
+      };
+    },
     status(S) {
-      if (S.round <= S.maxRounds) return 'playing';
-      return S.validSubmissions > 0 && S.playerScore >= S.targetScore && S.playerScore > S.opponentScore
-        ? 'won' : 'lost';
+      const result = rules.result(S);
+      return !result ? 'playing' : result.won ? 'won' : 'lost';
     },
     progress(S) { return Math.max(0, Math.min(1, S.playerScore / S.targetScore)); },
     tags(S, a) {

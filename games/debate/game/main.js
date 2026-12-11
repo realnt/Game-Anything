@@ -321,8 +321,7 @@ class DebateGame {
       fallacyModal.classList.add('hidden');
       if (status === 'won' || status === 'lost') {
         gameoverModal.classList.remove('hidden');
-        document.getElementById('gameover-title').innerText = status === 'won' ? window.i18n.t('victory') : window.i18n.t('defeat');
-        document.getElementById('gameover-text').innerText = `${window.i18n.t('playerScore')}: ${S.playerScore} vs ${S.opponentScore}`;
+        this.renderVerdict(window.GAME_RULES.result(S));
       } else {
         gameoverModal.classList.add('hidden');
       }
@@ -334,6 +333,27 @@ class DebateGame {
       this.activeDialog = active;
       if (active) this.dialogControls(active)[0]?.focus();
     }
+  }
+
+  renderVerdict(result) {
+    const t = (key) => window.i18n.t(key);
+    document.getElementById('gameover-title').innerText = t(result.won ? 'victory' : 'defeat');
+    document.getElementById('gameover-text').innerText = t('verdictScores')
+      .replace('{score}', result.score).replace('{opponent}', result.opponent).replace('{target}', result.target);
+
+    const checks = [
+      t(result.hasValidCER ? 'verdictHasCER' : 'verdictNoCER'),
+      result.shortfall
+        ? t(result.shortfall === 1 ? 'verdictShortOne' : 'verdictShort').replace('{points}', result.shortfall)
+        : t('verdictTargetMet'),
+      t('verdictComparison.' + result.comparison)
+    ];
+    const items = checks.map(check => {
+      const li = document.createElement('li');
+      li.textContent = check;
+      return li;
+    });
+    document.getElementById('gameover-reasons').replaceChildren(...items);
   }
 
   renderReview(review, regionId, titleId, listId) {

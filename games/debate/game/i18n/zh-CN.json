@@ -29,7 +29,7 @@
   "pass": "跳过回合",
   "langSwitch": "EN",
   "victory": "胜利！你成功说服了裁判！",
-  "defeat": "失败！对手赢得了辩论。",
+  "defeat": "本场未获胜",
   "restart": "再玩一次",
   "types": {
     "claim": "主张",
@@ -69,5 +69,16 @@
     "reasoningNeedsEvidence": "要建立推理，先选出能够支持主张的证据。",
     "reasoningLinks": "在这套卡片中，推理连接了证据与主张。实际辩论中还要判断这条联系有多强。",
     "reasoningOffTopic": "这段推理解释的是另一个问题，没有说明这条证据如何支持主张。"
+  },
+  "verdictScores": "你的得分：{score}。对手：{opponent}。目标：{target}。",
+  "verdictHasCER": "你提交了至少一次有效的 CER 陈词。",
+  "verdictNoCER": "你没有提交有效的 CER 陈词。",
+  "verdictShortOne": "距离目标还差 1 分。",
+  "verdictShort": "距离目标还差 {points} 分。",
+  "verdictTargetMet": "你达到了说服力目标。",
+  "verdictComparison": {
+    "led": "你的得分超过了对手。",
+    "tied": "你和对手同分；获胜需要超过对手。",
+    "trailed": "对手的最终得分比你高。"
   }
 }

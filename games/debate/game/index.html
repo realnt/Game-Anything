@@ -107,10 +107,11 @@
     </div>
   </div>
 
-  <div class="modal hidden" id="modal-gameover" role="dialog" aria-modal="true" aria-labelledby="gameover-title">
+  <div class="modal hidden" id="modal-gameover" role="dialog" aria-modal="true" aria-labelledby="gameover-title" aria-describedby="gameover-text gameover-reasons">
     <div class="modal-content">
       <h2 id="gameover-title">Victory!</h2>
-      <p id="gameover-text">You successfully persuaded the judges!</p>
+      <p id="gameover-text"></p>
+      <ul id="gameover-reasons" class="verdict-reasons"></ul>
       <button id="btn-restart" data-ga-ui="restart" aria-label="Play Again">Play Again</button>
     </div>
   </div>
