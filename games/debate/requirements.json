@@ -1,0 +1,39 @@
+{
+  "version": 1,
+  "frozen": true,
+  "userWords": "Domain: Claim-Evidence-Reasoning (CER) argumentation framework, logical fallacies (Strawman, Slippery Slope, Ad Hominem), judge scoring rubric. Concept: Turn-based debate card game for 7th graders where players build arguments and spot fallacies.",
+  "requirements": [
+    {
+      "id": "R1",
+      "source": "user",
+      "quote": "players build arguments",
+      "text": "Players build arguments by combining Claim, Evidence, and Reasoning cards to persuade a panel of judges.",
+      "check": {
+        "kind": "state",
+        "seed": 1,
+        "script": [
+          "play-claim-0",
+          "play-evidence-0",
+          "play-reasoning-0",
+          "submit-argument"
+        ],
+        "expect": "s.playerScore > 0"
+      }
+    },
+    {
+      "id": "R2",
+      "source": "user",
+      "quote": "spot fallacies",
+      "text": "spotting and countering opponent logical fallacies like Strawman, Slippery Slope, and Ad Hominem.",
+      "check": {
+        "kind": "state",
+        "seed": 1,
+        "script": [
+          "trigger-fallacy",
+          "counter-fallacy"
+        ],
+        "expect": "s.fallacyNeutralized === true"
+      }
+    }
+  ]
+}

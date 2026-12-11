@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Debate Arena</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="world" data-ga-world data-ga-art-stage>
+    <canvas id="stage"></canvas>
+  </div>
+
+  <header data-ga-hud>
+    <div class="header-titles">
+      <h1 id="ui-title" data-ga-copy="title">Debate Arena</h1>
+      <p id="ui-subtitle" data-ga-copy="subtitle">Build airtight CER arguments &amp; spot fallacies!</p>
+      <p id="ui-goal" data-ga-goal>Goal: Reach 160 persuasion points to persuade the judges and win!</p>
+    </div>
+    <div class="header-controls">
+      <div class="scoreboard" data-ga-meter>
+        <div class="score-pill"><span id="ui-round-label">Round</span>: <strong id="round-val">1</strong>/5</div>
+        <div class="score-pill"><span id="ui-player-score">Your Score</span>: <strong id="player-score-val">0</strong>/<span id="target-score-val">160</span></div>
+        <div class="score-pill"><span id="ui-opponent-score">Opponent</span>: <strong id="opponent-score-val">25</strong></div>
+      </div>
+      <button id="lang" class="mini" type="button" data-ga-locale-switch lang="zh-CN">中文</button>
+    </div>
+  </header>
+
+  <div id="confirmed-banner" class="confirmed-toast hidden" data-ga-confirmed="play-claim-0">Claim placed! Now pick matching Evidence.</div>
+
+  <div class="bottom-dock">
+    <div class="arena-board">
+      <div class="board-header">
+        <span id="ui-builder-title" class="dock-label">CER Argument Builder</span>
+        <div class="actions-bar">
+          <button id="btn-clear" data-ga-action="clear-slots" aria-label="Clear Slots">
+            <svg class="btn-icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+            <span id="btn-clear-text">Clear Slots</span>
+          </button>
+          <button id="btn-submit" data-ga-action="submit-argument" aria-label="Present Argument">
+            <svg class="btn-icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
+            <span id="btn-submit-text">Present Argument</span>
+          </button>
+          <button id="btn-trigger-fallacy" data-ga-action="trigger-fallacy" class="secondary" aria-label="Challenge">
+            <svg class="btn-icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M1 21h22L12 2 1 21zm12-3h-2v-2h2v2zm0-4h-2v-4h2v4z"/></svg>
+            <span id="btn-trigger-text">Challenge</span>
+          </button>
+          <button id="btn-pass" data-ga-action="pass" class="secondary" aria-label="Pass Round">
+            <svg class="btn-icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4 18l8.5-6L4 6v12zm9-12v12l8.5-6L13 6z"/></svg>
+            <span id="btn-pass-text">Pass Round</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="argument-builder">
+        <div class="card-slot" id="slot-claim"><span id="ui-claim-slot">1. Claim</span></div>
+        <div class="card-slot" id="slot-evidence"><span id="ui-evidence-slot">2. Evidence</span></div>
+        <div class="card-slot" id="slot-reasoning"><span id="ui-reasoning-slot">3. Reasoning</span></div>
+      </div>
+    </div>
+
+    <div class="hand-section">
+      <div class="hand-title" id="ui-hand-title">Your Hand (Pick Claim → Evidence → Reasoning)</div>
+      <div class="cards-container" id="player-hand"></div>
+    </div>
+  </div>
+
+  <div class="modal hidden" id="modal-fallacy" role="dialog" aria-modal="true">
+    <div class="modal-content">
+      <h2 id="modal-fallacy-title">Logical Fallacy Alert!</h2>
+      <p id="modal-fallacy-text">Opponent played a logical fallacy!</p>
+      <div class="actions-bar" style="justify-content: center;">
+        <button id="btn-counter" data-ga-action="counter-fallacy" aria-label="Counter Fallacy">
+          <svg class="btn-icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4z"/></svg>
+          <span id="btn-counter-text">Counter Fallacy!</span>
+        </button>
+        <button id="btn-counter-strawman" data-ga-action="counter_strawman" class="secondary" aria-label="Strawman">
+          <svg class="btn-icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2L4 20h16L12 2zm0 5l4.5 10h-9L12 7z"/></svg>
+          <span id="btn-strawman-text">Strawman</span>
+        </button>
+        <button id="btn-counter-slippery" data-ga-action="counter_slippery" class="secondary" aria-label="Slippery Slope">
+          <svg class="btn-icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M3 17l6-6 4 4 8-8v6h2V5h-8v2h6l-6 6-4-4-8 8z"/></svg>
+          <span id="btn-slippery-text">Slippery Slope</span>
+        </button>
+        <button id="btn-counter-adhominem" data-ga-action="counter_ad_hominem" class="secondary" aria-label="Ad Hominem">
+          <svg class="btn-icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg>
+          <span id="btn-adhominem-text">Ad Hominem</span>
+        </button>
+        <button id="btn-ignore" data-ga-action="ignore-fallacy" class="secondary" aria-label="Ignore">
+          <svg class="btn-icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+          <span id="btn-ignore-text">Ignore</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal hidden" id="modal-gameover" role="dialog" aria-modal="true">
+    <div class="modal-content">
+      <h2 id="gameover-title">Victory!</h2>
+      <p id="gameover-text">You successfully persuaded the judges!</p>
+      <button id="btn-restart" data-ga-ui="restart" aria-label="Play Again">Play Again</button>
+    </div>
+  </div>
+
+  <script src="ga-kernel.js"></script>
+  <script src="i18n.js"></script>
+  <script src="audio.js"></script>
+  <script src="rules.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>

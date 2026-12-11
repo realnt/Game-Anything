@@ -1,0 +1,397 @@
+{
+  "id": "debate",
+  "title": "Debate Arena",
+  "subtitle": "Build airtight arguments and spot logical fallacies to persuade the judges!",
+  "pipeline": 2,
+  "tagline": "Combine Claim, Evidence, and Reasoning cards to persuade a panel of judges while countering opponent logical fallacies.",
+  "domain": "Critical thinking, formal argumentation (Claim-Evidence-Reasoning CER framework), logical fallacies (Strawman, Slippery Slope, Ad Hominem), rhetorical persuasion.",
+  "knowledgeGoal": "Construct valid CER arguments, match evidence to claims, and spot/counter opponent logical fallacies to win the debate.",
+  "playerCapability": "Build structured arguments and counter fallacies under round and hand limits.",
+  "genre": "turn-based debate card game / educational strategy",
+  "minutes": 8,
+  "entry": "game/index.html",
+  "catalogue": {
+    "setting": "middle-school-debate-auditorium",
+    "era": "present-day-academic",
+    "coreVerb": "build-arguments-and-counter-fallacies",
+    "layout": "frontal-podium-and-card-slots",
+    "paletteFamily": "navy-gold-emerald-crimson"
+  },
+  "look": {
+    "dimension": "2d",
+    "style": "neon-vector",
+    "stylisation": "Luminous debate cards with sharp neon outlines, vibrant judge podiums, and clear typographic hierarchy against deep indigo auditorium.",
+    "palette": [
+      "#1e1e2f",
+      "#2a2a40",
+      "#ffd700",
+      "#4ecca3",
+      "#e94560",
+      "#a0a0c0"
+    ],
+    "camera": "Direct frontal elevation framing the debate podium, argument builder slots, and the active hand.",
+    "conceit": "An evening televised debate tournament where structured arguments glow under auditorium spotlights."
+  },
+  "anim": {
+    "cases": [
+      {
+        "id": "play-claim-0",
+        "seed": 1,
+        "prefix": [],
+        "action": "play-claim-0"
+      },
+      {
+        "id": "play-claim-1",
+        "seed": 1,
+        "prefix": [],
+        "action": "play-claim-1"
+      },
+      {
+        "id": "play-claim-2",
+        "seed": 1,
+        "prefix": [],
+        "action": "play-claim-2"
+      },
+      {
+        "id": "play-evidence-0",
+        "seed": 1,
+        "prefix": [
+          "play-claim-0"
+        ],
+        "action": "play-evidence-0"
+      },
+      {
+        "id": "play-evidence-1",
+        "seed": 1,
+        "prefix": [
+          "play-claim-0"
+        ],
+        "action": "play-evidence-1"
+      },
+      {
+        "id": "play-evidence-2",
+        "seed": 1,
+        "prefix": [
+          "play-claim-0"
+        ],
+        "action": "play-evidence-2"
+      },
+      {
+        "id": "play-reasoning-0",
+        "seed": 1,
+        "prefix": [
+          "play-claim-0",
+          "play-evidence-0"
+        ],
+        "action": "play-reasoning-0"
+      },
+      {
+        "id": "play-reasoning-1",
+        "seed": 1,
+        "prefix": [
+          "play-claim-0",
+          "play-evidence-0"
+        ],
+        "action": "play-reasoning-1"
+      },
+      {
+        "id": "play-reasoning-2",
+        "seed": 1,
+        "prefix": [
+          "play-claim-0",
+          "play-evidence-0"
+        ],
+        "action": "play-reasoning-2"
+      },
+      {
+        "id": "clear-slots",
+        "seed": 1,
+        "prefix": [
+          "play-claim-0"
+        ],
+        "action": "clear-slots"
+      },
+      {
+        "id": "trigger-fallacy",
+        "seed": 1,
+        "prefix": [
+          "play-claim-0"
+        ],
+        "action": "trigger-fallacy"
+      },
+      {
+        "id": "submit-argument",
+        "seed": 1,
+        "prefix": [
+          "play-claim-0",
+          "play-evidence-0",
+          "play-reasoning-0"
+        ],
+        "action": "submit-argument"
+      },
+      {
+        "id": "counter-fallacy",
+        "seed": 1,
+        "prefix": [
+          "play-claim-0",
+          "play-evidence-0",
+          "play-reasoning-0",
+          "submit-argument"
+        ],
+        "action": "counter-fallacy"
+      },
+      {
+        "id": "counter-strawman",
+        "seed": 1,
+        "prefix": [
+          "play-claim-0",
+          "play-evidence-0",
+          "play-reasoning-0",
+          "submit-argument"
+        ],
+        "action": "counter_strawman"
+      },
+      {
+        "id": "counter-slippery",
+        "seed": 1,
+        "prefix": [
+          "play-claim-0",
+          "play-evidence-0",
+          "play-reasoning-0",
+          "submit-argument"
+        ],
+        "action": "counter_slippery"
+      },
+      {
+        "id": "counter-ad-hominem",
+        "seed": 1,
+        "prefix": [
+          "play-claim-0",
+          "play-evidence-0",
+          "play-reasoning-0",
+          "submit-argument"
+        ],
+        "action": "counter_ad_hominem"
+      }
+    ]
+  },
+  "viewport": {
+    "width": 1280,
+    "height": 800
+  },
+  "playtest": {
+    "episodes": 12,
+    "randomEpisodes": 40,
+    "idleEpisodes": 6,
+    "maxSteps": 100,
+    "minWinSteps": 5,
+    "rollouts": 2,
+    "rolloutDepth": 2
+  },
+  "version": "0.1.0",
+  "i18n": {
+    "locales": [
+      "zh-CN",
+      "en"
+    ],
+    "default": "en",
+    "dir": "game/i18n",
+    "switchKeys": [
+      "langSwitch"
+    ],
+    "viewports": {
+      "phone": {
+        "width": 390,
+        "height": 844,
+        "dpr": 3
+      }
+    }
+  },
+  "onboarding": {
+    "firstAction": "play-claim-0"
+  },
+  "firstlook": {
+    "en": {
+      "about": [
+        "a debate card game",
+        "building CER arguments",
+        "turn-based debate tournament",
+        "countering logical fallacies",
+        "persuading judges with claims evidence and reasoning"
+      ],
+      "goal": [
+        "reach 100 persuasion points",
+        "persuade the judges",
+        "win the debate tournament",
+        "outscore opponent persuasion"
+      ],
+      "firstAction": [
+        "play claim 0",
+        "play claim 1",
+        "play a claim card",
+        "put claim in slot"
+      ],
+      "confirmed": [
+        "claim card placed in slot",
+        "claim ready in argument builder",
+        "claim slot filled"
+      ],
+      "nextAction": [
+        "play evidence 0",
+        "add evidence card",
+        "place evidence in slot"
+      ]
+    },
+    "zh-CN": {
+      "about": [
+        "辩论卡牌游戏",
+        "构建CER论点",
+        "回合制辩论赛",
+        "识破并反驳逻辑谬误",
+        "用主张证据推理说服裁判"
+      ],
+      "goal": [
+        "达到100分说服力",
+        "说服裁判赢得比赛",
+        "赢得辩论赛",
+        "得分超过对手"
+      ],
+      "firstAction": [
+        "放置主张卡0",
+        "放置主张卡1",
+        "出主张卡",
+        "放入主张卡槽"
+      ],
+      "confirmed": [
+        "主张卡放入卡槽",
+        "主张已就位",
+        "完成主张放置"
+      ],
+      "nextAction": [
+        "放置证据卡0",
+        "出证据卡",
+        "放入证据卡槽"
+      ]
+    }
+  },
+  "env": {
+    "version": 1,
+    "observationSpace": {
+      "type": "object",
+      "properties": {
+        "round": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 5
+        },
+        "playerScore": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "opponentScore": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "targetScore": {
+          "type": "integer",
+          "minimum": 100
+        },
+        "hasClaim": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "hasEvidence": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "hasReasoning": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "activeTopic": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 3
+        },
+        "hasFallacy": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 1
+        }
+      }
+    },
+    "actionSpace": {
+      "play-claim-0": {},
+      "play-claim-1": {},
+      "play-claim-2": {},
+      "play-evidence-0": {},
+      "play-evidence-1": {},
+      "play-evidence-2": {},
+      "play-reasoning-0": {},
+      "play-reasoning-1": {},
+      "play-reasoning-2": {},
+      "submit-argument": {},
+      "clear-slots": {},
+      "trigger-fallacy": {},
+      "counter-fallacy": {},
+      "counter_strawman": {},
+      "counter_slippery": {},
+      "counter_ad_hominem": {},
+      "ignore-fallacy": {},
+      "pass": {}
+    },
+    "capabilities": [
+      {
+        "id": "debate-persuasion",
+        "description": "Build structured CER arguments and counter opponent fallacies under round limits.",
+        "eval": {
+          "split": "heldout",
+          "difficulties": [
+            1,
+            2,
+            3
+          ],
+          "metrics": [
+            "success",
+            "score"
+          ]
+        },
+        "leakCheck": "Reorder cards in hand without modifying the current observable state."
+      }
+    ],
+    "tasks": {
+      "difficulties": [
+        1,
+        2,
+        3
+      ],
+      "defaultDifficulty": 2,
+      "splits": {
+        "train": {
+          "from": 100000,
+          "to": 199999
+        },
+        "heldout": {
+          "from": 400000,
+          "to": 499999
+        },
+        "showcase": {
+          "from": 700000,
+          "to": 709999
+        }
+      }
+    }
+  },
+  "baselines": {
+    "informed": "agents/informed.mjs"
+  },
+  "art": {
+    "staging": {
+      "grounding": "not-applicable",
+      "reason": "Abstract televised debate podium and CER card arena without grounded floor-contact characters."
+    }
+  }
+}

@@ -1,0 +1,8 @@
+# Debate Arena / 辯論競技場
+
+Run `node harness/cli/ga.mjs serve games/debate` from the repository root and open `game/index.html`. Add `?lang=en` or `?lang=zh-CN` to switch languages.
+
+## How to Play
+1. **Build Arguments:** Combine a **Claim** (主張), **Evidence** (證據), and **Reasoning** (推理) card to form an airtight CER argument.
+2. **Persuade Judges:** A panel of 3 judges (Logic Larry, Empathy Emma, Fact-Checker Pam) will score your argument based on evidence strength and sound reasoning.
+3. **Counter Fallacies:** When your opponent attacks with logical fallacies (*Strawman*, *Slippery Slope*, *Ad Hominem*), spot them and play a **Counter-Fallacy** card to defend your score!

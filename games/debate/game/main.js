@@ -1,0 +1,409 @@
+class DebateGame {
+  constructor() {
+    this.G = window.__GA__;
+    this.stage = document.getElementById('stage');
+    this.ctx = this.stage ? this.stage.getContext('2d') : null;
+    this.reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    this.burstTime = 0;
+    this.burstColor = '#ffd700';
+    this.revision = 0;
+    this.lastAction = 'idle';
+    this.particles = Array.from({ length: 24 }, (_, i) => ({
+      x: ((i * 53) % 100) / 100,
+      y: ((i * 37) % 100) / 100,
+      r: 2 + (i % 4),
+      sp: 0.00015 + (i % 5) * 0.00005
+    }));
+
+    window.__GA_LIFE__ = () => {
+      const W = window.innerWidth || 1280;
+      const H = window.innerHeight || 800;
+      const y = Math.round(H * 0.34);
+      const state = this.revision > 0 ? 'reacting' : 'idle';
+      return {
+        actors: [
+          { id: 'judge-larry', x: Math.round(W * 0.24), y, height: 64, action: this.lastAction, revision: this.revision, state },
+          { id: 'judge-emma', x: Math.round(W * 0.50), y, height: 64, action: this.lastAction, revision: this.revision, state },
+          { id: 'judge-pam', x: Math.round(W * 0.76), y, height: 64, action: this.lastAction, revision: this.revision, state }
+        ]
+      };
+    };
+  }
+
+  triggerPulse(color = '#ffd700', actionId = 'step') {
+    this.burstTime = performance.now();
+    this.burstColor = color;
+    this.revision += 1;
+    this.lastAction = actionId;
+    this.drawStage(this.burstTime);
+  }
+
+  startLoop() {
+    const resize = () => {
+      if (!this.stage) return;
+      const dpr = window.devicePixelRatio || 1;
+      const rect = this.stage.getBoundingClientRect();
+      this.stage.width = Math.max(1, Math.round((rect.width || window.innerWidth) * dpr));
+      this.stage.height = Math.max(1, Math.round((rect.height || window.innerHeight) * dpr));
+      this.drawStage(performance.now());
+    };
+    window.addEventListener('resize', resize);
+    resize();
+
+    const tick = (now) => {
+      this.drawStage(now);
+      requestAnimationFrame(tick);
+    };
+    requestAnimationFrame(tick);
+  }
+
+  drawStage(now) {
+    if (!this.ctx || !this.stage) return;
+    const ctx = this.ctx;
+    const dpr = window.devicePixelRatio || 1;
+    const W = (this.stage.width || 1280) / dpr;
+    const H = (this.stage.height || 800) / dpr;
+    ctx.save();
+    ctx.scale(dpr, dpr);
+
+    // Deep auditorium backdrop
+    const grad = ctx.createLinearGradient(0, 0, 0, H);
+    grad.addColorStop(0, '#14192d');
+    grad.addColorStop(0.55, '#1e2642');
+    grad.addColorStop(1, '#111526');
+    ctx.fillStyle = grad;
+    ctx.fillRect(0, 0, W, H);
+
+    // Three judge podiums in the open upper-center stage
+    const podiumX = [W * 0.24, W * 0.50, W * 0.76];
+    const podiumColors = ['#4ecca3', '#38bdf8', '#fb923c'];
+    const phase = this.reduced ? 0 : now * 0.0022;
+
+    podiumX.forEach((px, idx) => {
+      const sway = this.reduced ? 0 : Math.sin(phase + idx * 1.4) * 24;
+      ctx.save();
+      ctx.beginPath();
+      ctx.moveTo(px, 0);
+      ctx.lineTo(px - 110 + sway, H * 0.48);
+      ctx.lineTo(px + 110 + sway, H * 0.48);
+      ctx.closePath();
+      ctx.fillStyle = idx === 1 ? 'rgba(56, 189, 248, 0.16)' : 'rgba(255, 215, 0, 0.12)';
+      ctx.fill();
+
+      ctx.fillStyle = '#273152';
+      ctx.fillRect(px - 60, H * 0.41, 120, 22);
+      ctx.fillStyle = podiumColors[idx];
+      ctx.beginPath();
+      ctx.arc(px, H * 0.37, 18 + (this.reduced ? 0 : Math.sin(phase * 1.5 + idx) * 3), 0, Math.PI * 2);
+      ctx.fill();
+      ctx.restore();
+    });
+
+    // Ambient floating dust motes (continuous idle motion when not reduced-motion)
+    if (!this.reduced) {
+      ctx.fillStyle = 'rgba(255, 215, 0, 0.38)';
+      this.particles.forEach((p, idx) => {
+        const x = (((p.x + now * p.sp * (idx % 2 === 0 ? 1 : -0.7)) % 1) + 1) % 1 * W;
+        const y = (((p.y - now * p.sp * 0.8) % 1) + 1) % 1 * H;
+        ctx.beginPath();
+        ctx.arc(x, y, p.r, 0, Math.PI * 2);
+        ctx.fill();
+      });
+    }
+
+    // Evolving action-driven shockwave (0..450ms normal; static after 32ms under reduced-motion)
+    const dt = now - this.burstTime;
+    if (this.burstTime > 0 && dt >= 0) {
+      if (this.reduced) {
+        // Static border & podium glow so 32ms and 160ms captures match identically
+        ctx.strokeStyle = this.burstColor;
+        ctx.lineWidth = 8;
+        ctx.strokeRect(12, 12, W - 24, H - 24);
+      } else if (dt <= 450) {
+        const t = dt / 450;
+        const radius = 36 + t * Math.min(W, H) * 0.32;
+        ctx.strokeStyle = this.burstColor;
+        ctx.lineWidth = Math.max(2, 10 * (1 - t));
+        ctx.globalAlpha = Math.max(0.2, 1 - t * 0.8);
+        ctx.beginPath();
+        ctx.arc(W * 0.5, H * 0.36, radius, 0, Math.PI * 2);
+        ctx.stroke();
+
+        ctx.beginPath();
+        ctx.arc(W * 0.5, H * 0.36, radius * 0.62, 0, Math.PI * 2);
+        ctx.stroke();
+      }
+    }
+    ctx.restore();
+  }
+
+  async init() {
+    this.startLoop();
+    await window.i18n.init();
+    const params = new URLSearchParams(window.location.search);
+    const seed = Number(params.get('seed')) || 1;
+    if (this.G) {
+      this.G.reset(seed);
+      this.G.on((ev, act) => {
+        if (ev === 'reset') {
+          this.revision = 0;
+          this.lastAction = 'idle';
+        } else if (ev === 'step') {
+          this.triggerPulse('#4ecca3', act?.id || 'step');
+        }
+        this.syncFromState();
+      });
+    }
+    this.setupListeners();
+    this.syncFromState();
+  }
+
+  setupListeners() {
+    const runStep = (actionId, color) => {
+      this.triggerPulse(color, actionId);
+      this.G?.step(actionId);
+      this.syncFromState();
+    };
+
+    document.getElementById('btn-clear').onclick = () => {
+      window.audio?.playCardPlay();
+      runStep('clear-slots', '#fb923c');
+    };
+
+    document.getElementById('btn-submit').onclick = () => {
+      window.audio?.playSuccess();
+      runStep('submit-argument', '#4ecca3');
+    };
+
+    document.getElementById('btn-trigger-fallacy').onclick = () => {
+      window.audio?.playCardPlay();
+      runStep('trigger-fallacy', '#e94560');
+    };
+
+    document.getElementById('btn-pass').onclick = () => {
+      runStep('pass', '#38bdf8');
+    };
+
+    document.getElementById('btn-counter').onclick = () => {
+      window.audio?.playSuccess();
+      runStep('counter-fallacy', '#4ecca3');
+    };
+
+    document.getElementById('btn-counter-strawman').onclick = () => {
+      runStep('counter_strawman', '#4ecca3');
+    };
+
+    document.getElementById('btn-counter-slippery').onclick = () => {
+      runStep('counter_slippery', '#4ecca3');
+    };
+
+    document.getElementById('btn-counter-adhominem').onclick = () => {
+      runStep('counter_ad_hominem', '#4ecca3');
+    };
+
+    document.getElementById('btn-ignore').onclick = () => {
+      runStep('ignore-fallacy', '#e94560');
+    };
+
+    document.getElementById('btn-restart').onclick = () => {
+      const seed = Number(new URLSearchParams(window.location.search).get('seed')) || 1;
+      this.G?.reset(seed);
+      this.revision = 0;
+      this.lastAction = 'idle';
+      this.syncFromState();
+    };
+
+    document.getElementById('lang').onclick = async () => {
+      const next = window.i18n.locale === 'en' ? 'zh-CN' : 'en';
+      await window.i18n.loadLocale(next);
+      this.syncFromState();
+    };
+
+    ['slot-claim', 'slot-evidence', 'slot-reasoning'].forEach((id) => {
+      document.getElementById(id).onclick = () => runStep('clear-slots', '#fb923c');
+    });
+  }
+
+  syncFromState() {
+    if (!this.G) return;
+    const S = this.G.state();
+    if (!S) return;
+
+    this.updateStaticCopy();
+
+    document.getElementById('round-val').innerText = S.round;
+    document.getElementById('player-score-val').innerText = S.playerScore;
+    document.getElementById('opponent-score-val').innerText = S.opponentScore;
+    document.getElementById('target-score-val').innerText = S.targetScore;
+
+    const confirmedEl = document.getElementById('confirmed-banner');
+    if (S.lastAction === 'play-claim-0') {
+      confirmedEl.innerText = window.i18n.t('confirmedFirst');
+      confirmedEl.classList.remove('hidden');
+    } else {
+      confirmedEl.classList.add('hidden');
+    }
+
+    this.renderSlots(S.slots);
+    this.renderHand(S.hand, S);
+
+    const submitBtn = document.getElementById('btn-submit');
+    const clearBtn = document.getElementById('btn-clear');
+    const triggerBtn = document.getElementById('btn-trigger-fallacy');
+    const passBtn = document.getElementById('btn-pass');
+    const legalIds = new Set((this.G?.legalActions() || []).map((a) => a.id));
+
+    submitBtn.disabled = !legalIds.has('submit-argument');
+    clearBtn.disabled = !legalIds.has('clear-slots');
+    triggerBtn.disabled = !legalIds.has('trigger-fallacy');
+    passBtn.disabled = !legalIds.has('pass');
+
+    const fallacyModal = document.getElementById('modal-fallacy');
+    const gameoverModal = document.getElementById('modal-gameover');
+    const status = this.G.status();
+
+    if (S.currentFallacy && status === 'playing') {
+      fallacyModal.classList.remove('hidden');
+      gameoverModal.classList.add('hidden');
+      const text = window.i18n.locale === 'zh-CN' ? S.currentFallacy.textZh : S.currentFallacy.textEn;
+      document.getElementById('modal-fallacy-text').innerText = text;
+    } else {
+      fallacyModal.classList.add('hidden');
+      if (status === 'won' || status === 'lost') {
+        gameoverModal.classList.remove('hidden');
+        document.getElementById('gameover-title').innerText = status === 'won' ? window.i18n.t('victory') : window.i18n.t('defeat');
+        document.getElementById('gameover-text').innerText = `${window.i18n.t('playerScore')}: ${S.playerScore} vs ${S.opponentScore}`;
+      } else {
+        gameoverModal.classList.add('hidden');
+      }
+    }
+  }
+
+  updateStaticCopy() {
+    const t = (k) => window.i18n.t(k);
+    document.getElementById('ui-title').innerText = t('title');
+    document.getElementById('ui-subtitle').innerText = t('subtitle');
+    document.getElementById('ui-goal').innerText = t('goalLine');
+    document.getElementById('ui-round-label').innerText = t('round');
+    document.getElementById('ui-player-score').innerText = t('playerScore');
+    document.getElementById('ui-opponent-score').innerText = t('opponentScore');
+    document.getElementById('ui-builder-title').innerText = t('argumentBuilder');
+    document.getElementById('btn-submit-text').innerText = t('submitArgument');
+    document.getElementById('btn-clear-text').innerText = t('clearSlot');
+    document.getElementById('btn-trigger-text').innerText = t('triggerFallacy');
+    document.getElementById('ui-hand-title').innerText = t('hand');
+    document.getElementById('modal-fallacy-title').innerText = t('fallacyAlert');
+    document.getElementById('btn-counter-text').innerText = t('counterButton');
+    document.getElementById('btn-strawman-text').innerText = t('counterStrawman');
+    document.getElementById('btn-slippery-text').innerText = t('counterSlippery');
+    document.getElementById('btn-adhominem-text').innerText = t('counterAdHominem');
+    document.getElementById('btn-ignore-text').innerText = t('ignoreButton');
+    document.getElementById('btn-pass-text').innerText = t('pass');
+    document.getElementById('btn-restart').innerText = t('restart');
+    document.getElementById('lang').innerText = window.i18n.locale === 'en' ? '中文' : 'EN';
+  }
+
+  renderSlots(slots) {
+    const renderSlot = (slotName, elId, key) => {
+      const el = document.getElementById(elId);
+      const card = slots[slotName];
+      if (card) {
+        const text = window.i18n.locale === 'zh-CN' ? card.textZh : card.textEn;
+        el.innerHTML = `<div style="font-size:1rem; color:#ffd700; font-weight:700;">[${window.i18n.t('types.' + card.type)}]</div><div class="card-text">${text}</div>`;
+        el.style.borderColor = '#ffd700';
+      } else {
+        el.innerHTML = `<span>${window.i18n.t(key)}</span>`;
+        el.style.borderColor = 'rgba(255, 215, 0, 0.45)';
+      }
+    };
+    renderSlot('claim', 'slot-claim', 'claimSlot');
+    renderSlot('evidence', 'slot-evidence', 'evidenceSlot');
+    renderSlot('reasoning', 'slot-reasoning', 'reasoningSlot');
+  }
+
+  getCardIconSvg(card) {
+    const topic = Number(card.id.slice(1));
+    if (topic === 1) {
+      return '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#4ecca3" d="M4 6H2v14c0 1.1.9 2 2 2h14v-2H4V6zm16-4H8c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm-1 9H9V9h10v2zm-4 4H9v-2h6v2zm4-8H9V5h10v2z"/></svg>';
+    }
+    if (topic === 2) {
+      return '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#38bdf8" d="M21 6H3c-1.1 0-2 .9-2 2v8c0 1.1.9 2 2 2h18c1.1 0 2-.9 2-2V8c0-1.1-.9-2-2-2zm-10 7H8v3H6v-3H3v-2h3V8h2v3h3v2zm4.5 2c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5zm4-3c-.83 0-1.5-.67-1.5-1.5S18.67 9 19.5 9s1.5.67 1.5 1.5-.67 1.5-1.5 1.5z"/></svg>';
+    }
+    return '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#fb923c" d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zM12 20c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8zm.5-13H11v6l5.25 3.15.75-1.23-4.5-2.67z"/></svg>';
+  }
+
+  renderHand(hand, S) {
+    const container = document.getElementById('player-hand');
+    container.innerHTML = '';
+    const legalIds = new Set((this.G?.legalActions() || []).map((a) => a.id));
+
+    // Show only currently relevant card tier on small screens or all cards cleanly
+    const visibleCards = (hand || []).filter((card) => {
+      if (window.innerWidth <= 768) {
+        if (!S.slots.claim) return card.type === 'claim';
+        if (!S.slots.evidence) return card.type === 'evidence';
+        if (!S.slots.reasoning) return card.type === 'reasoning';
+      }
+      return true;
+    });
+
+    visibleCards.forEach((card) => {
+      let actionId = null;
+      if (card.type === 'claim') {
+        actionId = card.id === 'c1' ? 'play-claim-0' : (card.id === 'c2' ? 'play-claim-1' : 'play-claim-2');
+      } else if (card.type === 'evidence') {
+        actionId = card.id === 'e1' ? 'play-evidence-0' : (card.id === 'e2' ? 'play-evidence-1' : 'play-evidence-2');
+      } else if (card.type === 'reasoning') {
+        actionId = card.id === 'r1' ? 'play-reasoning-0' : (card.id === 'r2' ? 'play-reasoning-1' : 'play-reasoning-2');
+      }
+
+      const wrap = document.createElement('div');
+      wrap.className = 'card-wrap';
+
+      if (actionId === 'play-claim-0' && S.turn === 0 && !S.slots.claim) {
+        const prompt = document.createElement('div');
+        prompt.className = 'prompt-badge';
+        prompt.setAttribute('data-ga-prompt', 'play-claim-0');
+        prompt.innerText = window.i18n.t('promptFirst');
+        wrap.appendChild(prompt);
+      }
+
+      const el = document.createElement('button');
+      el.type = 'button';
+      el.className = `card ${card.type}`;
+      const text = window.i18n.locale === 'zh-CN' ? card.textZh : card.textEn;
+      const typeLabel = window.i18n.t(`types.${card.type}`);
+      el.setAttribute('aria-label', `${typeLabel}: ${text}`);
+
+      if (actionId) {
+        el.setAttribute('data-ga-action', actionId);
+        el.disabled = !legalIds.has(actionId);
+      }
+
+      el.innerHTML = `
+        <div class="card-header-row">
+          <span class="card-badge">${this.getCardIconSvg(card)}<span>${typeLabel}</span></span>
+          <span class="card-value">+30</span>
+        </div>
+        <div class="card-text">${text}</div>
+      `;
+
+      el.onclick = () => {
+        if (actionId && !el.disabled) {
+          window.audio?.playCardPlay();
+          this.triggerPulse('#ffd700', actionId);
+          this.G?.step(actionId);
+          this.syncFromState();
+        }
+      };
+
+      wrap.appendChild(el);
+      container.appendChild(wrap);
+    });
+  }
+}
+
+window.onload = () => {
+  window.game = new DebateGame();
+  window.game.init();
+};
