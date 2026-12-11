@@ -9,6 +9,12 @@
   "opponentScore": "对手说服力",
   "targetScore": "目标",
   "hand": "你的手牌（依次选择：主张 → 证据 → 推理）",
+  "handStep": {
+    "claim": "选择你的论点",
+    "evidence": "选择与本场辩题相关的证据",
+    "reasoning": "选择能把证据和论点连起来的推理",
+    "ready": "可以陈述你的论证了"
+  },
   "argumentBuilder": "CER 论点构建器",
   "claimSlot": "1. 主张",
   "evidenceSlot": "2. 证据",
@@ -92,7 +98,7 @@
   "counterNone": "没有谬误",
   "scenarioNotice": "本游戏使用虚构练习情境。",
   "motion": "辩题",
-  "chooseMotion": "选择辩题",
+  "chooseMotion": "选择本场辩题",
   "motionFor": "你 · 正方",
   "motionAgainst": "陈睿 · 反方",
   "history": "回合记录",

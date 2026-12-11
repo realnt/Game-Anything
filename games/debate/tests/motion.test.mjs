@@ -48,9 +48,25 @@ test('history keeps both sides and distinguishes a skipped round', () => {
   assert.equal(round.player.slots.evidence.id,'e9');
   assert.equal(round.player.review.rebuttalBonus,5);
   assert.equal(round.opponent.claim[0],rules.motion(1).against[0]);
-  act(game,'select-motion-2','pass','hear-opponent','end-round');
+  assert.equal(game.step('select-motion-2'),false);
+  act(game,'pass','hear-opponent','end-round');
   assert.equal(game.state().history[1].player.passed,true);
-  assert.equal(game.state().history[1].opponent.topic,2);
+  assert.equal(game.state().history[1].opponent.topic,1);
   game.reset(1);
   assert.equal(game.state().history.length,0);
+});
+
+test('each motion has three on-topic evidence choices and two on-topic reasoning choices', () => {
+  for (let i = 0; i < 4; i++) {
+    const {game} = fresh();
+    if (i) act(game, 'select-motion-' + (i + 1));
+    act(game, 'play-claim-' + i);
+    const choices = kind => Array.from(game.legalActions(), a => a.id).filter(id => id.startsWith('play-' + kind + '-')).sort();
+    assert.deepEqual(choices('evidence'), [i,i+4,i+8].map(n => 'play-evidence-' + n).sort());
+    assert.deepEqual(choices('reasoning'), [i,i+4].map(n => 'play-reasoning-' + n).sort());
+    assert.equal(game.step('play-evidence-' + ((i+1)%4)), false);
+    assert.equal(game.step('play-reasoning-' + ((i+1)%4)), false);
+    act(game, 'clear-slots');
+    assert.equal(game.step('select-motion-' + ((i+1)%4+1)), false);
+  }
 });

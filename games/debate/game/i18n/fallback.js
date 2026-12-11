@@ -11,6 +11,12 @@ window.DEBATE_LOCALE_FALLBACK = {
     "opponentScore": "Opponent",
     "targetScore": "Goal",
     "hand": "Your Hand (Pick Claim → Evidence → Reasoning)",
+    "handStep": {
+      "claim": "Pick your claim",
+      "evidence": "Choose evidence for this motion",
+      "reasoning": "Choose reasoning that links your evidence to your claim",
+      "ready": "Your argument is ready to present"
+    },
     "argumentBuilder": "CER Argument Builder",
     "claimSlot": "1. Claim",
     "evidenceSlot": "2. Evidence",
@@ -94,7 +100,7 @@ window.DEBATE_LOCALE_FALLBACK = {
     "counterNone": "No fallacy",
     "scenarioNotice": "Fictional practice scenarios.",
     "motion": "Motion",
-    "chooseMotion": "Choose a motion",
+    "chooseMotion": "Choose a motion for this match",
     "motionFor": "You · FOR",
     "motionAgainst": "Riley Chen · AGAINST",
     "history": "Round history",
@@ -140,6 +146,12 @@ window.DEBATE_LOCALE_FALLBACK = {
     "opponentScore": "对手说服力",
     "targetScore": "目标",
     "hand": "你的手牌（依次选择：主张 → 证据 → 推理）",
+    "handStep": {
+      "claim": "选择你的论点",
+      "evidence": "选择与本场辩题相关的证据",
+      "reasoning": "选择能把证据和论点连起来的推理",
+      "ready": "可以陈述你的论证了"
+    },
     "argumentBuilder": "CER 论点构建器",
     "claimSlot": "1. 主张",
     "evidenceSlot": "2. 证据",
@@ -223,7 +235,7 @@ window.DEBATE_LOCALE_FALLBACK = {
     "counterNone": "没有谬误",
     "scenarioNotice": "本游戏使用虚构练习情境。",
     "motion": "辩题",
-    "chooseMotion": "选择辩题",
+    "chooseMotion": "选择本场辩题",
     "motionFor": "你 · 正方",
     "motionAgainst": "陈睿 · 反方",
     "history": "回合记录",

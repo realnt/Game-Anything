@@ -453,6 +453,8 @@ class DebateGame {
     }
     select.value = S.motionTopic;
     select.disabled = !this.G.legalActions().some(({ id }) => id.startsWith('select-motion-'));
+    select.classList.toggle('hidden', select.disabled);
+    document.getElementById('motion-select-label').classList.toggle('hidden', select.disabled);
     const motion = rules.motion(S.motionTopic);
     document.getElementById('motion-title').innerText = t('motion');
     document.getElementById('motion-select-label').innerText = t('chooseMotion');
@@ -591,7 +593,6 @@ class DebateGame {
     document.getElementById('ui-builder-title').innerText = t('argumentBuilder');
     document.getElementById('btn-submit-text').innerText = t('submitArgument');
     document.getElementById('btn-clear-text').innerText = t('clearSlot');
-    document.getElementById('ui-hand-title').innerText = t('hand');
     document.getElementById('modal-fallacy-title').innerText = t('opponentTitle');
     document.getElementById('opponent-claim-label').innerText = t('types.claim');
     document.getElementById('opponent-evidence-label').innerText = t('types.evidence');
@@ -642,16 +643,11 @@ class DebateGame {
     container.innerHTML = '';
     const legalIds = new Set((this.G?.legalActions() || []).map((a) => a.id));
 
-    // Show only currently relevant card tier on small screens or all cards cleanly
-    const visibleCards = (hand || []).filter((card) => {
-      if (card.type === 'claim' && card.topic !== S.motionTopic) return false;
-      if (window.innerWidth <= 768) {
-        if (!S.slots.claim) return card.type === 'claim';
-        if (!S.slots.evidence) return card.type === 'evidence';
-        if (!S.slots.reasoning) return card.type === 'reasoning';
-      }
-      return true;
-    });
+    const stage = ['claim', 'evidence', 'reasoning'].find(type => !S.slots[type]);
+    const t = key => window.i18n.t('handStep.' + key);
+    const visibleCards = (hand || []).filter(card =>
+      card.topic === S.motionTopic && card.type === stage && legalIds.has(card.actionId));
+    document.getElementById('ui-hand-title').innerText = t(stage ?? 'ready');
 
     visibleCards.forEach((card) => {
       const actionId = card.actionId;

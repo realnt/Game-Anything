@@ -26,14 +26,14 @@ test('the judges score three distinct dimensions and add the credited points', (
   }
 });
 
-test('off-topic evidence and reasoning have distinct, actionable reviews', () => {
-  const evidence=review('play-claim-0','play-evidence-1','play-reasoning-0').lastReview;
-  assert.equal(evidence.judges[1].reason,'evidenceOffTopic');
+test('weak evidence and mismatched reasoning for the same motion get distinct reviews', () => {
+  const evidence=review('play-claim-0','play-evidence-4','play-reasoning-0').lastReview;
+  assert.equal(evidence.judges[1].reason,'evidenceWeak');
   assert.equal(evidence.judges[2].reason,'reasoningNeedsEvidence');
   assert.equal(evidence.points,0);
-  const reasoning=review('play-claim-0','play-evidence-0','play-reasoning-1').lastReview;
+  const reasoning=review('play-claim-0','play-evidence-0','play-reasoning-4').lastReview;
   assert.equal(reasoning.judges[1].pass,true);
-  assert.equal(reasoning.judges[2].reason,'reasoningOffTopic');
+  assert.equal(reasoning.judges[2].reason,'reasoningMismatch');
   assert.equal(reasoning.points,0);
 });
 

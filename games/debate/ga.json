@@ -68,7 +68,8 @@
         "id": "play-evidence-1",
         "seed": 1,
         "prefix": [
-          "play-claim-0"
+          "select-motion-2",
+          "play-claim-1"
         ],
         "action": "play-evidence-1"
       },
@@ -76,7 +77,8 @@
         "id": "play-evidence-2",
         "seed": 1,
         "prefix": [
-          "play-claim-0"
+          "select-motion-3",
+          "play-claim-2"
         ],
         "action": "play-evidence-2"
       },
@@ -93,8 +95,9 @@
         "id": "play-reasoning-1",
         "seed": 1,
         "prefix": [
-          "play-claim-0",
-          "play-evidence-0"
+          "select-motion-2",
+          "play-claim-1",
+          "play-evidence-1"
         ],
         "action": "play-reasoning-1"
       },
@@ -102,8 +105,9 @@
         "id": "play-reasoning-2",
         "seed": 1,
         "prefix": [
-          "play-claim-0",
-          "play-evidence-0"
+          "select-motion-3",
+          "play-claim-2",
+          "play-evidence-2"
         ],
         "action": "play-reasoning-2"
       },

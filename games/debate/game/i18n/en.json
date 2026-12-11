@@ -9,6 +9,12 @@
   "opponentScore": "Opponent",
   "targetScore": "Goal",
   "hand": "Your Hand (Pick Claim → Evidence → Reasoning)",
+  "handStep": {
+    "claim": "Pick your claim",
+    "evidence": "Choose evidence for this motion",
+    "reasoning": "Choose reasoning that links your evidence to your claim",
+    "ready": "Your argument is ready to present"
+  },
   "argumentBuilder": "CER Argument Builder",
   "claimSlot": "1. Claim",
   "evidenceSlot": "2. Evidence",
@@ -92,7 +98,7 @@
   "counterNone": "No fallacy",
   "scenarioNotice": "Fictional practice scenarios.",
   "motion": "Motion",
-  "chooseMotion": "Choose a motion",
+  "chooseMotion": "Choose a motion for this match",
   "motionFor": "You · FOR",
   "motionAgainst": "Riley Chen · AGAINST",
   "history": "Round history",

@@ -31,7 +31,7 @@ test('every topic can be submitted again in each of the five rounds', () => {
   }
 });
 
-test('weak evidence stays distinct from off-topic evidence', () => {
+test('each motion keeps a weak but relevant evidence choice', () => {
   for(let index=0;index<4;index++) {
     const g=game(1);
     submit(g,index,index+4);

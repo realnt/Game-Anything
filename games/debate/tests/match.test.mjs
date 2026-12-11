@@ -36,7 +36,7 @@ test('draft, clear, and replay cannot earn points or win', () => {
 test('incomplete and mismatched CER are not valid submissions', () => {
   const game = newGame();
   act(game, 'play-claim-0', 'submit-argument', 'hear-opponent', 'end-round');
-  draft(game, 0, 1, 0);
+  draft(game, 0, 0, 4);
   act(game, 'submit-argument');
   assert.equal(game.state().validSubmissions, 0);
   assert.equal(game.state().playerScore, 0);

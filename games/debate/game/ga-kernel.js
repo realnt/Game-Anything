@@ -249,9 +249,10 @@
       }
       if (S.opponentTurn) return [{ id: 'end-round' }];
       const acts = S.hand
-        .filter(card => !S.slots[card.type] && (S.slots.claim ? card.type !== 'claim' : card.type === 'claim' && card.topic === S.motionTopic))
+        .filter(card => card.topic === S.motionTopic && !S.slots[card.type] &&
+          (S.slots.claim ? card.type !== 'claim' : card.type === 'claim'))
         .map(card => ({ id: card.actionId }));
-      if (!S.slots.claim && S.clearsThisRound === 0) {
+      if (S.round === 1 && !S.slots.claim && S.clearsThisRound === 0) {
         for (const topic of [1,2,3,4]) if (topic !== S.motionTopic) acts.push({ id: 'select-motion-' + topic });
       }
 
