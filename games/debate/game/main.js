@@ -231,7 +231,7 @@ class DebateGame {
 
     this.updateStaticCopy();
 
-    document.getElementById('round-val').innerText = S.round;
+    document.getElementById('round-val').innerText = Math.min(S.round, S.maxRounds);
     document.getElementById('player-score-val').innerText = S.playerScore;
     document.getElementById('opponent-score-val').innerText = S.opponentScore;
     document.getElementById('target-score-val').innerText = S.targetScore;

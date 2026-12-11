@@ -122,6 +122,7 @@
         playerScore: 0,
         opponentScore: 25,
         targetScore: 160,
+        validSubmissions: 0,
         hand: [
           { ...CARDS.claims[0], slot: 0 },
           { ...CARDS.claims[1], slot: 0 },
@@ -142,7 +143,7 @@
       };
     },
     actions(S) {
-      if (S.playerScore >= S.targetScore || S.opponentScore >= S.targetScore || S.round > S.maxRounds) return [];
+      if (S.round > S.maxRounds) return [];
       if (S.currentFallacy) {
         return [
           { id: 'counter-fallacy' },
@@ -194,7 +195,14 @@
       S.lastAction = a.id;
       const isEasy = S.difficulty === 1;
       const isRoundOne = S.round === 1;
+      const clearDraft = () => {
+        for (const card of Object.values(S.slots)) {
+          if (card && !S.hand.some((held) => held.id === card.id)) S.hand.push({ ...card, slot: 0 });
+        }
+        S.slots = { claim: null, evidence: null, reasoning: null };
+      };
       const nextRound = () => {
+        clearDraft();
         S.round++;
         S.currentFallacy = null;
         S.fallacyTriggeredThisRound = false;
@@ -208,22 +216,8 @@
       };
 
       const placeCard = (slotKey, cardObj) => {
-        const activeTopic = getActiveTopic(S);
-        const cardTopic = cardObj.id.slice(1);
         S.slots[slotKey] = cardObj;
         S.hand = S.hand.filter((c) => c.id !== cardObj.id);
-        if (activeTopic && activeTopic !== cardTopic) {
-          if (isEasy) {
-            S.playerScore += 20;
-            S.opponentScore += 8;
-          } else {
-            S.playerScore = Math.max(0, S.playerScore - 20);
-            S.opponentScore += isRoundOne ? 10 : 25;
-          }
-        } else {
-          S.playerScore += 30;
-          S.opponentScore += 5;
-        }
       };
 
       if (a.id === 'pass') {
@@ -248,10 +242,7 @@
       } else if (a.id === 'play-reasoning-2') {
         placeCard('reasoning', CARDS.reasoning[2]);
       } else if (a.id === 'clear-slots') {
-        if (S.slots.claim) S.hand.push({ ...S.slots.claim, slot: 0 });
-        if (S.slots.evidence) S.hand.push({ ...S.slots.evidence, slot: 0 });
-        if (S.slots.reasoning) S.hand.push({ ...S.slots.reasoning, slot: 0 });
-        S.slots = { claim: null, evidence: null, reasoning: null };
+        clearDraft();
         S.clearsThisRound = (S.clearsThisRound || 0) + 1;
       } else if (a.id === 'submit-argument') {
         const cId = S.slots.claim?.id;
@@ -266,19 +257,11 @@
         S.slots = { claim: null, evidence: null, reasoning: null };
         replenishHand();
         if (aligned) {
+          S.validSubmissions++;
           S.playerScore += 40;
           S.opponentScore += 8;
-          // Only trigger a fallacy if the match is not already won so modals never overlap
-          if (S.playerScore < S.targetScore) {
-            S.currentFallacy = tools.pick(CARDS.fallacies);
-            S.fallacyTriggeredThisRound = true;
-          } else {
-            nextRound();
-          }
-        } else if (isEasy && complete) {
-          S.playerScore += 15;
-          S.opponentScore += 15;
-          nextRound();
+          S.currentFallacy = tools.pick(CARDS.fallacies);
+          S.fallacyTriggeredThisRound = true;
         } else {
           S.playerScore = Math.max(0, S.playerScore - 40);
           S.opponentScore += isEasy ? 30 : (isRoundOne ? 15 : 65);
@@ -310,10 +293,9 @@
       }
     },
     status(S) {
-      if (S.playerScore >= S.targetScore) return 'won';
-      if (S.opponentScore >= S.targetScore) return 'lost';
-      if (S.round > S.maxRounds) return S.playerScore > S.opponentScore ? 'won' : 'lost';
-      return 'playing';
+      if (S.round <= S.maxRounds) return 'playing';
+      return S.validSubmissions > 0 && S.playerScore >= S.targetScore && S.playerScore > S.opponentScore
+        ? 'won' : 'lost';
     },
     progress(S) { return Math.max(0, Math.min(1, S.playerScore / S.targetScore)); },
     tags(S, a) {
@@ -373,6 +355,7 @@
         S.playerScore = 0;
         S.opponentScore = spec?.opponentStartScore ?? 25;
         S.targetScore = spec?.targetScore || 160;
+        S.validSubmissions = 0;
         S.slots = { claim: null, evidence: null, reasoning: null };
         S.currentFallacy = null;
         S.fallacyNeutralized = false;
