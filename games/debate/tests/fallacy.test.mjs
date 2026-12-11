@@ -1,0 +1,46 @@
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { test } from 'node:test';
+import { runInNewContext } from 'node:vm';
+
+const kernel = readFileSync(new URL('../game/ga-kernel.js', import.meta.url), 'utf8');
+
+function openFallacy(seed) {
+  const window = {};
+  runInNewContext(kernel, { window });
+  const game = window.__GA__;
+  game.reset(seed);
+  for (const action of ['play-claim-0', 'play-evidence-0', 'play-reasoning-0', 'submit-argument']) {
+    assert.equal(game.step(action), true, action);
+  }
+  return game;
+}
+
+for (const [seed, fallacy, answer] of [
+  [1, 'slippery_slope', 'counter_slippery'],
+  [2, 'ad_hominem', 'counter_ad_hominem'],
+  [3, 'strawman', 'counter_strawman'],
+]) {
+  test(`the named ${fallacy} counter is scored as correct`, () => {
+    const game = openFallacy(seed);
+    const before = game.state();
+    assert.equal(before.currentFallacy.fallacyType, fallacy);
+    assert.ok(game.actionTags(answer).includes('K2:follow'));
+    assert.equal(game.step(answer), true);
+    const after = game.state();
+    assert.equal(after.playerScore, before.playerScore + 15);
+    assert.equal(after.fallacyNeutralized, true);
+  });
+}
+
+test('an incorrect named counter is still penalized', () => {
+  const game = openFallacy(1);
+  const before = game.state();
+  const answer = 'counter_strawman';
+  assert.ok(game.actionTags(answer).includes('K2:violate'));
+  assert.equal(game.step(answer), true);
+  const after = game.state();
+  assert.ok(after.playerScore < before.playerScore);
+  assert.ok(after.opponentScore > before.opponentScore);
+  assert.equal(after.fallacyNeutralized, false);
+});

@@ -292,8 +292,7 @@
         S.playerScore += 15;
         nextRound();
       } else if (a.id === 'counter_strawman' || a.id === 'counter_slippery' || a.id === 'counter_ad_hominem') {
-        const targetType = a.id.replace('counter_', '');
-        if (S.currentFallacy && S.currentFallacy.fallacyType === targetType) {
+        if (S.currentFallacy?.counter === a.id) {
           S.fallacyNeutralized = true;
           S.playerScore += 15;
         } else {
@@ -339,8 +338,7 @@
       if (a.id === 'counter-fallacy') return ['K2:follow'];
       if (a.id === 'ignore-fallacy') return ['K2:violate'];
       if (a.id === 'counter_strawman' || a.id === 'counter_slippery' || a.id === 'counter_ad_hominem') {
-        const targetType = a.id.replace('counter_', '');
-        if (S.currentFallacy && S.currentFallacy.fallacyType === targetType) {
+        if (S.currentFallacy?.counter === a.id) {
           return ['K2:follow'];
         }
         return ['K2:violate'];
