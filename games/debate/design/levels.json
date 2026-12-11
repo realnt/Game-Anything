@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "sessionMinutes": 4,
+  "sessionMinutes": 5,
   "beats": [
     {
       "id": "trial-evidence",
@@ -40,6 +40,19 @@
       ],
       "goal": "Choose a conclusion that applies to this project under the documented condition.",
       "minutes": 1.25
+    },
+    {
+      "id": "storage-rule",
+      "kind": "climax",
+      "intendedDifficulty": 3,
+      "rules": [
+        "K1"
+      ],
+      "newConcepts": [
+        "What someone did is not evidence of what is allowed"
+      ],
+      "goal": "Ask for the written rule and use its exception to correct an overbroad statement.",
+      "minutes": 1
     }
   ]
 }

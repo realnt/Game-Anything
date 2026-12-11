@@ -39,3 +39,10 @@ button:focus-visible,[tabindex="-1"]:focus-visible{outline:3px solid var(--focus
 @media(max-width:560px){.case-file{padding-inline:12px}.positions{grid-template-columns:1fr}.controls .primary{width:100%}.case-heading{padding-block:12px 9px}}
 .selection{font-size:.83rem;color:var(--muted);margin-right:auto}
 @media(max-width:560px){.controls{flex-direction:column;align-items:stretch;gap:7px}}
+#pressed-record{border-color:#9bcea8}
+.corrections{margin-top:13px;border-left:4px solid #b3ebcf;background:#241e31;border-radius:8px;padding:10px 12px}
+.corrections h3{font-size:1rem;margin:0 0 8px;color:#b3ebcf}
+.corrections dl{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:0}
+.corrections dt{font-size:.83rem;font-weight:740;color:var(--gold)}
+.corrections dd{margin:3px 0 0}
+@media(max-width:560px){.corrections dl{grid-template-columns:1fr}}

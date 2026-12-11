@@ -5,9 +5,11 @@ Open `games/debate/game/index.html` directly, or run
 `game/index.html`. No connection is needed for direct file play. Add `?lang=en`
 or `?lang=zh-CN`, or switch languages inside the game without resetting progress.
 
-The homework-cap case has two levels. In the first, pick the record that tested
+The homework-cap case has three levels. In the first, pick the record that tested
 the cap. In the second, address Chen Rui’s project objection with specific
-evidence and reasoning. Wrong answers explain the gap and let you retry. The
+evidence and reasoning. In the third, press Chen Rui for the written rule,
+then present the relevant record. An accepted challenge adds his original and
+corrected wording to the completion record. Wrong answers explain the gap and let you retry. The
 prior five-round Arena is not a player mode.
 
 ## Authoring and review

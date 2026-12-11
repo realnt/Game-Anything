@@ -1,5 +1,5 @@
 {
-  "version": 1,
+  "version": 2,
   "id": "homework-cap",
   "base": {
     "en": {
@@ -19,7 +19,12 @@
       "notYet": "Not quite",
       "recordLabel": "Evidence you chose",
       "complete": "Case closed",
-      "result": "You found evidence that actually tested the cap, then used a different record to answer a specific objection. Both records support a trial, not a permanent rule for every assignment."
+      "result": "You checked whether the cap was tested, answered a specific objection, and used a written rule to correct a claim. Safe storage makes it possible for this group to split the project, not for every group or project.",
+      "press": "Ask to see the rule",
+      "present": "Present evidence",
+      "corrections": "Correction record",
+      "original": "Original statement",
+      "revised": "Chen Rui’s correction"
     },
     "zh-CN": {
       "title": "辩论竞技场",
@@ -38,47 +43,284 @@
       "notYet": "还差一点",
       "recordLabel": "你选的证据",
       "complete": "案件通关",
-      "result": "你先找到了真正试过限时的记录，又换了一条证据，回应了对手的具体疑问。两条记录都能为试行提供依据，但不能证明所有作业都该永久限时。"
+      "result": "你核实了限时有没有试过，回应了科学项目的疑问，还用校规纠正了一句说得太绝对的话。能安全存放模型的这一组可以分两天做，不代表所有项目都可以。",
+      "press": "追问：能看看这条校规吗？",
+      "present": "出示证据",
+      "corrections": "修正记录",
+      "original": "陈睿原话",
+      "revised": "陈睿修正后"
     }
   },
   "levels": [
     {
       "id": "test-the-cap",
-      "title": ["Find a real test", "哪条记录真的试过限时？"],
-      "steps": [{
-        "id": "trial-evidence",
-        "question": ["Which record shows what happened when a class actually used the 45-minute cap?", "哪条记录能告诉我们，一个班真的试过每天 45 分钟的上限后，发生了什么？"],
-        "answer": "cap-trial",
-        "choices": [
-          {"id":"fatigue-survey","label":["Student survey","学生问卷"],"text":["In one class, 14 out of 20 students said they felt tired when homework took more than 45 minutes.","一个班里，20 名学生有 14 人说，作业做超过 45 分钟就会觉得累。"],"feedback":["This shows why the class might want a cap. The students were not comparing a period with the cap to one without it.","这条记录解释了为什么有人想限时，但没有告诉我们实行限时之后会怎样。"]},
-          {"id":"cap-trial","label":["One-month class log","一个月试行记录"],"text":["One class tried the cap for a month. Compared with the previous month, fewer students reported feeling tired after homework, and the class average on weekly quizzes did not drop.","一个班试行了一个月。和上个月相比，说做完作业后觉得累的学生少了，每周小测的班级平均分也没有下降。"],"feedback":["This class actually used the cap and tracked what changed. It is a reason to try the cap, not proof that the cap caused the improvement.","这个班真的试过限时，也记录了前后的变化。这能给试行提供依据，但不能证明好转一定是限时造成的。"]},
-          {"id":"parent-poll","label":["Parent poll","家长投票"],"text":["Most of the parents who answered said they would vote for a 45-minute cap.","参加投票的家长中，多数人支持把作业限在 45 分钟。"],"feedback":["This measures support for the rule, not what happens once a class uses it.","这条记录说明有多少家长赞成，不说明一个班实行限时后会发生什么。"]}
-        ]
-      }]
+      "title": [
+        "Find a real test",
+        "哪条记录真的试过限时？"
+      ],
+      "steps": [
+        {
+          "id": "trial-evidence",
+          "question": [
+            "Which record shows what happened when a class actually used the 45-minute cap?",
+            "哪条记录能告诉我们，一个班真的试过每天 45 分钟的上限后，发生了什么？"
+          ],
+          "answer": "cap-trial",
+          "choices": [
+            {
+              "id": "fatigue-survey",
+              "label": [
+                "Student survey",
+                "学生问卷"
+              ],
+              "text": [
+                "In one class, 14 out of 20 students said they felt tired when homework took more than 45 minutes.",
+                "一个班里，20 名学生有 14 人说，作业做超过 45 分钟就会觉得累。"
+              ],
+              "feedback": [
+                "This shows why the class might want a cap. The students were not comparing a period with the cap to one without it.",
+                "这条记录解释了为什么有人想限时，但没有告诉我们实行限时之后会怎样。"
+              ]
+            },
+            {
+              "id": "cap-trial",
+              "label": [
+                "One-month class log",
+                "一个月试行记录"
+              ],
+              "text": [
+                "One class tried the cap for a month. Compared with the previous month, fewer students reported feeling tired after homework, and the class average on weekly quizzes did not drop.",
+                "一个班试行了一个月。和上个月相比，说做完作业后觉得累的学生少了，每周小测的班级平均分也没有下降。"
+              ],
+              "feedback": [
+                "This class actually used the cap and tracked what changed. It is a reason to try the cap, not proof that the cap caused the improvement.",
+                "这个班真的试过限时，也记录了前后的变化。这能给试行提供依据，但不能证明好转一定是限时造成的。"
+              ]
+            },
+            {
+              "id": "parent-poll",
+              "label": [
+                "Parent poll",
+                "家长投票"
+              ],
+              "text": [
+                "Most of the parents who answered said they would vote for a 45-minute cap.",
+                "参加投票的家长中，多数人支持把作业限在 45 分钟。"
+              ],
+              "feedback": [
+                "This measures support for the rule, not what happens once a class uses it.",
+                "这条记录说明有多少家长赞成，不说明一个班实行限时后会发生什么。"
+              ]
+            }
+          ]
+        }
+      ]
     },
     {
       "id": "answer-the-objection",
-      "title": ["Answer the project objection", "回应科学项目的问题"],
-      "opponent": ["If the group has to take its model apart every evening, it will have to rebuild it the next day. How can it finish in two 45-minute sessions?", "如果模型每天做完都得拆掉，第二天就要重新搭。两次各 45 分钟，这个小组怎么做得完？"],
+      "title": [
+        "Answer the project objection",
+        "回应科学项目的问题"
+      ],
+      "opponent": [
+        "If the group has to take its model apart every evening, it will have to rebuild it the next day. How can it finish in two 45-minute sessions?",
+        "如果模型每天做完都得拆掉，第二天就要重新搭。两次各 45 分钟，这个小组怎么做得完？"
+      ],
       "steps": [
         {
           "id": "project-evidence",
-          "question": ["Which record checks whether this group can finish its project without taking the model apart each day?", "哪条记录能说明，这个小组不用每天拆掉模型，也能按时完成项目？"],
+          "question": [
+            "Which record checks whether this group can finish its project without taking the model apart each day?",
+            "哪条记录能说明，这个小组不用每天拆掉模型，也能按时完成项目？"
+          ],
           "answer": "project-log",
           "choices": [
-            {"id":"cap-trial","label":["One-month class log","一个月试行记录"],"text":["The class reported less tiredness during the trial, and its weekly quiz average did not drop.","试行期间，班里说做完作业后觉得累的人少了，每周小测的平均分没有下降。"],"feedback":["That supports trying the cap in general. It never checks whether this group could pause the project and still finish.","这能为试行限时提供一般依据，却没检验这个项目能否中途停下，还能按时完成。"]},
-            {"id":"teacher-estimate","label":["Teacher’s estimate","老师的估算"],"text":["The teacher estimated the same model would take about 75 minutes if a group built it in one sitting.","老师估算，如果小组一次做完，这个模型大约需要 75 分钟。"],"feedback":["The estimate tells us how long one continuous session might take. It does not show what happens when the work is split.","这只是一次做完需要多长时间的估算，不能说明分两次做会怎样。"]},
-            {"id":"project-log","label":["Project work log","项目记录"],"text":["The group worked for 38 minutes, stored the partly built model intact on a supervised shelf, then continued for 34 minutes the next day. It turned the model in on time.","小组第一天做了 38 分钟，把没做完的模型原样存放在老师看管的架子上；第二天接着做了 34 分钟，按时交了模型。"],"feedback":["This group kept the model intact and finished within the daily limit. Now choose what that record lets you argue.","这个小组保留了模型，没有超过每天 45 分钟，也按时交了。接下来选一句这条记录能支持的推理。"]}
+            {
+              "id": "cap-trial",
+              "label": [
+                "One-month class log",
+                "一个月试行记录"
+              ],
+              "text": [
+                "The class reported less tiredness during the trial, and its weekly quiz average did not drop.",
+                "试行期间，班里说做完作业后觉得累的人少了，每周小测的平均分没有下降。"
+              ],
+              "feedback": [
+                "That supports trying the cap in general. It never checks whether this group could pause the project and still finish.",
+                "这能为试行限时提供一般依据，却没检验这个项目能否中途停下，还能按时完成。"
+              ]
+            },
+            {
+              "id": "teacher-estimate",
+              "label": [
+                "Teacher’s estimate",
+                "老师的估算"
+              ],
+              "text": [
+                "The teacher estimated the same model would take about 75 minutes if a group built it in one sitting.",
+                "老师估算，如果小组一次做完，这个模型大约需要 75 分钟。"
+              ],
+              "feedback": [
+                "The estimate tells us how long one continuous session might take. It does not show what happens when the work is split.",
+                "这只是一次做完需要多长时间的估算，不能说明分两次做会怎样。"
+              ]
+            },
+            {
+              "id": "project-log",
+              "label": [
+                "Project work log",
+                "项目记录"
+              ],
+              "text": [
+                "The group worked for 38 minutes, stored the partly built model intact on a supervised shelf, then continued for 34 minutes the next day. It turned the model in on time.",
+                "小组第一天做了 38 分钟，把没做完的模型原样存放在老师看管的架子上；第二天接着做了 34 分钟，按时交了模型。"
+              ],
+              "feedback": [
+                "This group kept the model intact and finished within the daily limit. Now choose what that record lets you argue.",
+                "这个小组保留了模型，没有超过每天 45 分钟，也按时交了。接下来选一句这条记录能支持的推理。"
+              ]
+            }
           ]
         },
         {
           "id": "project-reasoning",
-          "question": ["What’s the strongest conclusion this one project supports?", "只根据这个项目，下面哪句推理最站得住脚？"],
+          "question": [
+            "What’s the strongest conclusion this one project supports?",
+            "只根据这个项目，下面哪句推理最站得住脚？"
+          ],
           "answer": "no-rebuild",
           "choices": [
-            {"id":"all-projects","label":["All projects can split","所有项目都能分开做"],"text":["Because this group finished, any science project can always be split over two days.","这个小组能做完，说明任何科学项目都能分成两天做。"],"feedback":["Only this project was tried. Other projects may not be safe to leave unfinished overnight.","记录只检验了这一个项目。别的项目未必能安全地留到第二天。"]},
-            {"id":"no-rebuild","label":["This group didn’t have to rebuild","这个小组不用返工"],"text":["The model stayed intact, so the group could pick up where it left off. This project fit the cap when safe overnight storage was available.","模型原样保存，小组第二天能接着做，不用重新搭。只要有安全的存放条件，这个项目就可以遵守限时。"],"feedback":["This answers Chen Rui’s concern with a concrete condition. It does not claim that every project can be split.","这正面回应了陈睿，也说清了前提：模型得能安全地保留到第二天。没有把结论扩大到所有项目。"]},
-            {"id":"fatigue-caused","label":["The cap made them faster","限时让他们做得更快"],"text":["The group finished on time, so the 45-minute cap must have made them work faster.","小组按时完成了，所以一定是限时让他们做得更快。"],"feedback":["The log records how the group split the work. It does not compare how quickly the group worked with and without the cap.","记录说明小组怎么把任务分开做，并没有比较限时前后的工作速度。"]}
+            {
+              "id": "all-projects",
+              "label": [
+                "All projects can split",
+                "所有项目都能分开做"
+              ],
+              "text": [
+                "Because this group finished, any science project can always be split over two days.",
+                "这个小组能做完，说明任何科学项目都能分成两天做。"
+              ],
+              "feedback": [
+                "Only this project was tried. Other projects may not be safe to leave unfinished overnight.",
+                "记录只检验了这一个项目。别的项目未必能安全地留到第二天。"
+              ]
+            },
+            {
+              "id": "no-rebuild",
+              "label": [
+                "This group didn’t have to rebuild",
+                "这个小组不用返工"
+              ],
+              "text": [
+                "The model stayed intact, so the group could pick up where it left off. This project fit the cap when safe overnight storage was available.",
+                "模型原样保存，小组第二天能接着做，不用重新搭。只要有安全的存放条件，这个项目就可以遵守限时。"
+              ],
+              "feedback": [
+                "This answers Chen Rui’s concern with a concrete condition. It does not claim that every project can be split.",
+                "这正面回应了陈睿，也说清了前提：模型得能安全地保留到第二天。没有把结论扩大到所有项目。"
+              ]
+            },
+            {
+              "id": "fatigue-caused",
+              "label": [
+                "The cap made them faster",
+                "限时让他们做得更快"
+              ],
+              "text": [
+                "The group finished on time, so the 45-minute cap must have made them work faster.",
+                "小组按时完成了，所以一定是限时让他们做得更快。"
+              ],
+              "feedback": [
+                "The log records how the group split the work. It does not compare how quickly the group worked with and without the cap.",
+                "记录说明小组怎么把任务分开做，并没有比较限时前后的工作速度。"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "check-the-rule",
+      "title": [
+        "Check what the rule actually says",
+        "核对校规原文"
+      ],
+      "opponent": [
+        "School rules don’t let any unfinished model stay in the classroom overnight. Your group can’t leave its model there.",
+        "校规不允许任何没做完的模型留在教室过夜。你们组的模型也不能留下。"
+      ],
+      "steps": [
+        {
+          "id": "storage-rule",
+          "question": [
+            "Which record shows whether the rule really applies to every model?",
+            "哪条证据能检验：校规是不是真的禁止所有模型留到第二天？"
+          ],
+          "answer": "classroom-notice",
+          "press": {
+            "prompt": [
+              "Ask Chen Rui to show you the storage rule before you answer.",
+              "先请陈睿出示他说的校规，再决定怎么反驳。"
+            ],
+            "recordLabel": [
+              "Classroom storage notice",
+              "教室存放告示"
+            ],
+            "record": [
+              "With the teacher’s permission, unfinished dry models with no powered parts may stay overnight on the supervised shelf. The teacher must approve each model before it is left there.",
+              "不通电的干燥模型，即使还没做完，经老师同意也能留在指定架子上过夜。每个模型都要先请老师确认。"
+            ],
+            "revised": [
+              "I spoke too broadly. A teacher can approve overnight storage for an unfinished dry model with no powered parts. We still need to ask whether this model qualifies.",
+              "我刚才说得太绝对了。不通电的干燥模型，经老师同意就能过夜。我们还得请老师确认这个模型符不符合条件。"
+            ]
+          },
+          "choices": [
+            {
+              "id": "project-log",
+              "label": [
+                "Project work log",
+                "项目记录"
+              ],
+              "text": [
+                "One group left its model intact and continued working the next day.",
+                "有一组把模型原样留到第二天，第二天接着做。"
+              ],
+              "feedback": [
+                "This says what the group did, not what the school allows. A group could leave a model without permission. Check the written rule.",
+                "这条只记录了小组怎么做，不说明校规允许什么。小组也可能没得到许可就留下模型。要查规定，得看校规原文。"
+              ]
+            },
+            {
+              "id": "classroom-notice",
+              "label": [
+                "Classroom storage notice",
+                "教室存放告示"
+              ],
+              "text": [
+                "The notice allows unfinished dry models with no powered parts to stay overnight on the supervised shelf, if the teacher approves.",
+                "告示允许没做完的不通电干燥模型留在指定架子上过夜，前提是老师同意。"
+              ],
+              "feedback": [
+                "The rule makes an exception, so “no model can stay” is too broad. The notice does not approve this particular model.",
+                "校规允许符合条件的模型过夜，所以不能说「一个都不能留」。但这张告示没有批准这个具体模型。"
+              ]
+            },
+            {
+              "id": "cap-trial",
+              "label": [
+                "One-month class log",
+                "一个月试行记录"
+              ],
+              "text": [
+                "During the homework cap trial, fewer students said they felt tired. The weekly quiz average did not drop.",
+                "试行限时期间，说做完作业后觉得累的学生少了，每周小测的班级平均分没有下降。"
+              ],
+              "feedback": [
+                "This log is about fatigue and quiz scores. It says nothing about whether a model can stay in the classroom.",
+                "这条记录说的是疲劳程度和小测成绩，没有说教室能不能留模型过夜。"
+              ]
+            }
           ]
         }
       ]

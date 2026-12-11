@@ -2,13 +2,15 @@
 (() => {
   const levels = window.DEBATE_LEVELS.levels;
   const current = S => levels[S.level]?.steps[S.step];
+  const awaitingPress = S => !!current(S)?.press && !S.pressed;
   const status = S => S.level === levels.length ? 'won' : 'playing';
   const rules = {
     init() {
-      return {level:0, step:0, choice:null, review:null, completed:[], selectedEvidence:null};
+      return {level:0, step:0, choice:null, review:null, completed:[], selectedEvidence:null, pressed:false, corrections:[]};
     },
     actions(S) {
       if (status(S) === 'won') return [];
+      if (awaitingPress(S)) return [{id:'press'}];
       if (S.review === 'wrong') return [{id:'retry'}];
       if (S.review === 'right') return [{id:'advance'}];
       return current(S).choices.map(choice => ({id:'choose-' + choice.id}))
@@ -16,7 +18,14 @@
     },
     apply(S, {id}) {
       if (id.startsWith('choose-')) S.choice = id.slice(7);
-      else if (id === 'check') S.review = S.choice === current(S).answer ? 'right' : 'wrong';
+      else if (id === 'press') S.pressed = true;
+      else if (id === 'check') {
+        const step = current(S);
+        S.review = S.choice === step.answer ? 'right' : 'wrong';
+        if (S.review === 'right' && step.press) {
+          S.corrections.push({level:levels[S.level].id, step:step.id, evidence:S.choice});
+        }
+      }
       else if (id === 'retry') {
         S.choice = null;
         S.review = null;
@@ -24,6 +33,7 @@
         const level = levels[S.level];
         if (current(S).id === 'project-evidence') S.selectedEvidence = S.choice;
         S.step++;
+        S.pressed = false;
         if (S.step === level.steps.length) {
           S.completed.push(level.id);
           S.level++;
@@ -42,8 +52,10 @@
         const step = current(S);
         return {
           phase: rules.phase(S), review: S.review ?? 'unsubmitted',
-          question: step?.question[0] ?? '',
-          choices: step?.choices.map(c => ({id:c.id, text:c.text[0]})) ?? [],
+          question: awaitingPress(S) ? step.press.prompt[0] : (step?.question[0] ?? ''),
+          choices: awaitingPress(S) ? [] : (step?.choices.map(c => ({id:c.id, text:c.text[0]})) ?? []),
+          record: S.pressed ? (step?.press?.record[0] ?? '') : '',
+          corrections: S.corrections.length,
           selected: S.choice ?? '',
           cleared: S.completed.length
         };

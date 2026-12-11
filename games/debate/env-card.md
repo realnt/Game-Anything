@@ -1,6 +1,6 @@
 # Debate Arena / 辩论竞技场
 
-A two-level bilingual case for middle-school learners. The player first chooses
+A three-level bilingual case for middle-school learners. The player first chooses
 evidence that actually tested a proposed homework cap, then responds to a project
 objection with a relevant record and a conclusion that stays within the evidence.
 

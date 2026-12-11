@@ -28,14 +28,17 @@
         <div><p class="eyebrow" id="opponent-label"></p><p id="opponent"></p></div>
       </div>
       <div id="selected-record" class="record" hidden></div>
+      <div id="pressed-record" class="record" tabindex="-1" hidden></div>
       <p id="question" class="question" data-ga-goal></p>
       <div id="choices" role="group" aria-labelledby="question"></div>
       <div id="feedback" class="feedback" data-ga-feedback role="status" tabindex="-1" hidden></div>
+      <section id="current-corrections" class="corrections" hidden></section>
       <div class="controls"><p id="selected-choice" class="selection" hidden></p><button id="action" class="primary" type="button" disabled></button></div>
     </section>
     <section id="result" class="activity" hidden>
       <h2 id="result-title" tabindex="-1"></h2>
       <p id="result-text"></p>
+      <section id="result-corrections" class="corrections" hidden></section>
       <button id="replay" class="primary" type="button"></button>
     </section>
   </main>

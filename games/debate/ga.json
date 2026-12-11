@@ -1,14 +1,14 @@
 {
   "id": "debate",
   "title": "Debate Arena",
-  "subtitle": "Investigate a school debate in two evidence levels.",
+  "subtitle": "Investigate a school debate in three evidence levels.",
   "pipeline": 2,
-  "tagline": "Test a homework rule and answer a specific objection with the right record.",
+  "tagline": "Test a homework rule, answer an objection, and correct a statement with a written record.",
   "domain": "Evidence appraisal and Claim-Evidence-Reasoning",
   "knowledgeGoal": "Distinguish evidence that tests a proposal from evidence that describes a problem, then use a record to answer an objection without overgeneralizing.",
-  "playerCapability": "Select relevant evidence, explain what it supports, and clear two levels.",
+  "playerCapability": "Select evidence, challenge an overbroad statement and keep a correction record.",
   "genre": "Bilingual case-based evidence puzzle",
-  "minutes": 4,
+  "minutes": 5,
   "entry": "game/index.html",
   "catalogue": {
     "setting": "school-debate-case-file",
@@ -43,7 +43,7 @@
     "rollouts": 2,
     "rolloutDepth": 2
   },
-  "version": "0.2.0",
+  "version": "0.3.0",
   "i18n": {
     "locales": [
       "zh-CN",
@@ -135,7 +135,15 @@
         "cleared": {
           "type": "integer",
           "minimum": 0,
-          "maximum": 2
+          "maximum": 3
+        },
+        "record": {
+          "type": "string"
+        },
+        "corrections": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 1
         }
       }
     },
@@ -150,12 +158,14 @@
       "choose-fatigue-caused": {},
       "check": {},
       "advance": {},
-      "retry": {}
+      "retry": {},
+      "press": {},
+      "choose-classroom-notice": {}
     },
     "capabilities": [
       {
         "id": "evidence-levels",
-        "description": "Clear two levels by choosing relevant evidence and bounded reasoning.",
+        "description": "Clear three levels by selecting relevant evidence, checking a written rule and correcting an overbroad statement.",
         "eval": {
           "split": "heldout",
           "difficulties": [

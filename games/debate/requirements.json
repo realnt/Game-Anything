@@ -36,9 +36,13 @@
           "advance",
           "choose-no-rebuild",
           "check",
+          "advance",
+          "press",
+          "choose-classroom-notice",
+          "check",
           "advance"
         ],
-        "expect": "s.completed.length === 2"
+        "expect": "s.completed.length === 3 && s.corrections.length === 1"
       }
     }
   ]

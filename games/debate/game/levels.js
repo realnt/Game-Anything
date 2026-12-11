@@ -8,6 +8,30 @@
   const localized = pair => pair[locale === 'en' ? 0 : 1];
   const text = (id, value) => { $(id).textContent = value; };
   const action = $('action');
+  function renderCorrections(id, corrections, copy) {
+    const el = $(id);
+    el.hidden = !corrections.length;
+    el.replaceChildren();
+    if (!corrections.length) return;
+    const heading = document.createElement('h3');
+    heading.textContent = copy.corrections;
+    el.append(heading);
+    for (const correction of corrections) {
+      const level = content.levels.find(l => l.id === correction.level);
+      const step = level.steps.find(s => s.id === correction.step);
+      const comparison = document.createElement('dl');
+      for (const [label, value] of [[copy.original,level.opponent],[copy.revised,step.press.revised]]) {
+        const row = document.createElement('div');
+        const dt = document.createElement('dt');
+        const dd = document.createElement('dd');
+        dt.textContent = label;
+        dd.textContent = localized(value);
+        row.append(dt,dd);
+        comparison.append(row);
+      }
+      el.append(comparison);
+    }
+  }
   function render(event, trigger) {
     const copy = content.base[locale];
     const state = game.state();
@@ -36,6 +60,7 @@
       text('result-title',copy.complete);
       text('result-text',copy.result);
       text('replay',copy.replay);
+      renderCorrections('result-corrections',state.corrections,copy);
       if (event === 'step') $('result-title').focus();
       return;
     }
@@ -44,11 +69,23 @@
     text('claim',copy.claim);
     text('opponent-label',copy.opponentLabel);
     text('opponent',level.opponent ? localized(level.opponent) : copy.opponent);
-    text('question',localized(stage.question));
+    const needsPress = !!stage.press && !state.pressed;
+    text('question',localized(needsPress ? stage.press.prompt : stage.question));
+    const citation = $('pressed-record');
+    citation.hidden = !stage.press || !state.pressed;
+    citation.replaceChildren();
+    if (!citation.hidden) {
+      const heading = document.createElement('strong');
+      heading.textContent = localized(stage.press.recordLabel);
+      const body = document.createElement('p');
+      body.textContent = localized(stage.press.record);
+      citation.append(heading,body);
+    }
+    renderCorrections('current-corrections',state.corrections,copy);
     const record = state.selectedEvidence ? level.steps[0].choices.find(c => c.id === state.selectedEvidence) : null;
     $('selected-record').hidden = !record;
     text('selected-record',record ? copy.recordLabel + '：' + localized(record.text) : '');
-    const choices = stage.choices.map((choice,i) => {
+    const choices = (needsPress ? [] : stage.choices).map((choice,i) => {
       const button = document.createElement('button');
       button.type = 'button';
       button.className = 'choice';
@@ -85,12 +122,13 @@
       selected.textContent = langZH ? '已选：' + label : label + ' selected';
       selected.dataset.gaConfirmed = 'choose-' + state.choice;
     }
-    const buttonId = !state.review ? 'check' : state.review === 'wrong' ? 'retry' : 'advance';
+    const buttonId = needsPress ? 'press' : !state.review ? 'check' : state.review === 'wrong' ? 'retry' : 'advance';
     action.dataset.gaAction = buttonId;
     action.disabled = !game.legalActions().some(a => a.id === buttonId);
     const lastStep = state.step === level.steps.length - 1;
-    action.textContent = buttonId === 'check' ? copy.check : buttonId === 'retry' ? copy.retry
+    action.textContent = buttonId === 'press' ? copy.press : buttonId === 'check' ? (stage.press ? copy.present : copy.check) : buttonId === 'retry' ? copy.retry
       : !lastStep ? (langZH ? '选择推理' : 'Choose reasoning') : state.level === content.levels.length - 1 ? copy.finish : copy.next;
+    if (event === 'step' && trigger.id === 'press') citation.focus();
     if (event === 'step' && trigger.id === 'check') feedback.focus();
     if (event === 'step' && trigger.id === 'retry') choices[0].focus();
     if (event === 'step' && trigger.id === 'advance') {

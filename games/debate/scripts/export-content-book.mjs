@@ -41,7 +41,7 @@ export function renderSnapshot(pack, revision) {
 
 export function renderLevelSnapshot(pack, revision) {
   const lines = [marker, 'Source commit: ' + revision,
-    'Active two-level case. Earlier Arena material is editorial reference, not a playable mode. All records are fictional.'];
+    'Active level-based case. Earlier Arena material is editorial reference, not a playable mode. All records are fictional.'];
   const pair = (label,en,zh) => lines.push(label + ' (EN): ' + en, '简中：' + zh);
   const base = pack.base;
   pair('Case',base.en.caseTitle,base['zh-CN'].caseTitle);
@@ -52,6 +52,12 @@ export function renderLevelSnapshot(pack, revision) {
     pair('Title',...level.title);
     if (level.opponent) pair('Opponent',...level.opponent);
     for (const step of level.steps) {
+      if (step.press) {
+        pair('Press prompt',...step.press.prompt);
+        pair('Record title',...step.press.recordLabel);
+        pair('Revealed record',...step.press.record);
+        pair('Corrected statement',...step.press.revised);
+      }
       pair('Question',...step.question);
       for (const choice of step.choices) {
         pair((choice.id === step.answer ? '[Accepted] ' : '[Rejected] ') + choice.id, ...choice.label);
