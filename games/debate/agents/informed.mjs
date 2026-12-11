@@ -9,10 +9,11 @@ export function act({ observation: o, legal }) {
 
   // 1. Neutralize active opponent fallacy first
   if (o.hasFallacy) {
-    if (ids.has('counter-fallacy')) return 'counter-fallacy';
-    for (const c of ['counter_strawman', 'counter_slippery', 'counter_ad_hominem']) {
-      if (ids.has(c)) return c;
-    }
+    const statement = o.opponentStatement || '';
+    const answer = /society will collapse/i.test(statement) ? 'counter_strawman'
+      : /dropping out/i.test(statement) ? 'counter_slippery'
+      : /you are lazy/i.test(statement) ? 'counter_ad_hominem' : 'ignore-fallacy';
+    if (ids.has(answer)) return answer;
   }
 
   // 2. Submit once Claim, Evidence, and Reasoning slots are all filled

@@ -137,6 +137,7 @@
         slots: { claim: null, evidence: null, reasoning: null },
         currentFallacy: null,
         fallacyNeutralized: false,
+        nextFallacy: null,
         fallacyTriggeredThisRound: false,
         clearsThisRound: 0,
         lastAction: null
@@ -146,7 +147,6 @@
       if (S.round > S.maxRounds) return [];
       if (S.currentFallacy) {
         return [
-          { id: 'counter-fallacy' },
           { id: 'counter_strawman' },
           { id: 'counter_slippery' },
           { id: 'counter_ad_hominem' },
@@ -209,6 +209,17 @@
         S.clearsThisRound = 0;
       };
 
+      const openFallacy = () => {
+        const index = S.nextFallacy ?? tools.int(0, CARDS.fallacies.length - 1);
+        S.currentFallacy = CARDS.fallacies[index];
+        S.nextFallacy = (index + 1) % CARDS.fallacies.length;
+        S.fallacyNeutralized = false;
+        S.fallacyTriggeredThisRound = true;
+      };
+      const penalizeFallacy = () => {
+        S.playerScore = Math.max(0, S.playerScore - 10);
+        S.opponentScore += 10;
+      };
       const replenishHand = () => {
         if (!S.hand.some((c) => c.id === 'c1')) S.hand.push({ ...CARDS.claims[0], slot: 0 });
         if (!S.hand.some((c) => c.id === 'e1')) S.hand.push({ ...CARDS.evidence[0], slot: 0 });
@@ -260,32 +271,24 @@
           S.validSubmissions++;
           S.playerScore += 40;
           S.opponentScore += 8;
-          S.currentFallacy = tools.pick(CARDS.fallacies);
-          S.fallacyTriggeredThisRound = true;
+          openFallacy();
         } else {
           S.playerScore = Math.max(0, S.playerScore - 40);
           S.opponentScore += isEasy ? 30 : (isRoundOne ? 15 : 65);
           nextRound();
         }
       } else if (a.id === 'trigger-fallacy') {
-        S.currentFallacy = tools.pick(CARDS.fallacies);
-        S.fallacyTriggeredThisRound = true;
-      } else if (a.id === 'counter-fallacy') {
-        S.fallacyNeutralized = true;
-        S.playerScore += 15;
-        nextRound();
+        openFallacy();
       } else if (a.id === 'counter_strawman' || a.id === 'counter_slippery' || a.id === 'counter_ad_hominem') {
         if (S.currentFallacy?.counter === a.id) {
           S.fallacyNeutralized = true;
           S.playerScore += 15;
         } else {
-          S.playerScore = Math.max(0, S.playerScore - S.targetScore);
-          S.opponentScore += isEasy ? 35 : (isRoundOne ? 20 : S.targetScore);
+          penalizeFallacy();
         }
         nextRound();
       } else if (a.id === 'ignore-fallacy') {
-        S.playerScore = Math.max(0, S.playerScore - S.targetScore);
-        S.opponentScore += isEasy ? 35 : (isRoundOne ? 20 : S.targetScore);
+        penalizeFallacy();
         nextRound();
       }
       if (isRoundOne && S.opponentScore >= S.targetScore) {
@@ -317,7 +320,6 @@
         }
         return ['K4:follow'];
       }
-      if (a.id === 'counter-fallacy') return ['K2:follow'];
       if (a.id === 'ignore-fallacy') return ['K2:violate'];
       if (a.id === 'counter_strawman' || a.id === 'counter_slippery' || a.id === 'counter_ad_hominem') {
         if (S.currentFallacy?.counter === a.id) {
@@ -340,7 +342,8 @@
           hasEvidence: S.slots.evidence ? 1 : 0,
           hasReasoning: S.slots.reasoning ? 1 : 0,
           activeTopic,
-          hasFallacy: S.currentFallacy ? 1 : 0
+          hasFallacy: S.currentFallacy ? 1 : 0,
+          opponentStatement: S.currentFallacy?.textEn ?? ''
         };
       },
       task(descriptor, random) {
@@ -359,6 +362,7 @@
         S.slots = { claim: null, evidence: null, reasoning: null };
         S.currentFallacy = null;
         S.fallacyNeutralized = false;
+        S.nextFallacy = null;
         S.fallacyTriggeredThisRound = false;
         S.clearsThisRound = 0;
         S.lastAction = null;

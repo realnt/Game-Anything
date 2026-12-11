@@ -22,7 +22,6 @@
   "judgePam": "实证帕姆",
   "opponentTurn": "对手发言中...",
   "fallacyAlert": "发现逻辑谬误！",
-  "counterButton": "反驳谬误！",
   "counterStrawman": "稻草人谬误",
   "counterSlippery": "滑坡谬误",
   "counterAdHominem": "人身攻击",
@@ -38,5 +37,16 @@
     "reasoning": "推理",
     "counter": "反驳卡",
     "fallacy": "谬误"
+  },
+  "continue": "继续",
+  "fallacyResult": {
+    "correct": "正确：说服力 +15",
+    "wrong": "还不对",
+    "skipped": "查看答案"
+  },
+  "fallacyExplain": {
+    "strawman": "稻草人：对方把「限制作业时长」夸大成「学生什么都学不到」，反驳的是被歪曲的主张。",
+    "slippery_slope": "滑坡：对方从玩十分钟游戏直接跳到辍学，却没有说明中间的因果步骤。",
+    "ad_hominem": "人身攻击：对方说发言者懒，却没有回应延迟上学时间的主张。"
   }
 }

@@ -130,7 +130,7 @@
         "action": "submit-argument"
       },
       {
-        "id": "counter-fallacy",
+        "id": "counter_slippery",
         "seed": 1,
         "prefix": [
           "play-claim-0",
@@ -138,7 +138,7 @@
           "play-reasoning-0",
           "submit-argument"
         ],
-        "action": "counter-fallacy"
+        "action": "counter_slippery"
       },
       {
         "id": "counter-strawman",
@@ -320,6 +320,9 @@
           "type": "integer",
           "minimum": 0,
           "maximum": 1
+        },
+        "opponentStatement": {
+          "type": "string"
         }
       }
     },
@@ -336,7 +339,6 @@
       "submit-argument": {},
       "clear-slots": {},
       "trigger-fallacy": {},
-      "counter-fallacy": {},
       "counter_strawman": {},
       "counter_slippery": {},
       "counter_ad_hominem": {},

@@ -1,6 +1,6 @@
 # Debate Arena fix backlog
 
-Found in the playability audit of `793a11d`. GitHub Issues is disabled on this fork, so this file tracks the tickets until an issue tracker is available.
+Found in the playability audit of `793a11d`. GitHub Issues is the source of truth: [DA-1](https://github.com/realnt/Game-Anything/issues/1), [DA-2](https://github.com/realnt/Game-Anything/issues/2), [DA-3](https://github.com/realnt/Game-Anything/issues/3), [DA-4](https://github.com/realnt/Game-Anything/issues/4).
 
 ## DA-1: prevent draft-only wins and finish the five-round match
 
@@ -12,7 +12,7 @@ Status: Fixed. Regression tests cover draft-only attempts, valid and invalid sub
 
 ## DA-2: require a named fallacy diagnosis in scored play
 
-Status: Open
+Status: Fixed. Scored play requires a named counter and explains the result.
 
 **Observed on `793a11d`:** Open Challenge and choose the generic Counter Fallacy button. The game accepts it and awards +15 with no diagnosis.
 

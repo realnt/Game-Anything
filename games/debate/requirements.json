@@ -30,7 +30,7 @@
         "seed": 1,
         "script": [
           "trigger-fallacy",
-          "counter-fallacy"
+          "counter_slippery"
         ],
         "expect": "s.fallacyNeutralized === true"
       }

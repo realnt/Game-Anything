@@ -71,10 +71,6 @@
       <h2 id="modal-fallacy-title">Logical Fallacy Alert!</h2>
       <p id="modal-fallacy-text">Opponent played a logical fallacy!</p>
       <div class="actions-bar" style="justify-content: center;">
-        <button id="btn-counter" data-ga-action="counter-fallacy" aria-label="Counter Fallacy">
-          <svg class="btn-icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4z"/></svg>
-          <span id="btn-counter-text">Counter Fallacy!</span>
-        </button>
         <button id="btn-counter-strawman" data-ga-action="counter_strawman" class="secondary" aria-label="Strawman">
           <svg class="btn-icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2L4 20h16L12 2zm0 5l4.5 10h-9L12 7z"/></svg>
           <span id="btn-strawman-text">Strawman</span>
@@ -92,6 +88,14 @@
           <span id="btn-ignore-text">Ignore</span>
         </button>
       </div>
+    </div>
+  </div>
+
+  <div class="modal hidden" id="modal-fallacy-result" role="dialog" aria-modal="true" aria-labelledby="fallacy-feedback-title">
+    <div class="modal-content">
+      <h2 id="fallacy-feedback-title">Fallacy feedback</h2>
+      <p id="fallacy-feedback"></p>
+      <button id="btn-continue" type="button">Continue</button>
     </div>
   </div>
 

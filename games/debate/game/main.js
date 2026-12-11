@@ -184,25 +184,29 @@ class DebateGame {
       runStep('pass', '#38bdf8');
     };
 
-    document.getElementById('btn-counter').onclick = () => {
-      window.audio?.playSuccess();
-      runStep('counter-fallacy', '#4ecca3');
+    const answerFallacy = (actionId) => {
+      const fallacy = this.G?.state()?.currentFallacy;
+      if (!fallacy || !this.G.legalActions().some(({ id }) => id === actionId)) return;
+      this.fallacyFeedback = {
+        type: fallacy.fallacyType,
+        result: actionId === fallacy.counter ? 'correct' : actionId === 'ignore-fallacy' ? 'skipped' : 'wrong'
+      };
+      runStep(actionId, actionId === fallacy.counter ? '#4ecca3' : '#e94560');
+      document.getElementById('btn-continue').focus();
     };
-
-    document.getElementById('btn-counter-strawman').onclick = () => {
-      runStep('counter_strawman', '#4ecca3');
-    };
-
-    document.getElementById('btn-counter-slippery').onclick = () => {
-      runStep('counter_slippery', '#4ecca3');
-    };
-
-    document.getElementById('btn-counter-adhominem').onclick = () => {
-      runStep('counter_ad_hominem', '#4ecca3');
-    };
-
-    document.getElementById('btn-ignore').onclick = () => {
-      runStep('ignore-fallacy', '#e94560');
+    for (const [id, action] of [
+      ['btn-counter-strawman', 'counter_strawman'],
+      ['btn-counter-slippery', 'counter_slippery'],
+      ['btn-counter-adhominem', 'counter_ad_hominem'],
+      ['btn-ignore', 'ignore-fallacy']
+    ]) {
+      document.getElementById(id).onclick = () => answerFallacy(action);
+    }
+    document.getElementById('btn-continue').onclick = () => {
+      this.fallacyFeedback = null;
+      this.syncFromState();
+      if (['won','lost'].includes(this.G?.status())) document.getElementById('btn-restart').focus();
+      else document.querySelector('#player-hand button:enabled')?.focus();
     };
 
     document.getElementById('btn-restart').onclick = () => {
@@ -262,7 +266,19 @@ class DebateGame {
     const gameoverModal = document.getElementById('modal-gameover');
     const status = this.G.status();
 
-    if (S.currentFallacy && status === 'playing') {
+    const feedbackModal = document.getElementById('modal-fallacy-result');
+    feedbackModal.classList.toggle('hidden', !this.fallacyFeedback);
+    document.querySelector('header').inert = !!(S.currentFallacy || this.fallacyFeedback || status !== 'playing');
+    document.querySelector('.bottom-dock').inert = document.querySelector('header').inert;
+    if (this.fallacyFeedback) {
+      const { type, result } = this.fallacyFeedback;
+      const t = (key) => window.i18n.t(key);
+      document.getElementById('fallacy-feedback-title').innerText = t('fallacyResult.' + result);
+      document.getElementById('fallacy-feedback').innerText = t('fallacyExplain.' + type);
+      document.getElementById('btn-continue').innerText = t('continue');
+      fallacyModal.classList.add('hidden');
+      gameoverModal.classList.add('hidden');
+    } else if (S.currentFallacy && status === 'playing') {
       fallacyModal.classList.remove('hidden');
       gameoverModal.classList.add('hidden');
       const text = window.i18n.locale === 'zh-CN' ? S.currentFallacy.textZh : S.currentFallacy.textEn;
@@ -293,7 +309,6 @@ class DebateGame {
     document.getElementById('btn-trigger-text').innerText = t('triggerFallacy');
     document.getElementById('ui-hand-title').innerText = t('hand');
     document.getElementById('modal-fallacy-title').innerText = t('fallacyAlert');
-    document.getElementById('btn-counter-text').innerText = t('counterButton');
     document.getElementById('btn-strawman-text').innerText = t('counterStrawman');
     document.getElementById('btn-slippery-text').innerText = t('counterSlippery');
     document.getElementById('btn-adhominem-text').innerText = t('counterAdHominem');

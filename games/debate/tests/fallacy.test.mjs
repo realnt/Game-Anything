@@ -44,3 +44,17 @@ test('an incorrect named counter is still penalized', () => {
   assert.ok(after.opponentScore > before.opponentScore);
   assert.equal(after.fallacyNeutralized, false);
 });
+
+test('generic counter is unavailable and each fallacy appears before one repeats', () => {
+  const game = openFallacy(1);
+  const seen = new Set();
+  for (let round = 1; round <= 3; round++) {
+    const fallacy = game.state().currentFallacy;
+    assert.equal(seen.has(fallacy.fallacyType), false);
+    seen.add(fallacy.fallacyType);
+    assert.equal(game.step('counter-fallacy'), false);
+    assert.equal(game.step(fallacy.counter), true);
+    if (round < 3) assert.equal(game.step('trigger-fallacy'), true);
+  }
+  assert.equal(seen.size,3);
+});

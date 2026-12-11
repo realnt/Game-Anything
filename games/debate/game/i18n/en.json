@@ -22,7 +22,6 @@
   "judgePam": "Fact-Checker Pam",
   "opponentTurn": "Opponent is speaking...",
   "fallacyAlert": "Logical Fallacy Alert!",
-  "counterButton": "Counter Fallacy!",
   "counterStrawman": "Strawman",
   "counterSlippery": "Slippery Slope",
   "counterAdHominem": "Ad Hominem",
@@ -38,5 +37,16 @@
     "reasoning": "Reasoning",
     "counter": "Counter",
     "fallacy": "Fallacy"
+  },
+  "continue": "Continue",
+  "fallacyResult": {
+    "correct": "Correct: +15 persuasion",
+    "wrong": "Not quite",
+    "skipped": "Answer revealed"
+  },
+  "fallacyExplain": {
+    "strawman": "Strawman: the reply replaces a limited homework cap with the exaggerated claim that students will learn nothing.",
+    "slippery_slope": "Slippery slope: the reply jumps from ten minutes of gaming to dropping out without showing the steps between them.",
+    "ad_hominem": "Ad hominem: the reply attacks the speaker as lazy instead of addressing the later start time."
   }
 }
