@@ -580,3 +580,9 @@ body { overflow: visible; }
 #challenge-lang {
   align-self: flex-start;
 }
+
+.play-guide { text-align: start; font-size: .9rem; color: #f8fafc; }
+.play-guide summary { color: #f8e38c; cursor: pointer; padding-block: 6px; }
+.play-guide ol { padding-inline-start: 1.25rem; }
+.play-guide dt { font-weight: 700; margin-top: .6rem; }
+.play-guide dd, .play-guide li { margin: .25rem 0; line-height: 1.4; }

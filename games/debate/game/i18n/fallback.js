@@ -133,6 +133,19 @@ window.DEBATE_LOCALE_FALLBACK = {
       "challenge-start-proof": "The scores rose, so the later start caused the increase.",
       "challenge-record-caution": "Tutoring also increased, so these scores cannot isolate the effect of the later start.",
       "challenge-tutoring-proof": "Tutoring increased, so it must have caused the higher scores."
+    },
+    "help": {
+      "playTitle": "How to play",
+      "motion": "Choose one motion for the whole match. Read what you propose and why Riley opposes it.",
+      "build": "Play a claim (what you think), evidence (a fact that supports it), and reasoning (why that fact matters). Then present your argument.",
+      "reply": "After an accepted argument, reveal Riley’s reply and label the flaw, or choose “No fallacy” if the reasoning holds. The fallacy guide is available there.",
+      "fallacyTitle": "Fallacy guide · definitions and examples",
+      "guide": {
+        "strawman": "Twists a claim into something easier to attack. “You want one raised garden bed? So you want to turn the whole playground into a garden.”",
+        "slippery": "Predicts a chain of worse consequences without showing the links. “Start one garden bed and soon the whole school day will be spent gardening.”",
+        "adHominem": "Attacks the person instead of answering their argument. “You’re bad at gardening, so your proposal is worthless.”",
+        "none": "Addresses the actual proposal with relevant evidence and does not overclaim. “The only sunny spot overlaps with the gate. That is a reason to look for another location.”"
+      }
     }
   },
   "zh-CN": {
@@ -268,6 +281,19 @@ window.DEBATE_LOCALE_FALLBACK = {
       "challenge-start-proof": "成绩提高了，所以是推迟上学让成绩提高的。",
       "challenge-record-caution": "额外辅导也增加了，因此仅凭这次成绩对比，无法单独判断推迟上学的效果。",
       "challenge-tutoring-proof": "额外辅导增加了，所以成绩提高一定是辅导造成的。"
+    },
+    "help": {
+      "playTitle": "怎么玩",
+      "motion": "选择一个辩题，整场都围绕它展开。先看你提议什么，以及陈睿为什么反对。",
+      "build": "依次选择论点（你主张什么）、证据（支持它的事实）和推理（这个事实为什么能支持论点），然后陈述你的论证。",
+      "reply": "论证成立后，查看陈睿的回应，判断用了哪种谬误。如果推理成立，就选「没有谬误」。答题时可以打开谬误速查。",
+      "fallacyTitle": "谬误速查 · 解释与例子",
+      "guide": {
+        "strawman": "把对方真正的主张歪曲成更容易攻击的说法。「你想加一个种植箱？那你是想把整个操场都变成菜园。」",
+        "slippery": "没有说明中间每一步如何发生，就断言事情会一步步变坏。「开一个种植箱，很快学校就会整天只教种菜。」",
+        "adHominem": "攻击提出观点的人，却不回应观点本身。「你不擅长种植，所以你的提议毫无价值。」",
+        "none": "回应真正的提议，使用相关证据，也不夸大结论。「唯一有阳光的位置挡着大门，所以应该另找位置。」"
+      }
     }
   }
 };

@@ -329,7 +329,7 @@
         "activeTopic": {
           "type": "integer",
           "minimum": 0,
-          "maximum": 4
+          "maximum": 9
         },
         "hasFallacy": {
           "type": "integer",
@@ -343,11 +343,46 @@
         "motionTopic": {
           "type": "integer",
           "minimum": 1,
-          "maximum": 4
+          "maximum": 9
         }
       }
     },
     "actionSpace": {
+      "select-motion-5": {},
+      "select-motion-6": {},
+      "select-motion-7": {},
+      "select-motion-8": {},
+      "select-motion-9": {},
+      "play-claim-4": {},
+      "play-claim-5": {},
+      "play-claim-6": {},
+      "play-claim-7": {},
+      "play-claim-8": {},
+      "play-evidence-12": {},
+      "play-evidence-13": {},
+      "play-evidence-14": {},
+      "play-evidence-15": {},
+      "play-evidence-16": {},
+      "play-evidence-17": {},
+      "play-evidence-18": {},
+      "play-evidence-19": {},
+      "play-evidence-20": {},
+      "play-evidence-21": {},
+      "play-evidence-22": {},
+      "play-evidence-23": {},
+      "play-evidence-24": {},
+      "play-evidence-25": {},
+      "play-evidence-26": {},
+      "play-reasoning-8": {},
+      "play-reasoning-9": {},
+      "play-reasoning-10": {},
+      "play-reasoning-11": {},
+      "play-reasoning-12": {},
+      "play-reasoning-13": {},
+      "play-reasoning-14": {},
+      "play-reasoning-15": {},
+      "play-reasoning-16": {},
+      "play-reasoning-17": {},
       "play-claim-0": {},
       "play-claim-1": {},
       "play-claim-2": {},

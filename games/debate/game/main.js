@@ -368,6 +368,9 @@ class DebateGame {
       document.getElementById('modal-fallacy-text').innerText = locale ? turn.textZh : turn.textEn;
       document.getElementById('opponent-prompt').innerText = t(!turn.heard ? 'opponentAwait' : turn.canCounter ? 'opponentEvaluate' : 'opponentNoCounter');
       document.getElementById('btn-hear-opponent').classList.toggle('hidden', turn.heard);
+      const guide = document.getElementById('fallacy-guide');
+      guide.classList.toggle('hidden', !turn.heard || !turn.canCounter);
+      if (!turn.heard) guide.open = false;
       document.getElementById('opponent-answers').classList.toggle('hidden', !turn.heard || !turn.canCounter);
       document.getElementById('btn-end-round').classList.toggle('hidden', !turn.heard || turn.canCounter);
     } else {
@@ -442,7 +445,7 @@ class DebateGame {
     const rules = window.GAME_RULES;
     const zh = locale === 'zh-CN';
     if (select.dataset.locale !== locale) {
-      select.replaceChildren(...[1,2,3,4].map(topic => {
+      select.replaceChildren(...rules.motionIds().map(topic => {
         const option = document.createElement('option');
         option.value = topic;
         const motion = rules.motion(topic);
@@ -581,7 +584,31 @@ class DebateGame {
     }
   }
 
+  renderGuides() {
+    const locale = window.i18n.locale;
+    if (this.guideLocale === locale) return;
+    this.guideLocale = locale;
+    const t = key => window.i18n.t(key);
+    document.getElementById('how-to-play-title').textContent = t('help.playTitle');
+    document.getElementById('how-to-play-steps').replaceChildren(...['motion','build','reply'].map(key => {
+      const item = document.createElement('li');
+      item.textContent = t('help.' + key);
+      return item;
+    }));
+    document.getElementById('fallacy-guide-title').textContent = t('help.fallacyTitle');
+    document.getElementById('fallacy-guide-rows').replaceChildren(...[
+      ['strawman','counterStrawman'], ['slippery','counterSlippery'], ['adHominem','counterAdHominem'], ['none','counterNone']
+    ].flatMap(([type,label]) => {
+      const name = document.createElement('dt');
+      const definition = document.createElement('dd');
+      name.textContent = t(label);
+      definition.textContent = t('help.guide.' + type);
+      return [name,definition];
+    }));
+  }
+
   updateStaticCopy(targetScore) {
+    this.renderGuides();
     const t = (k) => window.i18n.t(k);
     document.getElementById('ui-title').innerText = t('title');
     document.getElementById('ui-subtitle').innerText = t('subtitle');

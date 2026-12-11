@@ -131,5 +131,18 @@
     "challenge-start-proof": "The scores rose, so the later start caused the increase.",
     "challenge-record-caution": "Tutoring also increased, so these scores cannot isolate the effect of the later start.",
     "challenge-tutoring-proof": "Tutoring increased, so it must have caused the higher scores."
+  },
+  "help": {
+    "playTitle": "How to play",
+    "motion": "Choose one motion for the whole match. Read what you propose and why Riley opposes it.",
+    "build": "Play a claim (what you think), evidence (a fact that supports it), and reasoning (why that fact matters). Then present your argument.",
+    "reply": "After an accepted argument, reveal Riley’s reply and label the flaw, or choose “No fallacy” if the reasoning holds. The fallacy guide is available there.",
+    "fallacyTitle": "Fallacy guide · definitions and examples",
+    "guide": {
+      "strawman": "Twists a claim into something easier to attack. “You want one raised garden bed? So you want to turn the whole playground into a garden.”",
+      "slippery": "Predicts a chain of worse consequences without showing the links. “Start one garden bed and soon the whole school day will be spent gardening.”",
+      "adHominem": "Attacks the person instead of answering their argument. “You’re bad at gardening, so your proposal is worthless.”",
+      "none": "Addresses the actual proposal with relevant evidence and does not overclaim. “The only sunny spot overlaps with the gate. That is a reason to look for another location.”"
+    }
   }
 }
