@@ -1,7 +1,7 @@
 {
   "title": "Debate Arena",
   "subtitle": "Build airtight CER arguments & spot fallacies!",
-  "goalLine": "Complete five rounds. Win by reaching 160 persuasion points and outscoring your opponent.",
+  "goalLine": "Complete five rounds. Win by reaching {target} persuasion points and outscoring your opponent.",
   "promptFirst": "Tap here to play your opening Claim!",
   "confirmedFirst": "Claim placed! Now pick matching Evidence.",
   "round": "Round",

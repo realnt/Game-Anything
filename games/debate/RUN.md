@@ -11,3 +11,5 @@ Run `node harness/cli/ga.mjs serve games/debate` from the repository root and op
 Run the rules tests with `node --test games/debate/tests/*.test.mjs` from the repository root.
 With the game served and Playwright Chromium installed, run the keyboard smoke check with
 `node games/debate/tests/keyboard-smoke.cjs http://127.0.0.1:8000/game/index.html` (use your server's port).
+
+Opening `games/debate/game/index.html` directly also works with both interface languages. When editing the locale JSON files, run `node games/debate/scripts/bundle-locales.mjs` from the repository root to refresh the offline translation bundle.

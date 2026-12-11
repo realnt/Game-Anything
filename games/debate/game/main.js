@@ -264,7 +264,7 @@ class DebateGame {
     const S = this.G.state();
     if (!S) return;
 
-    this.updateStaticCopy();
+    this.updateStaticCopy(S.targetScore);
 
     document.getElementById('round-val').innerText = Math.min(S.round, S.maxRounds);
     document.getElementById('player-score-val').innerText = S.playerScore;
@@ -378,11 +378,11 @@ class DebateGame {
     }
   }
 
-  updateStaticCopy() {
+  updateStaticCopy(targetScore) {
     const t = (k) => window.i18n.t(k);
     document.getElementById('ui-title').innerText = t('title');
     document.getElementById('ui-subtitle').innerText = t('subtitle');
-    document.getElementById('ui-goal').innerText = t('goalLine');
+    document.getElementById('ui-goal').innerText = t('goalLine').replace('{target}', targetScore);
     document.getElementById('ui-round-label').innerText = t('round');
     document.getElementById('ui-player-score').innerText = t('playerScore');
     document.getElementById('ui-opponent-score').innerText = t('opponentScore');
