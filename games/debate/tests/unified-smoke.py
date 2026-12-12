@@ -73,4 +73,42 @@ with sync_playwright() as p:
         assert g.locator('.review-result p').count() == 3
         print(w, 'English' if en else 'Chinese', seen, errors)
         assert len(set(seen)) == 3 and (not errors)
+        # Stay in the same tab and follow the actual story buttons.
+        hit('#to-four')
+        hit('[data-q="2"]')
+        hit('#ask')
+        hit('[data-file="key"]')
+        hit('[data-file="register"]')
+        hit('[data-rule="1"]')
+        for kind in ['claims', 'facts', 'reasons']:
+            hit(f'[data-compose="{kind}1"]')
+        hit('#argue')
+        hit('[data-plan="1"]')
+        hit('#next-city')
+        hit('#btn-dismiss-clerk')
+        for i, record in enumerate(['sensors','subway','retail','emergency'], 1):
+            target=[0,2,1,1][i-1]
+            hit(f'[data-sidx="{target}"]')
+            if i in (2,4):
+                hit('#btn-hold')
+            ev(record)
+            if i in (2,4):
+                for role in ['c','e','r']:
+                    card(f'ps{i}_{role}_ok')
+                hit('#btn-submit-forge')
+            stage()
+        hit('[data-inquiry="1"]')
+        hit('[data-minute="0"]')
+        assert g.locator('#city-outcome').is_visible()
+        hit('#btn-to-hub-end')
+        for reload in [False, True]:
+            if reload:
+                g.reload()
+                hit('#open-hub-btn')
+            summary=g.locator('#story-progress').inner_text()
+            assert all(k in summary for k in ['3/3','1/4','1/2']), summary
+            assert g.locator('[data-story] small').all_inner_texts()==['✓']*3
+            assert g.evaluate('document.body.scrollWidth<=innerWidth')
+        assert not errors, errors
+        print(w, en, 'full campaign and reload PASS', flush=True)
         g.close()
