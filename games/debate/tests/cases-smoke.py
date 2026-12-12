@@ -34,6 +34,9 @@ with sync_playwright() as p:
                         hit('[data-cid="'+combo[role]+'"]')
                     hit('#btn-submit-forge')
                 assert page.evaluate('document.body.scrollWidth<=innerWidth'),(c['id'],i)
+                assert page.locator('#dialogue-text').inner_text()=='“'+s['recordDiff']['revised'][language]+'”'
+                assert page.locator('.ruling-note p').inner_text().strip()
+                assert page.locator('#shield-count').get_attribute('aria-label')=='3/3'
                 hit('#btn-next-stage')
             if c==cases[0]:
                 txt=page.locator('.rv-pair').inner_text()
@@ -41,6 +44,23 @@ with sync_playwright() as p:
                 hit(f'[data-verdict="{a}"]')
                 hit(f'[data-reason="{a}"]')
             assert page.locator('.diff-grid').count()>=4
+            assert page.locator('.ruling-note').count()==4
+            if c['id']=='case_phantom_surge':
+                hit('[data-inquiry="0"]')
+                for route in range(2):
+                    for answer in [1,2]:
+                        hit(f'[data-minute="{answer}"]')
+                        assert page.locator('.city-vote [role=alert]').inner_text()
+                        assert not page.locator('#city-outcome').count()
+                    hit('#btn-lang')
+                    assert page.locator('[data-minute="2"]').get_attribute('aria-pressed')=='true'
+                    hit('#btn-lang')
+                    hit('[data-minute="0"]')
+                    assert page.locator('#city-outcome').is_visible()
+                    assert f'{route+1}/2' in page.locator('.city-vote small').inner_text()
+                    assert page.evaluate('document.body.scrollWidth<=innerWidth')
+                    if route==0:hit('#city-again')
+                assert page.evaluate("['0','1'].every(i=>localStorage.getItem('debate28_city_'+i)==='1')")
             hit('#btn-to-hub-end')
             print(width,language,c['id'],'PASS',flush=True)
         assert not errors,errors
