@@ -354,6 +354,9 @@
 .club-card:hover,.club-topic:hover{border-color:#8ebeff}.club-card[aria-pressed=true]{border-color:var(--gold);background:#393327;color:#ffe3a2}
 #four-panel{margin:auto;width:100vw;height:100dvh;max-height:100dvh;max-width:100vw;background:#17142e;border:0;padding:6px}#four-panel iframe{width:100%;height:calc(100% - 48px);border:0;display:block}
 @media(max-width:680px){.club-pair{grid-template-columns:1fr}.club-card{padding:10px}.hub-grid{grid-template-columns:minmax(0,1fr)}}
+</style><style>
+.hearing-grid{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:20px;margin-top:12px}.hearing-grid aside,.hearing-grid>div{padding:18px;background:#171f32;border:1px solid #33405b;border-radius:16px;align-self:start}.hearing-grid aside{position:sticky;top:74px}.hearing-grid button{margin-top:8px;white-space:normal}.hearing-grid .club-talk{margin-top:12px}.hearing-grid .speaker{display:flex;align-items:center;gap:14px;color:#8ad7ef}.speaker svg{width:80px;height:76px}.entry{display:flex;justify-content:space-between;font-variant-numeric:tabular-nums;padding:6px 0;border-bottom:1px solid #46516a}.hearing-grid blockquote{padding:13px 16px;margin:14px 0;background:#302834;color:#ffdb80;border-left:3px solid var(--gold);font-size:1.1rem}.hearing-grid button[aria-pressed=true]{border-color:var(--gold);color:#ffdc88;background:#433524}
+@media(max-width:767px){.hearing-grid{grid-template-columns:minmax(0,1fr);gap:10px}.hearing-grid aside{position:static}.hearing-grid>div,.hearing-grid aside{padding:12px}.hearing-grid button{font-size:.89rem}.speaker svg{height:60px;width:62px}}
 </style></head>
 <body>
 
@@ -5004,7 +5007,7 @@ function appendReview(col){
 
 function startTrialCase(cData) {
  state.check=null;
- state.caseData = cData;
+ window.scrollTo(0,0);state.caseData = cData;
  state.screen = "trial";
  state.stageIdx = 0;
  state.stmtIdx = 0;
@@ -5335,10 +5338,10 @@ function startTrialCase(cData) {
 
  document.getElementById("hub-view").classList.toggle("hidden", state.screen !== "hub");
  document.getElementById("trial-view").classList.toggle("hidden", state.screen !== "trial");
- document.getElementById("arena-view").classList.toggle("hidden", state.screen !== "arena" && state.screen !== "club");
+ document.getElementById("arena-view").classList.toggle("hidden", state.screen !== "arena" && state.screen !== "club" && state.screen !== "hearing");
  document.getElementById("stage-pill").classList.toggle("hidden", state.screen !== "trial");
 
- if (state.screen === "hub") {
+ if(state.screen==="hearing"){hearingView()}else if (state.screen === "hub") {
  document.getElementById("stage-topic").textContent = ui("案件大厅与辩论训练场", "Case Hub & Debate Arena");
  renderHub();
  } else if (state.screen === "trial") {
@@ -5467,6 +5470,139 @@ function openFour(){
  panel.showModal()
 }
 
+const schoolCase={
+ statements:[
+ ['Each night 26 of 30 students finished by minute 45.','七（2）班 30 人，每晚有 26 人在 45 分钟内完成。'],
+ ['Four students had unfinished work each night.','每晚有四个人没做完。'],
+ ['It was the same four students all five nights.','五个晚上，没做完的都是同样四个人。'],
+ ['Reserve all four morning help seats for those four next week.','下周把早晨的四个辅导位固定留给这四个人。']
+ ],
+ answers:[
+ ['The class log covers Monday through Friday. Nobody was absent.','周报覆盖周一到周五。全班每天都到齐了。'],
+ ['Thirty minus twenty-six. Each unfinished student hands in one slip.','30 减 26。没完成的同学每晚一人交一张纸条。'],
+ ['I counted the slips. Here is the register. The teacher can explain the codes.','我只数了纸条。登记簿在这里，编号规则得看老师的说明。'],
+ ['If we reserve seats, nobody has to explain their difficulties in public. How would you protect their privacy?','预留座位，大家就不用当众说自己遇到了困难。你会怎么保护隐私？']
+ ],
+ facts:[
+ ['The same four IDs recur on all five nights.','五晚反复出现同样四个学号。'],
+ ['The IDs on Monday and Tuesday differ.','周一和周二出现的学号不同。'],
+ ['The slips carry no stable IDs.','纸条没有跨日固定的学号。']
+ ],
+ claims:[
+ ['For these five nights, it was the same group.','就这五晚而言，确实是同一批人。'],
+ ['The group changed at least once.','至少有一晚，人员发生了变化。'],
+ ['We cannot tell whether the group changed.','无法确定人员是否发生了变化。']
+ ],
+ reasons:[
+ ['Each permanent ID refers to one student. The pattern supports repeated need for help, within this week only.','一个固定学号对应一人。重复的编号能确认反复出现的是同一批人，结论只限本周。'],
+ ['A single change in membership defeats a claim about every night.','成员只要有一次不同，就足以推翻“每晚都是同一批人”。'],
+ ['Returning students and different students could both produce equal totals.','同一批人和不同的人都可能留下相同的总数。']
+ ],
+ replies:[
+ ['You checked what I only guessed. I stand by the five nights. Next week still needs a check.','我原先只是猜测，你核实了。五晚的说法成立，下周还得再确认。'],
+ ['I withdraw “the same four”. Even Monday and Tuesday were different.','我收回“同四个人”。光周一和周二就不同。'],
+ ['I can confirm four each night. I cannot name them from these slips.','我能确认每晚四人，凭这些纸条认不出是谁。']
+ ],
+ plans:[
+ ['Privately reserve places for the four repeat students. Release unused seats each morning.','私下为反复出现的四人预留座位，每早释放空位。'],
+ ['Use a private sign-up each evening. Confirm up to four places the next morning.','每晚私下报名，次日早晨确认最多四个辅导位。'],
+ ['Make all four seats permanent for the first four students, without any further checks.','永久保留给第一晚的四人，以后不再核实。']
+ ],
+ days:[['Mon','周一'],['Tue','周二'],['Wed','周三'],['Thu','周四'],['Fri','周五']]
+};
+let hearing;
+function campaignWin(k){
+ try{localStorage.setItem('debate28_path_'+k,'1')}catch{}
+}
+function openHearing(variant){
+ if(variant==null){
+  variant=Number(localStorage.getItem('debate28_register')||1)%3;
+  localStorage.setItem('debate28_register',String((variant+1)%3))
+ }
+ const pair=[variant,(variant+1+Math.floor(Math.random()*2))%3];
+ hearing={variant,phase:0,quote:0,pressed:[],health:3,debited:new Set(),file:'summary',opened:false,
+ cards:shuffle(['claims','facts','reasons'].flatMap(k=>pair.map(i=>k+i))),picks:[],attempts:[],plans:shuffle([0,1,2])};
+ state.screen='hearing';state.telemetry=null;render();window.scrollTo(0,0)
+}
+function hearingView(){
+ const h=hearing,c=schoolCase,v=h.variant,T=clubT,el=document.getElementById('arena-view');
+ const title=ui('第二案 · 消失的四人','Case 02 · The Missing Four');
+ document.getElementById('stage-topic').textContent=title;
+ const card=id=>T(c[id.slice(0,-1)][+id.slice(-1)]);
+ 
+ function go(phase){h.phase=phase;h.message=null;render();window.scrollTo(0,0)}
+ function reject(key,feedback){
+  if(!h.debited.has(key)){h.debited.add(key);h.health--;Audio.penalty()}
+  h.message=feedback;
+  if(h.health===0)h.phase=4;
+  render();el.querySelector('[role=alert]')?.scrollIntoView({block:'nearest'})
+ }
+ const verdicts=reviewData.verdicts;
+ const register=h.pressed.includes(2);
+ const book=h.file==='summary'?ui('七（2）班 · 周一至周五，每晚 30 人中 26 人完成。次日辅导位共 4 个。','Class 7B · Mon–Fri, 26 of 30 finished each night. Four help seats are available next morning.'):
+ h.file==='key'?(v===2?ui('一人每晚最多一张。匿名收集，没有姓名或固定编号。','One slip per unfinished student each night. No names or permanent IDs were collected.'):ui('每晚一人一张。学号全周固定，一个学号只属于一人。','One slip per unfinished student each night. Every student keeps a unique ID all week.')):
+ c.days.map((day,i)=>'<div class="entry"><b>'+T(day)+'</b><span>'+(v===2?'●　●　●　●':[0,1,2,3].map(j=>String(1+j+(v===1?4*i:0)).padStart(2,'0')).join('　'))+'</span></div>').join('');
+ const summary=h.phase===3;
+ const actions=([
+  ['summary',ui('班级周报','Class log')],['key',ui('编号说明','ID key')],...(register?[['register',ui('纸条登记簿','Slip register')]]:[])
+ ]).map(([key,label])=>`<button class="btn-secondary" data-file="${key}" aria-pressed="${key===h.file}">${label}</button>`).join('');
+ const warning=h.message?`<p role="alert" class="club-error">${T(h.message)}</p>`:'';
+ let content='';
+ if(h.phase===0){
+ content=`<p>${ui('你代表七（3）班争取试行一周。陈睿想借用七（2）班的排座办法。先核对证词，再决定座位留给谁。','Win a one-week homework trial for Class 7C. Chen Rui wants to copy 7B’s seating plan. Check his testimony before promising anyone a seat.')}</p>
+ <div class="rv-btns">${c.statements.map((_,i)=>`<button class="btn-secondary" data-q="${i}" aria-pressed="${h.quote===i}">${i+1} ${h.pressed.includes(i)?'✓':''}</button>`).join('')}</div>
+ <blockquote>${T(c.statements[h.quote])}</blockquote>
+ <button class="btn-holdit" id="ask">${ui('等等！追问','Hold it! Press')}</button>
+ ${h.pressed.includes(h.quote)?'<p class="club-talk">'+T(c.answers[h.quote])+'</p>':''}`;
+ }else if(h.phase===1){
+ content=`<blockquote>${T(c.statements[2])}</blockquote>
+ <b>${T(verdicts[h.verdict])}　·　${ui('选三句话组成陈词','Choose three lines for your argument')}　${h.picks.length}/3</b>
+ ${h.cards.map(id=>`<button class="club-card" data-compose="${id}" aria-pressed="${h.picks.includes(id)}">${card(id)}</button>`).join('')}
+ <button class="btn-primary" id="argue" ${h.picks.length===3?'':'disabled'}>${ui('提交陈词','Submit argument')}</button> <button class="btn-secondary" id="revise">${ui('修改判断','Change verdict')}</button>`;
+ }else if(h.phase===2){
+ content=`<p class="club-talk">${T(c.replies[v])}</p><h3>${ui('怎样安排四个辅导位？','How will you allocate four seats?')}</h3>
+ ${h.plans.map(i=>`<button class="club-card" data-plan="${i}">${T(c.plans[i])}</button>`).join('')}`;
+ }else{
+ content=`<h2>${summary?(h.plan===0?ui('预留方案通过','Reserved seats approved'):ui('每日登记方案通过','Daily sign-ups approved')):ui('休会重议','Hearing adjourned')}</h2>
+ <p>${T(c.statements[2])}</p>
+ ${summary?`<p class="club-talk">${T(c.replies[v])}</p>${['claims','facts','reasons'].map((k,i)=>'<p><b>'+[ui('主张','Claim'),ui('证据','Evidence'),ui('推理','Reasoning')][i]+'</b>　'+T(c[k][v])+'</p>').join('')}<p>${T(c.plans[h.plan])}</p><button class="btn-primary" id="next-city">${ui('第三案 · 幽灵拥堵 →','Case 03 · The Phantom Surge →')}</button>`:''}
+ <button class="btn-secondary" id="retry-same">${ui('原档重试','Retry file')}</button> <button class="btn-secondary" id="new-file">${ui('更换档案','Change record')}</button>`;
+ }
+ el.innerHTML=`<div class="club hearing"><div class="rv-label">${title}　${ui('信誉','Credibility')} ${'◆'.repeat(h.health)+'◇'.repeat(3-h.health)}</div>
+ <div class="hearing-grid"><div><div class="speaker">${renderRivalSVG('dean',h.phase===2)}<b>${ui('陈睿 · 学生代表','Chen Rui · Student delegate')}</b></div>${content}${warning}</div>
+ <aside><b>${ui('档案 · 查阅和追问不扣盾','File · Read and question freely')}</b><div class="rv-btns">${actions}</div><div class="club-talk">${book}</div>
+ ${h.phase===0?`<p>${ui('用所选材料回应当前证词。三次不同的无据断言会导致休会。','Use this record to answer the selected statement. Three distinct unsupported submissions adjourn the hearing.')}</p>${verdicts.map((d,i)=>`<button class="btn-secondary" data-rule="${i}">${T(d)}</button>`).join(' ')}`:''}
+ ${h.attempts.map((a,i)=>'<details><summary>'+ui('陈词草稿','Draft')+' '+(i+1)+'</summary>'+a.map(card).join('<br>')+'</details>').join('')}</aside></div></div>`;
+ const bind=(attr,fn)=>el.querySelectorAll('[data-'+attr+']').forEach(b=>b.onclick=()=>fn(b.dataset[attr]));
+ const on=(id,fn)=>{const b=el.querySelector('#'+id);if(b)b.onclick=fn};
+ bind('q',n=>{h.quote=+n;h.message=null;render()});
+ bind('file',k=>{h.file=k;if(k==='key')h.opened=true;h.message=null;render()});
+ on('ask',()=>{if(!h.pressed.includes(h.quote))h.pressed.push(h.quote);if(h.quote===2)h.file='register';h.message=null;Audio.flip();render()});
+ bind('rule',n=>{
+  if(h.quote!==2||h.file!=='register'||!register||!h.opened){
+   h.message=h.quote!==2?['Which statement identifies the people, rather than the count or the plan?','哪一句在判断身份，而不是人数或方案？']:!register?['Ask how I identified the students.','追问我是怎么确认身份的。']:!h.opened?['Check how the teacher identifies students across days.','先查老师如何跨日识别同一人。']:['Show the register alongside the statement about identity.','请把登记簿拿给我，核对有关身份的原话。'];return render()
+  }
+  h.verdict=+n;go(1)
+ });
+ bind('compose',k=>{if(h.picks.includes(k))h.picks=h.picks.filter(x=>x!==k);else if(h.picks.length<3)h.picks.push(k);h.message=null;render()});
+ on('revise',()=>{h.quote=2;h.file='register';go(0)});
+ on('argue',()=>{
+  const key=h.verdict+':'+[...h.picks].sort().join(',');
+  if(!h.attempts.some(x=>[...x].sort().join(',')===[...h.picks].sort().join(',')))h.attempts.push([...h.picks]);
+  for(const [kind,msg] of [['facts',['Which IDs are actually printed on the slips?','纸条上实际有哪些学号？']],['reasons',['Can the same total come from different people? What does the key establish?','人数一样，人员也一定一样吗？编号说明能证明什么？']],['claims',['Does your claim say more than the register shows?','你的主张超出登记簿能证明的范围了吗？']]]){
+    if(!h.picks.includes(kind+v))return reject(key,msg)
+  }
+  if(h.verdict!==v)return reject(key,['Your argument is sound. Does your verdict match it?','陈词有依据。判定和陈词一致吗？']);
+  Audio.fanfare();go(2)
+ });
+ bind('plan',k=>{
+  if(+k===2)return reject('plan2',['Do five nights establish a permanent need?','五晚的情况能证明永久需求吗？']);
+  if(+k===0&&v!==0)return reject('plan0',['Which four names would stay on that list?','这份名单能固定写哪四个人？']);
+  h.plan=+k;campaignWin(2);Audio.fanfare();go(3)
+ });
+ on('retry-same',()=>openHearing(v));on('new-file',()=>openHearing((v+1)%3));on('next-city',()=>startTrialCase(BUILTIN_CASES.find(c=>c.id==='case_phantom_surge')))
+}
+
 function renderHub() {
  const el = document.getElementById("hub-view");
  const allCases = getAllCases();
@@ -5489,9 +5625,11 @@ function renderHub() {
  `).join("");
 
  el.innerHTML = `
+   <div class="section-heading">${ui('主线听证','Story hearings')}</div>
+   <div class="hub-grid">${[['晚半小时的早晨','The Late Start'],['消失的四人','The Missing Four'],['幽灵拥堵','The Phantom Surge']].map((a,i)=>`<button class="club-topic" data-story="${i}"><small>${localStorage.getItem('debate28_path_'+(i+1))?'✓':'0'+(i+1)}</small>${ui(...a)} <b>→</b></button>`).join('')}</div>
    <div class="section-heading">${ui("校园辩题 · 先立论，再回应","School debates · Make a case, then respond")}　${clubDone.length}/9</div>
    <div class="hub-grid">${clubNames.map((n,i)=>`<button class="club-topic" data-motion="${i+1}"><small>${clubDone.includes(i+1)?'✓':'0'+(i+1)}</small><span>${clubT(n)}</span><b>→</b></button>`).join('')}</div>
-   <div class="hub-card featured" style="margin-top:20px"><div><span class="badge badge-gold">${ui('独立调查 · 一周试行','Standalone investigation · One-week trial')}</span><h3>${ui('消失的四人','The Missing Four')}</h3><p>${ui('每天都有四人没完成作业。是同样的四人吗？','Four students stopped short each night. Were they the same four?')}</p></div><button class="btn-primary" id="play-four">${ui('调查名单','Investigate')} →</button></div>
+   <div class="hub-card featured" style="margin-top:20px"><div><span class="badge badge-gold">${ui('经典版 · 排期协商与实验室调查','Classic investigation · Lab and timetable')}</span><h3>${ui('消失的四人','The Missing Four')}</h3><p>${ui('每天都有四人没完成作业。是同样的四人吗？','Four students stopped short each night. Were they the same four?')}</p></div><button class="btn-primary" id="play-four">${ui('调查名单','Investigate')} →</button></div>
    <div class="section-heading" style="margin-top:1.5rem;">🎯 ${ui("第一阶 · CER 盲测热身（60 秒上手立论）", "Tier 1 · CER Warm-Up (60-Second Blind Drills)")}</div>
    <div class="hub-grid">
      ${ARENA_TOPICS.map(tp => `
@@ -5516,6 +5654,7 @@ function renderHub() {
    <div class="hub-grid">${renderCaseCards(workCases, false)}</div>
  `;
 
+ el.querySelectorAll('[data-story]').forEach((b,i)=>b.onclick=()=>i===1?openHearing():startTrialCase(BUILTIN_CASES[i===0?0:3]));
  el.querySelectorAll("[data-motion]").forEach(b=>b.onclick=()=>startClub(+b.dataset.motion));
  el.querySelector("#play-four").onclick=openFour;
  el.querySelectorAll("[data-play-case]").forEach(b => b.onclick = () => {
@@ -5557,6 +5696,15 @@ function renderHub() {
  document.getElementById("btn-replay").onclick = () => startTrialCase(c);
  document.getElementById("btn-to-hub-end").onclick = () => { state.screen = "hub"; render(); };
  document.getElementById("btn-export-log").onclick = exportLog;appendReview(col);
+ if(c===BUILTIN_CASES[0]){
+   campaignWin(1);
+   col.querySelector('.review-result').insertAdjacentHTML('beforeend',` <button class="btn-secondary" id="to-four">${ui("第二案 · 消失的四人 →","Case 02 · The Missing Four →")}</button>`);
+   col.querySelector('#to-four').onclick=()=>openHearing()
+ }
+ if(c.id==='case_phantom_surge'){
+  campaignWin(3);
+  col.querySelector('.ruling-card').insertAdjacentHTML('afterbegin',`<div class="rv-label">${ui("第三案结案 · 返回大厅查看进度","Case 03 closed · Review progress in the hub")}</div>`)
+ }
  renderSide();
  return;
  }
@@ -5805,6 +5953,9 @@ function renderHub() {
  if (nxt) nxt.onclick = advanceStage;
  }
 
+ const plainFlaws={
+ strawman:['Changes your proposal','偷换提议'],slippery_slope:['Assumes a chain is inevitable','假定后果必然发生'],ad_hominem:['Attacks the person','攻击说话的人'],false_dilemma:['Leaves out other options','漏掉其他选择'],hasty_generalization:['Too few examples','用少数代表全部'],correlation_causation:['Assumes a cause','把相关当成因果'],appeal_tradition:['Relies on old habits','只凭惯例'],appeal_emotion:['Uses feeling as proof','把情绪当证据']
+};
  function renderArena() {
  const ar = state.arena;
  const el = document.getElementById("arena-view");
@@ -5840,7 +5991,7 @@ function renderHub() {
  <div class="forge-card">
  <strong style="color:var(--gold);">${ui("第一步：识破反方发言中的逻辑谬误", "Step 1: Identify the Logical Fallacy")}</strong>
  <div class="fallacy-grid">
- ${FALLACY_CODEX.map(f => `<button class="fallacy-btn" data-afal="${f.id}">${t(f.name)}</button>`).join("")}
+ ${FALLACY_CODEX.map(f => `<button class="fallacy-btn" data-afal="${f.id}">${clubT(plainFlaws[f.id])}<small style="display:block;opacity:.8">${t(f.name)}</small></button>`).join("")}
  </div>
  </div>
  ` : ""}
