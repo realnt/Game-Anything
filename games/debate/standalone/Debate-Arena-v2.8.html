@@ -338,6 +338,10 @@
  }
  .slots-grid, .blind-grid, .diff-grid { grid-template-columns: 1fr; }
  }
+ #case-record{display:grid;gap:12px;line-height:1.6;min-width:0;overflow-wrap:anywhere}
+ #case-record summary{cursor:pointer;color:var(--gold);padding:8px 0}
+ #case-record [aria-pressed=true]{border-color:var(--gold);color:var(--gold)}
+ #case-record button{margin:6px 0}
  </style>
 <style>
 @media(max-width:767px){.side-col{top:auto}.side-col:not(.open){visibility:hidden;pointer-events:none}.app-shell{grid-template-columns:minmax(0,1fr)}.topbar{flex-wrap:wrap}.header-right{gap:4px}.action-bar.cross-actions{flex-wrap:wrap}.cover-topbar{flex-wrap:wrap}}.check,.review-result{line-height:1.55;text-align:left;overflow-wrap:anywhere}
@@ -5504,7 +5508,7 @@ const schoolCase={
  ['I can confirm four each night. I cannot name them from these slips.','我能确认每晚四人，凭这些纸条认不出是谁。']
  ],
  plans:[
- ['Privately reserve places for the four repeat students. Release unused seats each morning.','私下为反复出现的四人预留座位，每早释放空位。'],
+ ['Check our own class privately for repeat requests before reserving seats. Release unused seats every morning.','先私下核实本班反复申请的同学，再为他们预留座位，每早释放空位。'],
  ['Use a private sign-up each evening. Confirm up to four places the next morning.','每晚私下报名，次日早晨确认最多四个辅导位。'],
  ['Make all four seats permanent for the first four students, without any further checks.','永久保留给第一晚的四人，以后不再核实。']
  ],
@@ -5524,6 +5528,48 @@ function openHearing(variant){
  cards:shuffle(['claims','facts','reasons'].flatMap(k=>pair.map(i=>k+i))),picks:[],attempts:[],plans:shuffle([0,1,2])};
  state.screen='hearing';state.telemetry=null;render();window.scrollTo(0,0)
 }
+function hearingEndings(){
+ try{return ['00','01','11','21'].filter(k=>localStorage.getItem('debate28_end_'+k)==='1')}
+ catch{return []}
+}
+function hearingRecord(h){
+ const v=h.variant,c=schoolCase,T=clubT;
+ const outcomes={
+ '00':['Seats on hold','预留后释放','Four students in 7C request regular help. On Monday, one declines. The teacher offers that seat privately to the next applicant. On Friday, check who actually attended before renewing reservations.','七（3）班有四人申请固定辅导。周一，其中一人不需要辅导。老师私下通知候补同学补位。周五再看实际出席记录，决定是否继续预留。'],
+ '01':['An open list','重新报名','Three returning students and a newcomer sign up on Sunday. All four get a seat. On Friday, check whether any regulars missed the sign-up.','周日晚，三名老同学和一名新同学报名，四人都拿到了座位。周五再核对有没有经常需要帮助的同学错过报名。'],
+ '11':['A changing roster','名单跟着需求走','Two students who needed help on Monday finish on Tuesday. Two others apply that evening and take their places on Wednesday. Check the list each night.','周一需要辅导的两名同学周二做完了作业。另两人当晚报名，周三早上补上这两个位置。每天晚上都要重新核对名单。'],
+ '21':['Names kept private','不公开姓名','Four students sign up privately. Only the teacher sees their names. Next week, compare anonymous codes that stay the same across days to check for repeat requests.','四名同学私下报名，只有老师看到姓名。下周改用跨日固定的匿名编号，再核对是否有人反复申请。']
+ };
+ const key=String(v)+h.plan, ending=outcomes[key],seen=hearingEndings();
+ const lessons=[
+ ['A week is not forever','别把一周推成永远','The same IDs support the claim for five nights. They cannot tell us who will need help next week.','相同的学号能证明这五晚是同一批人，却不能替下周的同学报名。'],
+ ['One counterexample is enough','一个反例就够了','“Every night” includes Tuesday. If even one ID changes, the claim fails. We need all five lists to count everyone.','“每晚”也包括周二。只要一个学号变了，原话就不成立。要数清一共有多少人，才需要核对五晚。'],
+ ['Missing evidence leaves a question open','缺少证据，先别下结论','Twenty slips could come from four students or twenty. Without stable IDs, neither answer is proven.','四个人各交五张，或二十人各交一张，都是二十张。没有固定编号，哪一种都不能确定。']
+ ][v];
+ const practice=[
+ ['The same four borrowed books every day last week. A librarian says, “Those four will be back tomorrow.”','上周每天借书的都是同四个人。管理员说：“明天来的还是这四个人。”'],
+ ['The coach says the same four ran every day. Tuesday’s list has a different runner. Does the claim hold?','教练说每天跑步的都是同四个人。周二名单里换了一人。教练的话还成立吗？'],
+ ['Four anonymous votes arrive each day. A student says, “Different people voted today.”','每天收到四张匿名选票。有人说：“今天投票的人和昨天不同。”']
+ ][v];
+ const answer=v===1?1:2;
+ return `<section id="case-record">
+ <p><b>${ui('陈睿的原话','Chen Rui’s testimony')}</b></p><blockquote>${T(c.statements[2])}</blockquote>
+ <p><b>${ui('关键证据','Key evidence')}</b> · ${T(c.facts[v])}</p>
+ <p class="club-talk"><b>${v===0?ui('你核实了原话','You confirmed the testimony'):ui('陈睿改口','Chen Rui revises his statement')}</b><br>${T(c.replies[v])}</p>
+ <p>${T(c.reasons[v])}</p>
+ <h3>${ui('七（3）班 · 试行一周','Class 7C · One-week trial')} · ${T(ending)}</h3>
+ <p>${T(c.plans[h.plan])}</p><p>${ui(ending[3],ending[2])}</p>
+ <details id="ending-list"><summary>${ui('已解锁结局','Endings unlocked')} ${seen.length}/4</summary>${seen.map(k=>'<p>✓ '+T(outcomes[k])+'</p>').join('')}</details>
+ <div class="club-talk"><strong>${T(lessons)}</strong><p>${ui(lessons[3],lessons[2])}</p></div>
+ <details id="quick-check" ${h.practice!=null?'open':''}><summary>${ui('换个情境试一试 · 不扣盾','Try another example · No penalty')}</summary>
+ <p>${T(practice)}</p>
+ ${reviewData.verdicts.map((a,i)=>`<button class="btn-secondary" data-practice="${i}" aria-pressed="${h.practice===i}">${ui(...a)}</button>`).join(' ')}
+ <p role="status">${h.practice==null?'':h.practice===answer?ui('判断正确。','Correct. '):ui('再想想。','Try again. ')}${h.practice==null?'':T([
+ ['Last week’s list tells us nothing certain about tomorrow.','上周的借书记录不能确定明天谁来。'],
+ ['Tuesday alone breaks the pattern.','周二这一个反例就能推翻“每天都一样”。'],
+ ['The same people could have voted again. Different people could have voted too.','可能还是原来的人投票，也可能换了人。']
+ ][v])}</p></details></section>`
+}
 function hearingView(){
  const h=hearing,c=schoolCase,v=h.variant,T=clubT,el=document.getElementById('arena-view');
  const title=ui('第二案 · 消失的四人','Case 02 · The Missing Four');
@@ -5537,7 +5583,7 @@ function hearingView(){
   if(h.health===0)h.phase=4;
   render();el.querySelector('[role=alert]')?.scrollIntoView({block:'nearest'})
  }
- const verdicts=reviewData.verdicts;
+ const verdicts=reviewData.verdicts.map(([zh,en])=>[en,zh]);
  const register=h.pressed.includes(2);
  const book=h.file==='summary'?ui('七（2）班 · 周一至周五，每晚 30 人中 26 人完成。次日辅导位共 4 个。','Class 7B · Mon–Fri, 26 of 30 finished each night. Four help seats are available next morning.'):
  h.file==='key'?(v===2?ui('一人每晚最多一张。匿名收集，没有姓名或固定编号。','One slip per unfinished student each night. No names or permanent IDs were collected.'):ui('每晚一人一张。学号全周固定，一个学号只属于一人。','One slip per unfinished student each night. Every student keeps a unique ID all week.')):
@@ -5565,7 +5611,7 @@ function hearingView(){
  }else{
  content=`<h2>${summary?(h.plan===0?ui('预留方案通过','Reserved seats approved'):ui('每日登记方案通过','Daily sign-ups approved')):ui('休会重议','Hearing adjourned')}</h2>
  <p>${T(c.statements[2])}</p>
- ${summary?`<p class="club-talk">${T(c.replies[v])}</p>${['claims','facts','reasons'].map((k,i)=>'<p><b>'+[ui('主张','Claim'),ui('证据','Evidence'),ui('推理','Reasoning')][i]+'</b>　'+T(c[k][v])+'</p>').join('')}<p>${T(c.plans[h.plan])}</p><button class="btn-primary" id="next-city">${ui('第三案 · 幽灵拥堵 →','Case 03 · The Phantom Surge →')}</button>`:''}
+ ${summary?`${hearingRecord(h)}<button class="btn-primary" id="next-city">${ui('第三案 · 幽灵拥堵 →','Case 03 · The Phantom Surge →')}</button>`:''}
  <button class="btn-secondary" id="retry-same">${ui('原档重试','Retry file')}</button> <button class="btn-secondary" id="new-file">${ui('更换档案','Change record')}</button>`;
  }
  el.innerHTML=`<div class="club hearing"><div class="rv-label">${title}　${ui('信誉','Credibility')} ${'◆'.repeat(h.health)+'◇'.repeat(3-h.health)}</div>
@@ -5598,7 +5644,14 @@ function hearingView(){
  bind('plan',k=>{
   if(+k===2)return reject('plan2',['Do five nights establish a permanent need?','五晚的情况能证明永久需求吗？']);
   if(+k===0&&v!==0)return reject('plan0',['Which four names would stay on that list?','这份名单能固定写哪四个人？']);
-  h.plan=+k;campaignWin(2);Audio.fanfare();go(3)
+  h.plan=+k;
+  try{localStorage.setItem('debate28_end_'+v+k,'1')}catch{}
+  campaignWin(2);Audio.fanfare();go(3)
+ });
+ bind('practice',n=>{
+  h.practice=+n;render();
+  el.querySelector('[data-practice="'+n+'"]').focus({preventScroll:true});
+  el.querySelector('#quick-check').scrollIntoView({block:'nearest'})
  });
  on('retry-same',()=>openHearing(v));on('new-file',()=>openHearing((v+1)%3));on('next-city',()=>startTrialCase(BUILTIN_CASES.find(c=>c.id==='case_phantom_surge')))
 }
