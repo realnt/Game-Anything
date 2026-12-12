@@ -16,7 +16,8 @@ with sync_playwright() as p:
         if en:click('#cover-lang-btn')
         click('#open-hub-btn')
         click('[data-story="1"]')
-        for v in [1,2,0]:
+        for run,v in enumerate([1,2,0,0]):
+            assert g.locator('[data-rule="0"]').inner_text()==("Accept the claim" if en else "认可原话")
             click('[data-q="2"]')
             click('[data-rule="0"]')
             assert not g.locator('[data-compose]').count()
@@ -39,12 +40,25 @@ with sync_playwright() as p:
             click('#btn-lang')
             click('#argue')
             click('[data-plan="2"]')
-            click('[data-plan="1"]' if v else '[data-plan="0"]')
+            click('[data-plan="1"]' if v or run==3 else '[data-plan="0"]')
             assert g.locator('#next-city').count()==1
+            assert f'{run+1}/4' in g.locator('#ending-list').inner_text()
+            assert g.evaluate('document.body.scrollWidth<=innerWidth')
+            shields=g.locator('.hearing .rv-label').inner_text()
+            click('#quick-check summary')
+            assert g.locator('[data-practice="2"]').inner_text()==('Reserve judgment' if en else '暂缓判断')
+            click('[data-practice="0"]')
+            assert ('Try again' if en else '再想想') in g.locator('#quick-check [role=status]').inner_text()
+            click('[data-practice="1"]' if v==1 else '[data-practice="2"]')
+            assert ('Correct.' if en else '判断正确') in g.locator('#quick-check [role=status]').inner_text()
+            assert g.locator('.hearing .rv-label').inner_text()==shields
             if v:click('#new-file')
+            elif run==2:click('#retry-same')
         click('#next-city')
         assert '3' not in g.locator('#stage-pill').inner_text()
         assert g.locator('#btn-hold').is_visible()
+        g.reload()
+        assert g.evaluate("Object.keys(localStorage).filter(k=>k.startsWith('debate28_end_')).length")==4
         assert not errors,errors
         print(w,en,'PASS',flush=True)
         g.close()
