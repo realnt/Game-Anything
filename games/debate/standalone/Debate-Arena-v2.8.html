@@ -338,6 +338,17 @@
  }
  .slots-grid, .blind-grid, .diff-grid { grid-template-columns: 1fr; }
  }
+ .credit,.ruling-note,.city-vote{background:#101e31;border:1px solid #324560;border-radius:12px;padding:.72rem 1rem;line-height:1.55;font-size:.9rem}
+ .credit summary{cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:.5rem;flex-wrap:wrap}
+ .credit summary span:last-child{color:#abc8ec;font-size:.8rem;text-decoration:underline}
+ .credit p,.ruling-note p{margin:.25rem 0 0;color:#d1deee}
+ #shield-count,.ruling-note b,.city-vote h3{color:#ffce6d}
+ #shield-count{letter-spacing:.16em}
+ .debit{font-weight:700;color:#ffc4bb}
+ .ruling-note{border-left:3px solid #64c9ce}
+ .city-vote{display:grid;gap:.7rem;min-width:0;overflow-wrap:anywhere}
+ .city-vote button{white-space:normal;text-align:left;line-height:1.5}
+ .city-vote [role=alert]{color:#ffbfad}
  #case-record{display:grid;gap:12px;line-height:1.6;min-width:0;overflow-wrap:anywhere}
  #case-record summary{cursor:pointer;color:var(--gold);padding:8px 0}
  #case-record [aria-pressed=true]{border-color:var(--gold);color:var(--gold)}
@@ -4704,7 +4715,7 @@
  `;
  }
 
- function renderRivalSVG(rivalId = "vance", cornered = false) {
+ function renderRivalSVG(rivalId = "vance", cornered = false, conceding = false) {
  const configs = {
           dean: { suit: "#0f766e", tie: "#fef08a", hair: "#475569", skin: "#f5cba7", glasses: true, roundGlasses: true },
           director_han: { suit: "#1e3a5f", tie: "#e11d48", hair: "#1e293b", skin: "#ecc3a1", glasses: true },
@@ -4716,10 +4727,10 @@
         };
  const c = configs[rivalId] || configs.vance;
  const sweat = cornered ? `<path d="M168 52 C172 60,174 65,168 68 C162 65,164 60,168 52 Z" fill="#60a5fa"/>` : "";
- const brow = cornered
+ const brow = conceding ? `<path d="M90 69 Q101 64 110 69 M130 69 Q141 64 150 69" stroke="${c.hair}" stroke-width="3" fill="none"/>` : cornered
  ? `<path d="M90 71 L110 65" stroke="${c.hair}" stroke-width="3.5" stroke-linecap="round"/><path d="M150 71 L130 65" stroke="${c.hair}" stroke-width="3.5" stroke-linecap="round"/>`
  : `<path d="M90 65 L110 71" stroke="${c.hair}" stroke-width="3.5" stroke-linecap="round"/><path d="M150 65 L130 71" stroke="${c.hair}" stroke-width="3.5" stroke-linecap="round"/>`;
- const mouth = cornered
+ const mouth = conceding ? `<path d="M108 103 Q120 101 132 103" stroke="#7f1d1d" stroke-width="3" fill="none"/>` : cornered
  ? `<path d="M106 103 Q120 96 134 103" stroke="#7f1d1d" stroke-width="2.8" fill="none"/>`
  : `<path d="M106 99 Q120 107 134 99" stroke="#7f1d1d" stroke-width="2.8" fill="none"/>`;
  return `
@@ -5009,7 +5020,86 @@ function appendReview(col){
  document.getElementById('swap-file').onclick=()=>{state.check=newCheck(r);state.phase='review';render(true);col.scrollTop=0};
 }
 
+// Ruling notes are shown only after the player has established the correction.
+const rulingNotes = {
+ case_half_hour_morning:[
+ ['以偏概全','Overgeneralization','一个班试过，不代表全年级都试过。先看通知里写的是谁。','One class tried it. Check who the notice names before speaking for the whole grade.'],
+ ['混淆因果','Confounding','晚到校和加辅导同时发生。想分清作用，可以比较辅导安排相同、到校时间不同的班级。','Two things changed together. Compare classes with the same tutoring but different start times.'],
+ ['日期错位','Date mismatch','次周五的表只记了那一天。要知道首周三的安排，得查当天的记录。','Friday’s form covers Friday. Look for Wednesday’s record to check what happened then.'],
+ ['反例','Counterexample','只要有一次必须参加，“每次都自愿”就不成立。其他场次仍可能自愿。','One required session defeats “always optional”. Other sessions can still be optional.']
+ ],
+ case_silent_locker:[
+ ['偷换概念','Changing the definition','上课时存柜，放学后还能取回。校门口禁带连这一点也做不到。','A locker lets you collect your phone after class. A ban at the gate does not.'],
+ ['混淆因果','Confounding','班级人数也变了。怎样才能只比较手机管理的作用？','Class size changed too. What comparison would isolate the phone policy?'],
+ ['抽样偏差','Sampling bias','只问住得近的家庭，就听不到远途通学的困难。','A survey of nearby families misses the problems of long commutes.'],
+ ['反例','Counterexample','“没有人需要”只需一个真实需求就能推翻。','One documented need is enough to disprove “nobody needs it”.']
+ ],
+ case_ai_homework_ban:[
+ ['以偏概全','Overgeneralization','英语作文的比例，不能直接套到数学作业上。','A rate measured in English essays cannot stand in for maths homework.'],
+ ['误把线索当结论','Mistaking a flag for proof','检测标记只是复核的起点。误判的作文不能算进已核实的抄袭数。','A flag calls for review. False positives do not count as confirmed copying.'],
+ ['稻草人谬误','Straw man','把“检查语法”说成“代写整篇”，反驳的就是对方没提过的主张。','Attacking a rule that allows ghostwriting misses the actual proposal, which allows grammar checks.'],
+ ['反例','Counterexample','数学组没有新增抄袭，足以反驳“每科都增加”。小测提分的原因还要另查。','Maths alone disproves “every subject”. Why quiz scores rose is a separate question.']
+ ],
+ case_phantom_surge:[
+ ['混淆类别','Mixing categories','线圈会把配送车也算进去。要数违规车辆，还得核对通行证。','The sensor counts delivery vehicles too. Check permits before counting violations.'],
+ ['忽略其他原因','Overlooking another cause','列车少了，同样多的乘客也会更挤。先把班次和客流分开看。','Fewer trains can crowd the same number of passengers. Check service levels as well as demand.'],
+ ['混淆统计口径','Changing the measure','全天少赚，白天仍可能多赚。想知道来了多少人，光看收银金额也不够。','Daytime takings can rise while the monthly total falls. Neither figure counts customers.'],
+ ['反例的边界','Limits of a counterexample','一辆车通过，就能推翻“全被挡住”。要判断有没有耽搁，还得看等了多久。','One entry disproves “all blocked”. To check delays, you still need waiting times.']
+ ],
+ case_ghost_canvas:[
+ ['夸大控制范围','Overstating control','给出画面要求，和亲手调整每处阴影，是两种不同的操作。','Describing a scene and editing each shadow are different actions.'],
+ ['错误类比','False analogy','两者都用工具，但操作者对构图的控制不同。这个差别会影响类比。','Both use tools. The difference in control over composition matters to the comparison.'],
+ ['绝对化表述','An absolute claim','找到一件训练用作品，就不能再说“毫无关系”。这还不能证明某张图抄了它。','One training example rules out “no connection”. It does not prove a particular output copied it.'],
+ ['忽略适用条件','Missing a condition','本案条文要求实质性人工创作。先查作者具体改了哪些部分。','The rule in this case requires substantial human work. Check which parts the artist changed.']
+ ],
+ case_four_day:[
+ ['核对数字','Check the figures','小幅增长和暴跌方向相反。先看正负号，再看变化有多大。','A small rise and a steep fall point in opposite directions. Check the sign before the size.'],
+ ['未经核实的前提','An unchecked premise','四天上班不一定要挤进四十小时。先确认试点每周工作多久。','A four-day week need not squeeze in forty hours. Check the hours actually worked.'],
+ ['混淆个人与整体','Individual versus group','每人工作四天，大家轮班，医院仍可天天开门。','Each person can work four days while staggered shifts keep the hospital open every day.'],
+ ['诉诸传统','Appeal to tradition','用了很久只能说明过去怎么做。要比较哪种更好，还得看试行结果。','A long tradition tells us what people did. Trial results help us compare what works.']
+ ]
+};
+function rulingNote(c,i){
+ const a=rulingNotes[c.id]?.[i];
+ return a?`<aside class="ruling-note"><b>${ui(a[0],a[1])}</b><p>${ui(a[2],a[3])}</p></aside>`:'';
+}
+function resetCredibility(){
+ state.credit={remaining:3,seen:new Set(),notice:null};
+}
+function debit(key){
+ const meter=state.credit;
+ const id=JSON.stringify([state.stageIdx,...key]);
+ const fresh=!meter.seen.has(id);
+ meter.notice=fresh?'spent':'repeat';
+ if(fresh){meter.remaining--;meter.seen.add(id)}
+ ensureLog(state.caseData.stages[state.stageIdx].id).events.push({type:'credibility',fresh,remaining:meter.remaining});
+}
+function meterHtml(){
+ const m=state.credit;
+ return `<details class="credit"><summary><span>${ui('信誉盾','Credibility')} <b id="shield-count" aria-label="${m.remaining}/3">${'◆'.repeat(m.remaining)+'◇'.repeat(3-m.remaining)}</b></span><span>${ui('扣盾规则','How it works')}</span></summary>
+ <p>${ui('每次新的无据异议或陈词扣一盾。查档、追问、调换顺序、重复提交和结案练习不扣盾。三盾用完可从当前阶段继续。','Each new unsupported objection or argument costs one shield. Reading, asking questions, rearranging cards, repeating a submission and closing exercises are free. Resume this stage if you run out.')}</p></details>`
+}
+function creditFeedback(){
+ const note=state.credit.notice;
+ return !note?'':`<div class="debit" role="status">${note==='spent'?ui('扣除一盾','One shield spent'):note==='repeat'?ui('相同的提交不再扣盾','Same submission · no further cost'):ui('调整卡片不扣盾','No charge for arranging cards')} · ${state.credit.remaining}/3</div>`
+}
+function recess(col){
+ flushTypewriter();
+ col.innerHTML=`<section class="ruling-card" id="recess">${meterHtml()}
+ <h2>${ui('休庭 · 重新核对','Recess · Check the record')}</h2>
+ <p>${t(state.feedback.text)}</p>
+ <p>${ui('已完成的裁定、查到的材料和草稿都保留。继续后补满三盾。','Your rulings, evidence and draft are safe. Continue with three fresh shields.')}</p>
+ <button id="resume-stage" class="btn-primary">${ui('继续本阶段','Resume this stage')}</button></section>`;
+ col.querySelector('#resume-stage').onclick=()=>{
+  resetCredibility();state.judgeExpr='neutral';
+  ensureLog(state.caseData.stages[state.stageIdx].id).events.push({type:'resume'});
+  render(true)
+ };
+ renderSide();
+ col.querySelector('#recess').scrollIntoView({block:'nearest'})
+}
 function startTrialCase(cData) {
+ resetCredibility();state.cityDecision=null;
  state.check=null;
  window.scrollTo(0,0);state.caseData = cData;
  state.screen = "trial";
@@ -5032,7 +5122,7 @@ function startTrialCase(cData) {
  state.mobileDrawerOpen = false;
  state.clerkDismissed = false;
  state.lastForgeError = false;
- state.telemetry = { build:"2.8-revision-1",initialLanguage:lang,caseId: cData.id, startedAt: new Date().toISOString(), abConfig, langSwitches: 0, stages: {} };
+ state.telemetry = { build:"2.8-revision-3",initialLanguage:lang,caseId: cData.id, startedAt: new Date().toISOString(), abConfig, langSwitches: 0, stages: {} };
  applyAutoUnlocks(0);
  Audio.gavel();
  render();
@@ -5090,6 +5180,7 @@ function startTrialCase(cData) {
  }
 
  function presentEvidence(evId) {
+ if(!state.credit.remaining)return;
  const st = state.caseData.stages[state.stageIdx];
  const sm = st.statements[state.stmtIdx];
  if (!evId || !state.unlockedEv.has(evId) || state.phase!=="cross") return;
@@ -5121,6 +5212,7 @@ function startTrialCase(cData) {
  state.judgeExpr = "stern"; state.lastForgeError = true;
  const col = document.getElementById("stage-col");
  if (col) { col.classList.remove("shake"); void col.offsetWidth; col.classList.add("shake"); }
+ debit(["objection",sm.id,evId]);
  const map = sm.wrongEvidenceFeedback || {};
  state.feedback = { kind: "error", text: map[evId] || map.default || { zh: "这份材料并没有反驳我刚才这句话，请再核对案卷。", en: "That record does not overturn what I just said—please check the Case File." } };
  render(true);
@@ -5166,6 +5258,8 @@ function startTrialCase(cData) {
  Audio.penalty(); Audio.gavel();
  state.judgeExpr = "stern"; state.lastForgeError = true;
  if (res.misplaced) slog.misplacedSlotCount += 1;
+ if(!res.misplaced && res.priority>=2)debit(['argument',...state.forgeSlots.slice().sort()]);
+ else state.credit.notice='arrange';
  state.feedback = { kind: "error", text: res.msg };
  render(true);
  return;
@@ -5176,7 +5270,8 @@ function startTrialCase(cData) {
  }
 
  function finishStage(st, orderedCards) {
- state.phase = "resolved";
+ flushTypewriter();
+ state.phase = "resolved";state.judgeExpr="impressed";
  state.feedback = null;
  state.lastForgeError = false;
  if (!state.recordDiffs.some(r => r.stageId === st.id)) {
@@ -5717,7 +5812,52 @@ function renderHub() {
  el.querySelectorAll("[data-play-arena]").forEach(b => b.onclick = () => startArenaTopic(b.dataset.playArena));
  }
 
- function renderTrial(preserveText) {
+ function cityVote(host){
+ const d=state.cityDecision??={route:null,answer:null,order:shuffle([0,1,2])};
+ const routes=[
+ [ui('调取一周的全部急救通行记录，核对每辆车的等待时间。','Audit a week of emergency entries and measure each wait.'),
+ ui('一周后 · 8 次请求全部放行，其中 2 次等了 90 秒，其余都在 10 秒内通过。','One week later · All eight requests cleared. Two took 90 seconds and the rest took at most ten.'),
+ ui('8 次都通过了，但有两次等了 90 秒。逐次排查这两次。','All eight passed. Investigate the two 90-second waits.'),
+ ui('8 次都通过了，可见没人等过。','All eight passed, so nobody waited.'),
+ ui('两次等了 90 秒，说明每次都要等这么久。','Two waited 90 seconds, so every crossing takes that long.'),
+ ui('通过和立即通过是一回事吗？','Does passing mean passing immediately?'),
+ ui('另外六次等了多久？','How long did the other six wait?'),
+ ui('追查两次等待','Two waits under review'),
+ ui('交通组保留逐车计时，下周公布两次等待的调查结果。','The team keeps timing each crossing and will report on the two waits next week.')],
+ [ui('先派人值守一个早高峰，记录每次请求和放行时间。','Staff the gate for one morning rush and log each request and entry.'),
+ ui('值守当天 · 早高峰有 3 次请求，都在 10 秒内放行。其余时段没有记录。','On duty · All three morning requests cleared within ten seconds. No other hours were observed.'),
+ ui('这三次都很快。下一班去查晚高峰，再决定是否全天值守。','These three were quick. Check the evening rush before deciding on all-day staffing.'),
+ ui('值守解决了所有延误，应永久增派人手。','Staffing eliminated every delay. Make it permanent.'),
+ ui('晚高峰也不会有人等超过 10 秒。','Nobody will wait over ten seconds in the evening either.'),
+ ui('有没有相同时段、无人值守的记录可以比较？','Do we have comparable mornings without staff?'),
+ ui('记录覆盖晚高峰了吗？','Did the log cover the evening rush?'),
+ ui('增查晚高峰','Evening check scheduled'),
+ ui('值守组安排晚高峰复查，保留同一套计时方式，暂缓永久增员。','The team schedules an evening check with the same timing method and defers permanent staffing.')]
+ ];
+ const seen=routes.filter((_,i)=>{try{return localStorage.getItem('debate28_city_'+i)==='1'}catch{return false}});
+ const r=routes[d.route];
+ host.innerHTML=`<h3>${ui('第三案 · 市议会表决','Case 03 · Council vote')}</h3>
+ <p>${ui('周二 9:12，一辆救护车通过了。议员问：“那我们能保证没有车被耽搁吗？”','An ambulance passed at 09:12 on Tuesday. A councillor asks, “Can we guarantee nobody was delayed?”')}</p>
+ ${!r?`<b>${ui('本周只能安排一项调查。你选哪项？','You can fund one check this week. Which one?')}</b>${routes.map((x,i)=>`<button class="btn-secondary" data-inquiry="${i}">${x[0]}</button>`).join('')}`:
+ `<p>${r[0]}</p><b>${r[1]}</b>${d.answer===0?
+ `<div class="ruling-note" id="city-outcome"><b>${r[7]}</b><p>${r[2]}</p><p>${r[8]}</p></div><button class="btn-secondary" id="city-again">${ui('换一项调查','Try the other inquiry')}</button>`:
+ `<p>${ui('哪句话可以写进会议纪要？','What can go in the minutes?')}</p>${d.order.map(i=>`<button class="btn-secondary" aria-pressed="${d.answer===i}" data-minute="${i}">${r[i+2]}</button>`).join('')}${d.answer===null?'':`<p role="alert">${r[d.answer+4]}</p>`}`}`}
+ <small>${ui('已解锁结局','Endings unlocked')} ${seen.length}/2 · ${seen.map(x=>x[7]).join(' · ')}</small>`;
+ function choose(i){d.route=i;d.answer=null;d.order=shuffle([0,1,2]);cityVote(host)}
+ host.querySelectorAll('[data-inquiry]').forEach(b=>b.onclick=()=>choose(+b.dataset.inquiry));
+ host.querySelectorAll('[data-minute]').forEach(b=>b.onclick=()=>{
+  d.answer=+b.dataset.minute;
+  if(d.answer===0){
+   try{localStorage.setItem('debate28_city_'+d.route,'1')}catch{}
+   Audio.fanfare()
+  }
+  cityVote(host);
+  host.querySelector('[role=alert],#city-outcome')?.scrollIntoView({block:'nearest'})
+ });
+ const again=host.querySelector('#city-again');
+ if(again)again.onclick=()=>choose(1-d.route)
+}
+function renderTrial(preserveText) {
  const c = state.caseData;
  const st = c.stages[state.stageIdx];
  const sm = st.statements[state.stmtIdx];
@@ -5725,6 +5865,7 @@ function renderHub() {
  document.getElementById("stage-topic").textContent = `${t(c.title)} · ${t(st.topic)}`;
 
  const col = document.getElementById("stage-col");
+ if(!state.credit.remaining){recess(col);return}
  if(state.phase==="review"){renderCheck(col);renderSide();return}
  if (state.phase === "ending") {
  col.innerHTML = `
@@ -5737,6 +5878,7 @@ function renderHub() {
  <div class="diff-col orig"><div style="font-size:0.72rem; color:var(--text-muted); font-weight:800;">${ui("原证词", "Original")}</div><div>${t(d.original)}</div></div>
  <div class="diff-col rev"><div style="font-size:0.72rem; color:var(--text-muted); font-weight:800;">${ui("当庭修正后", "Revised")}</div><div>${t(d.revised)}</div></div>
  </div>
+ ${rulingNote(c,i)}
  </div>
  `).join("")}
  <div style="display:flex; gap:0.6rem; flex-wrap:wrap; margin-top:0.5rem;">
@@ -5756,7 +5898,8 @@ function renderHub() {
  }
  if(c.id==='case_phantom_surge'){
   campaignWin(3);
-  col.querySelector('.ruling-card').insertAdjacentHTML('afterbegin',`<div class="rv-label">${ui("第三案结案 · 返回大厅查看进度","Case 03 closed · Review progress in the hub")}</div>`)
+  col.querySelector('.ruling-card').insertAdjacentHTML('afterbegin','<section class="city-vote"></section>');
+  cityVote(col.querySelector('.city-vote'))
  }
  renderSide();
  return;
@@ -5778,6 +5921,7 @@ function renderHub() {
  const dotsHtml = st.statements.map((_, i) => `<button class="stmt-dot ${i === state.stmtIdx ? "active" : ""}" data-sidx="${i}">${i + 1}</button>`).join("");
  const fbHtml = state.feedback ? `
  <div class="feedback-panel ${state.feedback.kind}">
+ ${state.feedback.kind==="error"?creditFeedback():""}
  ${state.feedback.question ? `<div style="color:#93c5fd; font-weight:800; margin-bottom:0.25rem;">❓ ${t(state.feedback.question)}</div>` : ""}
  ${state.feedback.witnessLine ? `<div style="color:#fca5a5; margin-bottom:0.35rem;"><strong>${t(c.rivalName)}:</strong> ${t(state.feedback.witnessLine)}</div>` : ""}
  <div>${t(state.feedback.text)}</div>
@@ -5862,6 +6006,7 @@ function renderHub() {
  <div class="diff-col orig"><div style="font-size:0.72rem; color:var(--text-muted); font-weight:800;">${ui("原证词", "Original")}</div><div>${t(res.stage.recordDiff.original)}</div></div>
  <div class="diff-col rev"><div style="font-size:0.72rem; color:var(--text-muted); font-weight:800;">${ui("当庭修正后", "Revised")}</div><div>${t(res.stage.recordDiff.revised)}</div></div>
  </div>
+ ${rulingNote(c,state.stageIdx)}
  <div style="display:flex; justify-content:flex-end;">
  <button class="btn-primary" id="btn-next-stage">${isLast && c===BUILTIN_CASES[0] ? ui("核对最后一份证词 →","Review final statement →") : isLast ? ui("查看结案修正单 →", "Final Record →") : ui("下一阶段 →", "Next Stage →")}</button>
  </div>
@@ -5870,9 +6015,11 @@ function renderHub() {
  }
 
  const fullQuote = `“${t(sm.text)}”`;
- const shownQuote = preserveText ? (typeShown || fullQuote) : fullQuote;
+ const resolved=state.phase==="resolved";
+ const shownQuote=resolved ? '“'+t(st.recordDiff.revised)+'”' : preserveText && typeTarget===fullQuote ? (typeShown||fullQuote) : fullQuote;
 
  col.innerHTML = `
+ ${meterHtml()}
  ${clerkHtml}
  <div class="stage-box">
  <div class="portraits-row">
@@ -5882,11 +6029,11 @@ function renderHub() {
  </div>
  <div class="portrait-slot">
  <div class="portrait-label">🎙️ ${t(c.rivalName)}</div>
- ${renderRivalSVG(c.rivalId || "vance", state.witnessCornered)}
+ ${renderRivalSVG(c.rivalId || "vance", state.witnessCornered && !resolved, resolved)}
  </div>
  </div>
  <div class="dialogue-box" id="dialogue-box">
- <span class="speaker-tag">🎙️ ${t(c.rivalName)}</span>
+ <span class="speaker-tag">🎙️ ${t(c.rivalName)}${resolved?ui(" · 修正证词"," · Revised testimony"):""}</span>
  <div class="dialogue-text" id="dialogue-text">${shownQuote}</div>
  </div>
  </div>
@@ -5923,7 +6070,7 @@ function renderHub() {
  ${isNew ? `<span class="stage-pill" style="background:rgba(244,196,78,0.2); color:var(--gold); border-color:var(--gold);">NEW</span>` : ""}
  </div>
  <div style="font-size:0.82rem; color:var(--text-soft);">${t(ev.desc)}</div>
- ${state.phase === "cross" ? `
+ ${state.credit.remaining && state.phase === "cross" ? `
  <div class="ev-foot">
  <button class="btn-secondary" data-sel-ev="${ev.id}" style="padding:0.35rem 0.65rem; font-size:0.78rem;">${sel ? ui("✓ 已选中", "✓ Selected") : ui("选中", "Select")}</button>
  <button class="btn-objection" data-pres-ev="${ev.id}" style="padding:0.35rem 0.7rem; font-size:0.78rem; flex:0;">${ui("⚡ 出示", "⚡ Present")}</button>
@@ -5975,7 +6122,7 @@ function renderHub() {
  const obj = document.getElementById("btn-obj");
  if (obj) obj.onclick = () => {
  if (window.innerWidth < 768 && !state.selectedEvId) { state.mobileDrawerOpen = true; renderSide(); return; }
- if (!state.selectedEvId) { state.feedback = { kind: "error", text: { zh: "请先在案卷中选中一份材料，再点击“异议！”。", en: "Select a record in the Case File first." } }; render(true); return; }
+ if (!state.selectedEvId) { state.credit.notice=null; state.feedback = { kind: "error", text: { zh: "请先在案卷中选中一份材料，再点击“异议！”。", en: "Select a record in the Case File first." } }; render(true); return; }
  presentEvidence(state.selectedEvId);
  };
 
@@ -6230,6 +6377,7 @@ function openSettingsModal() {
  }
 
  function switchLang() {
+ flushTypewriter();typeShown="";
  Audio.click();
  lang = lang === "en" ? "zh" : "en";
  localStorage.setItem("debate28_lang", lang);
