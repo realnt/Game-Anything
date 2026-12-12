@@ -29,3 +29,18 @@ they are not evidence that the old UI ships.
 After a case merge, export `node games/debate/scripts/export-content-book.mjs <merged-commit>`.
 Replace only the revision-marked Current Content section of the private Content
 Book, preserving all review notes and proposals.
+
+## Fallacy practice
+
+After the homework-case result, choose **Spot the flaw** to enter the new
+practice. Guided practice first introduces a pattern with a different example,
+then asks where the argument breaks and, for an actual flaw, what specifically
+went wrong. Completing the guided set unlocks the four-choice check. Missed
+patterns can be reviewed with a different argument; attempt statistics stay in
+this browser when local storage is available. Practice results never gate or
+change homework-case completion.
+
+Edit `content/fallacies.json` and run
+`node games/debate/scripts/bundle-fallacies.mjs`. Keep the generated browser
+data with the source. To verify the live flow, run
+`node games/debate/tests/fallacy-browser-smoke.cjs <game URL>`.

@@ -39,7 +39,7 @@ export function renderSnapshot(pack, revision) {
 }
 
 
-export function renderLevelSnapshot(pack, revision) {
+export function renderLevelSnapshot(pack, revision, fallacies) {
   const lines = [marker, 'Source commit: ' + revision,
     'Active level-based case. Earlier Arena material is editorial reference, not a playable mode. All records are fictional.'];
   const pair = (label,en,zh) => lines.push(label + ' (EN): ' + en, '简中：' + zh);
@@ -67,6 +67,22 @@ export function renderLevelSnapshot(pack, revision) {
     }
   }
   pair('Case result',base.en.result,base['zh-CN'].result);
+  if (fallacies) {
+    lines.push('', 'Fallacy practice / 论证漏洞练习');
+    pair('Motion',...fallacies.motion);
+    for (const [id, family] of Object.entries(fallacies.families)) {
+      lines.push('');
+      pair('Family',...family.name); pair('Diagnostic question',...family.question);
+      for (const entry of fallacies.entries.filter(e=>e.family===id)) {
+        pair('Pattern',...entry.term); pair('Answer label',...entry.label);
+        pair('Rule',...entry.rule); pair('Guide example',...entry.example);
+        pair('Repair',...entry.repair); pair('Feedback',...entry.why);
+        for (const line of entry.lines) pair('Practice statement',...line);
+      }
+    }
+    pair('Sound argument feedback',...fallacies.sound.why);
+    for (const line of fallacies.sound.lines) pair('Sound argument',...line);
+  }
   return lines.concat('', 'End Current Content / 当前发布内容结束').join('\n') + '\n';
 }
 
@@ -74,7 +90,10 @@ if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
   const revision = git('rev-parse', '--verify', '--end-of-options', (process.argv[2] ?? 'HEAD') + '^{commit}');
   const levelRef = revision + ':games/debate/content/homework-levels.json';
   const hasLevels = spawnSync('git',['cat-file','-e',levelRef],{cwd}).status === 0;
+  const practiceRef=revision+':games/debate/content/fallacies.json';
+  const practice=spawnSync('git',['cat-file','-e',practiceRef],{cwd}).status===0
+    ? JSON.parse(git('show',practiceRef)) : undefined;
   process.stdout.write(hasLevels
-    ? renderLevelSnapshot(JSON.parse(git('show',levelRef)),revision)
+    ? renderLevelSnapshot(JSON.parse(git('show',levelRef)),revision,practice)
     : renderSnapshot(JSON.parse(git('show',revision + ':' + path)),revision));
 }

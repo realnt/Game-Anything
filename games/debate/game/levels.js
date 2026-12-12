@@ -60,6 +60,8 @@
       text('result-title',copy.complete);
       text('result-text',copy.result);
       text('replay',copy.replay);
+      text('fallacy-practice',langZH ? '继续：找出论证漏洞' : 'Continue: spot the flaw');
+      $('fallacy-practice').href = 'fallacies.html?lang=' + locale;
       renderCorrections('result-corrections',state.corrections,copy);
       if (event === 'step') $('result-title').focus();
       return;

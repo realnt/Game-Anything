@@ -1,0 +1,16 @@
+a{color:var(--gold);text-underline-offset:.2em}
+#toolbar,#responses,#codex{display:grid;gap:8px}
+#toolbar{grid-template-columns:repeat(auto-fit,minmax(12rem,1fr));margin-bottom:12px}
+#toolbar button{text-align:left}
+#position:not(:empty){margin-bottom:8px}
+#responses{margin-top:12px}
+#scenario>*+*{margin-top:8px}
+#scenario blockquote{margin-inline:0;font-size:1.07rem}
+#next{margin-top:12px}
+#guide{margin-top:14px}
+#guide summary{cursor:pointer;color:var(--gold);font-weight:750;min-height:44px;padding:10px 0}
+#codex section{border-top:1px solid var(--border);padding-top:9px}
+#codex h3{margin:0;font-size:1rem}
+#codex .record{margin-bottom:8px}
+#scenario strong,#codex strong{color:var(--gold)}
+@media(max-width:560px){#next{width:100%}#toolbar{grid-template-columns:1fr}}

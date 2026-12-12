@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#221d2e">
+  <title>Fallacy practice</title>
+  <link rel="stylesheet" href="levels.css">
+  <link rel="stylesheet" href="fallacies.css">
+  <script src="fallacies.data.js" defer></script>
+  <script src="fallacy-model.js" defer></script>
+  <script src="fallacies.js" defer></script>
+</head>
+<body>
+<main class="case-file">
+  <header class="masthead">
+    <a id="back" href="index.html"></a>
+    <button id="lang" class="language" type="button"></button>
+  </header>
+  <section class="case-heading"><h1 id="title"></h1><p id="intro"></p></section>
+  <section class="activity" id="practice" aria-labelledby="step-title">
+    <div id="toolbar"></div>
+    <p id="position" class="eyebrow"></p>
+    <h2 id="step-title" tabindex="-1"></h2>
+    <div id="scenario"></div>
+    <div id="responses" role="group" aria-labelledby="step-title"></div>
+    <div id="review" class="feedback" tabindex="-1" role="status" hidden></div>
+    <button id="next" class="primary" type="button" hidden></button>
+  </section>
+  <details id="guide" class="activity"><summary id="guide-title"></summary><div id="codex"></div></details>
+</main>
+</body>
+</html>
