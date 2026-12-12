@@ -6,7 +6,7 @@ from playwright.sync_api import sync_playwright
 url = (Path(__file__).parent.parent / 'standalone/Debate-Arena-v2.8.html').resolve().as_uri()
 with sync_playwright() as p:
     browser = p.chromium.launch(channel='chrome')
-    for width, english in [(390, False), (1280, True)]:
+    for width, english in [(390, False), (1280, True), (390, True), (1280, False)]:
         page = browser.new_page(viewport={'width':width, 'height':844})
         page.context.set_offline(True)
         page.set_default_timeout(3500)
@@ -24,7 +24,19 @@ with sync_playwright() as p:
         assert page.locator('[data-motion]').count()==len(data['motions'])==9
         for motion in data['motions']:
             click(f'[data-motion="{motion["id"]}"]')
+            lang = 0 if english else 1
+            stance = motion['opponent']['claim'][lang]
+            assert stance in page.locator('.club-talk').inner_text()
+            assert page.locator('.club h2').inner_text().strip()
+            assert ('Your claim' if english else '你的主张') in page.locator('.club').inner_text()
+            def check_hand():
+                for kind, group in [('e','evidence'), ('r','reasoning')]:
+                    expected = sorted(c['id'] for c in data['cards'][group] if c['topic']==motion['id'])
+                    actual = page.locator(f'[data-kind="{kind}"]').evaluate_all("els=>els.map(b=>b.dataset.card).sort()")
+                    assert expected==actual and len(actual)==(3 if kind=='e' else 2)
+            check_hand()
             click('#club-press')
+            assert motion['opponent']['evidence'][lang] in page.locator('.club-talk').inner_text()
             first, bad, second = motion['combinations']
             if english:
                 first, second = second, first
@@ -38,6 +50,8 @@ with sync_playwright() as p:
             click('#btn-lang')
             click('#club-submit')
             assert page.locator('.club details').count()==1
+            check_hand()
+            assert stance in page.locator('.club-talk').inner_text()
             card(first['evidence'])
             card(first['reasoning'])
             click('#club-submit')
@@ -49,6 +63,30 @@ with sync_playwright() as p:
             click('#club-submit')
             assert page.locator('.club details').count()==2
             assert page.evaluate('document.body.scrollWidth<=innerWidth')
+            click('.club details:first-of-type summary')
+            history=page.locator('.club details').first.inner_text()
+            assert stance in history and motion['opponent']['evidence'][lang] in history
+            assert ('You' if english else '你') in history
+            kinds=['sound','strawman','slippery_slope','ad_hominem']
+            for i in range(4):
+                question=page.locator('#floor-round blockquote').inner_text()
+                kind=next((k for k in kinds[1:] if motion['opponent'][k][lang]==question),'sound')
+                assert kind==kinds[(motion['id']-1+i)%4]
+                assert page.locator('#club-next').is_disabled()
+                wrong=kinds[(kinds.index(kind)+1)%4]
+                click(f'[data-floor="{wrong}"]')
+                assert page.locator('#floor-round [role=alert]').inner_text()
+                assert page.locator('#club-next').is_disabled()
+                if i==0:
+                    assert motion['id'] not in page.evaluate("JSON.parse(localStorage.getItem('debate28_club')||'[]')")
+                    click('#btn-lang')
+                    assert page.locator('#floor-round blockquote').inner_text()!=question
+                    click('#btn-lang')
+                click(f'[data-floor="{kind}"]')
+                assert page.locator('#floor-round .ruling-note').inner_text()
+                assert page.locator('#club-next').is_enabled()
+                assert page.evaluate('document.body.scrollWidth<=innerWidth')
+                if i<3:click('#floor-again')
             click('#club-menu')
         print(width,'9 debates complete', errors)
         page.reload()
