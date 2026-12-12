@@ -339,6 +339,11 @@
  .slots-grid, .blind-grid, .diff-grid { grid-template-columns: 1fr; }
  }
  .credit,.ruling-note,.city-vote{background:#101e31;border:1px solid #324560;border-radius:12px;padding:.72rem 1rem;line-height:1.55;font-size:.9rem}
+ #story-progress{margin-bottom:1rem}
+ .story-counts{display:grid;grid-template-columns:repeat(3,1fr);text-align:center;align-items:end;font-size:.79rem}
+ .story-counts span+span{border-left:1px solid #324560}
+ .story-counts b{display:block;color:var(--gold);font-size:1.15rem}
+ #story-progress p{margin-top:.6rem;text-align:center;font-size:.82rem}
  .credit summary{cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:.5rem;flex-wrap:wrap}
  .credit summary span:last-child{color:#abc8ec;font-size:.8rem;text-decoration:underline}
  .credit p,.ruling-note p{margin:.25rem 0 0;color:#d1deee}
@@ -5814,6 +5819,18 @@ function hearingView(){
  on('retry-same',()=>openHearing(v));on('new-file',()=>openHearing((v+1)%3));on('next-city',()=>startTrialCase(BUILTIN_CASES.find(c=>c.id==='case_phantom_surge')))
 }
 
+function campaignSummary(){
+ const closed=[1,2,3].filter(i=>localStorage.getItem('debate28_path_'+i)==='1').length;
+ const school=hearingEndings().length;
+ const city=[0,1].filter(i=>localStorage.getItem('debate28_city_'+i)==='1').length;
+ const hint=closed===3&&school+city===6?ui('六种结局都找到了。换个辩题，试试能否听出合理的质疑。','All six endings found. Can you spot a fair objection in a school debate?'):
+ closed===3&&!city?ui('再进第三案，替市议会决定如何查明延误。','Return to Case 03 to investigate delays for the council.'):
+ closed===3?ui('重审第二案可以换名单，第三案可以换调查方式。','Replay Case 02 with a different register or Case 03 with a different inquiry.'):
+ ui('先核对证词，再决定你愿意支持哪项提议。','Check the testimony before deciding which proposals to support.');
+ return `<section id="story-progress" class="credit">
+ <div class="story-counts"><span>${ui('已结案','Cases closed')}<b>${closed}/3</b></span><span>${ui('第二案结局','Case 02 endings')}<b>${school}/4</b></span><span>${ui('第三案结局','Case 03 endings')}<b>${city}/2</b></span></div>
+ <p>${hint}</p></section>`;
+}
 function renderHub() {
  const el = document.getElementById("hub-view");
  const allCases = getAllCases();
@@ -5837,6 +5854,7 @@ function renderHub() {
 
  el.innerHTML = `
    <div class="section-heading">${ui('主线听证','Story hearings')}</div>
+   ${campaignSummary()}
    <div class="hub-grid">${[['晚半小时的早晨','The Late Start'],['消失的四人','The Missing Four'],['幽灵拥堵','The Phantom Surge']].map((a,i)=>`<button class="club-topic" data-story="${i}"><small>${localStorage.getItem('debate28_path_'+(i+1))?'✓':'0'+(i+1)}</small>${ui(...a)} <b>→</b></button>`).join('')}</div>
    <div class="section-heading">${ui("校园辩题 · 先立论，再回应","School debates · Make a case, then respond")}　${clubDone.length}/9</div>
    <div class="hub-grid">${clubNames.map((n,i)=>`<button class="club-topic" data-motion="${i+1}"><small>${clubDone.includes(i+1)?'✓':'0'+(i+1)}</small><span>${clubT(n)}</span><b>→</b></button>`).join('')}</div>
