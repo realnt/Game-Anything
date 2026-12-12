@@ -1,0 +1,237 @@
+<!doctype html><html lang="en"><meta charset=utf-8><meta name="viewport" content="width=device-width,initial-scale=1"><title>Debate Arena • 辩论擂台</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#17142e;color:#faf7ff;font:16px/1.42 'Segoe UI','Microsoft Yahei',sans-serif;background-image:radial-gradient(ellipse at top,#463379,transparent 74%);min-height:100vh}main,header{width:min(1060px,95%);margin:auto}header,nav,.row,.tag{display:flex;align-items:center;gap:10px}header,.row{justify-content:space-between}header{padding:19px 0}strong{font:italic 1000 25px Arial Black,Arial;letter-spacing:-1px}strong i{color:#ffce50}button{font:inherit;font-weight:700;cursor:pointer;color:inherit;border:0;border-radius:12px;background:#393258;padding:9px 15px;transition:.15s}button:hover:enabled{filter:brightness(1.12)}button:active:enabled{filter:brightness(.95)}button:disabled{opacity:.55;cursor:auto}button:focus-visible{outline:3px solid #09c5dd}nav{gap:7px}nav button{font-size:14px;padding:9px 12px}nav svg{vertical-align:-4px}b.gold,.gold{color:#ffcf54}.stage{position:relative;border-radius:24px 24px 0 0;overflow:hidden;background:linear-gradient(#6451bd,#f1829e 52%,#ffbf79 78%);height:330px;isolation:isolate}.sky,.actor{position:absolute;bottom:0;z-index:-1}.sky{width:100%;height:100%}.actor{width:29%;max-height:90%;left:0}.right{right:0;left:auto;transform:scaleX(-1)}.topic{text-align:center;padding:14px 5px 10px;background:linear-gradient(#281b58d9,transparent)}small,.tag{font-weight:800;letter-spacing:1.5px;font-size:12px;text-transform:uppercase}h1,h2,p{margin:0}h1{font-size:clamp(20px,2.35vw,30px);text-shadow:0 2px 4px #512f73}#bubble{position:relative;width:46%;margin:10px auto 0;background:#fffcf3;border:3px solid #251d43;color:#251d43;border-radius:21px;padding:17px 21px;box-shadow:0 5px #251d4350;font-size:19px;font-weight:650;animation:pop .25s}#bubble:after{content:'';position:absolute;right:-13px;top:42%;width:20px;height:20px;transform:rotate(45deg);background:#fffcf3;border:solid #251d43;border-width:3px 3px 0 0}#bubble small{color:#ac431d;display:block;margin-bottom:5px}.press{display:block;margin:14px auto 0;background:#31234f;border:2px solid #ffdf98;color:#ffe08d;padding:6px 16px;font-size:14px}.plate{position:absolute;bottom:8px;left:4%;width:21%;text-align:center;font-weight:900;font-size:14px;letter-spacing:1px}.opp{left:75%}.desk{background:#faf6ee;color:#25203f;padding:22px 32px 26px;border-radius:0 0 23px 23px;border-top:5px solid #2b2144;box-shadow:0 8px #100e22}.tag{color:#6244ac}.meter{display:flex;gap:4px}.meter i{height:7px;width:26px;background:#ddd6e7;border-radius:9px}h2{margin:7px 0 14px;font-size:23px}.choice{display:flex;align-items:center;gap:15px;width:100%;text-align:left;background:white;border:2px solid #ded8e6;margin:9px 0 0;padding:11px 14px;box-shadow:0 3px #e2dbe7;font-weight:600}.choice:hover:enabled{border-color:#7850d4;background:#f3efff;filter:none}.choice span{display:grid;place-items:center;min-width:34px;height:34px;background:#ede8fc;color:#6142ae;border-radius:9px;font-weight:900}.choice:after{content:'›';margin-left:auto;color:#9585b4;font-size:24px}.choice:disabled{text-decoration:line-through}.win,.lose{border-radius:13px;padding:14px 18px;background:#d8f6e8;color:#135849;margin-top:12px}.lose{background:#ffe1d5;color:#852f1e}.go{background:#ffca46;color:#281d39;box-shadow:0 4px #c68526;margin-top:15px;padding:12px 24px}.note{font-size:14px;color:#655b7b;margin-bottom:12px}footer{text-align:center;color:#bdb3d8;font-size:13px;padding:18px}dialog{border:0;padding:24px;background:#faf6ee;color:#25203f;border-radius:20px;width:min(94%,600px)}dialog::backdrop{background:#100b26cc}dialog button{color:white}dialog p{padding:10px 0;border-bottom:1px solid #ddd4e4}.face{animation:bob 3s ease-in-out infinite;transform-origin:bottom}.right .face{animation-delay:-1.4s}@keyframes bob{50%{transform:translateY(3px) rotate(1deg)}}@keyframes pop{from{transform:scale(.94);opacity:1}}.spark{position:fixed;pointer-events:none;animation:fly 1s forwards;z-index:10}@keyframes fly{to{transform:translate(var(--x),55vh) rotate(500deg);opacity:0}}
+@media(max-width:760px){header{padding:12px 0}strong{font-size:17px}nav{gap:4px}nav button{padding:7px;font-size:12px}nav em{display:none}.stage{height:auto;min-height:315px;padding-bottom:116px}.actor{width:145px;max-height:146px}.plate{width:145px;left:0;bottom:2px;font-size:10px}.opp{left:auto;right:0}#bubble{width:92%;font-size:15px;padding:10px 13px;margin:0 auto}#bubble:after{top:auto;bottom:-9px;right:17%;width:13px;height:13px;border-width:0 3px 3px 0}.press{position:absolute;bottom:14px;left:50%;transform:translateX(-50%)!important;padding:6px;font-size:12px;max-width:28%}.desk{padding:16px 13px}h2{font-size:18px}.choice{font-size:15px;padding:9px;gap:9px}.choice span{min-width:27px;height:29px}.meter i{width:13px}.tag,small{font-size:10px;letter-spacing:1px}.topic{padding:10px}.note{font-size:13px}}@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.spark{display:none}}
+</style><header></header><main></main><footer></footer><dialog></dialog>
+<script>
+const $=s=>document.querySelector(s),get=k=>{try{return localStorage.getItem('da5'+k)}catch{}},save=(k,v)=>{try{localStorage.setItem('da5'+k,v)}catch{}}
+let zh=+(get('lang')??navigator.language.startsWith('zh')),stars=JSON.parse(get('stars')||'[]'),sound=true,level=0,step=0,miss=0,bad=[],ok=false,pressed=false,order=[],audio
+const t=s=>s.split('|')[zh]??s.split('|')[0]
+function actor(fox){
+let fur=fox?'#f88438':'#fff3dc',coat=fox?'#494179':'#2acaca'
+return `<svg class="actor ${fox?'right':''}" viewBox="0 0 300 300"><g stroke="#281c41" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"><g class="face">
+<path fill="${coat}" d="M65 268Q65 192 142 193Q216 192 224 268"/>
+${fox?'<path fill="#fff3dc" d="M106 199L158 259L184 200"/><path fill="#eb4a55" d="M137 217L155 239L169 216"/><path fill="#7566ac" d="M91 200L113 205L147 260L88 228L100 224Z"/>':'<path fill="#109ba9" d="M151 235Q49 218 64 183Q78 159 143 189Q222 163 217 200Q216 221 151 235Z"/><path stroke="white" d="M129 232v21m40-21v21"/>'}
+<path fill="${fur}" d="${fox?'M74 139L59 36Q60 22 75 32L143 81L193 77L241 29Q252 23 249 48L229 145L249 147L220 166L233 172Q165 250 77 185L49 165L69 163L46 139Z':'M94 105Q28 10 73 8Q98 4 131 88L156 86Q162 0 192 4Q224 13 192 99Q231 119 221 150Q249 208 157 215Q52 217 69 153Q63 125 94 105Z'}"/>
+<g stroke="none">${fox?'<path fill="#55304c" d="M81 57L91 113L126 90M201 91L231 54L219 114"/><path fill="#ffeacb" d="M66 159Q105 134 168 182Q207 143 232 155L211 166L224 174Q160 244 78 180L60 168L85 169Z"/>':'<path fill="#ffa6a2" d="M107 95Q46 0 85 29L122 89M169 85Q189 -16 193 33L181 89"/>'}
+<ellipse fill="#ff9987" cx="111" cy="174" rx="16" ry="7"/><ellipse fill="#ff9987" cx="207" cy="171" rx="10" ry="6"/></g>
+<path fill="none" d="${fox?'M115 125l27 10m47-2 21-14':'M114 126l23 5m50-1 17-8'}"/>
+<g fill="#281c41"><ellipse cx="135" cy="152" rx="6" ry="11"/><ellipse cx="198" cy="149" rx="5" ry="10"/><path d="M161 165h13l-6 6Z"/></g><path fill="none" d="M147 180Q167 196 182 177"/>
+${fox?'<path fill="none" stroke-width="4" d="M104 140h53q3 37-26 36t-27-36M181 139h38q3 33-18 33t-20-33M157 147h24"/>':'<path fill="#ffcd48" d="M76 122Q56 104 79 91Q102 90 100 108Q129 93 126 118Q122 137 97 121Q78 143 76 122Z"/>'}
+</g><path d="M215 265q1-46 31-55" fill="none"/><rect x="219" y="192" width="48" height="21" rx="10" fill="#484061" transform="rotate(32 243 203)"/>
+<path fill="#352951" d="M14 258H286L271 310H30Z"/><rect x="7" y="252" width="286" height="14" rx="6" fill="${fox?'#ff9752':'#52e7da'}"/></g></svg>`}
+const sky=`<svg class="sky" viewBox="0 0 1060 330" preserveAspectRatio="none"><circle cx="532" cy="238" r="156" fill="#ffe097" opacity=".75"/>${Array.from({length:40},(_,i)=>`<path fill="#ffe4c4" opacity=".8" d="M${i*29} ${60+i*79%130}l2 5 5 2-5 1-2 6-2-6-5-1 5-2Z"/>`).join('')}${[0,1].map(j=>Array.from({length:26},(_,i)=>`<g transform="translate(${i*44-12} ${180+66*j+i*61%83})" fill="${j?'#433668':'#805080'}"><path d="M0 0h45v170H0ZM8 0v-12h20V0"/><path stroke="#ffc792" stroke-width="6" stroke-dasharray="6 11" d="M7 15h33M7 29h25M21 45h18"/></g>`).join('')).join('')}<path stroke="#38224e" stroke-width="8" d="M0 310H1060M0 286H1060"/></svg>`
+
+const rules=[
+['Claim|主张','What do you want the council to do? Set limits on who, when and how long.|你希望学生会做什么？说清对象、时间和期限。'],
+['Evidence|证据','What did someone actually observe? Check who took part and what changed.|实际观察到了什么？查清谁参加了，试了什么。'],
+['Reasoning|推理','Explain why that observation supports this particular decision. Say where it stops.|解释这条观察为什么支持你的具体主张，也要说清它的局限。'],
+['Straw man|稻草人谬误','Someone attacks a distorted version of your idea. Restate your actual proposal.|对方把你的主张改了样再攻击。先说清你原来的意思。'],
+['False dilemma|非黑即白','Only two options are offered. Show a third way.|对方说只有两条路。试着找出第三条路。'],
+['Hasty generalization|以偏概全','A small or unusual sample stands in for everyone. Narrow the conclusion.|拿少数人的情况代表所有人。缩小结论的范围。'],
+['Slippery slope|滑坡谬误','A chain of events is treated as inevitable. Ask what makes the next step follow.|把一连串后果说成必然。追问下一步为什么一定会发生。'],
+['Fair challenge|合理质疑','A real gap deserves a concession. Change the plan or collect more evidence.|对方指出了真实的漏洞。承认局限，修改方案或补充证据。']]
+const files=[
+['Student poll|学生投票','82 of 100 students want shorter evenings.|100 人中有 82 人希望少做点作业。','That tells me what people want. Did anyone actually stop at 45 minutes?|这能说明大家的愿望。有人真的在第 45 分钟停笔吗？'],
+['Class 7B • work logs|七（2）班 · 作业记录','In 7B, for five nights, 30 students stopped at 45 minutes or earlier. At least 26 finished all routine tasks each night.|七（2）班 30 人连续五晚最多做 45 分钟。每天至少有 26 人做完了全部常规作业。',''],
+['Class 7A • time diary|七（1）班 · 用时日记','7A diary. No stop rule. Average homework time was 45 minutes. The longest was 79.|七（1）班没有限时。平均用时 45 分钟，最长 79 分钟。','An average can hide a 79-minute night. Who actually had to stop at 45?|平均数里还藏着 79 分钟呢。哪个班真的到点就停？']]
+function beep(good){if(!sound)return;try{audio??=new AudioContext();[0,1,2].forEach(i=>{let o=audio.createOscillator(),g=audio.createGain(),s=audio.currentTime+i*.085;o.frequency.value=(good?[523,659,784]:[294,247,196])[i];o.connect(g);g.connect(audio.destination);g.gain.setValueAtTime(.055,s);g.gain.exponentialRampToValueAtTime(.001,s+.22);o.start(s);o.stop(s+.23)})}catch{}}
+function burst(){beep(true);for(let i=0;i<32;i++){let e=document.createElement('i');e.className='spark';e.style.cssText='left:'+Math.random()*98+'%;top:18%;width:9px;height:15px;background:'+['#ffbf35','#38daca','#fa6381'][i%3]+';--x:'+(Math.random()-.5)*300+'px';document.body.append(e);setTimeout(()=>e.remove(),1100)}}
+rules.push(
+['Ad hominem|人身攻击','Attacking the speaker leaves the argument unanswered.|攻击说话的人，却没有回应理由。'],
+['Appeal to tradition|诉诸传统','A long history alone cannot prove a rule works.|沿用多年本身不能证明规则有效。'],
+['False cause|因果谬误','Two changes happening together do not establish that one caused the other.|两件事同时发生，不能据此认定谁导致了谁。'],
+['Appeal to emotion|诉诸情感','Feelings matter. They cannot settle a factual question on their own.|感受值得重视，但单凭情绪无法判定事实。'])
+const chapters=['Opening|开场','The missing four|消失的四人','Lab secrets|实验室疑云','The gallery|旁听席','The vote|表决']
+const endNames=['Shared safety net|全班后援','Four reserved seats|四个专座','The split decision|有条件通过','Adjourned|休会重议']
+
+let s,moves,earned=JSON.parse(get('endings')||'[]'),rounds=+(get('run')||0)
+function mix(arr){let a=arr.slice();for(let i=a.length-1;i;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function begin(){
+let run=rounds++;save('run',rounds)
+s={same:run%2===1,prior:[true,false,false,true][run%4],health:3,n:'start',level:0,docs:[],pin:[],read:[],log:[],errors:[],proof:[],pressed:[],heard:[],caseNo:run+1,deck:mix([run%4,(run+2)%4+4]),j:0,order:mix([0,1,2]),warning:'',hint:false}
+draw()
+}
+function archive(){
+let names=s.same?['01 02 03 04','01 02 03 04','01 02 03 04','01 02 03 04','01 02 03 04']:['01 02 03 04','05 06 07 08','09 10 11 12','13 14 15 16','17 18 19 20']
+return [
+['7B weekly report|七（2）班周报','30 students • 45-minute stop • Routine work only. Mon–Fri, 26 finished each night. No names listed.|30 人，常规作业到 45 分钟停笔。周一至周五每晚 26 人完成。未列姓名。'],
+['Student poll|学生投票','82 of 100 students want shorter homework. Anonymous, whole school.|全校匿名问卷，100 人中 82 人希望缩短作业时间。'],
+['Teacher’s key|老师的编号说明','A slip means unfinished work at the bell. IDs stay with the same student for all five nights. One slip per student per night.|停笔时没做完就交一张纸条。五晚学号固定，每人每晚最多一张。'],
+['Slip register|纸条登记簿',names.map((x,i)=>['Mon','Tue','Wed','Thu','Fri'][i]+'　'+x).join('<br>')+'|'+names.map((x,i)=>'周'+'一二三四五'[i]+'　'+x).join('<br>')],
+['Scoreboard • after|测验成绩 · 使用后','Same circuit quiz for both groups. Lab group averaged 72. Home group averaged 84. Both groups had 12 students.|两组各 12 人，参加同一次电路测验。实验室组平均 72 分，在家组 84 分。'],
+['Lab booking|实验室预约表','Tuesday activity period • 20 minutes • 12 benches. Four extra retest seats on Thursday before hand-in.|周二活动课 20 分钟，12 个工位。周四交作业前另有 4 个补测位。'],
+['Earlier quiz|上次测验',s.prior?'Same students, comparable quiz before lab access. Lab group 60, home group 82. Teachers invited those who needed help.|同一批学生，使用实验室前的同等难度测验。实验室组 60，在家组 82。老师邀请需要帮助的同学进实验室。':'Same students, comparable quiz before lab access. Both groups averaged 82. Students chose where to work.|同一批学生，使用实验室前的同等难度测验。两组均为 82 分。学生自选在哪里做项目。'],
+['Teacher memo|教师便笺','Both groups used the same kits. The lab group had less time to practise independently. We did not track home tutoring.|两组器材相同。实验室组独立练习时间较短。没有记录家庭辅导情况。']]
+}
+const gallery=[
+[3,'The captain|科技队长','So a bell rings and you toss our half-built circuit in the bin?|时间一到，你就让我们把搭了一半的电路扔掉？','What happens to a circuit between sessions?|两次操作之间电路怎么保管？','We lock it in a tray. I’m worried we’ll never come back to it.|锁进托盘。我担心之后就没人接着做了。','The stop ends one evening. The stored circuit comes back out next session.|停的只是当晚的作业。下次取出电路接着做。','A replacement kit costs less than an evening of lost sleep.|补一套器材比少睡一晚代价小。','I hear the storage concern. Let’s replace the project with a written report.|我理解保管的困难，把项目改成书面报告吧。','Both replies accept the idea that stopping means losing the circuit. Where did we agree to discard it?|这些回应都默认停笔就保不住电路。谁说一定得扔？'],
+[4,'The prefect|班长','Either everyone finishes before the bell or we abandon the cap.|要么所有人到点前做完，要么放弃限时。','What happens to unfinished work now?|现在没写完的作业怎么处理？','The teacher can review it with students the next day.|老师第二天可以带着学生复盘。','Keep the stop and review unfinished tasks with a teacher tomorrow.|保留限时，未完成的题第二天找老师复盘。','Use a higher cap until everybody can finish.|把上限提高，直到人人做完。','Suspend the cap on nights with unfinished work.|有人没写完的晚上就取消限时。','Both still assume completion tonight is compulsory. Could the next day help?|这两种做法仍假定当晚必须完成。第二天呢？'],
+[5,'A teammate|队友','Both my partners needed an hour just to draw. The whole grade needs longer.|我两个搭档光画图就花了一小时。整个年级都需要更多时间。','How did you pick those two?|为什么问这两个人？','They’re the two first-timers on my team.|他们是队里仅有的两个新手。','Give beginners help. Time a broader mix before changing the grade’s limit.|先帮新手。再记录不同水平同学的用时，之后再决定全年级的上限。','Use their average as the new limit for every class.|用他们的平均时间作为各班的新上限。','Use the faster partner’s time as a compromise for the grade.|折中一下，把更快那人的用时定为全年级上限。','Changing how we average two people doesn’t make them representative.|换个算法也不能让两个人代表全年级。'],
+[6,'The monitor|课代表','Allow one extension and deadlines will keep slipping until no one hands anything in.|延期一次就会一拖再拖，最后谁也不交作业了。','Who approves the next change?|下次变更由谁批准？','Each change would need the teacher’s signature.|每次都得老师签字。','One approval doesn’t authorize another. Keep the sign-off rule.|一次批准不会自动延续。保留逐次签字制度。','Promise the project will be in on time this week.|我保证这个星期的项目准时交。','Publish reminders to keep the next deadline visible.|发提醒，让大家记住下次截止时间。','A reminder may help, but why would one exception force the next?|提醒也许有用，但为什么有一次例外就一定有下一次？'],
+[8,'The prefect|班长','You handed in two assignments late. Why take your timetable seriously?|你自己迟交过两次作业。你的时间表怎么让人信服？','Which part of the schedule fails?|具体哪个时间段有问题？','I haven’t checked. I remember waiting for your work.|还没算过。我只记得等你交作业。','I was late. Check the minutes and supervision separately from my track record.|我确实迟交过。请把个人记录和方案的用时、监督安排分开核对。','Ask the most punctual student to present my plan instead.|请最守时的同学替我介绍方案。','My last five assignments were all on time.|我最近五次都准时交了。','That changes the speaker’s reputation. Does it test the plan?|这回应了个人信誉，但核对过方案本身吗？'],
+[9,'An alumnus|学长','Every winning team worked at home. Our tradition alone settles where we should work.|历届冠军队都在家做。就凭这个传统，地点也不用讨论了。','Did past teams have lab access?|以前的队伍能进实验室吗？','The lab only opened this term.|实验室这学期才开放。','Past teams had no choice. Compare both settings now that we can.|以前没得选。现在有条件了，应该比较两种环境。','Let previous winners vote on the location.|让历届冠军投票定地点。','Use home for experienced students because winners did.|有经验的学生照冠军的做法在家做。','Past practice can’t compare options that weren’t both available.|当时只有一种选择，旧做法无法比较两者。'],
+[10,'A reporter|校报记者','The teams with spare kits finished faster. Buying spare kits must speed everyone up.|有备用器材的队伍完成更快。多买几套一定能让大家提速。','Who got spare kits?|谁拿到了备用器材？','Only teams that finished the practice round first.|只有练习赛最快的几队。','They were already faster. Compare similar teams with and without spares.|他们本来就快。应该找速度相近的队伍，比较有无备用器材的表现。','Use the average of all teams with spares to predict the time saved.|用所有拿到备用器材的队伍的平均用时预测能省多久。','Buy kits for the slowest teams and assume the gap will close.|先给最慢的队买器材，差距自然会缩小。','The kits went to teams that were fast already. Which way does the explanation run?|器材发给了原来就快的队伍。到底谁影响了谁？'],
+[11,'A parent|家长代表','Think of the proud parents at the fair. That pride proves another hour of homework will improve the circuits.|想想科技节上家长多自豪。这份自豪就能证明再多做一小时电路会更好。','What improved during the extra hour?|多出来的一小时具体改进了什么？','We didn’t compare circuits. I remember the applause.|没比较过电路。我只记得掌声。','Celebrate the work, then compare fault rates with and without the extra hour.|成果值得庆祝。再比较一下多做一小时和不加时的故障率。','Ask parents to score how proud they felt.|请家长给自豪程度打分。','Use applause as our measure of circuit quality.|用掌声衡量电路质量。','Pride is real. What would show whether the circuits work better?|自豪感是真的。什么能证明电路运作得更好？']]
+
+const names=['Chen Rui · Science team|陈睿 · 科技队','Lin · Council chair|林遥 · 学生会主席']
+let who,line,heading,extra,buttons
+function offer(label,next,effect=null,cost='',type='choice'){moves.push({label,next,effect,cost,type})}
+function lose(label,reason,next=s.n){offer(label,next,null,reason)}
+function title(q,h,p=0){who=typeof p==='string'?p:names[p];line=q;heading=h}
+function unordered(a,b,c){for(let k of s.order)[a,b,c][k]()}
+function progress(n){s.level=n;s.warning=''}
+function submitProof(msg,r){s.proof.push(msg);if(r===10||!s.same)s.heard.push(r);s.pin=[]}
+function match(){
+let lab=s.level===2,off=lab?4:0,need=lab?[4,6]:[2,3],D=archive()
+title(lab?'The lab group scored 72. At home they scored 84. Moving work to the lab cost them twelve points.|实验室组考了 72 分，在家组 84 分。搬去实验室，让他们少了 12 分。':'Twenty-six finished each night. That leaves four. We can just reserve the same four help seats for those four kids all week.|每晚 26 人完成，剩下 4 人。整周把四个辅导位留给那四个孩子就行了。','Connect two records|拼合两份记录')
+extra='<p class=note>'+t('Open a file to read it. Pin two and take them to the floor.|打开档案阅读，选定两份后出示。')+'</p><div class=files>'+s.files.map(i=>'<button class="paper '+(s.pin.includes(i)?'pinned':'')+'" onclick="inspect('+i+')"><small>ARCHIVE　0'+(i+1)+'　'+(s.pin.includes(i)?'◆':s.read.includes(i)?'✓':'')+'</small><br>'+t(D[i][0])+'</button>').join('')+'</div>'
+if(s.pin.length===2){
+let good=need.every(x=>s.pin.includes(x))
+let why=lab?(s.pin.includes(4)?'Those are the final scores. Did the groups start at the same level?|这是最后的分数。两组起点一样吗？':'You need the reported scores as well as a point of comparison.|你需要出示这次的分数，还要有比较的依据。'):(s.pin.includes(3)?'You have numbers. How do we know what each number stands for?|有编号了。怎么知道编号代表什么？':'Nothing here identifies who actually stopped with work left each night.|这里看不出每天具体是谁没做完。')
+offer('Present both records →|出示两份记录 →',good?'interpret':'records',()=>{if(!good)s.pin=[]},good?'':why,'go')
+}
+if(!s.pressed.includes(s.level))offer(lab?'Press · How were groups formed?|追问 · 两组怎么分的？':'Press · Where does the number four come from?|追问 · 四人是怎么算的？','press',()=>s.pressed.push(s.level),'','minor')
+}
+function inspect(i){
+let d=$('dialog'),row=archive()[i]
+if(!s.read.includes(i))s.read.push(i)
+d.innerHTML='<small>ARCHIVE　0'+(i+1)+'</small><h2>'+t(row[0])+'</h2><p class=sheet>'+t(row[1])+'</p><button class=go onclick="pin('+i+')">'+t(s.pin.includes(i)?'Unpin|取消选定':s.pin.length===2?'Replace first file|替换第一份':'Pin this file|选定这份')+'</button> <button onclick="this.parentNode.close();draw()">'+t('Back|返回')+'</button>';d.showModal()
+}
+function pin(i){if(s.pin.includes(i))s.pin=s.pin.filter(k=>k!==i);else{s.pin.push(i);if(s.pin.length>2)s.pin.shift()}$('dialog').close();draw()}
+function displayDocs(){return '<div class=exhibit>'+s.pin.map(i=>'<div><b>'+t(archive()[i][0])+'</b><p>'+t(archive()[i][1])+'</p></div>').join('')+'</div>'}
+function record(l){s.files=mix(l===1?[0,1,2,3]:[4,5,6,7]);s.pin=[];progress(l)}
+const findings=[
+['20 different students stopped short. Rotate the four places daily.|20 名不同学生曾没做完。四个辅导位每天按需轮换。','The same four stopped short every night. Reserve their places and review privately.|每晚都是同四人没完成。为他们保留席位，私下复盘。'],
+['The lab group fell 10 points, the home group gained 2. Investigate before expanding.|实验室组降了 10 分，在家组升了 2 分。先调查再推广。','The lab group gained 12, the home group gained 2. The final gap hides different starting points.|实验室组进步 12 分，在家组进步 2 分。最终分差掩盖了起点差异。']]
+function scene(){
+moves=[];extra=''
+let lab=s.level===2,G=gallery[s.deck[s.j]],idx=+s.same,prior=+s.prior
+switch(s.n){
+case 'start':
+title('You want a 45-minute homework limit. My science team needs a full hour to build a circuit. What are we voting on?|你想把作业限在 45 分钟内。我们科技队做个电路就要一小时。你要大家表决什么？','Choose your promise|说出你的承诺')
+extra='<div class=brief>'+t('Win a one-week trial for Class 7C. You have three credibility shields. Lose all three and the hearing ends.|为七（3）班争取试行一周。你有三枚信誉盾，全部失去就会休会。')+'</div>'
+offer('At 45 minutes we stop, even on project nights. I’ll find school time for any overflow.|包括项目在内，到 45 分钟就停。剩下的我来争取校内时间。','claim',()=>s.strict=true)
+offer('Cap routine work first. I’ll negotiate a separate limit for project nights.|先把常规作业限在 45 分钟。项目日另外协商上限。','claim',()=>s.strict=false)
+break
+case 'claim':
+title(s.strict?'You’ll need the lab then. First, why 45? Has anyone tried actually stopping there?|那你得争取实验室。先说说为什么是 45 分钟，真有人到点就停过吗？':'So we could still have a very long night. Did any class try your routine-work limit?|那我们还是可能熬夜。有哪个班真的试过常规作业限时吗？','Open the hearing|听证开始')
+unordered(()=>offer('7B stopped at 45 for five nights. Each night 26 out of 30 finished routine work.|七（2）班连续五晚到 45 分钟停笔，每晚 30 人中有 26 人做完常规作业。','records',()=>{record(1);s.proof.push(archive()[0][1])}),
+()=>lose('7A averaged 45 minutes without a rule. That makes it a tested limit.|七（1）班没限时也平均用 45 分钟，这个上限算是试过了。','An average of 45 could include 20 and 70. Who actually tested a stop?|20 和 70 平均也是 45。谁真的试过到点停？'),
+()=>lose('82% of students want shorter evenings. That gives the limit a mandate.|82% 的学生希望少做作业，所以 45 分钟有民意基础。','I’d vote for shorter evenings too. Did the poll test this limit?|我也想早点休息。问卷试过这个上限吗？'))
+break
+case 'records':match();break
+case 'press':
+title(lab?(s.prior?'A teacher sent invitations. The earlier quiz was on the invitation list.|老师发的邀请。邀请名单上还有上一次测验的成绩。':'They signed up themselves. We kept the previous quiz scores too.|他们自己报名的。上一次的测验成绩也留着。'):'Thirty minus twenty-six. I never checked the individual slips. The teacher assigns the numbers.|30 减 26。我没查过每张纸条，编号是老师定的。','On the record|证词已记录')
+offer('Return to the files →|回到档案 →','records')
+break
+case 'interpret':
+title(lab?'All right. Compare them for me. Do we risk using the lab?|好，你把两次分数比一比。我们还敢用实验室吗？':'You’ve got the slips and the key. Who should get those four seats?|纸条和编号说明都有了。四个辅导位该给谁？','Make your case|陈述你的推理')
+extra=displayDocs()
+if(!lab){
+unordered(...[0,1].map(k=>()=>k===idx?offer(findings[0][k],'admit',()=>submitProof(findings[0][k],5)):lose(findings[0][k],'Count distinct IDs across the whole week. Repeated slips may belong to one student.|数一数整周出现过多少个不同学号。同一个人可以交好几张。')),()=>lose('Twenty slips in five nights. We need twenty seats each morning.|五晚共二十张纸条，所以每天早晨需要二十个座位。','Twenty is a weekly total. How many need a seat on a single day?|二十是一周的总数。一天有多少人需要座位？'))
+}else{
+unordered(()=>offer(s.prior?'The gap shrank from 22 to 12. The lab could help, but these groups started apart.|分差从 22 缩到 12。实验室可能有帮助，但两组起点不同。':'They started level and the lab group fell behind. Check what happened before expanding.|起点相同，后来实验室组落后了。先查清情况再扩大。','admit',()=>submitProof(findings[1][prior],10)),
+()=>lose(s.prior?'The lab gained ten more points. Give everyone lab time to gain ten extra points.|实验室组多进步十分。全员进实验室也能多涨十分。':'They started level. That isolates the lab as the cause of all twelve lost points.|起点一样，所以这十二分差距全是实验室造成的。','The groups weren’t assigned at random. Practice time or extra help could differ too.|两组并非随机分配。练习时间或额外辅导也可能不同。'),
+()=>lose(s.prior?'The lab finished twelve points behind. Close it for the trial.|实验室组低了十二分。试行期间关闭实验室。':'The students who chose the lab must have been weaker to begin with.|选实验室的学生本来就比较弱。','The earlier scores are part of the record. Compare how each group changed.|上次成绩也在案。两组各自发生了什么变化？'))
+}
+break
+case 'admit':
+if(!lab){
+title(s.same?'You’re right to reserve the seats. I only guessed the names stayed the same. But these four need more than a chair.|确实该留座。我原先只是猜每晚都是同一批人。不过他们还需要具体帮助。':'Twenty students? I’d have saved seats for the wrong kids on four mornings. I withdraw my fixed list.|竟然有二十个人？固定名单会让我有四天把座位留错。我撤回名单。','First finding secured|首份结论已记录')
+offer(s.same?'Arrange private check-ins with the four. Now show me the lab results.|安排老师和四人分别面谈。现在看看实验室成绩。':'Use that evening’s slips for the next morning. Now show me the lab results.|按当晚纸条安排次日座位。现在看看实验室成绩。','records',()=>record(2))
+}else{
+title(s.prior?'I withdraw the claim that the lab cost twelve points. Still, there are only twelve benches for thirty students.|我撤回“实验室让大家少考十二分”的说法。但三十个人只有十二个工位。':'I concede we can’t prove the cause. But I won’t send the entire class into a room where scores fell.|我承认原因还没查明。但成绩下降了，我不愿让全班都去冒险。','Negotiate the circuit plan|协商电路项目')
+extra='<p class=brief>'+t('Draw, build, test. Each step needs 20 minutes, Mon–Wed. Routine work takes 25, 35, 15 minutes. Thursday hand-in. The lab offers one Tuesday activity period.|周一至周三，画图、搭建、测试，每步 20 分钟。常规作业分别为 25、35、15 分钟。周四交。实验室仅周二活动课可用。')+'</p>'
+offer('Move ten minutes of Tuesday’s maths to Wednesday. One project step each night.|把周二十分钟数学作业挪到周三。每晚做一步项目。','trade',()=>s.plan=0)
+offer('Pilot Tuesday’s lab with twelve volunteers. Move the worksheet for everyone else.|周二先让十二名志愿者试用实验室。其余同学调整练习卷时间。','trade',()=>s.plan=1)
+if(!s.strict)offer('Allow 55 minutes Tuesday only. Keep Monday and Wednesday within 45.|只在周二允许 55 分钟，周一和周三仍不超过 45 分钟。','trade',()=>s.plan=2)
+}
+break
+case 'trade':
+title([s.strict?'You promised school time. Now every evening is full. Where can a failed circuit be retested?|你承诺争取校内时间，现在每晚都排满了。电路坏了去哪儿补测？':'Maths agreed to the move. Now every evening is full. Where can we retest?|数学老师同意调时间。但每晚都排满了，怎么补测？',s.prior?'Who checks whether volunteers benefit? They could start ahead of everyone else.|谁来判断志愿者有没有受益？他们原来的分数就可能更高。':'You saw the drop. What would make you stop the lab pilot?|你也看到了成绩下降。什么情况下你会暂停试点？','You promised to negotiate. How do we stop Tuesday’s exception becoming the rule?|你说过要协商。怎么保证周二的例外不会变成常态？'][s.plan],'Put a safeguard in writing|写下保障条件')
+let safe=['Book four Thursday retest seats before hand-in. Extend the deadline if more need help.|预订周四上交前的四个补测位。若还有人需要帮助就延期。',s.prior?'Record starting scores and compare changes with similar students. Keep the result provisional.|记录起点，和水平相近的同学比较变化，暂不下定论。':'Check practice time and quiz changes. Pause lab use if results drop again.|检查练习时间和测验变化。成绩再降就暂停使用。','One signed exception for this circuit only. It expires Wednesday.|只为本次电路项目签一次特批，周三失效。'][s.plan]
+let weak=['Use Wednesday’s spare ten minutes to retest.|用周三剩下的十分钟补测。','Compare only the two groups’ final scores on Friday.|周五只比较两组最后一次成绩。','Keep 55 minutes available whenever a teacher assigns a project.|以后只要老师布置项目就可以用 55 分钟。'][s.plan]
+let yes=()=>offer(safe,'gallery',()=>{s.proof.push(safe);progress(3)}),no=()=>lose(weak,['Wednesday is now 25 + 20. Moving the worksheet used that time.|周三现在是 25 加 20。练习卷已经占掉了那十分钟。','We just saw how a final score can hide what changed.|刚才已经看到，单看最后的成绩可能掩盖变化。','That would turn one exception into a standing policy.|这会把一次特批变成长期规定。'][s.plan])
+s.order[0]===1?(yes(),no()):(no(),yes());break
+
+case 'gallery':
+title(s.follow?G[4]:G[2], 'Floor challenge '+(s.j+1)+'/2|现场交锋 '+(s.j+1)+'/2',G[1])
+let comeback=G[5]
+if(!s.follow)comeback=({
+3:'A pause can preserve the work. Let’s store it and resume tomorrow.|暂停也可以保留进度。我们把电路收好，明天接着做。',
+5:'Time a wider sample before setting a grade-wide limit.|先扩大计时样本，再决定全年级的上限。',
+6:'Why would one extension force another? Require sign-off each time.|为什么延期一次就得次次延期？不妨逐次审批。',
+9:'Did winners ever have a choice? Compare both settings first.|往届冠军有得选吗？先比较两种环境。',
+10:'Were those teams faster already? Check their earlier times.|这些队之前是不是就更快？查一下早先的用时。'
+})[G[0]]||comeback
+if(s.follow)extra='<div class=brief>'+t(G[2])+'</div>'
+if(!s.follow&&!s.used)extra='<div class=note>'+t(s.j?'Last speaker. You still have one follow-up.|最后一位发言人。你还可以追问一次。':'One follow-up for two speakers. Spend it now or save it.|两位发言人共用一次追问机会。现在用，或留给下一位。')+'</div>';if(!s.follow&&!s.used)offer('⚡ '+G[3].replace('|','|⚡ '),'gallery',()=>{s.follow=true;s.used=true},'','pressBtn')
+unordered(()=>offer(comeback,'wonPoint',()=>{s.heard.push(G[0]);s.proof.push(comeback)}),()=>lose(G[6],G[8]),()=>lose(G[7],G[8]))
+break
+case 'wonPoint':
+title('Point sustained. Let’s put that exchange on the record.|回应成立。这段交锋记入会议记录。',rules[G[0]][0],1)
+extra='<div class=win>'+t(rules[G[0]][1])+'</div><p class=brief>'+t(G[2])+'<br><b>↳ '+t(s.proof.at(-1))+'</b></p>'
+offer(s.j?'Call the vote →|进入表决 →':'Next speaker →|下一位 →',s.j?'close':'gallery',()=>{s.follow=false;if(s.j)progress(4);else s.j++},'','go')
+break
+case 'close':
+title('The timetable is on the table. Give me a reason to vote for it, and tell me what we should check on Friday.|时间表有了。给我一个支持的理由，再说说周五要核对什么。','Your closing argument|你的结辩')
+extra='<div class=brief>'+t(planName())+'<br>'+t(s.proof[1])+'<br>'+t(s.proof[2])+'</div>'
+unordered(()=>offer(s.same?'Try one week. Check whether the same four still struggle and ask what support worked.|试行一周。看看那四人是否仍有困难，问清哪种支持有用。':'Try one week. Track who runs out of time each night and adjust support daily.|试行一周。每天记录谁做不完，按实际情况调整辅导。','end',()=>finish(s.plan===2?2:+s.same)),
+()=>lose('We found a workable timetable. Make the rule permanent across the grade.|时间表排得下。建议整个年级从此长期执行。','You’ve shown how one week could work. What have we learned about a whole term?|你证明了一周可以怎么安排。整个学期呢？'),
+()=>lose(s.same?'Rotate support randomly. Everyone has the same chance of needing help.|随机轮换辅导名额。大家需要帮助的可能性相同。':'Reserve all four places for the first four students for the week.|把整周名额留给第一晚的四位同学。','That contradicts the slips you presented. Who actually needed help?|这和你自己出示的纸条矛盾。到底谁需要帮助？'))
+break
+case 'end':
+title(s.end===3?'Three claims went unanswered or unsupported. Let’s adjourn. Review the record and bring a revised case.|有三次回应缺乏支持。先休会，看看记录再带着修订方案回来。':s.end===2?'I’ll sign the one-night exception. Wednesday it expires. You have my vote.|我愿意签这一次特批。周三失效。我投赞成票。':s.same?'Those four won’t have to ask in public. You have my vote for the trial.|那四人不用当众求助了。我支持试行。':'Tomorrow’s seats follow tonight’s slips. You changed my mind. I vote yes.|按当晚纸条安排次日座位。你说服了我，我投赞成票。',endNames[s.end])
+if(s.end!==3&&s.plan===1)line='Twelve volunteers, with results checked on Friday. I’ll book the benches. You have my vote.|十二名志愿者，周五核对结果。我去订工位。你拿到我的票了。'
+extra='<div class=brief>'+t('Endings discovered |已解锁结局 ')+earned.length+'/4　·　'+t('Shields |剩余信誉 ')+s.health+'/3</div>'+report()
+offer('New hearing · fresh records ↻|新听证 · 更换档案 ↻','new',null,'','go')
+offer('Replay these records|重试本组档案','retry',null,'','minor')
+break
+}
+}
+function planName(){return ['One step each night · 45 / 45 / 45|每晚一步 · 45 / 45 / 45','12 lab volunteers · others shift the worksheet|12 人试用实验室 · 其余人调整练习卷','One project exception · 45 / 55 / 35|一次项目特批 · 45 / 55 / 35'][s.plan]||''}
+function finish(i){s.end=i;if(!earned.includes(i)){earned.push(i);save('endings',JSON.stringify(earned))}}
+function choose(i){
+let m=moves[i];if(!m)return
+if(m.next==='new')return begin()
+if(m.next==='retry'){let r=rounds,d=s.deck;rounds=s.caseNo-1;begin();s.deck=d;rounds=r;save('run',r);return}
+s.log.push([line,m.label,m.cost])
+s.warning=m.cost
+if(m.effect)m.effect()
+s.n=m.next
+if(m.cost){s.health--;s.errors.push([m.label,m.cost]);if(!s.health){finish(3);s.n='end'}}
+if(s.n==='end'&&s.end!==3)burst();else beep(!m.cost)
+s.order=mix([0,1,2]);draw()
+}
+function report(){
+let parts=[s.strict?'45 minutes including projects|项目也计入 45 分钟':'45 for routine work, negotiate projects|常规作业 45 分钟，另议项目',s.proof[0],s.proof[1]]
+return '<div class=summary>'+parts.map((p,i)=>p?'<p><b>'+t(rules[i][0])+'</b>　'+t(p)+'</p>':'').join('')+(s.proof[2]?'<p><b>'+t('Lab finding|实验室结论')+'</b>　'+t(s.proof[2])+'</p>':'')+(s.plan!=null?'<p><b>'+t('Plan|时间表')+'</b>　'+t(planName())+'</p>':'')+(s.proof[3]?'<p>'+t(s.proof[3])+'</p>':'')+s.proof.slice(4).map((a,i)=>'<p><b>'+t(rules[gallery[s.deck[i]][0]][0])+'</b>　'+t(a)+'</p>').join('')+s.errors.map(([a,e])=>'<p class=err>−1　'+t(a)+'<br>↳ '+t(e)+'</p>').join('')+'</div>'
+}
+function show(k){
+let d=$('dialog')
+d.innerHTML='<div class=row><h2>'+t(['Hearing record|听证笔记','Debate guide|辩论手册','Case 01 · The missing four|案件 01 · 消失的四人'][k])+'</h2><button onclick="this.closest(\'dialog\').close()">×</button></div>'+(k===0?(s.log.length?report()+s.log.map(([q,a,e])=>'<p>'+t(q)+'<br><b>↳ '+t(a)+'</b>'+(e?'<br>−1 '+t(e):'')+'</p>').join(''):t('Your exchanges will appear here.|你的交锋会记录在这里。')):k===1?'<p>'+t('Each unsupported move costs one shield. Read freely. You can press one gallery speaker for details. The lightning bolt marks that one chance.|缺乏依据的回应每次扣一盾。查阅档案不扣盾。旁听席交锋只有一次追问机会，用闪电标记。')+'</p>'+rules.map((r,i)=>'<p><b>'+(s.heard.includes(i)?'✓ ':'')+t(r[0])+'</b><br>'+t(r[1])+'</p>').join(''):chapters.map((a,i)=>'<p>'+(s.level>i||s.end<3?'✓ ':s.level===i?'◆ ':'◇ ')+t(a)+'</p>').join('')+'<h2>'+t('Endings|结局')+'</h2>'+endNames.map((e,i)=>'<p>'+(earned.includes(i)?'★ '+t(e):'◇ ???')+'</p>').join('')+'<button class=go onclick="this.parentNode.close();begin()">'+t('Abandon and restart|放弃本局并重新开始')+'</button>')
+d.showModal();d.scrollTop=0
+}
+function draw(){
+scene()
+$('html').lang=zh?'zh-CN':'en'
+$('header').innerHTML='<strong><i>ϟ</i> DEBATE <i>ARENA</i></strong><nav><button onclick="show(2)">★ '+earned.length+'/4</button><button onclick="show(0)">'+t('Notes|笔记')+'</button><button onclick="show(1)">'+t('Guide|手册')+'</button><button aria-label="Sound" onclick="sound=!sound;draw();beep(true)">'+(sound?'♫':'×♫')+'</button><button onclick="zh=1-zh;save(\'lang\',zh);draw()">'+t('中文|EN')+'</button></nav>'
+let last=s.log.at(-1)
+$('main').innerHTML=`<section class=stage>${sky}${actor(false)}${actor(true)}<div class=topic><small class=gold>${t('Hearing|听证')} #${s.caseNo}　·　${t('The missing four|消失的四人')}</small><h1>${t('Should homework stop at 45 minutes?|每天作业该限时 45 分钟吗？')}</h1></div><div id=bubble aria-live=polite><small>${t(who)}</small>${t(line)}</div><div class=plate>${t('YOU|你')}</div><div class="plate opp">${t('CHEN RUI|陈睿')}</div></section><section class=desk>
+<div class=row><button class=trail onclick="show(2)">${chapters.map((x,i)=>'<i class="'+(i===s.level?'active':i<s.level?'done':'')+'">'+(i<s.level?'✓':i+1)+'</i>').join('')} <span>${t(chapters[s.level])}</span></button><b class=shields>${t('Credibility|信誉')} ${[0,1,2].map(i=>'<i class="'+(i<s.health?'intact':'')+'"></i>').join('')}</b></div>
+${s.warning?'<div class=lose role=alert><b>−1　</b>'+t(s.warning)+'</div>':last&&s.n!=='end'&&s.n!=='wonPoint'?'<div class=echo>'+t('You · |你 · ')+t(last[1])+'</div>':''}
+<h2>${t(heading)}</h2>${extra}
+${moves.map((m,i)=>'<button class="'+m.type+'" onclick="choose('+i+')">'+(m.type==='choice'?'<span>'+String.fromCharCode(65+moves.slice(0,i).filter(x=>x.type==='choice').length)+'</span>':'')+t(m.label)+'</button>').join(' ')}
+</section>`
+$('footer').textContent=t('School council • Fictional records • New hearings change the evidence|学生会 · 虚构档案 · 每次新听证的证据可能不同')
+if(s.n==='wonPoint'||s.n==='admit'){
+let stamp=document.createElement('strong');stamp.className='stamp';stamp.textContent=t(s.n==='wonPoint'?'SUSTAINED!|异议成立！':'ON RECORD|证据采纳');$('.stage').append(stamp)}
+window.scrollTo(0,0)
+}
+begin()
+</script>
+<style>
+.stamp{position:absolute;bottom:20px;left:50%;transform:translateX(-50%) rotate(-6deg);background:#ffcf52;color:#251940;border:3px solid #251940;box-shadow:4px 4px #251940;padding:6px 14px;font-size:22px;white-space:nowrap;animation:slam .36s ease-out}@keyframes slam{0%{opacity:0;transform:translateX(-50%) scale(2.4) rotate(-18deg)}75%{transform:translateX(-50%) scale(.9) rotate(-3deg)}}@media(max-width:760px){.stamp{font-size:13px;padding:4px;bottom:16px}}.stage{height:320px}.desk{padding:18px 28px 24px}.topic{padding-top:10px}#bubble{font-size:18px;padding:15px 19px;margin-top:3px}.trail,.shields{background:none;color:#6142ae;display:flex;align-items:center;gap:5px;padding:0;font-size:14px}.trail i{font-style:normal;background:#ebe5f6;border-radius:7px;width:26px;line-height:26px;color:#827598}.trail .active{background:#6848bd;color:white}.trail .done{background:#c2ede2;color:#184c43}.shields i{display:inline-block;width:18px;height:21px;background:#d5cfe0;clip-path:polygon(50% 0,100% 16%,92% 70%,50% 100%,8% 70%,0 16%)}.shields .intact{background:linear-gradient(90deg,#008980 50%,#11b6a0 50%)}.brief,.echo{font-size:15px;color:#514963;line-height:1.5}.echo{font-size:14px;margin-top:12px}.brief{background:#efeaf9;padding:10px 13px;border-radius:11px}.files,.exhibit{display:grid;grid-template-columns:1fr 1fr;gap:10px}.paper,.exhibit div{padding:14px;text-align:left;background:#fff;border:2px solid #dbd3e5;box-shadow:0 3px #e1d8ec;border-radius:10px}.paper small{color:#724ba7}.pinned{border-color:#0c9c88;background:#dbf7ef}.sheet{font-size:18px;font-variant-numeric:tabular-nums}.exhibit{margin-bottom:14px;font-size:15px}.exhibit p{font-variant-numeric:tabular-nums;margin-top:6px}.minor,.pressBtn{background:#e8dffb;color:#563299;margin-top:12px}.pressBtn{margin:0 0 4px;width:100%;text-align:left}.summary p{padding:9px 0;border-bottom:1px solid #ddd4e6}.err{color:#903b24}.choice{line-height:1.4}.desk h2{margin:10px 0}.go{margin-right:6px}.win{margin-bottom:10px}dialog{max-height:85dvh}dialog h2{margin:8px 0}
+@media(max-width:760px){.stage{height:auto;padding-bottom:145px}#bubble{font-size:15px;padding:10px 12px}.desk{padding:14px 12px}.trail span{display:none}.trail i{width:21px;line-height:22px}.shields{font-size:12px}.shields i{width:14px;height:17px}.exhibit{font-size:13px}.exhibit div,.paper{padding:9px}.brief,.note{font-size:14px}header{flex-wrap:wrap;justify-content:center;gap:6px}nav button{padding:6px 10px}.echo{font-size:13px}.paper small{font-size:9px}.paper{font-size:14px}.choice{padding:9px 7px}.desk button{font-size:14px}.actor{width:40%}.plate{width:40%}.files,.exhibit{gap:6px}.exhibit div{overflow-wrap:anywhere}.pressBtn{line-height:1.4}}
+</style></html>
