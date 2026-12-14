@@ -18,11 +18,35 @@ with sync_playwright() as p:
         hit('#open-hub-btn')
         cases=json.loads(page.locator('#builtin-cases-json').text_content())
         assert len(cases)==6
+        assert page.locator('#hub-view .section-heading').count()==3
+        assert page.locator('#extras').evaluate('el=>!el.open')
+        assert page.locator('.suggested').get_attribute('data-story')=='0'
+        assert page.evaluate('document.body.scrollWidth<=innerWidth')
+        hit('#btn-codex')
+        assert page.locator('.flaw-family').count()==4
+        assert page.locator('[data-flaw]').count()==8
+        assert page.locator('#codex-items').evaluate('el=>el.scrollWidth<=el.clientWidth+1')
+        hit('#btn-close-modal')
         for c in cases:
             hit('[data-play-case="'+c['id']+'"]')
-            hit('#btn-dismiss-clerk')
+            if c==cases[0]:
+                assert page.locator('.clerk-guide').is_visible()
+                hit('#btn-hold')
+                assert not page.locator('.clerk-guide').count()
+                hit('#btn-settings')
+                hit('#restore-guide')
+                hit('#btn-close-modal')
+                hit('#btn-dismiss-clerk')
+            else:
+                assert not page.locator('#btn-dismiss-clerk').count()
             for i,s in enumerate(c['stages']):
-                target=next(j for j,x in enumerate(s['statements']) if x['id']==s['targetStatementId'])
+                if s['id']=='ps_s3':
+                    words='日间销售额肯定也下降' if language=='zh' else 'Daytime sales must have fallen'
+                    matches=[j for j,x in enumerate(s['statements']) if words in x['text'][language]]
+                    assert len(matches)==1
+                    target=matches[0]
+                else:
+                    target=next(j for j,x in enumerate(s['statements']) if x['id']==s['targetStatementId'])
                 hit(f'[data-sidx="{target}"]')
                 if s.get('counterForge'):
                     hit('#btn-hold')
@@ -35,6 +59,11 @@ with sync_playwright() as p:
                     hit('#btn-submit-forge')
                 assert page.evaluate('document.body.scrollWidth<=innerWidth'),(c['id'],i)
                 assert page.locator('#dialogue-text').inner_text()=='“'+s['recordDiff']['revised'][language]+'”'
+                assert not page.locator('.shout-overlay').count()
+                assert page.locator('#topbar-brand').evaluate("""el=>{
+                    const a=el.getBoundingClientRect(), b=document.querySelector('#dialogue-text').getBoundingClientRect();
+                    return a.bottom<=b.top || b.bottom<=a.top || a.right<=b.left || b.right<=a.left
+                }""")
                 assert page.locator('.ruling-note p').inner_text().strip()
                 assert page.locator('#shield-count').get_attribute('aria-label')=='3/3'
                 hit('#btn-next-stage')
