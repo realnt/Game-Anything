@@ -42,6 +42,7 @@ def homework(page):
     page.locator('#btn-back-hub').click()
 
 def attendance(page):
+    page.locator('#extras summary').click()
     page.locator('#play-four').click()
     g=page.frame_locator('#four-panel iframe')
     for n in range(3):
@@ -77,7 +78,8 @@ def counterfactual(page,folder,en):
             page.locator('#observe-reason').check()
             page.locator('#btn-close-modal').click()
         page.locator('#start-case1-btn').click()
-        page.locator('#btn-dismiss-clerk').click()
+        if page.locator('#btn-dismiss-clerk').count():
+            page.locator('#btn-dismiss-clerk').click()
         def present(name):
             if page.viewport_size['width']<768:page.locator('#btn-mob-ev').click()
             page.locator(f'[data-pres-ev="{name}"]').click()
