@@ -13,6 +13,7 @@ with sync_playwright() as p:
             page.set_default_timeout(4500)
             errors = []
             page.on('pageerror', lambda e: errors.append(str(e)))
+            page.on('console', lambda msg: errors.append(msg.text) if msg.type == 'error' else None)
             page.goto(url)
             def hit(selector):
                 page.locator(selector).click()
@@ -46,7 +47,21 @@ with sync_playwright() as p:
             present('ev_schedule_notice')
             hit('#btn-next-stage')
             hit('[data-sidx="2"]')
+            # #53 The same table probes causation here. Stage 1 above is still penalised.
+            present('ev_score_table')
+            shields(2)
+            hint = page.locator('#stage-col .feedback-panel.press')
+            assert ('after-school plans' if language == 'en' else '放学后的安排') in hint.inner_text()
+            assert not page.locator('.debit, [data-pres-ev="ev_tutoring_schedule"]').count()
+            assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
+            hit('#btn-lang')
+            assert ('after-school plans' if other == 'en' else '放学后的安排') in hint.inner_text()
+            hit('#btn-lang')
+            present('ev_score_table')
+            shields(2)
             hit('#btn-hold')
+            present('ev_score_table')
+            assert ('schedules you found' if language == 'en' else '刚找到的课后辅导安排') in hint.inner_text()
             shields(2)
             present('ev_tutoring_schedule')
             for card in ['e_ok', 'c_ok', 'r_ok']:
