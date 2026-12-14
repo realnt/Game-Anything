@@ -20,6 +20,10 @@ with sync_playwright() as p:
                 if width < 768:
                     hit('#btn-mob-ev')
                 hit(f'[data-pres-ev="{evidence}"]')
+                if page.locator('dialog.paper').count():
+                    scope = page.locator('[data-field="1"]').inner_text().startswith(('Scope', '适用范围'))
+                    page.locator(f'[data-field="{int(scope)}"]').click()
+                    page.locator('#quote-field').click()
             def shields(count):
                 assert page.locator('#shield-count').get_attribute('aria-label') == f'{count}/3'
             def pick(card):
