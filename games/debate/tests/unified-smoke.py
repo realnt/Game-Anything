@@ -85,7 +85,7 @@ with sync_playwright() as p:
         hit('#argue')
         hit('[data-plan="1"]')
         hit('#next-city')
-        hit('#btn-dismiss-clerk')
+        assert not g.locator('#btn-dismiss-clerk').count()
         for i, record in enumerate(['sensors','subway','retail','emergency'], 1):
             target=[0,2,1,1][i-1]
             hit(f'[data-sidx="{target}"]')
