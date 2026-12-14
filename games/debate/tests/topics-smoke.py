@@ -44,7 +44,12 @@ with sync_playwright() as p:
             card(first['reasoning'])
             click('#club-submit')
             assert page.locator('.club-error').count()
+            feedback = page.locator('.club-error').inner_text()
+            rejected = page.locator('[data-kind=e][aria-pressed=true]').inner_text()
+            click('.club-retry')
+            assert page.locator('[data-card]:focus').get_attribute('data-card') == bad['evidence']
             card(first['evidence'])
+            assert page.locator('[data-kind=r][aria-pressed=true]').get_attribute('data-card') == first['reasoning']
             click('#btn-lang')
             assert page.locator('[data-card][aria-pressed=true]').count()==2
             click('#btn-lang')
@@ -59,6 +64,7 @@ with sync_playwright() as p:
             card(second['evidence'])
             click('#club-submit')
             assert page.locator('.club-error').count()
+            mismatch = page.locator('.club-error').inner_text()
             card(second['reasoning'])
             click('#club-submit')
             assert page.locator('.club details').count()==2
@@ -67,6 +73,19 @@ with sync_playwright() as p:
             history=page.locator('.club details').first.inner_text()
             assert stance in history and motion['opponent']['evidence'][lang] in history
             assert ('You' if english else '你') in history
+            review = page.locator('.club-review')
+            assert review.count() == 2
+            assert feedback in review.first.inner_text() and rejected in review.first.inner_text()
+            assert ('Changed the evidence' if english else '换了证据，保留推理') in review.first.inner_text()
+            click('.club details:last-of-type summary')
+            assert mismatch in review.last.inner_text()
+            assert ('Kept the evidence' if english else '保留证据，换了推理') in review.last.inner_text()
+            assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')
+            if motion['id'] == 1:
+                click('#btn-lang')
+                assert feedback not in review.first.text_content()
+                click('#btn-lang')
+                assert feedback in review.first.text_content()
             kinds=['sound','strawman','slippery_slope','ad_hominem']
             for i in range(4):
                 question=page.locator('#floor-round blockquote').inner_text()
@@ -88,6 +107,12 @@ with sync_playwright() as p:
                 assert page.evaluate('document.body.scrollWidth<=innerWidth')
                 if i<3:click('#floor-again')
             click('#club-menu')
+        click('[data-motion="9"]')
+        card(first['evidence'])
+        card(first['reasoning'])
+        click('#club-submit')
+        assert page.locator('.club details').count() == 1
+        assert not page.locator('.club-review').count()
         print(width,'9 debates complete', errors)
         page.reload()
         click('#open-hub-btn')
