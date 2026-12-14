@@ -11,7 +11,13 @@ for(const width of [390,1280])for(const lang of ['zh','en']){
  }});
  const doc=dom.window.document, q=s=>doc.querySelector(s),all=s=>[...doc.querySelectorAll(s)];
  const hit=s=>{const b=q(s);assert(b&&!b.disabled,s);b.click();assert.deepEqual(errors,[])};
- const ev=id=>{if(width<768)hit('#btn-mob-ev');hit('[data-pres-ev="ev_'+id+'"]')};
+ const ev=id=>{if(width<768)hit('#btn-mob-ev');hit('[data-pres-ev="ev_'+id+'"]');
+  if(q('dialog.paper')){
+   if(q('#joint-title')){hit('[data-field="0"]');hit('[data-field="1"]')}
+   else hit('[data-field="'+(id==='schedule_notice'?1:0)+'"]');
+   hit('#quote-field')
+  }
+ };
  hit('#cover-settings-btn');hit('#m-run-tests');
  assert(all('.test-row').length>=5);assert.equal(all('.test-row.fail').length,0);
  hit('#btn-close-modal');hit('#open-hub-btn');
