@@ -81,6 +81,21 @@ with sync_playwright() as p:
         assert g.locator('.review-result p').count() == 3
         print(w, 'English' if en else 'Chinese', seen, errors)
         assert g.locator('#flip-now').count()
+        for attempt in range(2):
+            poll = g.locator('#after-school').inner_text()
+            all_voted = '96' in poll
+            if attempt:
+                assert all_voted != previous
+            previous = all_voted
+            accept, reject = '[data-news=yes]', '[data-news=no]'
+            hit(reject if all_voted else accept)
+            assert g.locator('#after-school [role=status]').inner_text()
+            assert not g.locator('[data-news=swap]').count()
+            hit(accept if all_voted else reject)
+            assert g.locator('[data-news=swap]').is_visible()
+            assert g.evaluate('document.documentElement.scrollWidth<=innerWidth')
+            if not attempt:
+                hit('[data-news=swap]')
         assert g.evaluate("JSON.parse(localStorage.debate29_book).stamps.includes('case_half_hour_morning/fair')")
         assert not g.evaluate("JSON.parse(localStorage.debate29_book).stamps.includes('case_half_hour_morning/clean')")
         assert len(set(seen)) == 3 and (not errors)
@@ -96,8 +111,21 @@ with sync_playwright() as p:
         hit('#argue')
         hit('[data-plan="1"]')
         hit('#next-city')
+        assert g.locator('[data-ally]').count()==2
+        ally = 'chen' if en else 'lin'
+        hit(f'[data-ally="{ally}"]')
+        note = g.locator('.team-check [role=status]')
+        assert '0/1' in note.inner_text()
+        assert note.locator(f'[data-cast="{ally}"]').count()
+        original = note.inner_text()
+        hit('#btn-lang')
+        assert note.inner_text()!=original and not g.locator('[data-ally]').count()
+        hit('#btn-lang')
+        assert g.evaluate('document.documentElement.scrollWidth<=innerWidth')
         assert not g.locator('#btn-dismiss-clerk').count()
         for i, record in enumerate(['sensors','subway','retail','emergency'], 1):
+            assert not g.locator('[data-ally]').count()
+            assert note.inner_text()==original
             target=[0,2,1,1][i-1]
             hit(f'[data-sidx="{target}"]')
             if i in (2,4):
