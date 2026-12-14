@@ -18,6 +18,14 @@ with sync_playwright() as p:
             if w < 768:
                 hit('#btn-mob-ev')
             hit('[data-pres-ev=ev_' + x + ']')
+            if g.locator('dialog.paper').count():
+                if g.locator('#joint-title').count():
+                    g.locator('[data-field="0"]').click()
+                    g.locator('[data-field="1"]').click()
+                else:
+                    scope = g.locator('[data-field="1"]').inner_text().startswith(('Scope', '适用范围'))
+                    g.locator(f'[data-field="{int(scope)}"]').click()
+                g.locator('#quote-field').click()
 
         def stage():
             hit('#btn-next-stage')
@@ -72,6 +80,9 @@ with sync_playwright() as p:
                 hit('#swap-file')
         assert g.locator('.review-result p').count() == 3
         print(w, 'English' if en else 'Chinese', seen, errors)
+        assert g.locator('#flip-now').count()
+        assert g.evaluate("JSON.parse(localStorage.debate29_book).stamps.includes('case_half_hour_morning/fair')")
+        assert not g.evaluate("JSON.parse(localStorage.debate29_book).stamps.includes('case_half_hour_morning/clean')")
         assert len(set(seen)) == 3 and (not errors)
         # Stay in the same tab and follow the actual story buttons.
         hit('#to-four')
