@@ -3,7 +3,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 const assert = require('node:assert/strict');
 const html = fs.readFileSync(path.join(__dirname,'../standalone/Debate-Arena-v2.8.html'),'utf8');
-const source = html.slice(html.indexOf('// Bilingual activities.'),html.indexOf('function renderHub()'));
+const source = html.slice(html.indexOf('// Bilingual activities.'),html.indexOf('// #10 #23.'));
 const cases = JSON.parse(html.split('id="builtin-cases-json"')[1].split('>')[1].split('</script')[0]);
 const rota = cases.find(c=>c.id==='case_four_day').evidence.find(e=>e.id==='ev_stagger');
 assert.match(rota.desc.zh,/周一至周四.*周四至周日/);
