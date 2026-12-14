@@ -3,7 +3,7 @@
 <head>
  <meta charset="UTF-8" />
  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
- <title>Debate Arena 2.8 | 异议！晚半小时的早晨</title>
+ <title>Debate Arena 2.9.0 | 异议！晚半小时的早晨</title>
  <style>
  :root {
  --bg-deep: #0b0f19;
@@ -317,7 +317,7 @@
  font-size: 0.78rem; color: #fde68a;
  }
  .action-bar.cross-actions {
- position: fixed; left: 0; right: 0; bottom: 0; background: var(--bg-panel);
+ position: static; background: var(--bg-panel);
  border-top: 1px solid var(--border-subtle); padding: 0.6rem 0.75rem; z-index: 35;
  }
  .btn-mobile-ev {
@@ -355,7 +355,48 @@
  #case-record summary{cursor:pointer;color:var(--gold);padding:8px 0}
  #case-record [aria-pressed=true]{border-color:var(--gold);color:var(--gold)}
  #case-record button{margin:6px 0}
- </style>
+ .studio,.ledger,.paper{overflow-wrap:anywhere;line-height:1.55}
+.studio{max-width:690px;margin:auto}
+.studio button,.paper button{white-space:normal;line-height:1.5;min-height:44px}
+.studio button{display:block;width:100%;margin:9px 0;padding:12px;text-align:left}
+.folio,.ledger,.paper{background:#182339;color:#edf4ff;padding:14px;margin:14px 0;border:1px solid #384d6c;border-radius:12px}
+.folio{border-left:4px solid #57d6bd}.studio mark{background:#ffdea0;color:#312004}
+.ledger summary{cursor:pointer;color:#86e3cd;font-weight:700}
+.ledger details{margin:12px 0}.ledger a{color:#9bf}.lab-menu .hub-grid{margin-top:14px}
+.lab-foot{margin-top:20px;border-top:1px solid #47607d}
+.studio input{width:100%;padding:12px;background:#0a1526;color:#fadd92;border:1px solid #435572}
+.paper{margin:auto;width:min(94vw,460px);background:#f9f3df;color:#1e2637;border-top:7px solid #ae3737}
+.paper::backdrop{background:#05091bcc}
+.paper [data-field]{width:100%;display:block;padding:14px;text-align:left;background:transparent;color:inherit;border:1px dashed #887955;margin:8px 0}
+.paper [aria-pressed=true]{background:#ffe398;border:2px solid #955d00;font-size:1.1em}
+.paper p[role]{color:#922b21;margin:14px 0}
+.seal{display:inline-block;font-size:.76rem;color:#83f4cc;border:1px solid;border-radius:5px;padding:2px 6px;margin:4px}
+.zhou{background:#0c4e49;padding:10px;text-align:center;font-weight:700}
+.room{padding:.4rem;font-size:.83rem;color:#b1c8dd}
+.thermos{position:absolute;bottom:4px;right:12%;width:18px;height:39px;background:linear-gradient(90deg,#0b6565,#52d2be,#12514d);border-top:8px solid #fcda75;border-radius:4px}
+.ink .orig>div:last-child{text-decoration:line-through 2px #ff536a}
+.ink .rev>div:first-child{width:fit-content;border:1px solid #40d9ac;color:#76f2c8!important;padding:2px 6px;text-transform:uppercase}
+@media(prefers-reduced-motion:no-preference){
+ .ink .orig>div:last-child{animation:ink .48s both}
+ .ink .rev>div:first-child{animation:stamp .28s .48s both}
+ .zhou~.ruling-card,.stage-box:has(.zhou)~.ruling-card{animation:appear .2s 1.6s both}
+ .stage-box:has(.zhou)~.ruling-card .ink .orig>div:last-child{animation-delay:1.6s}
+ .stage-box:has(.zhou)~.ruling-card .ink .rev>div:first-child{animation-delay:2.1s}
+ @keyframes ink{from{text-decoration-color:transparent;background-size:0% 2px}95%{background-size:100% 2px}to{text-decoration-color:#ff536a;background-size:0 2px}}
+ .ink .orig>div:last-child{background:linear-gradient(#ff536a,#ff536a) left center/no-repeat;background-size:0 2px}
+ @keyframes stamp{from{opacity:0;transform:scale(1.25) rotate(-7deg)}to{opacity:1;transform:none}}
+ @keyframes appear{from{visibility:hidden;opacity:0}to{visibility:visible;opacity:1}}
+}
+.portrait-slot:has(.thermos){position:relative}
+@media(max-width:767px){
+ .action-bar.cross-actions{position:static;border-radius:12px;padding:.5rem;gap:6px}
+ .action-bar.cross-actions button{font-size:.8rem;padding:.8rem .45rem;min-height:44px}
+}
+@media(prefers-reduced-motion:no-preference){
+ .zhou+.dialogue-box{animation:revealQuote .3s 1.4s both}
+ @keyframes revealQuote{from{opacity:0}to{opacity:1}}
+}
+</style>
 <style>
 @media(max-width:767px){.side-col{top:auto}.side-col:not(.open){visibility:hidden;pointer-events:none}.app-shell{grid-template-columns:minmax(0,1fr)}.topbar{flex-wrap:wrap}.header-right{gap:4px}.action-bar.cross-actions{flex-wrap:wrap}.cover-topbar{flex-wrap:wrap}}.check,.review-result{line-height:1.55;text-align:left;overflow-wrap:anywhere}
 .check h2{font-size:1.08rem;margin:0}.check blockquote{border-left:4px solid var(--gold);color:var(--gold);font-size:1.22rem;margin:0;padding:.65em 1em;background:#ffffff08}
@@ -395,7 +436,7 @@
  <div style="margin-top: 1.5rem; display:flex; flex-direction:column; gap:0.7rem; align-items:center;">
  <button class="btn-primary" id="start-case1-btn" style="width:100%;max-width:300px"></button>
 <button class="btn-secondary" id="open-hub-btn" style="width:100%;max-width:300px"></button>
-<small style="color:#94a3b8">DEBATE ARENA　/　2.8 PLAYTEST</small>
+<small style="color:#94a3b8">DEBATE ARENA　/　2.9.0 PLAYTEST</small>
  </div>
  </div>
  </section>
@@ -2318,8 +2359,8 @@
           "en": "Municipal Exemption Charter §4"
         },
         "desc": {
-          "zh": "条例第4条允许救护车和消防车自动通行。周二上午 9 时 12 分的通行记录显示一辆救护车已通过。",
-          "en": "Charter §4 grants automatic access to ambulances and fire engines. The entry log confirms an ambulance passed at 09:12 on Tuesday."
+          "zh": "条例第4条允许救护车和消防车自动通行。周二调度记录显示 A17 是救护车，入口日志显示 A17 于 09:12 通过。",
+          "en": "Charter §4 exempts ambulances and fire engines. Tuesday dispatch identifies ambulance A17. The gate logged A17 passing at 09:12."
         }
       }
     ],
@@ -3466,8 +3507,8 @@
           "en": "Staggered Shift Rota Blueprint"
         },
         "desc": {
-          "zh": "全天候医院与客服中心将员工分为周一至周四与周二至周五两组轮休，保持7天满编覆盖的同时使护士倦怠率下降 41%。",
-          "en": "24/7 hospitals divide staff into Mon–Thu and Tue–Fri teams, maintaining 7-day coverage while cutting nurse burnout by 41%."
+          "zh": "模拟排班：甲组周一至周四，乙组周四至周日。每组每天早、中、晚各有一队上八小时班，每人每天一班。",
+          "en": "Model rota: Team A works Mon–Thu, Team B Thu–Sun. Each has three separate crews covering consecutive eight-hour shifts, one shift per person per day."
         }
       },
       {
@@ -3782,8 +3823,8 @@
         "targetStatementId": "fd3_1",
         "requiredEvidenceId": "ev_stagger",
         "closingDelivery": {
-          "zh": "错峰轮休蓝图将员工分为周一至周四与周二至周五两组，既保持 7 天满编运转，又让护士倦怠率下降 41%！",
-          "en": "Staggered Mon–Thu and Tue–Fri teams keep 7-day hospital coverage while cutting nurse burnout by 41%!"
+          "zh": "甲组周一至周四，乙组周四至周日，周四重叠。每人工作四天也能排满七天，实际所需人数另算。",
+          "en": "Mon–Thu and Thu–Sun overlap on Thursday. Four-day teams can cover seven days. Actual staffing needs a separate check."
         },
         "recordDiff": {
           "original": {
@@ -3921,8 +3962,8 @@
                 "en": "Hospital shift rotas address scheduling, not the 1926 economic history argument."
               },
               "text": {
-                "zh": "医院通过分组错峰轮休降低了 41% 护士倦怠率。",
-                "en": "Staggered hospital shifts cut nurse burnout by 41%."
+                "zh": "医院两组的排班在周四重叠。",
+                "en": "The two hospital rosters overlap on Thursday."
               }
             },
             {
@@ -5024,7 +5065,7 @@ function renderCheck(col){
     ['两份记录都在。哪一句要求学生必须到场？','Both records are here. Does either require attendance?'];
    Audio.penalty();renderCheck(col);return;
   }
-  r.history.push(r.variant);state.phase='ending';Audio.fanfare();render(true);col.scrollTop=0;
+  r.history.push(r.variant);if(v.verdict===0)earn('stamps',state.caseData.id+'/fair');state.phase='ending';Audio.fanfare();render(true);col.scrollTop=0;
  });
 }
 function appendReview(col){
@@ -5089,7 +5130,7 @@ function debit(key){
  const id=JSON.stringify([state.stageIdx,...key]);
  const fresh=!meter.seen.has(id);
  meter.notice=fresh?'spent':'repeat';
- if(fresh){meter.remaining--;meter.seen.add(id)}
+ if(fresh){state.spent++;meter.remaining--;meter.seen.add(id)}
  ensureLog(state.caseData.stages[state.stageIdx].id).events.push({type:'credibility',fresh,remaining:meter.remaining});
 }
 function meterHtml(){
@@ -5117,6 +5158,7 @@ function recess(col){
  col.querySelector('#recess').scrollIntoView({block:'nearest'})
 }
 function startTrialCase(cData) {
+ state.tip=null;state.spent=0;state.presses=0;
  resetCredibility();state.cityDecision=null;
  state.check=null;
  window.scrollTo(0,0);state.caseData = cData;
@@ -5140,7 +5182,7 @@ function startTrialCase(cData) {
  state.mobileDrawerOpen = false;
  state.clerkDismissed = localStorage.getItem('debate28_guide_seen')==='1';
  state.lastForgeError = false;
- state.telemetry = { build:"2.8.5",initialLanguage:lang,caseId: cData.id, startedAt: new Date().toISOString(), abConfig, langSwitches: 0, stages: {} };
+ state.telemetry = { build:"2.9.0",initialLanguage:lang,caseId: cData.id, startedAt: new Date().toISOString(), abConfig, langSwitches: 0, stages: {} };
  applyAutoUnlocks(0);
  Audio.gavel();
  render();
@@ -5168,6 +5210,7 @@ function startTrialCase(cData) {
  }
 
  function pressCurrent() {
+ state.presses++;
  const st = state.caseData.stages[state.stageIdx];
  const sm = st.statements[state.stmtIdx];
  const slog = ensureLog(st.id);
@@ -5197,11 +5240,13 @@ function startTrialCase(cData) {
  render(true);
  }
 
- function presentEvidence(evId) {
+ function presentEvidence(evId,cited=false) {
  if(!state.credit.remaining)return;
  const st = state.caseData.stages[state.stageIdx];
  const sm = st.statements[state.stmtIdx];
  if (!evId || !state.unlockedEv.has(evId) || state.phase!=="cross") return;
+ if(!cited && ['ev_emergency','ev_stagger'].includes(evId) && st.requiredEvidenceId===evId)return jointExhibit(evId);
+ if(!cited && state.caseData.id===BUILTIN_CASES[0].id && state.stageIdx<2 && evId===st.requiredEvidenceId)return examine(evId);
  const slog = ensureLog(st.id);
  if (!slog.firstPresentedEvidenceId) slog.firstPresentedEvidenceId = evId;
  slog.events.push({ ts: new Date().toISOString(), type: "present", stmtId: sm.id, evId });
@@ -5282,12 +5327,13 @@ function startTrialCase(cData) {
  render(true);
  return;
  }
- Audio.fanfare(); Audio.gavel();
  finishStage(st, res.orderedCards);
  render(true);
  }
 
  function finishStage(st, orderedCards) {
+ Audio.gavel();
+ if(BUILTIN_CASES.includes(state.caseData))earn('wins',state.caseData.id+'/'+st.id);
  flushTypewriter();
  state.phase = "resolved";state.judgeExpr="impressed";
  state.feedback = null;
@@ -5313,6 +5359,7 @@ function startTrialCase(cData) {
  if(state.caseData===BUILTIN_CASES[0]){
  state.check=newCheck(null);state.phase="review";state.mobileDrawerOpen=false;state.sideTab="records";
  }else state.phase="ending";
+ if(state.phase==="ending")Audio.fanfare();
  window.scrollTo(0,0);
  render(true);
  }
@@ -5455,10 +5502,10 @@ function startTrialCase(cData) {
 
  document.getElementById("hub-view").classList.toggle("hidden", state.screen !== "hub");
  document.getElementById("trial-view").classList.toggle("hidden", state.screen !== "trial");
- document.getElementById("arena-view").classList.toggle("hidden", state.screen !== "arena" && state.screen !== "club" && state.screen !== "hearing");
+ document.getElementById("arena-view").classList.toggle("hidden", state.screen !== "arena" && state.screen !== "club" && state.screen !== "hearing" && state.screen !== "lab");
  document.getElementById("stage-pill").classList.toggle("hidden", state.screen !== "trial");
 
- if(state.screen==="hearing"){hearingView()}else if (state.screen === "hub") {
+ if(state.screen==='lab'){drawLab()}else if(state.screen==="hearing"){hearingView()}else if (state.screen === "hub") {
  document.getElementById("stage-topic").textContent = ui("案件大厅与辩论训练场", "Case Hub & Debate Arena");
  renderHub();
  } else if (state.screen === "trial") {
@@ -5868,6 +5915,512 @@ function campaignSummary(){
  <p>${hint}</p>
  <p>${ui('校园辩题','School debates')} · ${clubDone.length}/9　${ui('配对证据与推理，回应质疑。更多案件可自由挑战。','Pair evidence with reasons and answer challenges. More cases are open to everyone.')}</p></section>`;
 }
+// Local progress is keyed by stable case and stage IDs. Read only built-in text.
+function readBook(){
+ try{
+  const b=JSON.parse(localStorage.getItem('debate29_book'));
+  if(b?.v===1 && ['wins','stamps','built'].every(k=>Array.isArray(b[k])))return b;
+ }catch{}
+ return {v:1,wins:[],stamps:[],built:[]}
+}
+const book=readBook();
+function earn(key,value){
+ if(!book[key].includes(value)){
+  book[key].push(value);
+  try{localStorage.setItem('debate29_book',JSON.stringify(book))}catch{}
+ }
+}
+function precedentBook(){
+ const pages=BUILTIN_CASES.flatMap(c=>c.stages.map((s,i)=>{
+  if(!book.wins.includes(c.id+'/'+s.id))return '';
+  const ev=c.evidence.find(e=>e.id===s.requiredEvidenceId);
+  const label=c===BUILTIN_CASES[0]?[ui('以偏概全','Overgeneralisation'),ui('混杂因素','Confounding'),ui('样本范围','Sample scope'),ui('反例','Counterexample')][i]:'';
+  return `<details><summary>${t(c.title)} · ${t(s.topic)}</summary>
+   <b>${label}</b><p><del>${t(s.recordDiff.original)}</del></p>
+   <b>${t(ev.title)}</b><p>${t(ev.desc)}</p>
+   <p style="color:#75ebbf">${t(s.recordDiff.revised)}</p></details>`
+ })).filter(Boolean);
+ return `<details class="ledger"><summary>${ui('判例簿','Precedent Book')} · ${pages.length} / ${BUILTIN_CASES.reduce((n,c)=>n+c.stages.length,0)}</summary>
+ ${pages.join('')||ui('？ 完成一次修正来记录判例。','? Make a correction to record a precedent.')}
+ ${BUILTIN_CASES.map(c=>{const count=c.stages.filter(s=>!book.wins.includes(c.id+'/'+s.id)).length;return count?'<p>'+t(c.title)+' · ??? × '+count+'</p>':''}).join('')}</details>`
+}
+function stamps(c,i){
+ const id=c?.id;
+ const names=[];
+ if(book.stamps.includes(id+'/clean'))names.push(ui('零损失','Clean Sweep'));
+ if(book.stamps.includes(id+'/fair'))names.push(ui('公正判断','Fair Mind'));
+ if((i===1&&hearingEndings().length===4)||(i===2&&[0,1].every(k=>localStorage.getItem('debate28_city_'+k)==='1')))names.push(ui('全结局','All Endings Found'));
+ return names.map(n=>`<span class="seal">✓ ${n}</span>`).join('')
+}
+function examine(id){
+ const first=id==='ev_schedule_notice';
+ const fields=first?[
+  ui('调整幅度 · 推迟 30 分钟','Change · 30 minutes later'),
+  ui('适用范围 · 仅试点班，其他班照旧','Scope · Pilot class only. All other classes unchanged.')
+ ]:[
+  ui('新增课程 · 仅试点班每周多两次课后辅导','Added sessions · Only the pilot class had two extra tutoring sessions each week.'),
+  ui('日期节选 · 第一周周三、第二周周五','Dates include · Week 1 Wednesday and Week 2 Friday')
+ ];
+ const key=first?1:0;
+ const d=document.createElement('dialog');
+ d.className='paper';d.setAttribute('aria-labelledby','paper-title');
+ d.innerHTML=`<h3 id="paper-title">${t(state.caseData.evidence.find(e=>e.id===id).title)}</h3>
+ <p>${ui('标出你要引用的一栏。','Mark the field you want to quote.')}</p>
+ ${fields.map((f,i)=>`<button data-field="${i}" aria-pressed="false">${f}</button>`).join('')}
+ <p role="status"></p><button class="btn-primary" id="quote-field">${ui('引用','Cite field')}</button>
+ <button class="btn-secondary" id="cancel-field">${ui('返回','Back')}</button>`;
+ document.body.append(d);
+ d.onclose=()=>d.remove();
+ let choice=-1;
+ d.querySelectorAll('[data-field]').forEach(b=>b.onclick=()=>{
+  choice=+b.dataset.field;
+  for(const f of d.querySelectorAll('[data-field]'))f.setAttribute('aria-pressed',String(f===b));
+  d.querySelector('p[role]').textContent=''
+ });
+ d.querySelector('#cancel-field').onclick=()=>d.close();
+ d.querySelector('#quote-field').onclick=()=>{
+  if(choice!==key){
+   d.querySelector('p[role]').textContent=choice<0?ui('哪一栏能核对这句话？','Which field checks the claim?'):
+    first?ui('分钟数告诉你推迟了多久。谁改了时间？','Minutes tell us how long. Who changed schedules?'):ui('日期说明何时上课。两班还差在哪？','Dates tell us when. What else differed between classes?');
+   return
+  }
+  d.close();d.remove();presentEvidence(id,true)
+ };
+ if(d.showModal)d.showModal();else{d.open=true;d.close=()=>d.remove()}
+}
+function partner(){
+ const tips=[
+ ui('先数班级。时间变了多久和谁改了时间，是两件事。','Count classes first. How late and who started late are different questions.'),
+ ui('追问两班放学后做什么。','Ask how the two classes spent their afternoons.'),
+ ui('表头的日期覆盖几天？','How many days does the heading cover?'),
+ ui('要推翻“每次”，找一个例外就够了。','One exception can overturn “every time”.')];
+ return `${state.stageIdx===0&&!state.presses&&state.tip===null?'<div class="room">'+ui('庭前 · 林溪递来格子本。“我帮你查一次数据。周主任一心想让大家多睡，别忘了查样本量。”','Before the hearing, Lin Xi slides you her graph book. “One data check. Zhou wants us to sleep longer. Mind the sample size.”')+'</div>':''}<details class="ledger" ${state.tip===state.stageIdx?'open':''}><summary>${ui('同桌林溪 · 数据搭档','Lin Xi · Data partner')} · ${state.tip===null?1:0}/1</summary>
+ <p>${ui('“样本量呢？”林溪合上格子本。“开庭前说好，我只能帮你查一次。”','“What’s the sample size?” Lin shuts her graph book. “One data check per hearing. Make it count.”')}</p>
+ ${state.tip===state.stageIdx?tips[state.stageIdx]:`<button class="btn-secondary" id="ask-lin" ${state.tip===null?'':'disabled'}>${ui('请林溪核对 · 消耗 1 次','Ask Lin · Spend 1')}</button>`}</details>`
+}
+function responseScene(col){
+ const slot=col.querySelector('.portrait-slot:nth-child(2)');
+ const line=col.querySelector('.zhou');
+ const words=[ui('我发的通知，我能记错？','I wrote that notice myself!'),ui('等等……只写了一个班？','Wait… just one class?'),ui('是我说大了。改吧。','I overstated it. Amend the record.')];
+ slot.scrollIntoView({block:'center'});
+ const show=i=>{
+  if(!line.isConnected)return;
+  slot.querySelector('svg').outerHTML=renderRivalSVG('dean',i===1,i===2);
+  line.textContent=words[i];line.dataset.beat=i
+ };
+ if(window.matchMedia?.('(prefers-reduced-motion: reduce)').matches){line.textContent=words.join(' ');return}
+ show(0);setTimeout(()=>show(1),780);setTimeout(()=>show(2),1560)
+}
+
+function jointExhibit(id){
+ const city=id==='ev_emergency';
+ const records=city?[
+  ui('调度单 · 周二 09:10，救护车 A17 出发。','Dispatch · Tuesday 09:10, ambulance A17 departed.'),
+  ui('核心区入口 · 周二 09:12，A17 已通过。','Core gate · Tuesday 09:12, A17 passed.'),
+  ui('豁免条例 · 急救车辆获准通行。','Charter · Emergency vehicles are permitted.')
+ ]:[
+  ui('甲组班表 · 周一至周四，每天覆盖三个八小时班次。','Team A rota · Mon–Thu, all three eight-hour shifts daily.'),
+  ui('乙组班表 · 周四至周日，每天覆盖三个八小时班次。','Team B rota · Thu–Sun, all three eight-hour shifts daily.'),
+  ui('通知 · 医院要求全天开放。','Memo · The hospital requires continuous coverage.')
+ ];
+ const d=document.createElement('dialog');
+ d.className='paper';d.setAttribute('aria-labelledby','joint-title');
+ const selected=new Set();
+ d.innerHTML=`<h3 id="joint-title">${city?ui('哪辆急救车通过了？','Which emergency vehicle got through?'):ui('如何覆盖一整周？','How is the entire week covered?')}</h3>
+ <p>${ui('标记两份能相互印证的记录。','Pin two records that work together.')}</p>
+ ${shuffle(indices(3)).map(i=>`<button data-field="${i}" aria-pressed="false">${records[i]}</button>`).join('')}
+ <p role="status"></p><button class="btn-primary" id="quote-field">${ui('联合出示','Present pair')}</button>
+ <button class="btn-secondary" id="cancel-field">${ui('返回','Back')}</button>`;
+ document.body.append(d);
+ d.onclose=()=>d.remove();
+ const status=d.querySelector('[role=status]');
+ d.querySelectorAll('[data-field]').forEach(b=>b.onclick=()=>{
+  const k=+b.dataset.field;
+  if(selected.has(k))selected.delete(k);
+  else{if(selected.size===2)selected.delete(selected.values().next().value);selected.add(k)}
+  for(const f of d.querySelectorAll('[data-field]'))f.setAttribute('aria-pressed',String(selected.has(+f.dataset.field)));
+  status.textContent=selected.size+'/2'
+ });
+ d.querySelector('#cancel-field').onclick=()=>d.close();
+ d.querySelector('#quote-field').onclick=()=>{
+  if(!selected.has(0)||!selected.has(1)){
+   status.textContent=city?ui('通行许可不等于实际通过。核对车号。','Permission is not passage. Match the vehicle IDs.'):ui('要求不等于排班。哪几天还缺人？','A requirement is not a rota. Which days are missing?');return
+  }
+  d.close();d.remove();presentEvidence(id,true)
+ };
+ if(d.showModal)d.showModal();else{d.open=true;d.close=()=>d.remove()}
+}
+// Bilingual activities. Persist only earned results, never in-progress answer keys.
+const labNames=['错在哪？搭建谬误|Build a Fallacy','餐桌协商|Dinner at home','太阳上的斑点|Galileo’s sunspots','换位答辩|Flip the Bench','五场连审|Five hearings','限时辨析|Fallacy Rush','每日一辩|Daily Debate'];
+const L=s=>s.split('|')[lang==='zh'?0:1];
+const indices=n=>Array.from({length:n},(_,i)=>i);
+const panel=html=>'<article class="folio">'+html+'</article>';
+const action=(key,label,main=false)=>`<button class="${main?'btn-primary':'btn-secondary'}" data-act="${key}">${label}</button>`;
+const onward=()=>action('next',ui('继续 →','Continue →'),true);
+const options=(list,order)=>order.map(i=>action(i,L(list[i]))).join('');
+const labRoot=()=>document.getElementById('arena-view');
+let lab,clock;
+function labMenu(){
+ return `<details class="ledger lab-menu"><summary>${ui('课外活动 · 餐桌、历史与挑战','After school · Dinner, history & challenges')}</summary>
+ <div class="hub-grid">${labNames.map((n,i)=>`<button class="club-topic" data-lab="${i}" ${i===3&&!localStorage.getItem('debate28_path_1')?'disabled':''}>${L(n)}${i===3&&!localStorage.getItem('debate28_path_1')?ui(' · 第一案后解锁',' · Finish Case 01'):''}</button>`).join('')}</div></details>`
+}
+function launchLab(mode){
+ clearInterval(clock);
+ lab={mode,i:0,score:0,order:shuffle(indices(3)),picks:[],shields:3,hints:0,log:[]};
+ state.screen='lab';
+ if(mode===4)dealRun(lab);
+ if(mode===6)dealDaily(lab,0);
+ render();window.scrollTo(0,0)
+}
+function drawLab(){
+ const a=lab,root=labRoot(),name=L(labNames[a.mode]);
+ document.getElementById('stage-topic').textContent=name;
+ const content=[buildRound,dinner,historyRound,flip,runRound,rush,daily][a.mode](a);
+ root.innerHTML=`<section class="club studio"><div class="rv-label">${ui('课外活动','After school')} / 0${a.mode+1}</div><h2>${name}</h2>${content}
+ <div class="lab-foot">${action('exit',ui('返回大厅','Back to hub'))}</div></section>`;
+ root.querySelectorAll('[data-act]').forEach(b=>b.onclick=()=>{
+  if(a!==lab||state.screen!=='lab'||!b.isConnected)return;
+  const k=b.dataset.act;
+  if(k==='exit'){clearInterval(clock);state.screen='hub';render();window.scrollTo(0,0);return}
+  if(k==='again'){launchLab(a.mode);return}
+  Audio.click();
+  if(a.act(k)===false)return;
+  drawLab();
+  if(!a.until||k==='start')window.scrollTo(0,0)
+ })
+}
+function done(text){return panel(text)+action('again',ui('再来一次','Play again'),true)}
+const pressure=['只凭老规矩|Tradition alone','只凭身份|Authority alone','用内疚施压|Guilt as proof','只因大家都做|Following the crowd'];
+function dinner(a){
+ const family=[
+ ['奶奶|Grandma','我想听听你今天的故事。咱家以前从不在饭桌看手机，所以永远不能破例。|I miss hearing about your day. We’ve always kept phones away at dinner, so there can never be an exception.','以前怎么做，不能决定今天有没有例外。|A custom alone cannot settle exceptions.'],
+ ['爸爸|Dad','我怕你吃凉饭。我是一家之主，手机该不该用我说的就一定对。|I hate seeing your food go cold. As your father I must be right about phone use.','可以认真听爸爸的担心，再讨论规则。|His concern deserves attention. His title cannot settle the rule.'],
+ ['妈妈|Mum','我盼了一天能和你聊聊。你要是爱我，就不会看一眼手机。|I’ve waited all day to talk. If you loved me, you wouldn’t glance at a screen.','关心家人和查紧急消息可以同时做到。|You can care about someone and check an urgent message.'],
+ ['表哥|Cousin','我在等球队通知。大家吃饭都看手机，所以肯定没问题。|I’m waiting for team news. Everybody checks at dinner, so it must be fine.','常见不等于合适。|Popularity alone doesn’t tell us what works.']];
+ const steps=[
+ ['先说出大家真正担心的事。|First, put their strongest concern into words.',['我们都想好好聊，也怕漏掉紧急通知。|We want uninterrupted time together and a way to catch urgent news.','你们就是不信任我。|You just don’t trust me.','没人想听我说话。|Nobody wants to hear from me.']],
+ ['提出一个全家都能遵守的办法。|Propose a rule everyone can follow.',['试一周，手机放篮里。紧急来电先打招呼再接，周日一起复盘。|One week with phones in a basket. Excuse yourself for urgent calls. Review together on Sunday.','只有我的手机放桌上，不限时。|Only my phone stays out, without limits.','从此没收所有手机。|Confiscate every phone forever.']]];
+ a.act=k=>{
+  if(k==='next'){a.i++;a.order=shuffle(indices(3));a.info=null;return}
+  if(a.i<4){a.info=+k===a.i;return}
+  if(+k!==0){a.blocked=true;return}
+  a.i++
+ };
+ if(a.blocked)return done(ui('暂时搁置。奶奶给你添了碗汤。爸爸说：“还没照顾到大家的需要，明天再谈吧。”','Stalemate. Grandma pours you more soup. Dad says, “Someone’s needs got lost. Let’s talk tomorrow.”'));
+ if(a.i===6)return done(ui('达成协议！爸爸先放下手机。周日，表哥说他没漏接电话，奶奶想把饭后聊天也留下来。','Agreement! Dad puts his phone away first. On Sunday your cousin reports no missed calls. Grandma votes to keep the after-dinner chats.'));
+ if(a.i>=4)return panel(L(steps[a.i-4][0]))+options(steps[a.i-4][1],a.order);
+ const f=family[a.i];
+ return ui('晚饭时能看手机吗？奶奶、爸爸、妈妈和表哥各有心事。先听，不急着反驳。','Phones at dinner? Grandma, Dad, Mum and your cousin each have a worry. Listen before you answer.')+
+ panel('<b>'+L(f[0])+' · '+(a.i+1)+'/4</b><p>'+L(f[1])+'</p>')+
+ (a.info?panel(L(pressure[a.i])+' · '+L(f[2]))+onward():(a.info===false?ui('再听一次，哪句话在施压？','Listen again. Where does the pressure come from?'):'')+options(pressure,[2,0,3,1]))
+}
+function historyRound(a){
+ const notes=`<details class="ledger"><summary>${ui('史料与改编说明','Case notes & sources')}</summary>
+ <p>${ui('史料摘要，非原话。课堂质询与修正均为虚构。','Historical summaries. The classroom dialogue and corrections are invented.')}</p>
+ <a href="https://galileo.library.rice.edu/sci/observations/sunspots.html" target="_blank" rel="noopener">[1] Rice University · The Galileo Project, Sunspots</a><br>
+ <a href="https://plato.stanford.edu/archives/sum2005/entries/galileo/" target="_blank" rel="noopener">[2] Stanford Encyclopedia of Philosophy · Galileo Galilei</a></details>`;
+ const rows=[
+ ['向来都说天体完美不变，太阳上当然不可能有变化。|We have always taught that the heavens are perfect, so nothing on the Sun can change.','只凭惯例 · 诉诸传统|Old beliefs · Appeal to tradition','旧观念要接受观测检验。黑子会出现、消失，值得研究。[1]|Test the old belief against observations. Spots come and go and deserve study. [1]'],
+ ['伽利略这么有名，他说黑子在太阳附近就一定对。|Galileo is famous, so his view of where the spots lie must be right.','只凭名望 · 诉诸权威|Fame alone · Appeal to authority','名气不能决定位置。要对照观测，比较卫星说和太阳表面附近说。[1]|Compare observations against both the satellite and near-surface accounts. Fame cannot locate a spot. [1]']];
+ a.act=k=>{if(k==='next'){a.i++;a.info=null;a.pin=null;a.order=shuffle([0,1,2])}
+ else if(k.startsWith('pin'))a.pin=+k.slice(-1);
+ else a.info=+k===a.i-1&&a.pin===a.i-1};
+ const records=['观测记录 · 太阳黑子时现时隐。[1]|Observations · Spots appear and disappear. [1]','解释之争 · 沙伊纳提出卫星说，伽利略认为黑子在太阳表面或大气中。[1]|Rival explanations · Scheiner proposed satellites. Galileo placed spots on or near the Sun’s surface. [1]'];
+ if(!a.i)return panel(ui('罗马，1613 年。伽利略讨论太阳黑子的三封信出版了。当时流行的亚里士多德宇宙观认为天体完美不变。望远镜下的暗斑究竟在哪里？[1]','Rome, 1613. Galileo’s three letters on sunspots appear in print. In the prevailing Aristotelian view the heavens are unchanging. Where are those dark marks seen through telescopes? [1]'))+notes+onward();
+ if(a.i===3)return done(ui('1633 年，罗马宗教裁判所审判伽利略，涉及他对日心说的支持。他被迫放弃相关主张，余生遭软禁。[2] 黑子之争和这场审判是两件事。判决无法替代观测，黑子本身也证明不了地球绕太阳运行。','In 1633 the Roman Inquisition tried Galileo over his support for heliocentrism. He had to recant and spent his remaining years under house arrest. [2] This was separate from the sunspot debate. A verdict cannot settle an observation, and spots alone cannot establish Earth’s orbit.'))+notes;
+ const r=rows[a.i-1];
+ return panel(ui('课堂模拟 · ','Dramatisation · ')+L(r[0]))+(a.info?panel(L(r[1])+'<p>'+L(r[2])+'</p>')+onward():
+ ui('引用最相关的记录，再指出问题。','Cite the most relevant record, then name the flaw.')+records.map((x,i)=>action('pin'+i,L(x),a.pin===i)).join('')+
+ (a.pin!=null?options([rows[0][1],rows[1][1],'攻击个人|Personal attack'],a.order):'')+(a.info===false?ui('再核对：是在说观测现象，还是谁的解释可信？','Check again. Is this about an observation or whose explanation to trust?'):''))+notes
+}
+// Choose one of two interchangeable openings and a classified ending.
+// Each ending carries its own diagnosis and a defensible rewrite.
+const kits=[
+ ['strawman',['我们提议午休开放一间自习室。|We propose one quiet room at lunch.','同学想午休设一个安静的阅读角。|Students want a quiet reading corner at lunch.'],[
+ ['所以你们要禁止全校说话？|So you want to ban talking everywhere?','strawman','一处被换成了全校。|One space became the whole school.'],
+ ['也就是说，午休谁都不能玩了？|So nobody can play during lunch?','strawman','安静区不等于禁止玩耍。|A quiet area is not a ban on play.'],
+ ['提议的人太懒，这主意肯定不行。|The proposer is lazy, so this plan is bad.','ad_hominem','攻击了人，没有检查提议。|This attacks a person instead of checking the plan.'],
+ ['先看看有多少人需要安静的地方。|Let’s count how many want a quiet place.','ok','这是可以核实的问题。|Demand can be checked.']]],
+ ['slippery_slope',['本周五允许晚交一次作业。|One late submission is allowed this Friday.','提议周五给一次延期机会。|We propose one extension on Friday.'],[
+ ['以后人人必然拖延，学校迟早停课。|Everyone will start delaying and school will inevitably shut down.','slippery_slope','没有证据说明一次必然变成习惯。|One exception need not become a habit.'],
+ ['明天就没人按时交，最后一定没人学习。|Tomorrow nobody will meet a deadline. Soon nobody will study.','slippery_slope','从一次延期跳到了必然后果。|The chain assumes every step must follow.'],
+ ['只能全拒绝或永远不设期限。|Either refuse every request or abolish deadlines forever.','false_dilemma','漏掉了有限延期。|A limited extension is another option.'],
+ ['下周核对按时提交的比例。|Let’s check the on-time rate next week.','ok','检验风险，不预言结果。|Test the risk before predicting it.']]],
+ ['hasty_generalization',['试用新课桌的两个人说舒服。|Two students found the new desks comfortable.','两位试坐者都喜欢新课桌。|Both of our two testers liked the desks.'],[
+ ['所以全校都喜欢。|So everyone at school likes them.','hasty_generalization','两人不能代表全校。|Two testers cannot speak for the school.'],
+ ['看来每个年级都满意。|Every grade must be satisfied.','hasty_generalization','没有覆盖所有年级。|The sample does not cover every grade.'],
+ ['同期成绩上升，肯定是课桌的功劳。|Marks rose at the same time, so the desks caused it.','correlation_causation','同时发生不能确定原因。|Timing alone does not identify a cause.'],
+ ['再找不同身高的同学试坐。|Let’s include students of different heights in the next test.','ok','扩大样本能检验适用范围。|Broader sampling tests fit.']]],
+ ['appeal_emotion',['社团申请买一架钢琴。|The club wants a piano.','音乐社申请添置钢琴。|The music club requests a new piano.'],[
+ ['你忍心让大家失望吗？必须批准。|How could you disappoint us? You must approve.','appeal_emotion','失望不能证明值得花这笔钱。|Disappointment cannot establish value.'],
+ ['不买我会哭，所以这是最好的预算方案。|I’ll cry if we don’t buy one, so this is the best use of funds.','appeal_emotion','难过代替了预算比较。|Distress replaces a budget comparison.'],
+ ['以前都批准，所以这次也该批。|We always approved these requests, so we should again.','appeal_tradition','用惯例代替理由。|Custom replaces reasons.'],
+ ['先比较租金和购买成本。|Let’s compare rental and purchase costs.','ok','可以比较两种方案。|Costs can be compared.']]]
+];
+const flawLabel=id=>id==='ok'?ui('理由成立','Sound reasoning'):clubT(plainFlaws[id]);
+function buildRound(a){
+ if(a.i===4)return done(ui('成功构造','Targets built')+' · '+a.score+'/4');
+ const [goal,starts,ends]=kits[a.i];
+ a.act=k=>{
+  if(k==='next'){a.i++;a.picks=[];a.deck=null;return}
+  a.picks.push(+k);
+  if(a.picks.length===1)a.deck=shuffle(indices(4));
+  else if(ends[+k][1]===goal){a.score++;earn('built',goal)}
+ };
+ const [s,e]=a.picks;
+ const intro=ui('训练 · 故意写出错误，再修正','Training · Make a mistake on purpose, then repair it')+
+ panel((a.i+1)+'/4 · '+flawLabel(goal));
+ if(s==null)return intro+ui('选开头','Choose an opening')+options(starts,[0,1]);
+ if(e==null)return intro+panel(L(starts[s]))+options(ends.map(x=>x[0]),a.deck);
+ const row=ends[e];
+ return intro+panel(L(starts[s])+' <mark>'+L(row[0])+'</mark>')+
+ panel((goal===row[1]?'✓ ':'')+ui('林溪的判断 · ','Lin’s call · ')+flawLabel(row[1])+'<p>'+L(row[2])+'</p>')+
+ panel(ui('稳妥写法 · ','Repair · ')+L(starts[s])+' '+L(ends[3][0]))+onward()
+}
+function report(log){
+ return [...new Set(log.map(r=>r.group))].map(g=>{
+  const rows=log.filter(r=>r.group===g);
+  return `<p>${L(g)} · ${rows.filter(r=>r.ok).length}/${rows.length}</p>`
+ }).join('')
+}
+const groups=['对象|Target','推断|Inference','证据|Evidence','压力|Pressure'];
+function rushDeal(a){
+ if(!a.pool.length)a.pool=shuffle(indices(kits.length*8));
+ const n=a.pool.pop(),kit=kits[Math.floor(n/8)],row=kit[2][n%4];
+ a.question=[kit[1][Math.floor(n/4)%2],row,groups[Math.floor(n/8)]];
+ const same=kit[2][2][1];
+ const nearby=shuffle(Object.keys(plainFlaws).filter(x=>x!==kit[0]&&x!==same));
+ a.buttons=shuffle([kit[0],same,...nearby.slice(0,2),'ok'])
+}
+function finishRush(a){
+ clearInterval(clock);a.finished=true;a.until=null;
+ try{localStorage.setItem('debate29_best',Math.max(a.score,a.best))}catch{}
+}
+function rush(a){
+ a.best=Number(localStorage.getItem('debate29_best'))||0;
+ a.act=k=>{
+  if(k==='start'){
+   a.until=Date.now()+60000;a.pool=[];a.streak=0;rushDeal(a);
+   clock=setInterval(()=>{
+    if(state.screen!=='lab'||lab!==a){clearInterval(clock);return}
+    const left=Math.ceil((a.until-Date.now())/1000);
+    if(left<=0){finishRush(a);drawLab();window.scrollTo(0,0)}
+    else document.getElementById('seconds').textContent=left
+   },200);return
+  }
+  if(Date.now()>=a.until){finishRush(a);return}
+  const [opening,row,group]=a.question,ok=row[1]===k;
+  a.log.push({opening,row,group,ok,k});
+  a.streak=ok?a.streak+1:0;
+  a.score+=Math.min(5,a.streak);rushDeal(a)
+ };
+ const best=ui('个人最佳','Personal best')+' · '+a.best;
+ if(a.finished)return done(best+' · '+ui('本局','Score')+' '+a.score+report(a.log))+
+ a.log.filter(x=>!x.ok).map(x=>panel(L(x.opening)+' '+L(x.row[0])+'<p>'+flawLabel(x.k)+' → '+flawLabel(x.row[1])+'</p>'+L(x.row[2]))).join('');
+ if(!a.until)return panel(best+'<p>'+ui('60 秒。选最贴切的判断。连续答对每题多得一分，最高五分。结束后复盘。','60 seconds. Pick the best diagnosis. Each consecutive hit adds one point per answer up to five. Review misses afterwards.')+'</p>')+action('start',ui('开始','Start'),true);
+ return `<b id="seconds">${Math.ceil((a.until-Date.now())/1000)}</b>s · ${a.score} pts · ×${Math.min(a.streak+1,5)}`+
+ panel(L(a.question[0])+' '+L(a.question[1][0]))+a.buttons.map(x=>action(x,flawLabel(x))).join('')
+}
+const defence=[
+ ['试点范围|Pilot scope',1,['仅试点班推迟了上课时间。|Only the pilot class started later.','试点班和对照班都推迟了。|Both pilot and control started later.','整个年级都推迟了。|The entire grade started later.'],'对照班的时间没有变。|The control kept its original hours.'],
+ ['成绩变化|Scores',0,['试点班均分提高了 8 分。|The pilot average rose by eight points.','试点班每人都提高了 8 分。|Each pilot student gained eight points.','两班均分各提高了 8 分。|Both averages rose by eight points.'],'平均数不能代表个人。对照班只涨了两分。|An average hides individuals. The control gained just two points.'],
+ ['推迟时间的作用|Effect of the later start',2,['同时增加了辅导，无法单独估算推迟上课的效果。|Tutoring also changed. We cannot isolate the effect of starting later.','8 分全来自推迟上课。|All eight points came from starting later.','扣除对照班的涨幅，剩下的 6 分都来自推迟上课。|After subtracting the control gain, all six remaining points came from starting later.'],'只有试点班增加了辅导，比较时无法排除辅导的作用。|Only the pilot added tutoring. The comparison cannot rule out its effect.']
+];
+function flip(a){
+ if(a.i===3)return done(ui('提议：再做一次辅导条件相同的试验。答辩得分','Propose another pilot with equal tutoring. Defence score')+' · '+a.score+'/9');
+ const [topic,id,claims,why]=defence[a.i],ev=BUILTIN_CASES[0].evidence[id];
+ a.act=k=>{
+  if(k==='next'){a.i++;a.draft=null;a.result=null;a.order=shuffle(indices(3));return}
+  if(k==='defend'){a.result=a.draft===0?3:0;a.score+=a.result;return}
+  if(a.draft!=null){a.result=+k===0?2:0;a.score+=a.result;a.draft=+k;return}
+  a.draft=+k
+ };
+ const intro=ui('周主任，请为继续试点辩护。准确 +3，主动改对 +2，被质疑 +0。','Dean Zhou, defend a further pilot. Accurate +3, voluntary correction +2, challenged +0.')+panel((a.i+1)+'/3 · '+L(topic)+'<p>'+t(ev.desc)+'</p>'+(a.i===2?t(BUILTIN_CASES[0].evidence[0].desc):''));
+ if(a.result!=null)return intro+panel(L(claims[a.draft])+'<p>'+ui('林溪','Lin')+' +'+a.result+' · '+L(why)+'</p>'+ui('可保留的说法 · ','On record · ')+L(claims[0]))+onward();
+ if(a.draft==null)return intro+options(claims,a.order);
+ return intro+panel(L(claims[a.draft]))+action('defend',ui('坚持原稿','Stand by this'),true)+ui('或主动改为','Or revise before questioning')+options(claims,a.order.filter(i=>i!==a.draft))
+}
+// Alternate files, separate from the main story. Each observation and ruling is authored.
+const files=[
+ [0,'两次辅导都是自愿的。|Both tutorials were optional.','周五 · 自愿|Friday · Optional','班级 · 试点班|Class · Pilot',[
+ ['周三 · 必到|Wednesday · Required',1,'周三必须参加，足以推翻“两次”。|Wednesday alone refutes “both”.'],
+ ['周三 · 自愿|Wednesday · Optional',0,'两天均明确可选。|Both dates explicitly allow a choice.'],
+ ['周三 · 规定页缺失|Wednesday · Policy page missing',2,'周五不能代表周三。|Friday does not settle Wednesday.']]],
+ [1,'本月无人用手机联系接送。|Nobody used a phone to arrange pickup this month.','上半月完整登记 · 0 人|First half · Complete log, zero users','柜号 · 17|Locker · 17',[
+ ['下半月完整登记 · 17 人|Second half · Complete log, 17 users',1,'有一次就能推翻“无人”。|A single use disproves “nobody”.'],
+ ['下半月完整登记 · 0 人|Second half · Complete log, zero users',0,'完整登记覆盖全月。|The logs cover the entire month.'],
+ ['下半月登记遗失|Second half · Log missing',2,'缺失不等于零。|Missing is not zero.']]],
+ [2,'本次检测标记的两篇都涉及抄袭。|Both flagged papers contained plagiarism.','甲 · 复核确认抄袭|A · Confirmed after review','软件版本 · 3|Software version · 3',[
+ ['乙 · 老师复核为原创|B · Verified original',1,'标记也会出错。|The second flag was wrong.'],
+ ['乙 · 复核确认抄袭|B · Plagiarism confirmed',0,'两份复核都已确认。|Both reviews confirm it.'],
+ ['乙 · 待复核|B · Review pending',2,'标记不是结论。|A flag is not a finding.']]],
+ [4,'两幅作品都有人手绘修改。|Both works include hand-painted changes.','甲 · 已核实手绘|A · Brush edits verified','画展设在二楼|Gallery · Floor 2',[
+ ['乙 · 只输入了提示词|B · Prompt only',1,'乙没有手绘。|B has no brushwork.'],
+ ['乙 · 已核实手绘|B · Brush edits verified',0,'两份记录都证实手绘。|Both records confirm brushwork.'],
+ ['乙 · 创作日志缺失|B · Process log missing',2,'乙的过程未知。|B’s process is unknown.']]],
+ [5,'试行四天工作制后，两组周产量都提高。|Weekly output rose on both teams during the four-day pilot.','甲组周产量 · 40 → 44|Team A weekly units · 40 → 44','每箱 4 件|Pack size · 4',[
+ ['乙组周产量 · 30 → 28|Team B weekly units · 30 → 28',1,'乙组下降。|Team B declined.'],
+ ['乙组周产量 · 30 → 32|Team B weekly units · 30 → 32',0,'两组都上升，原因尚未确定。|Both rose. Cause remains open.'],
+ ['乙组周产量 · 30 → 未报|Team B weekly units · 30 → unreported',2,'缺少乙组试行数据。|Team B has no follow-up figure.']]],
+ [3,'广场日间销售额下降。|Daytime plaza sales fell.','上月 · 总额 100，夜间 40|Last month · Total 100, night 40','店面数量 · 9|Store count · 9',[
+ ['本月 · 总额 90，夜间 20|This month · Total 90, night 20',1,'日间 60 → 70，反而上升。|Daytime rose from 60 to 70.'],
+ ['本月 · 总额 90，夜间 40|This month · Total 90, night 40',0,'日间 60 → 50。|Daytime fell from 60 to 50.'],
+ ['本月 · 总额 90，夜间未知|This month · Total 90, night unknown',2,'日间等于总额减夜间，还缺本月夜间。|Subtract night from total. This month’s night figure is missing.']]]
+];
+function dealRun(a){
+ a.run=[0,...shuffle([1,2,3]).slice(0,2),4,5].map(j=>{
+  const f=files[j],v=shuffle(f[4])[0];
+  return {f,v,order:shuffle(indices(3)),group:j===5?'时段|Time periods':j===4?'变化|Change':'范围|Scope'}
+ })
+}
+function runRound(a){
+ const r=a.run[a.i];
+ if(!r||(!a.shields&&a.result==null))return done((!a.shields?ui('信誉耗尽','Out of credibility'):ui('五场结束','Run complete'))+report(a.log));
+ const {f,v,order}=r,dual=a.i>=3;
+ const verdicts=['认可|Accept','反对|Object','保留判断|Reserve judgment'];
+ a.act=k=>{
+  if(k==='hint'){a.hints--;a.help=true;return}
+  if(k.startsWith('p')){
+   const j=+k[1];
+   if(a.picks.includes(j))a.picks=a.picks.filter(x=>x!==j);
+   else a.picks=[...a.picks,j].slice(dual?-2:-1);
+   return
+  }
+  if(k.startsWith('reward')||k==='next'){
+   if(k==='reward0')a.shields=Math.min(3,a.shields+1);
+   if(k==='reward1')a.hints++;
+   a.peek=k==='reward2';a.i++;a.picks=[];a.help=false;a.result=null;return
+  }
+  const ok=+k===v[1]&&a.picks.includes(1)&&(!dual||a.picks.includes(0));
+  a.result=ok;a.log.push({group:r.group,ok});
+  if(!ok)a.shields--;
+  else if(f[0]===0&&v[1]===0)earn('stamps',BUILTIN_CASES[0].id+'/fair')
+ };
+ const header=ui('平行案卷 · 独立于主线','Alternate records · Separate from the story')+' · '+(a.i+1)+'/5 · ♦ '+a.shields+'/3'+
+ panel(t(BUILTIN_CASES[f[0]].rivalName)+'<p>'+L(f[1])+'</p>');
+ const docs=[f[2],v[0],f[3]];
+ if(a.result!=null)return header+panel((a.result?'✓ ':'−1 ♦ ')+L(verdicts[v[1]])+' · '+L(v[2])+'<p>'+L(docs[0])+' / '+L(docs[1])+'</p>')+
+ (a.i===4||!a.shields?onward():ui('下一场前选一项','Choose one before the next hearing')+optionsReward(a));
+ return header+(a.peek?panel(L(r.group)):'')+
+ (a.hints&&!a.help?action('hint',ui('问林溪','Ask Lin')+' · '+a.hints):'')+
+ (a.help?panel(ui('逐项核对，缺失的记录不能当成零。','Check each part. A missing figure is not zero.')):'')+
+ (dual?ui('标记两份相关记录，再判断。','Pin both relevant records, then rule.'):panel(L(docs[0]))+ui('补上另一份相关记录，再判断。','Pin the other relevant record, then rule.'))+
+ order.filter(i=>dual||i!==0).map(i=>action('p'+i,L(docs[i]),a.picks.includes(i))).join('')+
+ (a.picks.length===(dual?2:1)?options(verdicts,[0,1,2]):'')
+}
+function optionsReward(a){
+ return (a.shields<3?action('reward0',ui('恢复一点信誉','Restore one shield')):'')+action('reward1',ui('增加一次求助','Gain one hint'))+action('reward2',ui('预览下一场考点','Preview next skill'))
+}
+// Distinct motions and measures. Each pair specifies a one-week trial and its observed outcome.
+const dailyBank=[
+ ['延长图书馆开放时间|Longer library hours','借阅量|Loans'],
+ ['早读前播放音乐|Music before reading','准时到班人数|On-time arrivals'],
+ ['增设自行车位|Extra bike racks','骑车人数|Cyclists'],
+ ['试行同伴辅导|Peer tutoring','作业完成率|Homework completion'],
+ ['开放屋顶花园|Rooftop garden access','户外活动人数|Outdoor participation'],
+ ['设置旧书交换架|Book exchange shelves','交换册数|Books exchanged'],
+ ['食堂增加素食窗口|Vegetarian lunch counter','素食销量|Vegetarian meals sold'],
+ ['体育课自选项目|Choice of PE activities','参与率|Participation'],
+ ['午休开放琴房|Music rooms at lunch','练琴人数|Students practising'],
+ ['设立班级信箱|Class suggestion box','建议数量|Suggestions received'],
+ ['开展步行上学日|Walk-to-school day','步行人数|Walkers'],
+ ['提供可重复用餐具|Reusable cutlery','重复使用率|Reuse rate'],
+ ['增加饮水点|More refill stations','接水次数|Bottle refills'],
+ ['开放午间棋社|Lunchtime chess','参赛人数|Players'],
+ ['设置安静自习区|Quiet study zone','自习人数|Study attendance'],
+ ['开设科学答疑角|Science help desk','问题解决数|Questions resolved'],
+ ['试行班级广播|Class radio','投稿数|Submissions'],
+ ['失物网上登记|Online lost property list','领回率|Recovery rate'],
+ ['推行轮流主持|Rotating discussion chairs','发言人数|Distinct speakers'],
+ ['增设分类箱|More sorting bins','正确分类率|Correct sorting rate'],
+ ['设置雨伞借用点|Umbrella lending','借用次数|Umbrellas borrowed'],
+ ['举办午间短跑|Lunch sprints','报名人数|Sign-ups'],
+ ['合唱团开放排练|Open choir rehearsals','试听人数|Visitors'],
+ ['建立错题交流组|Mistake review groups','订正率|Correction rate'],
+ ['试行弹性还书日|Flexible book returns','按时归还率|On-time return rate'],
+ ['周末开放操场|Weekend track access','锻炼人数|Students exercising'],
+ ['提供录音复习材料|Audio review materials','复习完成率|Review completion'],
+ ['建立志愿者配对站|Volunteer matching','服务人数|Active volunteers'],
+ ['推出学生策展周|Student-curated exhibitions','参观人数|Visitor count'],
+ ['设立口语伙伴|Conversation partners','口语练习次数|Speaking sessions']
+];
+function dealDaily(a,offset){
+ const now=new Date(),day=Date.UTC(now.getFullYear(),now.getMonth(),now.getDate()+offset)/86400000;
+ a.day=day;a.key='debate29_daily_'+day;a.offset=offset;
+ a.topic=dailyBank[day%dailyBank.length];a.picks=[null,null];a.result=null;
+ a.saved=offset?null:localStorage.getItem(a.key);
+ a.code=offset?'':(localStorage.getItem(a.key+'_hand')||'').replace(/[^ABC]/g,'').slice(0,2);
+ a.practice=!!(offset||a.saved);a.decks=[shuffle(indices(3)),shuffle(indices(3))]
+}
+function daily(a){
+ const [motion,measure]=a.topic.map(L),date=new Date(a.day*86400000).toISOString().slice(0,10);
+ // Rotate the inference as well as the motion. All numbers are fictional.
+ const styles=[
+  [
+   '试点校本周比上周提高。|Higher at the pilot school this week than last.',
+   ['试点校 · 同口径周报，上周到本周 +10%|Pilot school · Matched weekly reports, +10%','一位同学觉得提高了|One student thinks it went up','邻校周报 · +10%|Neighbouring school weekly report · +10%'],
+   ['同校同口径可比较，原因仍需调查。|Like-for-like records establish a change. The cause is open.','试行是唯一原因。|The pilot is the sole cause.','所以全市都提高了。|So every school improved.'],
+   '同校周报能检验前后变化。|Compare the same school over time.',
+   '周报不能排除其他变化。|Other factors may have changed.',
+   '一校不能代表全市。|One school cannot represent the city.'
+  ],[
+   '不能断定增长全靠这项试点。|We cannot credit all the growth to this pilot.',
+   ['试点周增长 8%，同时开始发参与奖励。|Up 8% in the pilot week. Participation rewards began that week too.','班长猜也许是奖励的作用。|The class rep suspects a reward effect.','邻校取消了奖励。|The neighbouring school ended its rewards.'],
+   ['两项改变同时发生，不能分开估算。|Two things changed together. We cannot isolate their effects.','奖励肯定是唯一原因。|Rewards alone caused the increase.','所以试点肯定没效果。|The pilot must have had no effect.'],
+   '核对本校是否同时改变了其他条件。|Look for concurrent changes at this school.',
+   '另一个可能原因也需要验证。|The alternative cause needs testing too.',
+   '无法分离效果不等于没有效果。|An uncertain effect is not a zero effect.'
+  ],[
+   '不能说每个年级都有提高。|We cannot say every grade improved.',
+   ['同一周报 · 七年级 +6%，八年级持平。|Same report · Grade 7 up 6%, Grade 8 unchanged.','一个八年级学生觉得没变。|One eighth grader noticed no change.','邻校八年级持平。|Grade 8 at the next school was flat.'],
+   ['一个年级持平，就能推翻“每个”。|One flat grade disproves “every”.','所以所有年级都没提高。|No grade improved.','全校总数必然下降。|The school total must have fallen.'],
+   '寻找本校一个完整年级的反例。|Find a whole grade at this school that contradicts the claim.',
+   '七年级有提高。|Grade 7 did improve.',
+   '分年级的局部数据不能推出全校下降。|Partial grade data cannot establish a schoolwide fall.'
+  ],[
+   '目前无法判断本周是否比上周提高。|The available records cannot tell us if this week beat last week.',
+   ['本校档案 · 本周已统计，上周唯一的记录损毁。|School archive · This week recorded. Last week’s only record destroyed.','班长忘了上周的数字。|The class rep forgot last week’s figure.','邻校上周没统计。|The next school skipped last week’s count.'],
+   ['缺少本校上周的基准。|Our baseline is missing.','缺失代表上周是零。|A missing figure means zero.','所以两周肯定一样。|The weeks must have been identical.'],
+   '要查档案是否完整，不能只问某个人。|Check whether the archive is complete.',
+   '没记录不代表零。|Missing is not zero.',
+   '缺少对照，无法确定相等。|Equality also needs a comparison.'
+  ],[
+   '本校相对增长比邻校快。|Our relative growth was faster than our neighbour’s.',
+   ['两校同口径同期周报 · 本校 +12%，邻校 +5%。|Matched reports for the same weeks · Here +12%, next school +5%.','一位老师猜本校增长更快。|A teacher guesses we grew faster.','邻校上周增长 5%。|The other school grew 5% last week.'],
+   ['比较相同周期的增幅，12% 大于 5%。|Compare the same period. 12% exceeds 5%.','所以本校当前数值一定更高。|Our current level must be higher.','本校下周也必然增长更快。|Our growth must be faster next week too.'],
+   '比较两校同期的增长率。|Compare both growth rates for the same period.',
+   '起点可能不同，增幅不是最终水平。|Starting levels may differ. Growth is not level.',
+   '本周的比较不能保证下周的结果。|One week cannot guarantee the next.'
+  ]
+ ];
+ const [claim,evidence,reasons,fit,over,leap]=styles[a.day%styles.length];
+ const cards=[evidence,reasons];
+ const header=panel(date+' · '+motion+'<p>'+ui('模拟主张 · ','Fictional claim · ')+measure+' · '+L(claim)+'</p>');
+ const share=s=>`<label>${ui('可复制分享','Copy to share')}<input readonly value="Debate Arena · ${date} · ${Number(s)}/3 · ${ui('手牌','Hand')} ${a.code}" onclick="this.select()"></label>`;
+ a.act=k=>{
+  if(k==='yesterday'){dealDaily(a,-1);return}
+  if(k==='practice'){a.saved=null;a.practice=true;a.result=null;a.picks=[null,null];return}
+  if(k==='submit'){
+   const [e,r]=a.picks;
+   a.result=Math.max(0,(e===0?2:e===1?1:0)+(r===0&&e===0?1:0)-(r!==0?1:0));
+   if(!a.practice){
+    if(localStorage.getItem(a.key)!=null){dealDaily(a,0);return}
+    a.code=a.picks.map((v,i)=>'ABC'[a.decks[i].indexOf(v)]).join('');
+    localStorage.setItem(a.key+'_hand',a.code);
+    localStorage.setItem(a.key,String(a.result))
+   }
+   return
+  }
+  a.picks[+k[0]]=+k[1]
+ };
+ const yesterday=a.offset?'':action('yesterday',ui('练习昨天的辩题','Practise yesterday’s motion'));
+ if(a.saved!==null)return header+share(a.saved)+action('practice',ui('练习','Practise'))+yesterday;
+ if(a.result!=null)return header+panel((a.practice?ui('练习','Practice'):ui('今日成绩','Today'))+' · '+a.result+'/3<p>'+
+ L([fit,'印象不如完整记录可靠。|A personal impression cannot replace a record.','邻校单独的数据不足以核对本校。|Another school alone cannot establish what happened here.'][a.picks[0]])+' '+
+ L([a.picks[0]===0?reasons[0]:fit,over,leap][a.picks[1]])+'</p>')+
+ (a.practice?'':share(a.result))+action('practice',ui('再练习','Practise again'))+yesterday;
+ return header+(a.practice?ui('练习','Practice'):ui('每天一次计分机会','One scored attempt today'))+a.decks.map((deck,j)=>'<h3>'+L(['证据|Evidence','推理|Reasoning'][j])+' · '+measure+'</h3>'+deck.map((i,n)=>action(''+j+i,'ABC'[n]+' · '+L(cards[j][i]),a.picks[j]===i)).join('')).join('')+(!a.picks.includes(null)?action('submit',ui('提交','Submit'),true):'')+yesterday
+}
 function renderHub() {
  const el=document.getElementById('hub-view');
  const story=[BUILTIN_CASES[0],null,BUILTIN_CASES.find(c=>c.id==='case_phantom_surge')];
@@ -5882,20 +6435,22 @@ function renderHub() {
  <div class="hub-grid">${story.map((c,i)=>`
   <button class="club-topic ${next===i?'suggested':''}" data-story="${i}" ${c?'data-play-case="'+c.id+'"':''}>
    <small>${completed[i]?'✓':'0'+(i+1)}</small>
-   <span>${names[i]}<span class="hub-note">${next===i?ui('推荐 · ','Up next · '):''}${skills[i]}</span></span><b>→</b>
+   <span>${names[i]}<span class="hub-note">${next===i?ui('推荐 · ','Up next · '):''}${skills[i]}</span>${stamps(c,i)}</span><b>→</b>
   </button>`).join('')}</div>
+ ${labMenu()}
  <div class="section-heading">${ui('校园辩题','School debates')}</div>
  <div class="hub-grid">${clubNames.map((n,i)=>`<button class="club-topic" data-motion="${i+1}"><small>${clubDone.includes(i+1)?'✓':'0'+(i+1)}</small><span>${clubT(n)}</span><b>→</b></button>`).join('')}</div>
  <div class="section-heading">${ui('更多案件','More cases')}</div>
  <div class="hub-grid">${more.map(c=>`
   <div class="hub-card"><div><div class="badge badge-blue">${c.track==='school'?ui('校园听证','School hearing'):ui('公共法庭','Public court')}</div>
-  <h3>${t(c.title)}</h3><p class="hub-note">${t(c.premise)}</p></div>
+  <h3>${t(c.title)}</h3><p class="hub-note">${stamps(c)}${t(c.premise)}</p></div>
   <button class="btn-primary" data-play-case="${c.id}">${c.track==='school'?ui('开始听证 →','Start hearing →'):ui('开庭审理 →','Open trial →')}</button></div>`).join('')}</div>
  <details class="hub-extra" id="extras"><summary>${ui('选做练习 · 六道快速热身与经典调查','Optional practice · Six quick drills and the classic investigation')}</summary>
  <p>${ui('热身只练识别谬误和三句立论。经典版另有实验室调查与排期协商，不计入主线进度。','Practise spotting a fallacy and building an argument. The classic investigation adds lab and timetable negotiations outside the story campaign.')}</p>
  <div class="hub-grid">
  ${ARENA_TOPICS.map(tp=>`<button class="btn-secondary" data-play-arena="${tp.id}">${ui('热身 · ','Drill · ')}${t(tp.title)}</button>`).join('')}
  <button class="btn-secondary" id="play-four">${ui('经典调查 · 消失的四人','Classic investigation · The Missing Four')}</button></div></details>`;
+ el.querySelectorAll('[data-lab]').forEach(b=>b.onclick=()=>launchLab(+b.dataset.lab));
  el.querySelector('[data-story="1"]').onclick=()=>openHearing();
  el.querySelectorAll('[data-motion]').forEach(b=>b.onclick=()=>startClub(+b.dataset.motion));
  el.querySelector('#play-four').onclick=openFour;
@@ -5963,6 +6518,7 @@ function renderTrial(preserveText) {
  if(!state.credit.remaining){recess(col);return}
  if(state.phase==="review"){renderCheck(col);renderSide();return}
  if (state.phase === "ending") {
+ if(!state.spent&&BUILTIN_CASES.includes(c))earn('stamps',c.id+'/clean');
  col.innerHTML = `
  <div class="ruling-card" style="border-color:var(--gold);">
  <h2 style="color:var(--gold); font-size:1.3rem;">${school?ui("听证结束 · 修正记录","Hearing complete · Revision record"):ui("庭审结束 · 修正记录","Trial complete · Revision record")}</h2>
@@ -5988,6 +6544,8 @@ function renderTrial(preserveText) {
  document.getElementById("btn-export-log").onclick = exportLog;appendReview(col);
  if(c===BUILTIN_CASES[0]){
    campaignWin(1);
+   col.querySelector('.ruling-card').insertAdjacentHTML('afterbegin',`<section class="ledger">${ui('放学后，周主任捧着绿色保温杯说：“我太想让大家多睡会儿了，一着急就把一个班说成了整个年级。下次你来听我试讲？”','After school Zhou warms his hands on his green flask. “I wanted everyone to sleep longer so badly I turned one class into a whole grade. Will you hear my next pitch?”')}<button id="flip-now" class="btn-secondary">${L(labNames[3])} →</button></section>`);
+   col.querySelector('#flip-now').onclick=()=>launchLab(3);
    col.querySelector('.review-result').insertAdjacentHTML('beforeend',` <button class="btn-secondary" id="to-four">${ui("第二案 · 消失的四人 →","Case 02 · The Missing Four →")}</button>`);
    col.querySelector('#to-four').onclick=()=>openHearing()
  }
@@ -6097,7 +6655,7 @@ function renderTrial(preserveText) {
  </div>
  ` : ""}
  <div style="background:rgba(11,15,25,0.8); border-left:4px solid var(--gold); padding:0.75rem 0.9rem; border-radius:8px; font-weight:700;">⚖️ ${t(res.stage.closingDelivery)}</div>
- <div class="diff-grid">
+ <div class="diff-grid ink">
  <div class="diff-col orig"><div style="font-size:0.72rem; color:var(--text-muted); font-weight:800;">${ui("原证词", "Original")}</div><div>${t(res.stage.recordDiff.original)}</div></div>
  <div class="diff-col rev"><div style="font-size:0.72rem; color:var(--text-muted); font-weight:800;">${ui("修正后", "Revised")}</div><div>${t(res.stage.recordDiff.revised)}</div></div>
  </div>
@@ -6110,12 +6668,15 @@ function renderTrial(preserveText) {
  }
 
  const fullQuote = `“${t(sm.text)}”`;
+ const zhou=c===BUILTIN_CASES[0];
+ const scene=zhou&&state.stageIdx===0&&state.phase==='resolved';
  const resolved=state.phase==="resolved";
  const shownQuote=resolved ? '“'+t(st.recordDiff.revised)+'”' : preserveText && typeTarget===fullQuote ? (typeShown||fullQuote) : fullQuote;
 
  col.innerHTML = `
  ${meterHtml()}
  ${clerkHtml}
+ ${zhou&&state.phase==='cross'?partner():''}
  <div class="stage-box">
  <div class="portraits-row">
  <div class="portrait-slot">
@@ -6124,18 +6685,23 @@ function renderTrial(preserveText) {
  </div>
  <div class="portrait-slot">
  <div class="portrait-label">🎙️ ${t(c.rivalName)}</div>
- ${renderRivalSVG(c.rivalId || "vance", state.witnessCornered && !resolved, resolved)}
+ ${renderRivalSVG(c.rivalId || "vance", state.witnessCornered && !resolved, resolved)}${zhou?'<i class="thermos" aria-hidden="true"></i>':''}
  </div>
  </div>
+ ${scene?'<div class="zhou" aria-live="polite"></div>':''}
  <div class="dialogue-box" id="dialogue-box">
  <span class="speaker-tag">🎙️ ${t(c.rivalName)}${resolved?ui(" · 修正证词"," · Revised testimony"):""}</span>
  <div class="dialogue-text" id="dialogue-text">${shownQuote}</div>
  </div>
  </div>
+ ${zhou?`<div class="room">${state.presses%2?ui('后排传来翻纸声。','Papers rustle in the back row.'):ui('书记员把铅笔搁在本子上。','The clerk rests a pencil on the notebook.')}</div>`:''}
  ${lowerHtml}
  `;
 
  bindTrialHandlers(st);
+ if(scene)responseScene(col);
+ const ask=col.querySelector('#ask-lin');
+ if(ask)ask.onclick=()=>{if(state.tip===null){state.tip=state.stageIdx;render(true)}};
  renderSide();
  }
 
@@ -6359,6 +6925,7 @@ function renderTrial(preserveText) {
  function openCodexModal() {
  document.getElementById("modal-title").textContent = ui("📖 逻辑谬误图鉴（八大核心谬误）", "📖 Logical Fallacy Codex (8 Core Fallacies)");
  document.getElementById("modal-body").innerHTML = `
+ ${precedentBook()}
  <input type="text" id="codex-q" placeholder="${ui("搜索谬误名称或示例...", "Search fallacies...")}" />
  <div id="codex-items" style="display:flex; flex-direction:column; gap:0.65rem;"></div>
  `;
@@ -6373,7 +6940,7 @@ function renderTrial(preserveText) {
   return `<section class="flaw-family"><h3>${clubT(group.name)}</h3>
    <p style="color:#a9c9f9;margin:.4rem 0 .8rem">${clubT(group.ask)}</p>
    ${entries.map(f=>`<article class="setting-card" data-flaw="${f.id}">
-    <strong style="color:var(--gold)">${clubT(plainFlaws[f.id])}</strong>
+    <strong style="color:var(--gold)">${clubT(plainFlaws[f.id])}</strong>${book.built.includes(f.id)?ui(' ✓ 已构造',' ✓ Built'):''}
     <small>${t(f.name)}</small><p>${t(f.def)}</p>
     <p style="color:#93c5fd">${t(f.example)}</p>
     <p style="color:#6ee7b7">${ui('应对方法 · ','Response · ')}${t(f.counter)}</p>
@@ -6512,6 +7079,7 @@ function openSettingsModal() {
  document.getElementById("start-case1-btn").onclick = () => startTrialCase(BUILTIN_CASES[0]);
  document.getElementById("open-hub-btn").onclick = () => { Audio.click(); state.screen = "hub"; render(); };
  document.getElementById("btn-back-hub").onclick = () => {
+ clearInterval(clock);
  Audio.click();
  state.screen = state.screen === "hub" ? "cover" : "hub";
  render();
