@@ -33,7 +33,7 @@ with sync_playwright() as p:
                 for kind, group in [('e','evidence'), ('r','reasoning')]:
                     expected = sorted(c['id'] for c in data['cards'][group] if c['topic']==motion['id'])
                     actual = page.locator(f'[data-kind="{kind}"]').evaluate_all("els=>els.map(b=>b.dataset.card).sort()")
-                    assert expected==actual and len(actual)==(3 if kind=='e' else 2)
+                    assert expected==actual and len(actual)==(3 if kind=='e' else 4)
             check_hand()
             click('#club-press')
             assert motion['opponent']['evidence'][lang] in page.locator('.club-talk').inner_text()
