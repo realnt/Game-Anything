@@ -93,8 +93,15 @@ def exercise(page, width, lang):
     act('again')
     for i in range(4):
         act(i, 'next')
-    act(1)
-    assert ('Stalemate' if lang == 'en' else '暂时搁置') in loc('.studio').inner_text()
+    for names in [('Cousin', 'Grandma'), ('Cousin', 'Mum')]:
+        for choice, name in enumerate(names, 1):
+            act(choice)
+            assert ('Stalemate' if lang == 'en' else '暂时搁置') in loc('.studio').inner_text()
+            expected = name if lang == 'en' else {'Cousin':'表哥','Grandma':'奶奶','Mum':'妈妈'}[name]
+            assert loc('.studio [role=status]').inner_text().startswith(expected)
+            act('retry')
+        act(0)
+    assert ('Agreement' if lang == 'en' else '达成协议') in loc('.studio').inner_text()
     act('exit')
     launch(2)
     assert loc('.studio a').count() == 2
@@ -102,7 +109,13 @@ def exercise(page, width, lang):
     assert '1633' in loc('.studio').inner_text()
     act('exit')
     launch(3)
-    act(0, 'defend', 'next', 1, 0, 'next', 2, 'defend', 'next')
+    arrival = 'arrived' if lang == 'en' else '到校'
+    assert arrival in loc('.studio .folio').inner_text()
+    assert arrival in loc('[data-act="0"]').inner_text()
+    act(0, 'defend', 'next', 1, 0, 'next')
+    for key in range(3):
+        assert ('arriving later' if lang == 'en' else '晚到校') in loc(f'[data-act="{key}"]').inner_text()
+    act(2, 'defend', 'next')
     assert '5/9' in loc('.studio').inner_text()
     act('exit')
     launch(4)
