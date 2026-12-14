@@ -28,6 +28,35 @@ for(const width of [390,1280])for(const lang of ['zh','en']){
  assert(q('.diff-col.orig').textContent.includes(disputed));
  assert(q('.diff-col.rev').textContent.includes('14%'));
  hit('#btn-back-hub');
+ // #33–34 independently check which combinations can pass, in every topic.
+ const topics=JSON.parse(q('#club-data').textContent);
+ for(const m of topics.motions){
+  const open=()=>hit('[data-motion="'+m.id+'"]');
+  const card=id=>hit('[data-card="'+id+'"]');
+  open();
+  const opening=q('.club-talk').textContent;
+  hit('#club-press');
+  const quote=m.opponent.evidence[lang==='zh'?1:0];
+  assert(!opening.includes(quote)&&q('.club-talk').textContent.includes(quote));
+  const [first,weak,reply]=m.combinations;
+  const hand=all('[data-kind="r"]').map(b=>b.dataset.card);
+  assert.equal(hand.length,4);
+  const [extra]=hand.filter(k=>![first,weak,reply].some(c=>c.reasoning===k));
+  for(const e of [first,weak,reply])for(const reason of hand){
+   card(e.evidence);card(reason);hit('#club-submit');
+   if(e!==weak && e.reasoning===reason){
+    assert(q('.club details'));assert(!q('.club-error'));
+    const other=e===first?reply:first;
+    card(other.evidence);card(other.reasoning);hit('#club-submit');
+    assert(q('#floor-round'));
+   }else{
+    assert(q('.club-error')&&!q('.club details'));
+    if(e===first&&reason===extra)assert.equal(q('.club-error').textContent,topics.cards.reasoning.find(r=>r.id===extra).gap[lang==='zh'?1:0]);
+   }
+   hit('#btn-back-hub');open();
+  }
+  hit('#btn-back-hub');
+ }
  assert.deepEqual(errors,[]);
  dom.window.close();
  console.log(width,lang,'PASS');
