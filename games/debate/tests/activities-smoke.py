@@ -71,7 +71,7 @@ def exercise(page, width, lang):
     click('#btn-codex')
     click('#modal-body .ledger > summary')
     click('#modal-body .ledger details summary')
-    assert loc('#modal-body del').inner_text()
+    assert loc('#modal-body .ledger del').inner_text()
     click('#btn-close-modal')
     assert loc('[data-lab="3"]').is_disabled()
     # The main campaign suite covers earning this flag. Isolate the unlocked route.
@@ -120,6 +120,10 @@ def exercise(page, width, lang):
     act('exit')
     launch(4)
     for i in range(5):
+        # The side note has its own record. Pick the statement spanning both records.
+        aside = loc('[data-act="p2"]').inner_text()
+        target = 1 if aside in loc('[data-act="quote0"]').inner_text() else 0
+        act('quote'+str(target))
         if i >= 3:
             act('p0')
         act('p1')
@@ -134,7 +138,7 @@ def exercise(page, width, lang):
     assert '3/3' in loc('.studio').inner_text()
     act('again')
     for loss in range(3):
-        act('p2', 0, 'reward2' if loss < 2 else 'next')
+        act('quote0', 'p2', 0, 'reward2' if loss < 2 else 'next')
     assert ('Out of credibility' if lang == 'en' else '信誉耗尽') in loc('.studio').inner_text()
     act('exit')
     launch(5)
@@ -157,6 +161,36 @@ def exercise(page, width, lang):
     launch(6)
     assert '3/3' in loc('.studio input').input_value()
     assert page.evaluate('localStorage.debate29_best') == best
+    # Isolate a Rush miss after a scored Daily. Review must leave the scored hand intact.
+    daily = "Object.entries(localStorage).filter(([k])=>k.startsWith('debate29_daily_')).sort()"
+    scored = page.evaluate(daily)
+    page.evaluate("localStorage.removeItem('debate293_journal')")
+    page.reload()
+    click('#open-hub-btn')
+    launch(5)
+    act('start')
+    journal = 'JSON.parse(localStorage.debate293_journal).stats'
+    for _ in range(25):
+        original = loc('.studio .folio').first.inner_text()
+        act('ok')
+        pending = [k for k, v in page.evaluate(journal).items() if 'due' in v]
+        if pending:
+            break
+    assert len(pending) == 1
+    pattern = pending[0]
+    before = page.evaluate(journal)[pattern]
+    page.clock.fast_forward(61000)
+    page.reload()
+    click('#open-hub-btn')
+    launch(5)
+    act('review', 'begin')
+    assert loc('.studio .folio').first.inner_text() != original
+    if loc('[data-act="family0"]').count():
+        act('family0')
+    act(pattern)
+    after = page.evaluate(journal)[pattern]
+    assert after['right'] == before['right'] + 1 and 'due' not in after
+    assert scored and scored == page.evaluate(daily)
     check()
     print(width, lang, 'PASS', flush=True)
 
