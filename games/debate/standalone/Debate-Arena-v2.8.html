@@ -271,22 +271,11 @@
  .ev-foot { display: flex; gap: 0.45rem; justify-content: flex-end; flex-wrap: wrap; }
 
  /* Shout Banner & Animations */
- .shout-overlay {
- position: fixed; inset: 0; z-index: 80; pointer-events: none;
- display: flex; align-items: center; justify-content: center;
- background: radial-gradient(circle, rgba(230, 57, 70, 0.35), transparent 70%);
- animation: shoutFade 0.9s ease forwards;
- }
- .shout-overlay.holdit { background: radial-gradient(circle, rgba(59, 130, 246, 0.35), transparent 70%); }
- .shout-banner {
- font-size: clamp(2.2rem, 7vw, 4.4rem); font-weight: 900; letter-spacing: 0.06em;
- padding: 0.55rem 1.8rem; border-radius: 14px; border: 4px solid #fff;
- transform: rotate(-4deg); box-shadow: 0 18px 45px rgba(0, 0, 0, 0.65);
- }
- .shout-banner.objection { background: #e63946; color: #fff; text-shadow: 3px 3px 0 #7f1d1d; }
- .shout-banner.holdit { background: #2563eb; color: #fff; text-shadow: 3px 3px 0 #1e3a8a; }
- @keyframes shoutFade { 0% { opacity: 0; transform: scale(0.75); } 18% { opacity: 1; transform: scale(1.04); } 80% { opacity: 1; transform: scale(1); } 100% { opacity: 0; transform: scale(1.08); } }
- @keyframes gavelSlam { 0% { transform: rotate(-28deg) translateY(-10px); } 55% { transform: rotate(12deg) translateY(4px); } 100% { transform: rotate(0deg) translateY(0); } }
+ .brand-title[data-call]{padding:.2rem .42rem;border-radius:6px;color:white;background:#bd2440;animation:shoutPulse .26s ease-out}
+ .brand-title[data-call="holdit"]{background:#245aca}
+ @keyframes shoutPulse{from{opacity:.6;transform:scale(.86)}to{opacity:1;transform:scale(1)}}
+ @media(prefers-reduced-motion:reduce){.brand-title[data-call]{animation:none}}
+  @keyframes gavelSlam { 0% { transform: rotate(-28deg) translateY(-10px); } 55% { transform: rotate(12deg) translateY(4px); } 100% { transform: rotate(0deg) translateY(0); } }
  .gavel-anim { transform-origin: 185px 128px; animation: gavelSlam 0.45s cubic-bezier(0.22, 1, 0.36, 1); }
  @keyframes shake { 0%, 100% { transform: translateX(0); } 20% { transform: translateX(-7px); } 40% { transform: translateX(7px); } 60% { transform: translateX(-5px); } 80% { transform: translateX(5px); } }
  .shake { animation: shake 0.36s ease; }
@@ -340,6 +329,14 @@
  }
  .credit,.ruling-note,.city-vote{background:#101e31;border:1px solid #324560;border-radius:12px;padding:.72rem 1rem;line-height:1.55;font-size:.9rem}
  #story-progress{margin-bottom:1rem}
+ .hub-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,285px),1fr))}
+ .club-topic.suggested{border-color:var(--gold);background:#252940}
+ .hub-note{display:block;margin-top:.45rem;color:#b8c8dd;font-size:.87rem;font-weight:450;line-height:1.45}
+ .hub-wrap .section-heading:not(:first-child){margin-top:1.65rem}
+ .hub-extra{margin-top:1.4rem;padding:1rem;border-top:1px solid var(--border-subtle);color:var(--text-soft)}
+ .hub-extra summary{cursor:pointer;color:var(--gold)}
+ .hub-extra p{margin:1rem 0;line-height:1.55}
+ .hub-extra button{white-space:normal;text-align:left}
  .story-counts{display:grid;grid-template-columns:repeat(3,1fr);text-align:center;align-items:end;font-size:.79rem}
  .story-counts span+span{border-left:1px solid #324560}
  .story-counts b{display:block;color:var(--gold);font-size:1.15rem}
@@ -405,7 +402,7 @@
  <header class="topbar">
  <div class="header-left">
  <button class="btn-secondary" id="btn-back-hub" style="padding:0.35rem 0.65rem; font-size:0.78rem;">←</button>
- <span class="brand-title" id="topbar-brand">异议！</span>
+ <span class="brand-title" aria-live="polite" id="topbar-brand">异议！</span>
  <span class="stage-pill hidden" id="stage-pill">1 / 4</span>
  <span class="stage-topic" id="stage-topic"></span>
  </div>
@@ -442,7 +439,7 @@
  </div>
 
  <!-- SHOUT BANNER -->
- <div id="shout-container"></div>
+ 
 
  <!-- MODAL -->
  <div class="modal-backdrop hidden" id="modal-backdrop">
@@ -568,7 +565,7 @@
               "en": "Did every class in the grade participate in the late-start pilot?"
             },
             "pressReply": {
-              "zh": "详细班次安排都在开庭发给大家的作息调整通知里。",
+              "zh": "详细班次安排都在听证开始时发给大家的作息调整通知里。",
               "en": "The exact class list is in the Schedule Adjustment Notice handed out at the start of the hearing."
             },
             "wrongEvidenceFeedback": {
@@ -718,7 +715,7 @@
             "en": "Yes, tutoring was added, but the pilot class still gained 6 more points!"
           },
           "chair": {
-            "zh": "控方对照条件已出现组间变量差异。辩方，请说明这如何改变了这份比较的说服力！",
+            "zh": "两个班的安排不只一处不同。学生代表，请说明这如何改变了这份比较的说服力！",
             "en": "There is now an extra difference between the two classes. Counselor, explain how this changes what the comparison can show!"
           }
         },
@@ -1192,7 +1189,7 @@
               "en": "Were students really barred from bringing phones through the school gate last term?"
             },
             "pressReply": {
-              "zh": "试行通知就在开庭案卷里，你可以自己核对条款。",
+              "zh": "试行通知就在听证材料里，你可以自己核对条款。",
               "en": "The pilot notice is right there in your opening case file."
             },
             "wrongEvidenceFeedback": {
@@ -1317,7 +1314,7 @@
             "en": "Smaller classes were an academic change—are you saying lockers did nothing?"
           },
           "chair": {
-            "zh": "分班调整记录已揭示同期小班化与增配师资。辩方，请组织你的反击陈词！",
+            "zh": "分班调整记录已揭示同期小班化与增配师资。学生代表，请组织你的反击陈词！",
             "en": "The restructuring log reveals smaller classes and co-teachers in the same term. Counselor, build your argument!"
           }
         },
@@ -1560,7 +1557,7 @@
             "en": "Wait—Oct 14 was just one rare rainstorm!"
           },
           "chair": {
-            "zh": "10 月 14 日的值班记录已呈堂。辩方，你会怎样回应主任刚才那句话？",
+            "zh": "10 月 14 日的值班记录已入卷。学生代表，你会怎样回应主任刚才那句话？",
             "en": "The Oct 14 duty log is on record. Counselor, how do you respond to the director's claim?"
           }
         },
@@ -1791,7 +1788,7 @@
               "en": "Did Math, Science, and History also run this detector?"
             },
             "pressReply": {
-              "zh": "具体学科范围写在开庭案卷的摸底表里。",
+              "zh": "具体学科范围写在听证材料的摸底表里。",
               "en": "The subject breakdown is in the Term AI Usage Inventory in your file."
             },
             "wrongEvidenceFeedback": {
@@ -1891,7 +1888,7 @@
             "en": "Even if half were misflagged, are you saying nobody used AI to cheat?"
           },
           "chair": {
-            "zh": "误判复核报告已入卷。辩方，请说明这如何改变了 34% 标记率的说服力！",
+            "zh": "误判复核报告已入卷。学生代表，请说明这如何改变了 34% 标记率的说服力！",
             "en": "The False-Positive Audit is on record. Counselor, explain how this changes what the 34% flag rate proves!"
           }
         },
@@ -2134,7 +2131,7 @@
             "en": "Wait—Math used a restricted hint-only bot, that's a special case!"
           },
           "chair": {
-            "zh": "数学组试点评估已呈堂。辩方，你会怎样回应林委员刚才那句话？",
+            "zh": "数学组试点评估已入卷。学生代表，你会怎样回应林委员刚才那句话？",
             "en": "The Math Dept pilot audit is on record. Counselor, how do you respond to Chair Lin's claim?"
           }
         },
@@ -4702,7 +4699,7 @@
  else if (isStern) gavelGroup = `<g class="gavel-anim"><rect x="172" y="134" width="26" height="11" rx="3" fill="#b45309" stroke="#451a03" stroke-width="1.5"/><rect x="183" y="145" width="5" height="20" rx="2" fill="#78350f"/></g>`;
 
  return `
- <svg viewBox="0 0 240 172" width="175" height="125" aria-label="Presiding Judge">
+ <svg viewBox="0 0 240 172" width="175" height="125" aria-hidden="true">
  ${aura}${thinkingMark}${sweatDrops}
  <path d="M48 160 C52 120, 82 112, 120 112 C158 112, 188 120, 192 160 Z" fill="#1e293b" stroke="#0f172a" stroke-width="2"/>
  <path d="M92 113 L120 154 L148 113" fill="none" stroke="#d4a338" stroke-width="3"/>
@@ -4743,7 +4740,7 @@
  ? `<path d="M106 103 Q120 96 134 103" stroke="#7f1d1d" stroke-width="2.8" fill="none"/>`
  : `<path d="M106 99 Q120 107 134 99" stroke="#7f1d1d" stroke-width="2.8" fill="none"/>`;
  return `
- <svg viewBox="0 0 240 172" width="175" height="125" aria-label="Rival Counsel">
+ <svg viewBox="0 0 240 172" width="175" height="125" aria-hidden="true">
  ${sweat}
  <path d="M52 160 C58 120, 84 112, 120 112 C156 112, 182 120, 188 160 Z" fill="${c.suit}" stroke="#0f172a" stroke-width="2"/>
  <polygon points="113,113 127,113 124,150 116,150" fill="${c.tie}"/>
@@ -4800,16 +4797,25 @@
  };
  })();
 
- function flashShout(type) {
- if (type === "holdit") Audio.holdIt();
- else Audio.objection();
- const el = document.getElementById("shout-container");
- const label = type === "objection" ? (lang === "zh" ? "异议！" : "OBJECTION!") : (lang === "zh" ? "等等！" : "HOLD IT!");
- el.innerHTML = `<div class="shout-overlay ${type === "holdit" ? "holdit" : ""}"><div class="shout-banner ${type}">${label}</div></div>`;
- setTimeout(() => { el.innerHTML = ""; }, 920);
+ let shoutTimer;
+ function showBrand(){
+  const el=document.getElementById('topbar-brand');
+  el.textContent=el.dataset.call==='holdit'?ui('等等！','HOLD IT!'):ui('异议！','OBJECTION!');
  }
-
- /* =====================================================================
+ function dismissGuide(){
+  if(state.clerkDismissed)return;
+  state.clerkDismissed=true;
+  try{localStorage.setItem('debate28_guide_seen','1')}catch{}
+ }
+ function flashShout(type) {
+  if(type==='holdit')Audio.holdIt();else Audio.objection();
+  if(state.screen==='trial')dismissGuide();
+  const el=document.getElementById('topbar-brand');
+  el.dataset.call=type;showBrand();
+  clearTimeout(shoutTimer);
+  shoutTimer=setTimeout(()=>{delete el.dataset.call;showBrand()},850);
+ }
+  /* =====================================================================
  3. SCHEMA LINTER (GDD v2.6)
  ===================================================================== */
  const SchemaLinter = {
@@ -5129,9 +5135,9 @@ function startTrialCase(cData) {
  state.lastResolution = null;
  state.sideTab = "evidence";
  state.mobileDrawerOpen = false;
- state.clerkDismissed = false;
+ state.clerkDismissed = localStorage.getItem('debate28_guide_seen')==='1';
  state.lastForgeError = false;
- state.telemetry = { build:"2.8-revision-3",initialLanguage:lang,caseId: cData.id, startedAt: new Date().toISOString(), abConfig, langSwitches: 0, stages: {} };
+ state.telemetry = { build:"2.8.4",initialLanguage:lang,caseId: cData.id, startedAt: new Date().toISOString(), abConfig, langSwitches: 0, stages: {} };
  applyAutoUnlocks(0);
  Audio.gavel();
  render();
@@ -5383,7 +5389,7 @@ function startTrialCase(cData) {
  ar.cerFeedback = {
  kind: "success",
  title: { zh: `★ 完美协同！同主线完整 CER（${trackName.zh}）`, en: `★ Full Synergy! Cohesive CER (${trackName.en})` },
- body: { zh: "三张卡牌严丝合缝，成功说服审判席！", en: "All three cards locked together on the same logical track!" },
+ body: { zh: "主张、证据和推理互相支持，陈词成立！", en: "All three cards locked together on the same logical track!" },
  ordered: [claims[0], evs[0], reas[0]]
  };
  render();
@@ -5438,7 +5444,7 @@ function startTrialCase(cData) {
  return;
  }
 
- document.getElementById("topbar-brand").textContent = ui("异议！", "OBJECTION!");
+ showBrand();
  document.getElementById("btn-mute").textContent = Audio.isMuted() ? "🔇" : "🔊";
  document.getElementById("btn-lang").textContent = lang === "zh" ? "EN" : "中文";
  document.getElementById("btn-codex").textContent = `📖 ${ui("图鉴", "Codex")}`;
@@ -5831,72 +5837,49 @@ function campaignSummary(){
  const hint=closed===3&&school+city===6?ui('六种结局都找到了。换个辩题，试试能否听出合理的质疑。','All six endings found. Can you spot a fair objection in a school debate?'):
  closed===3&&!city?ui('再进第三案，替市议会决定如何查明延误。','Return to Case 03 to investigate delays for the council.'):
  closed===3?ui('重审第二案可以换名单，第三案可以换调查方式。','Replay Case 02 with a different register or Case 03 with a different inquiry.'):
- ui('先核对证词，再决定你愿意支持哪项提议。','Check the testimony before deciding which proposals to support.');
+ ui('从推荐案件开始，练习用记录核对证词。','Start with the highlighted case to check testimony against records.');
  return `<section id="story-progress" class="credit">
  <div class="story-counts"><span>${ui('已结案','Cases closed')}<b>${closed}/3</b></span><span>${ui('第二案结局','Case 02 endings')}<b>${school}/4</b></span><span>${ui('第三案结局','Case 03 endings')}<b>${city}/2</b></span></div>
- <p>${hint}</p></section>`;
+ <p>${hint}</p>
+ <p>${ui('校园辩题','School debates')} · ${clubDone.length}/9　${ui('配对证据与推理，回应质疑。更多案件可自由挑战。','Pair evidence with reasons and answer challenges. More cases are open to everyone.')}</p></section>`;
 }
 function renderHub() {
- const el = document.getElementById("hub-view");
- const allCases = getAllCases();
- const schoolCases = allCases.filter(c => c.track === "school");
- const workCases = allCases.filter(c => c.track !== "school");
-
- const renderCaseCards = (list, isSchool) => list.map((c, idx) => `
-   <div class="hub-card ${isSchool && idx === 0 ? "featured" : ""}">
-     <div>
-       <div class="badge-row" style="margin-bottom:0.5rem;">
-         <span class="badge badge-gold">${t(c.caseNumber || { zh: `第${idx+1}案`, en: `Case 0${idx+1}` })}</span>
-         ${isSchool && idx === 0 ? `<span class="badge badge-green">${ui("首案主线", "First case")}</span>` : `<span class="badge badge-blue">1–2–1–2</span>`}
-         <span class="badge badge-red">${t(c.rivalName)}</span>
-       </div>
-       <h3 style="font-size:1.06rem; font-weight:900; margin-bottom:0.4rem;">${t(c.title)}</h3>
-       <p style="font-size:0.83rem; color:var(--text-muted);">${t(c.premise)}</p>
-     </div>
-     <button class="btn-primary" data-play-case="${c.id}">${ui("开庭审理 →", "Enter Courtroom →")}</button>
-   </div>
- `).join("");
-
- el.innerHTML = `
-   <div class="section-heading">${ui('主线听证','Story hearings')}</div>
-   ${campaignSummary()}
-   <div class="hub-grid">${[['晚半小时的早晨','The Late Start'],['消失的四人','The Missing Four'],['幽灵拥堵','The Phantom Surge']].map((a,i)=>`<button class="club-topic" data-story="${i}"><small>${localStorage.getItem('debate28_path_'+(i+1))?'✓':'0'+(i+1)}</small>${ui(...a)} <b>→</b></button>`).join('')}</div>
-   <div class="section-heading">${ui("校园辩题 · 先立论，再回应","School debates · Make a case, then respond")}　${clubDone.length}/9</div>
-   <div class="hub-grid">${clubNames.map((n,i)=>`<button class="club-topic" data-motion="${i+1}"><small>${clubDone.includes(i+1)?'✓':'0'+(i+1)}</small><span>${clubT(n)}</span><b>→</b></button>`).join('')}</div>
-   <div class="hub-card featured" style="margin-top:20px"><div><span class="badge badge-gold">${ui('经典版 · 排期协商与实验室调查','Classic investigation · Lab and timetable')}</span><h3>${ui('消失的四人','The Missing Four')}</h3><p>${ui('每天都有四人没完成作业。是同样的四人吗？','Four students stopped short each night. Were they the same four?')}</p></div><button class="btn-primary" id="play-four">${ui('调查名单','Investigate')} →</button></div>
-   <div class="section-heading" style="margin-top:1.5rem;">🎯 ${ui("第一阶 · CER 盲测热身（60 秒上手立论）", "Tier 1 · CER Warm-Up (60-Second Blind Drills)")}</div>
-   <div class="hub-grid">
-     ${ARENA_TOPICS.map(tp => `
-       <div class="hub-card">
-         <div>
-           <div class="badge-row" style="margin-bottom:0.5rem;">
-             <span class="badge badge-green">${ui("新手推荐热身", "Warm-Up")}</span>
-             <span class="badge badge-blue">${ui("6 卡盲测", "Blind 6-Card")}</span>
-           </div>
-           <h3 style="font-size:1.02rem; font-weight:900; margin-bottom:0.35rem;">${t(tp.title)}</h3>
-           <p style="font-size:0.83rem; color:var(--text-muted);">${t(tp.desc)}</p>
-         </div>
-         <button class="btn-secondary" data-play-arena="${tp.id}">${ui("开始热身 →", "Start Warm-Up →")}</button>
-       </div>
-     `).join("")}
-   </div>
-
-   <div class="section-heading" style="margin-top:2rem;">🏫 ${ui("第二阶 · 校园听证会（学生代表主辩 · 3 案）", "Tier 2 · Campus Hearings (At School · 3 Cases)")}</div>
-   <div class="hub-grid">${renderCaseCards(schoolCases, true)}</div>
-
-   <div class="section-heading" style="margin-top:2rem;">💼 ${ui("第三阶 · 职场与公共法庭（政策与法律交锋 · 3 案）", "Tier 3 · Workplace & Civic Tribunals (At Work · 3 Cases)")}</div>
-   <div class="hub-grid">${renderCaseCards(workCases, false)}</div>
- `;
-
- el.querySelectorAll('[data-story]').forEach((b,i)=>b.onclick=()=>i===1?openHearing():startTrialCase(BUILTIN_CASES[i===0?0:3]));
- el.querySelectorAll("[data-motion]").forEach(b=>b.onclick=()=>startClub(+b.dataset.motion));
- el.querySelector("#play-four").onclick=openFour;
- el.querySelectorAll("[data-play-case]").forEach(b => b.onclick = () => {
-   const found = getAllCases().find(x => x.id === b.dataset.playCase);
-   if (found) startTrialCase(found);
+ const el=document.getElementById('hub-view');
+ const story=[BUILTIN_CASES[0],null,BUILTIN_CASES.find(c=>c.id==='case_phantom_surge')];
+ const more=getAllCases().filter(c=>!story.some(x=>x?.id===c.id));
+ const completed=story.map((_,i)=>localStorage.getItem('debate28_path_'+(i+1))==='1');
+ const next=completed.indexOf(false);
+ const names=[ui('晚半小时的早晨','The Late Start'),ui('消失的四人','The Missing Four'),ui('幽灵拥堵','The Phantom Surge')];
+ const skills=[ui('追问成绩变化的原因','Question what caused the change'),ui('用名单核实身份','Check identities across records'),ui('分清总量与时段','Compare totals and time periods')];
+ el.innerHTML=`
+ <div class="section-heading">${ui('主线案件','Story cases')}</div>
+ ${campaignSummary()}
+ <div class="hub-grid">${story.map((c,i)=>`
+  <button class="club-topic ${next===i?'suggested':''}" data-story="${i}" ${c?'data-play-case="'+c.id+'"':''}>
+   <small>${completed[i]?'✓':'0'+(i+1)}</small>
+   <span>${names[i]}<span class="hub-note">${next===i?ui('推荐 · ','Up next · '):''}${skills[i]}</span></span><b>→</b>
+  </button>`).join('')}</div>
+ <div class="section-heading">${ui('校园辩题','School debates')}</div>
+ <div class="hub-grid">${clubNames.map((n,i)=>`<button class="club-topic" data-motion="${i+1}"><small>${clubDone.includes(i+1)?'✓':'0'+(i+1)}</small><span>${clubT(n)}</span><b>→</b></button>`).join('')}</div>
+ <div class="section-heading">${ui('更多案件','More cases')}</div>
+ <div class="hub-grid">${more.map(c=>`
+  <div class="hub-card"><div><div class="badge badge-blue">${c.track==='school'?ui('校园听证','School hearing'):ui('公共法庭','Public court')}</div>
+  <h3>${t(c.title)}</h3><p class="hub-note">${t(c.premise)}</p></div>
+  <button class="btn-primary" data-play-case="${c.id}">${c.track==='school'?ui('开始听证 →','Start hearing →'):ui('开庭审理 →','Open trial →')}</button></div>`).join('')}</div>
+ <details class="hub-extra" id="extras"><summary>${ui('选做练习 · 六道快速热身与经典调查','Optional practice · Six quick drills and the classic investigation')}</summary>
+ <p>${ui('热身只练识别谬误和三句立论。经典版另有实验室调查与排期协商，不计入主线进度。','Practise spotting a fallacy and building an argument. The classic investigation adds lab and timetable negotiations outside the story campaign.')}</p>
+ <div class="hub-grid">
+ ${ARENA_TOPICS.map(tp=>`<button class="btn-secondary" data-play-arena="${tp.id}">${ui('热身 · ','Drill · ')}${t(tp.title)}</button>`).join('')}
+ <button class="btn-secondary" id="play-four">${ui('经典调查 · 消失的四人','Classic investigation · The Missing Four')}</button></div></details>`;
+ el.querySelector('[data-story="1"]').onclick=()=>openHearing();
+ el.querySelectorAll('[data-motion]').forEach(b=>b.onclick=()=>startClub(+b.dataset.motion));
+ el.querySelector('#play-four').onclick=openFour;
+ el.querySelectorAll('[data-play-case]').forEach(b=>b.onclick=()=>{
+  const found=getAllCases().find(x=>x.id===b.dataset.playCase);
+  if(found)startTrialCase(found)
  });
- el.querySelectorAll("[data-play-arena]").forEach(b => b.onclick = () => startArenaTopic(b.dataset.playArena));
- }
+ el.querySelectorAll('[data-play-arena]').forEach(b=>b.onclick=()=>startArenaTopic(b.dataset.playArena));
+}
 
  function cityVote(host){
  const d=state.cityDecision??={route:null,answer:null,order:shuffle([0,1,2])};
@@ -5944,6 +5927,7 @@ function renderHub() {
  if(again)again.onclick=()=>choose(1-d.route)
 }
 function renderTrial(preserveText) {
+ const school=state.caseData.track==="school";
  const c = state.caseData;
  const st = c.stages[state.stageIdx];
  const sm = st.statements[state.stmtIdx];
@@ -5956,19 +5940,19 @@ function renderTrial(preserveText) {
  if (state.phase === "ending") {
  col.innerHTML = `
  <div class="ruling-card" style="border-color:var(--gold);">
- <h2 style="color:var(--gold); font-size:1.3rem;">${ui("听证结案 · 庭审修正全记录", "Hearing Adjourned · Full Revision Record")}</h2>
+ <h2 style="color:var(--gold); font-size:1.3rem;">${school?ui("听证结束 · 修正记录","Hearing complete · Revision record"):ui("庭审结束 · 修正记录","Trial complete · Revision record")}</h2>
  ${state.recordDiffs.map((d, i) => `
  <div style="display:flex; flex-direction:column; gap:0.35rem;">
  <div style="font-size:0.84rem; font-weight:800; color:#93c5fd;">${i + 1}. ${t(d.topic)}</div>
  <div class="diff-grid">
  <div class="diff-col orig"><div style="font-size:0.72rem; color:var(--text-muted); font-weight:800;">${ui("原证词", "Original")}</div><div>${t(d.original)}</div></div>
- <div class="diff-col rev"><div style="font-size:0.72rem; color:var(--text-muted); font-weight:800;">${ui("当庭修正后", "Revised")}</div><div>${t(d.revised)}</div></div>
+ <div class="diff-col rev"><div style="font-size:0.72rem; color:var(--text-muted); font-weight:800;">${ui("修正后", "Revised")}</div><div>${t(d.revised)}</div></div>
  </div>
  ${rulingNote(c,i)}
  </div>
  `).join("")}
  <div style="display:flex; gap:0.6rem; flex-wrap:wrap; margin-top:0.5rem;">
- <button class="btn-primary" id="btn-replay">${ui("重新审理本案", "Replay Case")}</button>
+ <button class="btn-primary" id="btn-replay">${school?ui("重新听证","Replay hearing"):ui("重新审理本案","Replay trial")}</button>
  <button class="btn-secondary" id="btn-to-hub-end">${ui("返回大厅选择下一案", "Back to Hub")}</button>
  <button class="btn-secondary" id="btn-export-log">${ui("导出试玩日志", "Export Log")}</button>
  </div>
@@ -5994,10 +5978,10 @@ function renderTrial(preserveText) {
  const clerkHtml = (state.stageIdx === 0 && state.phase === "cross" && !state.clerkDismissed) ? `
  <div class="clerk-guide">
  <div>
- <strong>${ui("书记员操作提示（只教操作，不剧透破绽）：", "Clerk Guide (Controls only — no spoilers):")}</strong>
+ <strong>${ui("操作提示","How to play")}</strong>
  <ul>
  <li>${ui("用箭头或数字键切换证词；随时翻查案卷，关闭后自动回到当前原句。", "Step through statements with arrows; open the Case File anytime and return to the exact quote.")}</li>
- <li>${ui("点击「✋ 等等！」追问细节，或选中案卷材料后点「⚡ 异议！」当庭出示。", "Press HOLD IT! to question details, or select a record and press OBJECTION! to present.")}</li>
+ <li>${ui("点击「✋ 等等！」追问细节，或选中案卷材料后点「⚡ 异议！」出示。", "Press HOLD IT! to question details, or select a record and press OBJECTION! to present.")}</li>
  </ul>
  </div>
  <button class="btn-secondary" id="btn-dismiss-clerk" style="padding:0.25rem 0.6rem; font-size:0.76rem;">✕</button>
@@ -6083,14 +6067,14 @@ function renderTrial(preserveText) {
  <div class="ruling-card">
  ${res.orderedCards ? `
  <div style="background:rgba(11,15,25,0.65); padding:0.75rem 0.9rem; border-radius:10px; font-size:0.86rem;">
- <div style="color:#93c5fd; font-weight:800; margin-bottom:0.35rem;">${ui("主持人宣读辩方陈词：", "Chair reads defense argument:")}</div>
+ <div style="color:#93c5fd; font-weight:800; margin-bottom:0.35rem;">${school?ui("学生代表陈词","Student statement"):ui("辩方陈词","Defence statement")}</div>
  ${res.orderedCards.map((card, idx) => `<div><strong>${prompts[idx]}</strong> ${t(card.text)}</div>`).join("")}
  </div>
  ` : ""}
  <div style="background:rgba(11,15,25,0.8); border-left:4px solid var(--gold); padding:0.75rem 0.9rem; border-radius:8px; font-weight:700;">⚖️ ${t(res.stage.closingDelivery)}</div>
  <div class="diff-grid">
  <div class="diff-col orig"><div style="font-size:0.72rem; color:var(--text-muted); font-weight:800;">${ui("原证词", "Original")}</div><div>${t(res.stage.recordDiff.original)}</div></div>
- <div class="diff-col rev"><div style="font-size:0.72rem; color:var(--text-muted); font-weight:800;">${ui("当庭修正后", "Revised")}</div><div>${t(res.stage.recordDiff.revised)}</div></div>
+ <div class="diff-col rev"><div style="font-size:0.72rem; color:var(--text-muted); font-weight:800;">${ui("修正后", "Revised")}</div><div>${t(res.stage.recordDiff.revised)}</div></div>
  </div>
  ${rulingNote(c,state.stageIdx)}
  <div style="display:flex; justify-content:flex-end;">
@@ -6110,7 +6094,7 @@ function renderTrial(preserveText) {
  <div class="stage-box">
  <div class="portraits-row">
  <div class="portrait-slot">
- <div class="portrait-label">⚖️ ${ui("审判长", "Presiding Judge")}</div>
+ <div class="portrait-label">⚖️ ${school?ui("听证主持人","Hearing chair"):ui("审判长","Presiding judge")}</div>
  ${renderJudgeSVG(state.judgeExpr)}
  </div>
  <div class="portrait-slot">
@@ -6191,7 +6175,7 @@ function renderTrial(preserveText) {
  const dBox = document.getElementById("dialogue-box");
  if (dBox) dBox.onclick = flushTypewriter;
  const dismiss = document.getElementById("btn-dismiss-clerk");
- if (dismiss) dismiss.onclick = () => { state.clerkDismissed = true; render(true); };
+ if (dismiss) dismiss.onclick = () => { dismissGuide(); render(true); };
 
  document.querySelectorAll("[data-sidx]").forEach(b => b.onclick = () => {
  Audio.flip(); state.stmtIdx = Number(b.dataset.sidx); state.feedback = null; render();
@@ -6252,7 +6236,7 @@ function renderTrial(preserveText) {
  <div class="stage-box">
  <div class="portraits-row">
  <div class="portrait-slot">
- <div class="portrait-label">⚖️ ${ui("审判长", "Presiding Judge")}</div>
+ <div class="portrait-label">⚖️ ${ui("主持人","Moderator")}</div>
  ${renderJudgeSVG(ar.judgeExpr)}
  </div>
  <div class="portrait-slot">
@@ -6341,6 +6325,12 @@ function renderTrial(preserveText) {
  /* =====================================================================
  8. MODALS (FALLACY CODEX & SETTINGS)
  ===================================================================== */
+ const flawFamilies=[
+ {name:['Wrong target','答错对象'],ask:['Are they answering my actual claim?','对方回应的是我的真实主张吗？'],ids:['strawman','ad_hominem']},
+ {name:['Pressure instead of reasons','用压力代替理由'],ask:['Is this evidence, or am I being pushed to agree?','对方给了证据，还是让我觉得非同意不可？'],ids:['appeal_tradition','appeal_emotion']},
+ {name:['Weak evidence','证据站不住'],ask:['Can this sample or comparison support the claim?','样本或对照能支持这个说法吗？'],ids:['hasty_generalization','correlation_causation']},
+ {name:['Missing steps','推理跳步'],ask:['Does the conclusion follow, or were possibilities skipped?','结论是怎么推出来的？漏掉了别的可能吗？'],ids:['slippery_slope','false_dilemma']}
+];
  function openCodexModal() {
  document.getElementById("modal-title").textContent = ui("📖 逻辑谬误图鉴（八大核心谬误）", "📖 Logical Fallacy Codex (8 Core Fallacies)");
  document.getElementById("modal-body").innerHTML = `
@@ -6349,15 +6339,22 @@ function renderTrial(preserveText) {
  `;
  const renderList = () => {
  const q = (document.getElementById("codex-q").value || "").trim().toLowerCase();
- const list = FALLACY_CODEX.filter(f => !q || `${f.name.zh} ${f.name.en} ${f.def.zh} ${f.def.en}`.toLowerCase().includes(q));
- document.getElementById("codex-items").innerHTML = list.map(f => `
- <div class="setting-card">
- <strong style="color:var(--gold);">${t(f.name)}</strong>
- <div>${t(f.def)}</div>
- <div style="font-size:0.82rem; color:#93c5fd;"><em>${t(f.example)}</em></div>
- <div style="font-size:0.82rem; color:#6ee7b7;"><strong>${ui("反制：", "Counter: ")}</strong>${t(f.counter)}</div>
- </div>
- `).join("");
+ const list=flawFamilies.map(group=>{
+  const entries=group.ids.map(id=>FALLACY_CODEX.find(f=>f.id===id)).filter(f=>{
+   const words=[...group.name,...group.ask,...plainFlaws[f.id],...Object.values(f.name),...Object.values(f.def),...Object.values(f.example),...Object.values(f.counter)];
+   return !q||words.join(' ').toLowerCase().includes(q)
+  });
+  if(!entries.length)return '';
+  return `<section class="flaw-family"><h3>${clubT(group.name)}</h3>
+   <p style="color:#a9c9f9;margin:.4rem 0 .8rem">${clubT(group.ask)}</p>
+   ${entries.map(f=>`<article class="setting-card" data-flaw="${f.id}">
+    <strong style="color:var(--gold)">${clubT(plainFlaws[f.id])}</strong>
+    <small>${t(f.name)}</small><p>${t(f.def)}</p>
+    <p style="color:#93c5fd">${t(f.example)}</p>
+    <p style="color:#6ee7b7">${ui('应对方法 · ','Response · ')}${t(f.counter)}</p>
+   </article>`).join('')}</section>`
+ }).join('');
+ document.getElementById('codex-items').innerHTML=list||`<p role="status">${ui('没找到。试试“证据”或“情绪”。','No matches. Try “evidence” or “emotion”.')}</p>`;
  };
  document.getElementById("codex-q").oninput = renderList;
  renderList();
@@ -6386,6 +6383,7 @@ function openSettingsModal() {
  document.getElementById("modal-body").innerHTML = `
  <div class="setting-card">
  <strong style="color:var(--gold);">${ui("1. 立论交互 A/B 模式", "1. Counter-Forge A/B Mode")}</strong>
+ <button type="button" class="btn-secondary" id="restore-guide">${ui('重新显示操作提示','Show the guide again')}</button>
  <label><input id="observe-reason" type="checkbox" ${observeReason?'checked':''}> ${ui('观察模式：提交陈词后先口述理由，再看裁定','Observation mode: explain your reasoning before the ruling')}</label>
  ${["AB", "BA", "A", "B"].map(m => {
  const lbl = m === "AB" ? ui("交叉 A→B（二阶段 A / 四阶段 B）", "Cross A→B (S2:A / S4:B)")
@@ -6419,6 +6417,11 @@ function openSettingsModal() {
  `;
  document.getElementById("modal-backdrop").classList.remove("hidden");
 
+ document.getElementById('restore-guide').onclick=e=>{
+  localStorage.removeItem('debate28_guide_seen');state.clerkDismissed=false;
+  e.currentTarget.textContent=ui('已恢复 · 第一阶段显示','Restored for stage one');
+  if(state.screen==='trial')render(true)
+ };
  document.getElementById('observe-reason').onchange=e=>observeReason=e.target.checked;
  document.querySelectorAll("input[name='abm']").forEach(r => r.onchange = () => {
  abConfig = r.value; localStorage.setItem("debate28_ab", abConfig);
