@@ -368,6 +368,9 @@
 .club details{background:#19243b;padding:10px;border-radius:10px}.club summary{cursor:pointer;color:#7fe4cb}
 .club-talk,.club-error{background:#202c48;padding:14px;border-radius:12px;border-left:4px solid var(--gold)}.club-talk button{display:block;margin-top:10px}.club-error{margin:10px 0;color:#ffd698}
 .club-pair{display:grid;gap:16px;grid-template-columns:1fr 1fr;margin:16px 0}.club-card{width:100%;margin-top:8px;font-size:.94rem;font-weight:500}
+.club-review{margin:12px 0;padding:14px;background:#151e32;border-radius:12px;border-left:3px solid var(--gold);overflow-wrap:anywhere}
+.club-review strong{color:#ffd698}.club-review p{margin:.5em 0}
+.club-retry{margin:0 0 12px}.club-card:focus-visible{outline:3px solid #93c5fd;outline-offset:2px}
 .club-card:hover,.club-topic:hover{border-color:#8ebeff}.club-card[aria-pressed=true]{border-color:var(--gold);background:#393327;color:#ffe3a2}
 #four-panel{margin:auto;width:100vw;height:100dvh;max-height:100dvh;max-width:100vw;background:#17142e;border:0;padding:6px}#four-panel iframe{width:100%;height:calc(100% - 48px);border:0;display:block}
 @media(max-width:680px){.club-pair{grid-template-columns:1fr}.club-card{padding:10px}.hub-grid{grid-template-columns:minmax(0,1fr)}}
@@ -5137,7 +5140,7 @@ function startTrialCase(cData) {
  state.mobileDrawerOpen = false;
  state.clerkDismissed = localStorage.getItem('debate28_guide_seen')==='1';
  state.lastForgeError = false;
- state.telemetry = { build:"2.8.4",initialLanguage:lang,caseId: cData.id, startedAt: new Date().toISOString(), abConfig, langSwitches: 0, stages: {} };
+ state.telemetry = { build:"2.8.5",initialLanguage:lang,caseId: cData.id, startedAt: new Date().toISOString(), abConfig, langSwitches: 0, stages: {} };
  applyAutoUnlocks(0);
  Audio.gavel();
  render();
@@ -5585,7 +5588,7 @@ function bindFloor(a,el){
 function startClub(id){
  const motion=clubData.motions.find(m=>m.id===id);
  const get=k=>clubData.cards[k].filter(c=>c.topic===id);
- club={id,motion,claim:get('claims')[0],ev:shuffle(get('evidence')),rs:shuffle(get('reasoning')),history:[],error:null,pressed:false};
+ club={id,motion,claim:get('claims')[0],ev:shuffle(get('evidence')),rs:shuffle(get('reasoning')),history:[],revisions:[],error:null,pressed:false};
  state.screen='club';render();window.scrollTo(0,0)
 }
 function playClub(){
@@ -5604,16 +5607,32 @@ function playClub(){
    else if(combo.reasoning!==a.r.id)a.error=['Your record and your explanation answer different questions. Which point does this record support?','你举的记录和解释回答了不同的问题。这份记录能支持哪一点？'];
    else if(previous&&combo.evidence===previous.evidence)a.error=['I accept that point. Can you answer my other question?','这一点我已经接受了。能回答另一个问题吗？'];
    else{
+    a.revisions.push(a.retry);
+    a.retry=null;
     a.history.push(combo);a.e=a.r=a.error=null;a.pressed=false;Audio.gavel();
     if(a.history.length===2){
      nextFloor(a);
     }
     window.scrollTo(0,0);render();return
    }
+   a.retry={e:a.e,r:a.r,feedback:a.error};
    Audio.penalty();render();el.querySelector('.club-error').scrollIntoView({block:'center'})
  };
  const cards=(key,list)=>list.map(c=>`<button class="club-card" data-kind="${key}" data-card="${c.id}" aria-pressed="${a[key]===c}">${clubCard(c)}</button>`).join('');
- const notes=a.history.map((c,k)=>`<details ><summary>✓ ${k?ui('回应','Reply'):ui('开场','Opening')}</summary><p><b>${ui('陈睿','Chen Rui')}</b>　${k?challenge:clubT(opp.claim)}</p><p>${k?'':clubT(opp.evidence)+' '+clubT(opp.sound)}</p><p><b>${ui('你','You')}</b>　${clubCard(a.claim)}</p><p>${clubCard(a.ev.find(x=>x.id===c.evidence))}</p><p>↳ ${clubCard(a.rs.find(x=>x.id===c.reasoning))}</p></details>`).join('');
+ const review=(c,k)=>{
+   const old=a.revisions[k];
+   if(!old)return '';
+   const evidenceChanged=old.e.id!==c.evidence, reasonChanged=old.r.id!==c.reasoning;
+   const change=evidenceChanged
+     ?(reasonChanged?ui('换了证据和推理','Changed both cards'):ui('换了证据，保留推理','Changed the evidence, kept the reasoning'))
+     :ui('保留证据，换了推理','Kept the evidence, changed the reasoning');
+   return `<div class="club-review"><strong>${change}</strong>
+     <p><b>${ui('上一次','Previous attempt')}</b></p>
+     <p>${clubCard(old.e)}</p><p><b>${ui('推理','Reasoning')}</b>　${clubCard(old.r)}</p>
+     <p><strong>${ui('问题在哪？','What went wrong?')}</strong> ${clubT(old.feedback)}</p>
+   </div><b>${ui('修改后的陈词','Revised argument')}</b>`;
+ };
+ const notes=a.history.map((c,k)=>`<details ><summary>✓ ${k?ui('回应','Reply'):ui('开场','Opening')}${a.revisions[k]?ui(' · 对比修改',' · Compare revisions'):''}</summary><p><b>${ui('陈睿','Chen Rui')}</b>　${k?challenge:clubT(opp.claim)}</p><p>${k?'':clubT(opp.evidence)+' '+clubT(opp.sound)}</p> ${review(c,k)}<p><b>${ui('你','You')}</b>　${clubCard(a.claim)}</p><p>${clubCard(a.ev.find(x=>x.id===c.evidence))}</p><p><b>${ui('推理','Reasoning')}</b>　${clubCard(a.rs.find(x=>x.id===c.reasoning))}</p></details>`).join('');
  el.innerHTML=`<div class="club">
  <div class="rv-label">${ui('校园辩题','School debate')}　${a.id} / 9　·　${done?(a.floor.won?ui('辩论完成','Debate complete'):ui('最后一问','Final question')):previous?ui('第二轮 · 回应质询','Round 2 · Reply'):ui('第一轮 · 开场','Round 1 · Opening')}</div>
  <h2>${clubT(clubNames[idx])}</h2>${a.id===1&&!previous?'<button id="pilot-start" class="btn-secondary">'+ui('另选练习 · 自选主张、证据和推理','Alternative exercise · Choose all three parts')+'</button>':''}
@@ -5625,9 +5644,15 @@ function playClub(){
  ${previous?'<p>'+ui('原立场','Opening position')+' · '+clubT(opp.claim)+'</p>':a.pressed?'<p>'+clubT(opp.evidence)+'</p>':'<button class="btn-secondary" id="club-press">'+ui('追问依据','Press for evidence')+'</button>'}</div>
  <p>${previous?ui('用另一条证据回应。','Answer with a different record.'):ui('本轮主张已定。选一份记录和一句推理，留意结论有没有超出证据。','Your claim is fixed here. Pick a record and a reason. Does the conclusion go beyond the record?')}</p>
  <div class="club-pair"><div><b>${ui('证据','Evidence')}</b>${cards('e',a.ev)}</div><div><b>${ui('推理','Reasoning')}</b>${cards('r',a.rs)}</div></div>
- ${a.error?'<div class="club-error" role="alert">'+clubT(a.error)+'</div>':''}
+ ${a.error?'<div class="club-error" role="alert">'+clubT(a.error)+'</div><button class="btn-secondary club-retry">'+ui('回到选牌区','Review my cards')+'</button>':''}
  <button class="btn-primary" id="club-submit" ${a.e&&a.r?'':'disabled'}>${ui('提交陈词','Make your case')} →</button>`}
  <small>${ui('本案数据均为虚构。','All records are fictional.')}</small></div>`;
+ const retry=el.querySelector('.club-retry');
+ if(retry)retry.onclick=()=>{
+   const selected=el.querySelector('.club-card[aria-pressed=true]');
+   selected.focus({preventScroll:true});
+   selected.scrollIntoView({block:'center'});
+ };
  if(el.querySelector('#pilot-start'))el.querySelector('#pilot-start').onclick=newDraft;
  el.querySelectorAll('[data-card]').forEach(b=>b.onclick=()=>{let key=b.dataset.kind;a[key]=(key==='e'?a.ev:a.rs).find(x=>x.id===b.dataset.card);a.error=null;Audio.click();render()});
  if(done){
