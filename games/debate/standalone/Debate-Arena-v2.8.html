@@ -3,7 +3,7 @@
 <head>
  <meta charset="UTF-8" />
  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
- <title>Debate Arena 2.9.3 | 异议！晚半小时的早晨</title>
+ <title>Debate Arena 2.9.4 | 异议！晚半小时的早晨</title>
  <style>
  :root {
  --bg-deep: #0b0f19;
@@ -469,7 +469,7 @@ button,summary{scroll-margin-top:134px}
  <div style="margin-top: 1.5rem; display:flex; flex-direction:column; gap:0.7rem; align-items:center;">
  <button class="btn-primary" id="start-case1-btn" style="width:100%;max-width:300px"></button>
 <button class="btn-secondary" id="open-hub-btn" style="width:100%;max-width:300px"></button>
-<small style="color:#94a3b8">DEBATE ARENA　/　2.9.3 PLAYTEST</small>
+<small style="color:#94a3b8">DEBATE ARENA　/　2.9.4 PLAYTEST</small>
  </div>
  </div>
  </section>
@@ -5135,7 +5135,7 @@ function recess(col){
  col.querySelector('#recess').scrollIntoView({block:'nearest'})
 }
 function startTrialCase(cData,lead=null) {
- state.lead=lead;state.room="idle";state.tip=null;state.spent=0;state.presses=0;
+ state.notice=null;state.ally=null;state.lead=lead;state.room="idle";state.tip=null;state.spent=0;state.presses=0;
  resetCredibility();state.cityDecision=null;
  state.check=null;
  window.scrollTo(0,0);state.caseData = cData;
@@ -5159,7 +5159,7 @@ function startTrialCase(cData,lead=null) {
  state.mobileDrawerOpen = false;
  state.clerkDismissed = localStorage.getItem('debate28_guide_seen')==='1';
  state.lastForgeError = false;
- state.telemetry = { build:"2.9.3",initialLanguage:lang,caseId: cData.id, startedAt: new Date().toISOString(), abConfig, langSwitches: 0, stages: {} };
+ state.telemetry = { build:"2.9.4",initialLanguage:lang,caseId: cData.id, startedAt: new Date().toISOString(), abConfig, langSwitches: 0, stages: {} };
  applyAutoUnlocks(0);
  Audio.gavel();Audio.theme(0);
  render();
@@ -6529,22 +6529,67 @@ function campus(c){
  if(c===BUILTIN_CASES[0]&&!state.stageIdx&&!state.presses&&!state.lead)return '<div class="encounter"><b>'+ui('早读前 · 先去哪儿查？','Before roll call · Follow a lead')+'</b><br>'+
  [ui('看公告栏','Read the notice'),ui('找值日生','Ask the class monitor')].map((v,i)=>'<button class="btn-secondary" data-lead="'+i+'">'+v+'</button>').join('')+'</div>';
  if(c===BUILTIN_CASES[0]&&state.lead&&!state.stageIdx)return panel(state.lead===1?ui('笔记 · 通知只发给试点班。','Notebook · Only the pilot class got the notice.'):ui('值日生 · 周三我给试点班开过辅导教室的门。','Monitor · I unlocked the pilot class’s tutoring room on Wednesday.'));
- const city=c===BUILTIN_CASES[3];
- if(c===BUILTIN_CASES[0])return '';
- const unlocked=city?localStorage.getItem('debate28_path_2'):localStorage.getItem('debate28_path_1');
- if(!unlocked)return '';
- const hints=[
- [],['看存放地点。|Check the storage location.','班额也变了吗？|Did class sizes change too?','谁走路上学？|Who walks to school?','雨天谁接孩子？|Who collected children in the rain?'],
- ['哪些科目交了报告？|Which subjects reported?','谁复核了标记？|Who reviewed the flags?','区分润色与代写。|Separate editing from ghostwriting.','数学组的前后数字呢？|Compare maths before and after.'],
- ['哪些人有通行证？|Who has permits?','乘客增加还是车次减少？|More riders or fewer trains?','晚班店员怎么看？|Ask the evening staff.','急救员需要哪两份记录？|Which two records would a paramedic need?'],
- ['查操作日志。|Read the process log.','谁在控制光线？|Who controls the light?','训练素材来自哪里？|Where did the training works come from?','区分原图与编辑。|Separate raw and edited work.'],
- ['看试点之后。|Look past the pilot.','比较总工时。|Compare total hours.','看两组的交接。|Check both teams’ handoff.','旧预测应验了吗？|Did the old forecast hold?']
+ return teamCheck(c)
+}
+// #43. Shared charge, separate perspectives. The selected check stays in the case.
+function teamCheck(c){
+ const i=BUILTIN_CASES.indexOf(c);
+ if(i<1)return '';
+ const lin=!!localStorage.getItem('debate28_path_1'),chen=!!localStorage.getItem('debate28_path_2');
+ if(!lin&&!chen)return '';
+ const data=[
+ null,
+ ['查规定的时间段。|Check when the rule applies.','班额也变了吗？|Did class sizes change too?','谁被纳入问卷？|Who was sampled?','查值班记录中的人数。|Check the count in the duty log.'],
+ ['哪些科目交了报告？|Which subjects reported?','标记数和复核数一样吗？|Do flags match verified cases?','查规则允许的用途。|Check the permitted uses.','对比数学组前后数据。|Compare maths before and after.'],
+ ['计数器记录的是车轮还是出行目的？|Can a vehicle count tell you why someone travelled?','比较发车频率。|Compare service frequencies.','分开算白天和夜间。|Separate day and night sales.','核对出车单和闸口编号。|Match dispatch and gate IDs.'],
+ ['查操作日志。|Read the process log.','比较能直接控制的参数。|Compare the controls available.','查训练素材的来源。|Trace the training data.','对照原图和编辑作品。|Compare raw and edited work.'],
+ ['看试点结束后的比例。|Check the share that continued.','比较每周总工时。|Compare weekly hours.','看两组的交接。|Check both teams’ handoff.','旧预测应验了吗？|Did the old forecast hold?']
  ];
- const tip=hints[BUILTIN_CASES.indexOf(c)]?.[state.stageIdx];
- if(!tip)return '';
- return '<div class="encounter">'+(city?ui('陈睿按停秒表。“这次我帮你听听谁被漏掉了。”','Chen stops his watch. “This time I’ll listen for the people left out.”'):ui('林溪 · 记录核查','Lin Xi · Record check'))+' '+(state.tip===null?'<button class="btn-secondary" id="ask-lin">'+ui('求助 · 使用唯一一次机会','Ask once · Spend 1/1')+'</button>':state.tip===state.stageIdx?L(tip):'0/1')+'</div>'
+ const people=[
+ null,
+ ['放学时家长怎么找孩子？|How do parents reach children after school?','老师能给每个孩子多少时间？|How much attention can a teacher give each child?','坐校车的家庭有发言机会吗？|Did bus families get a say?','暴雨天谁需要安排接送？|Who needed a lift in the rain?'],
+ ['理科老师也这么说吗？|Did science teachers say that too?','被标记的双语学生会怎样解释？|What might a flagged bilingual pupil say?','老师想让学生亲自完成哪一步？|Which step must students do themselves?','问问使用提示的数学组。|Ask the maths group who used hints.'],
+ ['送货员和通勤者为何进城？|Would a courier and a commuter enter for the same reason?','问问等车的人，车隔多久来一班？|Ask waiting passengers how long they waited.','早班和晚班店员的经历一样吗？|Did day and night staff have the same experience?','问问急救员走的是哪条通道。|Which entrance did the ambulance crew use?'],
+ ['作者亲自画了哪些部分？|What did the applicant draw personally?','摄影师自己做了什么决定？|What choices did the photographer make?','原画师的作品去哪了？|Where did the artists’ work go?','编辑者做了什么？|What did the editor contribute?'],
+ ['问问继续试行的公司。|Ask the firms that kept the pilot.','员工少开了哪些会？|Which meetings did workers drop?','周五的病人由谁照顾？|Who looks after Friday’s patients?','当年的工人经历了什么变化？|What changed for workers back then?']
+ ];
+ const names={lin:ui('林溪 · 核对数据','Lin Xi · Check data'),chen:ui('陈睿 · 听取不同立场','Chen Rui · Check perspectives')};
+ const button=id=>`<button class="btn-secondary" data-ally="${id}">${names[id]}</button>`;
+ const chosen=state.ally;
+ return '<section class="encounter team-check">'+(chosen?
+  '<div class="speaking" role="status">'+portrait(chosen)+'<b>'+names[chosen]+' · 0/1</b><p>'+ui('第','Stage ')+(state.tip+1)+ui('阶段 · ',' · ')+L((chosen==='lin'?data:people)[i][state.tip])+'</p></div>':
+  '<b>'+ui('本案只能求助一次 · 1/1','One check per case · 1/1')+'</b><br>'+(lin?button('lin'):'')+(chen?button('chen'):''))+'</section>'
+}
+// Same proposed headline, two different sampling frames.
+function afterSchool(col){
+ const scene=state.notice??={all:Math.random()<.5};
+ const box=col.querySelector('#after-school');
+ const accepted=scene.answer===scene.all;
+ const result=scene.answer===undefined?'':accepted?
+  (scene.all?ui('周主任把笔放下。“这回全年级都交了票，可以发了。”','Zhou sets down his pen. “Every student voted this time. Send it.”'):
+   ui('周主任划掉了“全年级”。“改成‘乘校车的30人中有24人支持’。明天再问问步行的同学。”','Zhou crosses out “the grade”. “Let’s say 24 of 30 bus riders. Tomorrow I’ll ask the walkers.”')):
+  (scene.all?ui('林溪：“再看回收数。有没有人没投票？”','Lin Xi · “Compare the returns with enrolment. Who didn’t vote?”'):
+   ui('林溪：“那90位没坐校车的同学投票了吗？”','Lin Xi · “Did the other 90 students get a vote?”'));
+ box.innerHTML=`<div class="speaking">${portrait('dean',accepted?'conceding':'neutral')}<b>${ui('放学后 · 校车新提案','After school · A new bus proposal')}</b>
+ <p>${ui('周主任拧开保温杯。“我想让大家多睡会儿。上回我把一个班说成了全年级。这次的标题能发吗？”','Zhou opens his flask. “I want everyone to sleep longer. Last time I turned one class into a whole grade. Can I print this headline?”')}</p></div>
+ <strong>${ui('全级八成学生支持校车晚发十分钟','80% of the grade backs a bus ten minutes later')}</strong>
+ <p>${scene.all?ui('年级共120人，收齐120张选票，96人支持。','All 120 students in the grade voted. 96 voted yes.'):ui('年级共120人，只问了30名乘校车的同学，24人支持。','Of 120 students, only the 30 bus riders were asked. 24 voted yes.')}</p>
+ <div role="status" tabindex="-1">${result}</div>
+ ${accepted?`<button class="btn-secondary" data-news="swap">${ui('换一份投票记录','Try the other poll')}</button>`:`<button class="btn-secondary" data-news="yes">${ui('可以发布','Publish')}</button><button class="btn-secondary" data-news="no">${ui('退回修改','Request a revision')}</button>`}`;
+ box.querySelectorAll('[data-news]').forEach(b=>b.onclick=()=>{
+  if(b.dataset.news==='swap')state.notice={all:!scene.all};
+  else scene.answer=b.dataset.news==='yes';
+  afterSchool(col);
+  box.querySelector('[role=status]').focus({preventScroll:true})
+ })
 }
 function bindCampus(col){
+ col.querySelectorAll('[data-ally]').forEach(b=>b.onclick=()=>{
+  if(state.tip!==null)return;
+  state.tip=state.stageIdx;state.ally=b.dataset.ally;render(true);
+  const note=col.querySelector('.team-check [role=status]');
+  note.tabIndex=-1;note.focus({preventScroll:true})
+ });
  col.querySelectorAll('[data-lead]').forEach(b=>b.onclick=()=>{
   state.lead=1+Number(b.dataset.lead);
   if(state.lead===2)state.revealedFacts.add('monitor');
@@ -6948,7 +6993,8 @@ function renderTrial(preserveText) {
  document.getElementById("btn-export-log").onclick = exportLog;appendReview(col);
  if(c===BUILTIN_CASES[0]){
    campaignWin(1);
-   col.querySelector('.ruling-card').insertAdjacentHTML('afterbegin',`<section class="ledger">${ui('放学后，周主任捧着绿色保温杯说：“我太想让大家多睡会儿了，一着急就把一个班说成了整个年级。下次你来听我试讲？”','After school Zhou warms his hands on his green flask. “I wanted everyone to sleep longer so badly I turned one class into a whole grade. Will you hear my next pitch?”')}<button id="flip-now" class="btn-secondary">${L(labNames[3])} →</button></section>`);
+   col.querySelector('.ruling-card').insertAdjacentHTML('afterbegin',`<section class="encounter" id="after-school"></section><button id="flip-now" class="btn-secondary">${L(labNames[3])} →</button>`);
+   afterSchool(col);
    col.querySelector('#flip-now').onclick=()=>launchLab(3);
    col.querySelector('.review-result').insertAdjacentHTML('beforeend',` <button class="btn-secondary" id="to-four">${ui("第二案 · 消失的四人 →","Case 02 · The Missing Four →")}</button>`);
    col.querySelector('#to-four').onclick=()=>openHearing()
