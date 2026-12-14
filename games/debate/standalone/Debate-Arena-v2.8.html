@@ -3,7 +3,7 @@
 <head>
  <meta charset="UTF-8" />
  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
- <title>Debate Arena 2.9.2 | 异议！晚半小时的早晨</title>
+ <title>Debate Arena 2.9.3 | 异议！晚半小时的早晨</title>
  <style>
  :root {
  --bg-deep: #0b0f19;
@@ -396,56 +396,12 @@
  .zhou+.dialogue-box{animation:revealQuote .3s 1.4s both}
  @keyframes revealQuote{from{opacity:0}to{opacity:1}}
 }
-.cast{display:inline-block;position:relative;width:108px;height:108px;flex:none;vertical-align:middle}
-.cast img{display:block;width:100%;height:100%;object-fit:contain;object-position:center bottom;filter:drop-shadow(0 2px 2px #080c1f77)}
-.cast i{position:absolute;right:-4px;top:6px;color:#101629;background:#ffce57;font:bold italic 20px/1.3 system-ui;padding:0 8px;transform:rotate(9deg) skew(-8deg);box-shadow:3px 3px #080f20}
-.cast:is([data-mood=cornered],[data-mood=stern]) i{background:#ff786a}
-.cast[data-mood=impressed] i{background:#73e4c0}
-.cast[data-mood=conceding] img{filter:saturate(.6);transform:rotate(-5deg);transform-origin:bottom center}
-.portrait-slot .cast[data-cast=dean] img{object-fit:cover;object-position:center 0;transform-origin:top center;scale:1.18}
-.portrait-slot{min-width:0;overflow:hidden}.portrait-label{text-align:center;max-width:100%;overflow-wrap:anywhere}
-.portraits-row{background:linear-gradient(110deg,#183949 45%,#29314a 45% 47%,#171e32 47% 51%,#422639 51%)}
-.partner-art .cast{width:52px;height:50px;margin-right:8px}
-.speaking{display:flow-root}.speaking .cast{float:left;margin:0 15px 0 0}.speaker .cast{width:94px;height:94px}
-#cover-screen{padding:74px 20px 28px;background:radial-gradient(ellipse at 29% 52%,#233c53,transparent 55%),linear-gradient(120deg,#0c1324 62%,#151e34 62% 64%,#0b1120 64%)}
-.cover-panel{max-width:940px;position:relative;overflow:hidden;padding:46px 5% 40px 0;padding-left:min(43%,410px);padding-right:4%}
-.cover-art{overflow:hidden;position:absolute;left:0;width:43%;top:0;bottom:0;display:flex;align-items:end;justify-content:center;isolation:isolate;background:radial-gradient(#13182e38 1px,transparent 1.6px) 0 0/5px 5px,linear-gradient(114deg,#236575 23%,#ffc744 23% 68%,#ffe9a3 68% 70%,#152337 70%);clip-path:polygon(0 0,100% 0,91% 100%,0 100%)}
-.cover-art .cast{width:100%;height:100%}.cover-art img{object-fit:cover;object-position:48% 0}
-.cover-main-title{font-size:clamp(2rem,4.8vw,3.8rem);letter-spacing:-.04em;font-style:italic}
-@media(max-width:800px){
- .cover-panel{max-width:470px;padding:0 18px 20px}.cover-art{position:relative;margin:0 -18px 10px;width:auto;height:clamp(142px,24vh,210px);clip-path:none;border-bottom:3px solid var(--gold)}
- .cover-art .cast{width:100%;height:142%;top:42%}.cover-art img{object-fit:contain;object-position:center top}
- .cover-case-line{margin-top:10px;padding-top:9px}.cover-premise{margin-top:9px}
- .portrait-slot .cast{height:89px;width:89px}.speaking .cast{height:77px;width:77px}
-}
 </style>
 <style>
 @media(max-width:767px){.side-col{top:auto}.side-col:not(.open){visibility:hidden;pointer-events:none}.app-shell{grid-template-columns:minmax(0,1fr)}.topbar{flex-wrap:wrap}.header-right{gap:4px}.action-bar.cross-actions{flex-wrap:wrap}.cover-topbar{flex-wrap:wrap}}.check,.review-result{line-height:1.55;text-align:left;overflow-wrap:anywhere}
 .check h2{font-size:1.08rem;margin:0}.check blockquote{border-left:4px solid var(--gold);color:var(--gold);font-size:1.22rem;margin:0;padding:.65em 1em;background:#ffffff08}
 .rv-pair,.rv-btns{display:flex;flex-wrap:wrap;gap:10px}.rv-pair article,.review-result{border:1px solid #435272;border-radius:12px;padding:14px;background:#101c33}.rv-pair article{flex:1 1 130px}.rv-pair p,.review-result p{margin:6px 0}.rv-pair b,.rv-label{color:#93c5fd;font-weight:800}.rv-btns button{flex:1 1 90px}.rv-error{color:#ffcf99}.rv-line{text-align:left;white-space:normal}.review-result p{padding:.55em 0;border-top:1px solid #40516a}.review-result b{color:#fcd373}
 @media(max-width:600px){.check button{white-space:normal}.check{padding:12px}.rv-pair article{padding:9px}}
-.cast{display:inline-block;position:relative;width:108px;height:108px;flex:none;vertical-align:middle}
-.cast img{display:block;width:100%;height:100%;object-fit:contain;object-position:center bottom;filter:drop-shadow(0 2px 2px #080c1f77)}
-.cast i{position:absolute;right:-4px;top:6px;color:#101629;background:#ffce57;font:bold italic 20px/1.3 system-ui;padding:0 8px;transform:rotate(9deg) skew(-8deg);box-shadow:3px 3px #080f20}
-.cast:is([data-mood=cornered],[data-mood=stern]) i{background:#ff786a}
-.cast[data-mood=impressed] i{background:#73e4c0}
-.cast[data-mood=conceding] img{filter:saturate(.6);transform:rotate(-5deg);transform-origin:bottom center}
-.portrait-slot .cast[data-cast=dean] img{object-fit:cover;object-position:center 0;transform-origin:top center;scale:1.18}
-.portrait-slot{min-width:0;overflow:hidden}.portrait-label{text-align:center;max-width:100%;overflow-wrap:anywhere}
-.portraits-row{background:linear-gradient(110deg,#183949 45%,#29314a 45% 47%,#171e32 47% 51%,#422639 51%)}
-.partner-art .cast{width:52px;height:50px;margin-right:8px}
-.speaking{display:flow-root}.speaking .cast{float:left;margin:0 15px 0 0}.speaker .cast{width:94px;height:94px}
-#cover-screen{padding:74px 20px 28px;background:radial-gradient(ellipse at 29% 52%,#233c53,transparent 55%),linear-gradient(120deg,#0c1324 62%,#151e34 62% 64%,#0b1120 64%)}
-.cover-panel{max-width:940px;position:relative;overflow:hidden;padding:46px 5% 40px 0;padding-left:min(43%,410px);padding-right:4%}
-.cover-art{overflow:hidden;position:absolute;left:0;width:43%;top:0;bottom:0;display:flex;align-items:end;justify-content:center;isolation:isolate;background:radial-gradient(#13182e38 1px,transparent 1.6px) 0 0/5px 5px,linear-gradient(114deg,#236575 23%,#ffc744 23% 68%,#ffe9a3 68% 70%,#152337 70%);clip-path:polygon(0 0,100% 0,91% 100%,0 100%)}
-.cover-art .cast{width:100%;height:100%}.cover-art img{object-fit:cover;object-position:48% 0}
-.cover-main-title{font-size:clamp(2rem,4.8vw,3.8rem);letter-spacing:-.04em;font-style:italic}
-@media(max-width:800px){
- .cover-panel{max-width:470px;padding:0 18px 20px}.cover-art{position:relative;margin:0 -18px 10px;width:auto;height:clamp(142px,24vh,210px);clip-path:none;border-bottom:3px solid var(--gold)}
- .cover-art .cast{width:100%;height:142%;top:42%}.cover-art img{object-fit:contain;object-position:center top}
- .cover-case-line{margin-top:10px;padding-top:9px}.cover-premise{margin-top:9px}
- .portrait-slot .cast{height:89px;width:89px}.speaking .cast{height:77px;width:77px}
-}
 </style><style>
 .club-topic,.club-card{display:flex;gap:14px;align-items:center;text-align:left;padding:16px;background:#171f33;color:#edf4ff;border:1px solid #38455e;border-radius:13px;line-height:1.5;white-space:normal}
 .club-topic{font-size:1rem;font-weight:700}.club-topic b{margin-left:auto}.club-topic small,.club-topic b,.club>p b,.club-talk b{color:var(--gold)}
@@ -459,28 +415,6 @@
 .club-card:hover,.club-topic:hover{border-color:#8ebeff}.club-card[aria-pressed=true]{border-color:var(--gold);background:#393327;color:#ffe3a2}
 #four-panel{margin:auto;width:100vw;height:100dvh;max-height:100dvh;max-width:100vw;background:#17142e;border:0;padding:6px}#four-panel iframe{width:100%;height:calc(100% - 48px);border:0;display:block}
 @media(max-width:680px){.club-pair{grid-template-columns:1fr}.club-card{padding:10px}.hub-grid{grid-template-columns:minmax(0,1fr)}}
-.cast{display:inline-block;position:relative;width:108px;height:108px;flex:none;vertical-align:middle}
-.cast img{display:block;width:100%;height:100%;object-fit:contain;object-position:center bottom;filter:drop-shadow(0 2px 2px #080c1f77)}
-.cast i{position:absolute;right:-4px;top:6px;color:#101629;background:#ffce57;font:bold italic 20px/1.3 system-ui;padding:0 8px;transform:rotate(9deg) skew(-8deg);box-shadow:3px 3px #080f20}
-.cast:is([data-mood=cornered],[data-mood=stern]) i{background:#ff786a}
-.cast[data-mood=impressed] i{background:#73e4c0}
-.cast[data-mood=conceding] img{filter:saturate(.6);transform:rotate(-5deg);transform-origin:bottom center}
-.portrait-slot .cast[data-cast=dean] img{object-fit:cover;object-position:center 0;transform-origin:top center;scale:1.18}
-.portrait-slot{min-width:0;overflow:hidden}.portrait-label{text-align:center;max-width:100%;overflow-wrap:anywhere}
-.portraits-row{background:linear-gradient(110deg,#183949 45%,#29314a 45% 47%,#171e32 47% 51%,#422639 51%)}
-.partner-art .cast{width:52px;height:50px;margin-right:8px}
-.speaking{display:flow-root}.speaking .cast{float:left;margin:0 15px 0 0}.speaker .cast{width:94px;height:94px}
-#cover-screen{padding:74px 20px 28px;background:radial-gradient(ellipse at 29% 52%,#233c53,transparent 55%),linear-gradient(120deg,#0c1324 62%,#151e34 62% 64%,#0b1120 64%)}
-.cover-panel{max-width:940px;position:relative;overflow:hidden;padding:46px 5% 40px 0;padding-left:min(43%,410px);padding-right:4%}
-.cover-art{overflow:hidden;position:absolute;left:0;width:43%;top:0;bottom:0;display:flex;align-items:end;justify-content:center;isolation:isolate;background:radial-gradient(#13182e38 1px,transparent 1.6px) 0 0/5px 5px,linear-gradient(114deg,#236575 23%,#ffc744 23% 68%,#ffe9a3 68% 70%,#152337 70%);clip-path:polygon(0 0,100% 0,91% 100%,0 100%)}
-.cover-art .cast{width:100%;height:100%}.cover-art img{object-fit:cover;object-position:48% 0}
-.cover-main-title{font-size:clamp(2rem,4.8vw,3.8rem);letter-spacing:-.04em;font-style:italic}
-@media(max-width:800px){
- .cover-panel{max-width:470px;padding:0 18px 20px}.cover-art{position:relative;margin:0 -18px 10px;width:auto;height:clamp(142px,24vh,210px);clip-path:none;border-bottom:3px solid var(--gold)}
- .cover-art .cast{width:100%;height:142%;top:42%}.cover-art img{object-fit:contain;object-position:center top}
- .cover-case-line{margin-top:10px;padding-top:9px}.cover-premise{margin-top:9px}
- .portrait-slot .cast{height:89px;width:89px}.speaking .cast{height:77px;width:77px}
-}
 </style><style>
 .hearing-grid{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:20px;margin-top:12px}.hearing-grid aside,.hearing-grid>div{padding:18px;background:#171f32;border:1px solid #33405b;border-radius:16px;align-self:start}.hearing-grid aside{position:sticky;top:74px}.hearing-grid button{margin-top:8px;white-space:normal}.hearing-grid .club-talk{margin-top:12px}.hearing-grid .speaker{display:flex;align-items:center;gap:14px;color:#8ad7ef}.entry{display:flex;justify-content:space-between;font-variant-numeric:tabular-nums;padding:6px 0;border-bottom:1px solid #46516a}.hearing-grid blockquote{padding:13px 16px;margin:14px 0;background:#302834;color:#ffdb80;border-left:3px solid var(--gold);font-size:1.1rem}.hearing-grid button[aria-pressed=true]{border-color:var(--gold);color:#ffdc88;background:#433524}
 @media(max-width:767px){.hearing-grid{grid-template-columns:minmax(0,1fr);gap:10px}.hearing-grid aside{position:static}.hearing-grid>div,.hearing-grid aside{padding:12px}.hearing-grid button{font-size:.89rem}.speaker svg{height:60px;width:62px}}
@@ -506,6 +440,17 @@
  .cover-case-line{margin-top:10px;padding-top:9px}.cover-premise{margin-top:9px}
  .portrait-slot .cast{height:89px;width:89px}.speaking .cast{height:77px;width:77px}
 }
+#cover-main-title:lang(zh){text-indent:.52em;font-style:normal;letter-spacing:.03em}
+#cover-subtitle:lang(zh){text-indent:.2em}
+.assist{margin:6px 0 12px;color:#9fe4de}
+.encounter,.archive{border:1px solid #415576;border-radius:12px;padding:12px 14px;background:#15243a;margin:10px 0;overflow-wrap:anywhere;line-height:1.6}
+.encounter b,.archive summary,.archive b{color:var(--gold)}
+.encounter button,.archive button{margin:5px 5px 0 0;white-space:normal;max-width:100%}
+.archive del{color:#ffb4ad}.archive ins{color:#90efd6;text-decoration:none}
+button:focus-visible,summary:focus-visible{outline:3px solid #89f5db;outline-offset:2px}
+button,summary{scroll-margin-top:134px}
+.cast[data-mood=cornered] img{rotate:5deg;translate:6% 0}
+@media(prefers-reduced-motion:no-preference){.cast[data-mood=cornered] img{animation:flinch .28s ease-out}@keyframes flinch{50%{translate:13% 4%}}}
 </style></head>
 <body>
 
@@ -524,7 +469,7 @@
  <div style="margin-top: 1.5rem; display:flex; flex-direction:column; gap:0.7rem; align-items:center;">
  <button class="btn-primary" id="start-case1-btn" style="width:100%;max-width:300px"></button>
 <button class="btn-secondary" id="open-hub-btn" style="width:100%;max-width:300px"></button>
-<small style="color:#94a3b8">DEBATE ARENA　/　2.9.2 PLAYTEST</small>
+<small style="color:#94a3b8">DEBATE ARENA　/　2.9.3 PLAYTEST</small>
  </div>
  </div>
  </section>
@@ -574,11 +519,11 @@
  
 
  <!-- MODAL -->
- <div class="modal-backdrop hidden" id="modal-backdrop">
+ <div class="modal-backdrop hidden" id="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-title">
  <div class="modal-box">
  <div class="modal-head">
  <h3 id="modal-title" style="color:var(--gold); font-size:1rem; font-weight:900;"></h3>
- <button class="btn-secondary" id="btn-close-modal">✕</button>
+ <button class="btn-secondary" id="btn-close-modal" aria-label="关闭 / Close">✕</button>
  </div>
  <div class="modal-body" id="modal-body"></div>
  </div>
@@ -4768,7 +4713,7 @@
 ]</script>
 
  <script type="application/json" id="four-source">"\u003c!doctype html>\u003chtml lang=\"en\">\u003cmeta charset=utf-8>\u003cmeta name=\"viewport\" content=\"width=device-width,initial-scale=1\">\u003ctitle>Debate Arena • 辩论擂台\u003c/title>\n\u003cstyle>\n*{box-sizing:border-box}body{margin:0;background:#17142e;color:#faf7ff;font:16px/1.42 'Segoe UI','Microsoft Yahei',sans-serif;background-image:radial-gradient(ellipse at top,#463379,transparent 74%);min-height:100vh}main,header{width:min(1060px,95%);margin:auto}header,nav,.row,.tag{display:flex;align-items:center;gap:10px}header,.row{justify-content:space-between}header{padding:19px 0}strong{font:italic 1000 25px Arial Black,Arial;letter-spacing:-1px}strong i{color:#ffce50}button{font:inherit;font-weight:700;cursor:pointer;color:inherit;border:0;border-radius:12px;background:#393258;padding:9px 15px;transition:.15s}button:hover:enabled{filter:brightness(1.12)}button:active:enabled{filter:brightness(.95)}button:disabled{opacity:.55;cursor:auto}button:focus-visible{outline:3px solid #09c5dd}nav{gap:7px}nav button{font-size:14px;padding:9px 12px}nav svg{vertical-align:-4px}b.gold,.gold{color:#ffcf54}.stage{position:relative;border-radius:24px 24px 0 0;overflow:hidden;background:linear-gradient(#6451bd,#f1829e 52%,#ffbf79 78%);height:330px;isolation:isolate}.sky,.actor{position:absolute;bottom:0;z-index:-1}.sky{width:100%;height:100%}.actor{width:29%;max-height:90%;left:0}.right{right:0;left:auto;transform:scaleX(-1)}.topic{text-align:center;padding:14px 5px 10px;background:linear-gradient(#281b58d9,transparent)}small,.tag{font-weight:800;letter-spacing:1.5px;font-size:12px;text-transform:uppercase}h1,h2,p{margin:0}h1{font-size:clamp(20px,2.35vw,30px);text-shadow:0 2px 4px #512f73}#bubble{position:relative;width:46%;margin:10px auto 0;background:#fffcf3;border:3px solid #251d43;color:#251d43;border-radius:21px;padding:17px 21px;box-shadow:0 5px #251d4350;font-size:19px;font-weight:650;animation:pop .25s}#bubble:after{content:'';position:absolute;right:-13px;top:42%;width:20px;height:20px;transform:rotate(45deg);background:#fffcf3;border:solid #251d43;border-width:3px 3px 0 0}#bubble small{color:#ac431d;display:block;margin-bottom:5px}.press{display:block;margin:14px auto 0;background:#31234f;border:2px solid #ffdf98;color:#ffe08d;padding:6px 16px;font-size:14px}.plate{position:absolute;bottom:8px;left:4%;width:21%;text-align:center;font-weight:900;font-size:14px;letter-spacing:1px}.opp{left:75%}.desk{background:#faf6ee;color:#25203f;padding:22px 32px 26px;border-radius:0 0 23px 23px;border-top:5px solid #2b2144;box-shadow:0 8px #100e22}.tag{color:#6244ac}.meter{display:flex;gap:4px}.meter i{height:7px;width:26px;background:#ddd6e7;border-radius:9px}h2{margin:7px 0 14px;font-size:23px}.choice{display:flex;align-items:center;gap:15px;width:100%;text-align:left;background:white;border:2px solid #ded8e6;margin:9px 0 0;padding:11px 14px;box-shadow:0 3px #e2dbe7;font-weight:600}.choice:hover:enabled{border-color:#7850d4;background:#f3efff;filter:none}.choice span{display:grid;place-items:center;min-width:34px;height:34px;background:#ede8fc;color:#6142ae;border-radius:9px;font-weight:900}.choice:after{content:'›';margin-left:auto;color:#9585b4;font-size:24px}.choice:disabled{text-decoration:line-through}.win,.lose{border-radius:13px;padding:14px 18px;background:#d8f6e8;color:#135849;margin-top:12px}.lose{background:#ffe1d5;color:#852f1e}.go{background:#ffca46;color:#281d39;box-shadow:0 4px #c68526;margin-top:15px;padding:12px 24px}.note{font-size:14px;color:#655b7b;margin-bottom:12px}footer{text-align:center;color:#bdb3d8;font-size:13px;padding:18px}dialog{border:0;padding:24px;background:#faf6ee;color:#25203f;border-radius:20px;width:min(94%,600px)}dialog::backdrop{background:#100b26cc}dialog button{color:white}dialog p{padding:10px 0;border-bottom:1px solid #ddd4e4}.face{animation:bob 3s ease-in-out infinite;transform-origin:bottom}.right .face{animation-delay:-1.4s}@keyframes bob{50%{transform:translateY(3px) rotate(1deg)}}@keyframes pop{from{transform:scale(.94);opacity:1}}.spark{position:fixed;pointer-events:none;animation:fly 1s forwards;z-index:10}@keyframes fly{to{transform:translate(var(--x),55vh) rotate(500deg);opacity:0}}\n@media(max-width:760px){header{padding:12px 0}strong{font-size:17px}nav{gap:4px}nav button{padding:7px;font-size:12px}nav em{display:none}.stage{height:auto;min-height:315px;padding-bottom:116px}.actor{width:145px;max-height:146px}.plate{width:145px;left:0;bottom:2px;font-size:10px}.opp{left:auto;right:0}#bubble{width:92%;font-size:15px;padding:10px 13px;margin:0 auto}#bubble:after{top:auto;bottom:-9px;right:17%;width:13px;height:13px;border-width:0 3px 3px 0}.press{position:absolute;bottom:14px;left:50%;transform:translateX(-50%)!important;padding:6px;font-size:12px;max-width:28%}.desk{padding:16px 13px}h2{font-size:18px}.choice{font-size:15px;padding:9px;gap:9px}.choice span{min-width:27px;height:29px}.meter i{width:13px}.tag,small{font-size:10px;letter-spacing:1px}.topic{padding:10px}.note{font-size:13px}}@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.spark{display:none}}\n\u003c/style>\u003cheader>\u003c/header>\u003cmain>\u003c/main>\u003cfooter>\u003c/footer>\u003cdialog>\u003c/dialog>\n\u003cscript>\nconst $=s=>document.querySelector(s),get=k=>{try{return localStorage.getItem('da5'+k)}catch{}},save=(k,v)=>{try{localStorage.setItem('da5'+k,v)}catch{}}\nlet zh=+(get('lang')??navigator.language.startsWith('zh')),stars=JSON.parse(get('stars')||'[]'),sound=true,level=0,step=0,miss=0,bad=[],ok=false,pressed=false,order=[],audio\nconst t=s=>s.split('|')[zh]??s.split('|')[0]\nfunction actor(fox){\nlet fur=fox?'#f88438':'#fff3dc',coat=fox?'#494179':'#2acaca'\nreturn `\u003csvg class=\"actor ${fox?'right':''}\" viewBox=\"0 0 300 300\">\u003cg stroke=\"#281c41\" stroke-width=\"5\" stroke-linejoin=\"round\" stroke-linecap=\"round\">\u003cg class=\"face\">\n\u003cpath fill=\"${coat}\" d=\"M65 268Q65 192 142 193Q216 192 224 268\"/>\n${fox?'\u003cpath fill=\"#fff3dc\" d=\"M106 199L158 259L184 200\"/>\u003cpath fill=\"#eb4a55\" d=\"M137 217L155 239L169 216\"/>\u003cpath fill=\"#7566ac\" d=\"M91 200L113 205L147 260L88 228L100 224Z\"/>':'\u003cpath fill=\"#109ba9\" d=\"M151 235Q49 218 64 183Q78 159 143 189Q222 163 217 200Q216 221 151 235Z\"/>\u003cpath stroke=\"white\" d=\"M129 232v21m40-21v21\"/>'}\n\u003cpath fill=\"${fur}\" d=\"${fox?'M74 139L59 36Q60 22 75 32L143 81L193 77L241 29Q252 23 249 48L229 145L249 147L220 166L233 172Q165 250 77 185L49 165L69 163L46 139Z':'M94 105Q28 10 73 8Q98 4 131 88L156 86Q162 0 192 4Q224 13 192 99Q231 119 221 150Q249 208 157 215Q52 217 69 153Q63 125 94 105Z'}\"/>\n\u003cg stroke=\"none\">${fox?'\u003cpath fill=\"#55304c\" d=\"M81 57L91 113L126 90M201 91L231 54L219 114\"/>\u003cpath fill=\"#ffeacb\" d=\"M66 159Q105 134 168 182Q207 143 232 155L211 166L224 174Q160 244 78 180L60 168L85 169Z\"/>':'\u003cpath fill=\"#ffa6a2\" d=\"M107 95Q46 0 85 29L122 89M169 85Q189 -16 193 33L181 89\"/>'}\n\u003cellipse fill=\"#ff9987\" cx=\"111\" cy=\"174\" rx=\"16\" ry=\"7\"/>\u003cellipse fill=\"#ff9987\" cx=\"207\" cy=\"171\" rx=\"10\" ry=\"6\"/>\u003c/g>\n\u003cpath fill=\"none\" d=\"${fox?'M115 125l27 10m47-2 21-14':'M114 126l23 5m50-1 17-8'}\"/>\n\u003cg fill=\"#281c41\">\u003cellipse cx=\"135\" cy=\"152\" rx=\"6\" ry=\"11\"/>\u003cellipse cx=\"198\" cy=\"149\" rx=\"5\" ry=\"10\"/>\u003cpath d=\"M161 165h13l-6 6Z\"/>\u003c/g>\u003cpath fill=\"none\" d=\"M147 180Q167 196 182 177\"/>\n${fox?'\u003cpath fill=\"none\" stroke-width=\"4\" d=\"M104 140h53q3 37-26 36t-27-36M181 139h38q3 33-18 33t-20-33M157 147h24\"/>':'\u003cpath fill=\"#ffcd48\" d=\"M76 122Q56 104 79 91Q102 90 100 108Q129 93 126 118Q122 137 97 121Q78 143 76 122Z\"/>'}\n\u003c/g>\u003cpath d=\"M215 265q1-46 31-55\" fill=\"none\"/>\u003crect x=\"219\" y=\"192\" width=\"48\" height=\"21\" rx=\"10\" fill=\"#484061\" transform=\"rotate(32 243 203)\"/>\n\u003cpath fill=\"#352951\" d=\"M14 258H286L271 310H30Z\"/>\u003crect x=\"7\" y=\"252\" width=\"286\" height=\"14\" rx=\"6\" fill=\"${fox?'#ff9752':'#52e7da'}\"/>\u003c/g>\u003c/svg>`}\nconst sky=`\u003csvg class=\"sky\" viewBox=\"0 0 1060 330\" preserveAspectRatio=\"none\">\u003ccircle cx=\"532\" cy=\"238\" r=\"156\" fill=\"#ffe097\" opacity=\".75\"/>${Array.from({length:40},(_,i)=>`\u003cpath fill=\"#ffe4c4\" opacity=\".8\" d=\"M${i*29} ${60+i*79%130}l2 5 5 2-5 1-2 6-2-6-5-1 5-2Z\"/>`).join('')}${[0,1].map(j=>Array.from({length:26},(_,i)=>`\u003cg transform=\"translate(${i*44-12} ${180+66*j+i*61%83})\" fill=\"${j?'#433668':'#805080'}\">\u003cpath d=\"M0 0h45v170H0ZM8 0v-12h20V0\"/>\u003cpath stroke=\"#ffc792\" stroke-width=\"6\" stroke-dasharray=\"6 11\" d=\"M7 15h33M7 29h25M21 45h18\"/>\u003c/g>`).join('')).join('')}\u003cpath stroke=\"#38224e\" stroke-width=\"8\" d=\"M0 310H1060M0 286H1060\"/>\u003c/svg>`\n\nconst rules=[\n['Claim|主张','What do you want the council to do? Set limits on who, when and how long.|你希望学生会做什么？说清对象、时间和期限。'],\n['Evidence|证据','What did someone actually observe? Check who took part and what changed.|实际观察到了什么？查清谁参加了，试了什么。'],\n['Reasoning|推理','Explain why that observation supports this particular decision. Say where it stops.|解释这条观察为什么支持你的具体主张，也要说清它的局限。'],\n['Straw man|稻草人谬误','Someone attacks a distorted version of your idea. Restate your actual proposal.|对方把你的主张改了样再攻击。先说清你原来的意思。'],\n['False dilemma|非黑即白','Only two options are offered. Show a third way.|对方说只有两条路。试着找出第三条路。'],\n['Hasty generalization|以偏概全','A small or unusual sample stands in for everyone. Narrow the conclusion.|拿少数人的情况代表所有人。缩小结论的范围。'],\n['Slippery slope|滑坡谬误','A chain of events is treated as inevitable. Ask what makes the next step follow.|把一连串后果说成必然。追问下一步为什么一定会发生。'],\n['Fair challenge|合理质疑','A real gap deserves a concession. Change the plan or collect more evidence.|对方指出了真实的漏洞。承认局限，修改方案或补充证据。']]\nconst files=[\n['Student poll|学生投票','82 of 100 students want shorter evenings.|100 人中有 82 人希望少做点作业。','That tells me what people want. Did anyone actually stop at 45 minutes?|这能说明大家的愿望。有人真的在第 45 分钟停笔吗？'],\n['Class 7B • work logs|七（2）班 · 作业记录','In 7B, for five nights, 30 students stopped at 45 minutes or earlier. At least 26 finished all routine tasks each night.|七（2）班 30 人连续五晚最多做 45 分钟。每天至少有 26 人做完了全部常规作业。',''],\n['Class 7A • time diary|七（1）班 · 用时日记','7A diary. No stop rule. Average homework time was 45 minutes. The longest was 79.|七（1）班没有限时。平均用时 45 分钟，最长 79 分钟。','An average can hide a 79-minute night. Who actually had to stop at 45?|平均数里还藏着 79 分钟呢。哪个班真的到点就停？']]\nfunction beep(good){if(!sound)return;try{audio??=new AudioContext();[0,1,2].forEach(i=>{let o=audio.createOscillator(),g=audio.createGain(),s=audio.currentTime+i*.085;o.frequency.value=(good?[523,659,784]:[294,247,196])[i];o.connect(g);g.connect(audio.destination);g.gain.setValueAtTime(.055,s);g.gain.exponentialRampToValueAtTime(.001,s+.22);o.start(s);o.stop(s+.23)})}catch{}}\nfunction burst(){beep(true);for(let i=0;i\u003c32;i++){let e=document.createElement('i');e.className='spark';e.style.cssText='left:'+Math.random()*98+'%;top:18%;width:9px;height:15px;background:'+['#ffbf35','#38daca','#fa6381'][i%3]+';--x:'+(Math.random()-.5)*300+'px';document.body.append(e);setTimeout(()=>e.remove(),1100)}}\nrules.push(\n['Ad hominem|人身攻击','Attacking the speaker leaves the argument unanswered.|攻击说话的人，却没有回应理由。'],\n['Appeal to tradition|诉诸传统','A long history alone cannot prove a rule works.|沿用多年本身不能证明规则有效。'],\n['False cause|因果谬误','Two changes happening together do not establish that one caused the other.|两件事同时发生，不能据此认定谁导致了谁。'],\n['Appeal to emotion|诉诸情感','Feelings matter. They cannot settle a factual question on their own.|感受值得重视，但单凭情绪无法判定事实。'])\nconst chapters=['Opening|开场','The missing four|消失的四人','Lab secrets|实验室疑云','The gallery|旁听席','The vote|表决']\nconst endNames=['Shared safety net|全班后援','Four reserved seats|四个专座','The split decision|有条件通过','Adjourned|休会重议']\n\nlet s,moves,earned=JSON.parse(get('endings')||'[]'),rounds=+(get('run')||0)\nfunction mix(arr){let a=arr.slice();for(let i=a.length-1;i;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}\nfunction begin(){\nlet run=rounds++;save('run',rounds)\ns={same:run%3===1,anon:run%3===2,prior:run%2===0,health:3,n:'start',level:0,docs:[],pin:[],read:[],log:[],errors:[],proof:[],pressed:[],heard:[],caseNo:run+1,deck:mix([run%4,(run+2)%4+4]),j:0,order:mix([0,1,2]),warning:'',hint:false}\ndraw()\n}\nfunction archive(){\nlet names=s.anon?Array(5).fill('•　•　•　•'):s.same?['01 02 03 04','01 02 03 04','01 02 03 04','01 02 03 04','01 02 03 04']:['01 02 03 04','05 06 07 08','09 10 11 12','13 14 15 16','17 18 19 20']\nreturn [\n['7B weekly report|七（2）班周报','30 students • 45-minute stop • Routine work only. Mon–Fri, 26 finished each night. No names listed.|30 人，常规作业到 45 分钟停笔。周一至周五每晚 26 人完成。未列姓名。'],\n['Student poll|学生投票','82 of 100 students want shorter homework. Anonymous, whole school.|全校匿名问卷，100 人中 82 人希望缩短作业时间。'],\n['Teacher’s key|老师的编号说明',s.anon?'Each slip marks one unfinished student that night. No names or IDs were kept.|每晚没做完的学生一人交一张纸条，没有姓名或学号。':'A slip means unfinished work at the bell. IDs stay with the same student for all five nights. One slip per student per night.|停笔时没做完就交一张纸条。五晚学号固定，每人每晚最多一张。'],\n['Slip register|纸条登记簿',names.map((x,i)=>['Mon','Tue','Wed','Thu','Fri'][i]+'　'+x).join('\u003cbr>')+'|'+names.map((x,i)=>'周'+'一二三四五'[i]+'　'+x).join('\u003cbr>')],\n['Scoreboard • after|测验成绩 · 使用后','Same circuit quiz for both groups. Lab group averaged 72. Home group averaged 84. Both groups had 12 students.|两组各 12 人，参加同一次电路测验。实验室组平均 72 分，在家组 84 分。'],\n['Lab booking|实验室预约表','Tuesday activity period • 20 minutes • 12 benches. Four extra retest seats on Thursday before hand-in.|周二活动课 20 分钟，12 个工位。周四交作业前另有 4 个补测位。'],\n['Earlier quiz|上次测验',s.prior?'Same students, comparable quiz before lab access. Lab group 60, home group 82. Teachers invited those who needed help.|同一批学生，使用实验室前的同等难度测验。实验室组 60，在家组 82。老师邀请需要帮助的同学进实验室。':'Same students, comparable quiz before lab access. Both groups averaged 82. Students chose where to work.|同一批学生，使用实验室前的同等难度测验。两组均为 82 分。学生自选在哪里做项目。'],\n['Teacher memo|教师便笺','Both groups used the same kits. The lab group had less time to practise independently. We did not track home tutoring.|两组器材相同。实验室组独立练习时间较短。没有记录家庭辅导情况。']]\n}\nconst gallery=[\n[3,'The captain|科技队长','So a bell rings and you toss our half-built circuit in the bin?|时间一到，你就让我们把搭了一半的电路扔掉？','What happens to a circuit between sessions?|两次操作之间电路怎么保管？','We lock it in a tray. I’m worried we’ll never come back to it.|锁进托盘。我担心之后就没人接着做了。','The stop ends one evening. The stored circuit comes back out next session.|停的只是当晚的作业。下次取出电路接着做。','A replacement kit costs less than an evening of lost sleep.|补一套器材比少睡一晚代价小。','I hear the storage concern. Let’s replace the project with a written report.|我理解保管的困难，把项目改成书面报告吧。','Both replies accept the idea that stopping means losing the circuit. Where did we agree to discard it?|这些回应都默认停笔就保不住电路。谁说一定得扔？'],\n[4,'The prefect|班长','Either everyone finishes before the bell or we abandon the cap.|要么所有人到点前做完，要么放弃限时。','What happens to unfinished work now?|现在没写完的作业怎么处理？','The teacher can review it with students the next day.|老师第二天可以带着学生复盘。','Keep the stop and review unfinished tasks with a teacher tomorrow.|保留限时，未完成的题第二天找老师复盘。','Use a higher cap until everybody can finish.|把上限提高，直到人人做完。','Suspend the cap on nights with unfinished work.|有人没写完的晚上就取消限时。','Both still assume completion tonight is compulsory. Could the next day help?|这两种做法仍假定当晚必须完成。第二天呢？'],\n[5,'A teammate|队友','Both my partners needed an hour just to draw. The whole grade needs longer.|我两个搭档光画图就花了一小时。整个年级都需要更多时间。','How did you pick those two?|为什么问这两个人？','They’re the two first-timers on my team.|他们是队里仅有的两个新手。','Give beginners help. Time a broader mix before changing the grade’s limit.|先帮新手。再记录不同水平同学的用时，之后再决定全年级的上限。','Use their average as the new limit for every class.|用他们的平均时间作为各班的新上限。','Use the faster partner’s time as a compromise for the grade.|折中一下，把更快那人的用时定为全年级上限。','Changing how we average two people doesn’t make them representative.|换个算法也不能让两个人代表全年级。'],\n[6,'The monitor|课代表','Allow one extension and deadlines will keep slipping until no one hands anything in.|延期一次就会一拖再拖，最后谁也不交作业了。','Who approves the next change?|下次变更由谁批准？','Each change would need the teacher’s signature.|每次都得老师签字。','One approval doesn’t authorize another. Keep the sign-off rule.|一次批准不会自动延续。保留逐次签字制度。','Promise the project will be in on time this week.|我保证这个星期的项目准时交。','Publish reminders to keep the next deadline visible.|发提醒，让大家记住下次截止时间。','A reminder may help, but why would one exception force the next?|提醒也许有用，但为什么有一次例外就一定有下一次？'],\n[8,'The prefect|班长','You handed in two assignments late. Why take your timetable seriously?|你自己迟交过两次作业。你的时间表怎么让人信服？','Which part of the schedule fails?|具体哪个时间段有问题？','I haven’t checked. I remember waiting for your work.|还没算过。我只记得等你交作业。','I was late. Check the minutes and supervision separately from my track record.|我确实迟交过。请把个人记录和方案的用时、监督安排分开核对。','Ask the most punctual student to present my plan instead.|请最守时的同学替我介绍方案。','My last five assignments were all on time.|我最近五次都准时交了。','That changes the speaker’s reputation. Does it test the plan?|这回应了个人信誉，但核对过方案本身吗？'],\n[9,'An alumnus|学长','Every winning team worked at home. Our tradition alone settles where we should work.|历届冠军队都在家做。就凭这个传统，地点也不用讨论了。','Did past teams have lab access?|以前的队伍能进实验室吗？','The lab only opened this term.|实验室这学期才开放。','Past teams had no choice. Compare both settings now that we can.|以前没得选。现在有条件了，应该比较两种环境。','Let previous winners vote on the location.|让历届冠军投票定地点。','Use home for experienced students because winners did.|有经验的学生照冠军的做法在家做。','Past practice can’t compare options that weren’t both available.|当时只有一种选择，旧做法无法比较两者。'],\n[10,'A reporter|校报记者','The teams with spare kits finished faster. Buying spare kits must speed everyone up.|有备用器材的队伍完成更快。多买几套一定能让大家提速。','Who got spare kits?|谁拿到了备用器材？','Only teams that finished the practice round first.|只有练习赛最快的几队。','They were already faster. Compare similar teams with and without spares.|他们本来就快。应该找速度相近的队伍，比较有无备用器材的表现。','Use the average of all teams with spares to predict the time saved.|用所有拿到备用器材的队伍的平均用时预测能省多久。','Buy kits for the slowest teams and assume the gap will close.|先给最慢的队买器材，差距自然会缩小。','The kits went to teams that were fast already. Which way does the explanation run?|器材发给了原来就快的队伍。到底谁影响了谁？'],\n[11,'A parent|家长代表','Think of the proud parents at the fair. That pride proves another hour of homework will improve the circuits.|想想科技节上家长多自豪。这份自豪就能证明再多做一小时电路会更好。','What improved during the extra hour?|多出来的一小时具体改进了什么？','We didn’t compare circuits. I remember the applause.|没比较过电路。我只记得掌声。','Celebrate the work, then compare fault rates with and without the extra hour.|成果值得庆祝。再比较一下多做一小时和不加时的故障率。','Ask parents to score how proud they felt.|请家长给自豪程度打分。','Use applause as our measure of circuit quality.|用掌声衡量电路质量。','Pride is real. What would show whether the circuits work better?|自豪感是真的。什么能证明电路运作得更好？']]\n\nconst names=['Chen Rui · Science team|陈睿 · 科技队','Lin · Council chair|林遥 · 学生会主席']\nlet who,line,heading,extra,buttons\nfunction offer(label,next,effect=null,cost='',type='choice'){moves.push({label,next,effect,cost,type})}\nfunction lose(label,reason,next=s.n){offer(label,next,null,reason)}\nfunction title(q,h,p=0){who=typeof p==='string'?p:names[p];line=q;heading=h}\nfunction unordered(a,b,c){for(let k of s.order)[a,b,c][k]()}\nfunction progress(n){s.level=n;s.warning=''}\nfunction submitProof(msg,r){s.proof.push(msg);if(r===10||!s.same)s.heard.push(r);s.pin=[]}\nfunction match(){\nlet lab=s.level===2,off=lab?4:0,need=lab?[4,6]:[2,3],D=archive()\ntitle(lab?'The lab group scored 72. At home they scored 84. Moving work to the lab cost them twelve points.|实验室组考了 72 分，在家组 84 分。搬去实验室，让他们少了 12 分。':'Twenty-six finished each night. That leaves four. We can just reserve the same four help seats for those four kids all week.|每晚 26 人完成，剩下 4 人。整周把四个辅导位留给那四个孩子就行了。','Connect two records|拼合两份记录')\nextra='\u003cp class=note>'+t('Open a file to read it. Pin two and take them to the floor.|打开档案阅读，选定两份后出示。')+'\u003c/p>\u003cdiv class=files>'+s.files.map(i=>'\u003cbutton class=\"paper '+(s.pin.includes(i)?'pinned':'')+'\" onclick=\"inspect('+i+')\">\u003csmall>ARCHIVE　0'+(i+1)+'　'+(s.pin.includes(i)?'◆':s.read.includes(i)?'✓':'')+'\u003c/small>\u003cbr>'+t(D[i][0])+'\u003c/button>').join('')+'\u003c/div>'\nif(s.pin.length===2){\nlet good=need.every(x=>s.pin.includes(x))\nlet why=lab?(s.pin.includes(4)?'Those are the final scores. Did the groups start at the same level?|这是最后的分数。两组起点一样吗？':'You need the reported scores as well as a point of comparison.|你需要出示这次的分数，还要有比较的依据。'):(s.pin.includes(3)?'You have numbers. How do we know what each number stands for?|有编号了。怎么知道编号代表什么？':'Nothing here identifies who actually stopped with work left each night.|这里看不出每天具体是谁没做完。')\noffer('Present both records →|出示两份记录 →',good?'interpret':'records',()=>{if(!good)s.pin=[]},good?'':why,'go')\n}\nif(!s.pressed.includes(s.level))offer(lab?'Press · How were groups formed?|追问 · 两组怎么分的？':'Press · Where does the number four come from?|追问 · 四人是怎么算的？','press',()=>s.pressed.push(s.level),'','minor')\n}\nfunction inspect(i){\nlet d=$('dialog'),row=archive()[i]\nif(!s.read.includes(i))s.read.push(i)\nd.innerHTML='\u003csmall>ARCHIVE　0'+(i+1)+'\u003c/small>\u003ch2>'+t(row[0])+'\u003c/h2>\u003cp class=sheet>'+t(row[1])+'\u003c/p>\u003cbutton class=go onclick=\"pin('+i+')\">'+t(s.pin.includes(i)?'Unpin|取消选定':s.pin.length===2?'Replace first file|替换第一份':'Pin this file|选定这份')+'\u003c/button> \u003cbutton onclick=\"this.parentNode.close();draw()\">'+t('Back|返回')+'\u003c/button>';d.showModal()\n}\nfunction pin(i){if(s.pin.includes(i))s.pin=s.pin.filter(k=>k!==i);else{s.pin.push(i);if(s.pin.length>2)s.pin.shift()}$('dialog').close();draw()}\nfunction displayDocs(){return '\u003cdiv class=exhibit>'+s.pin.map(i=>'\u003cdiv>\u003cb>'+t(archive()[i][0])+'\u003c/b>\u003cp>'+t(archive()[i][1])+'\u003c/p>\u003c/div>').join('')+'\u003c/div>'}\nfunction record(l){s.files=mix(l===1?[0,1,2,3]:[4,5,6,7]);s.pin=[];progress(l)}\nconst findings=[\n['20 different students stopped short. Rotate the four places daily.|20 名不同学生曾没做完。四个辅导位每天按需轮换。','The same four stopped short every night. Reserve their places and review privately.|每晚都是同四人没完成。为他们保留席位，私下复盘。'],\n['The lab group fell 10 points, the home group gained 2. Investigate before expanding.|实验室组降了 10 分，在家组升了 2 分。先调查再推广。','The lab group gained 12, the home group gained 2. The final gap hides different starting points.|实验室组进步 12 分，在家组进步 2 分。最终分差掩盖了起点差异。']]\nfindings[0].push('We know the count, but we cannot identify repeat students. Take private sign-ups.|人数确定，是否同一批人还不知道。先私下登记。')\nfunction scene(){\nmoves=[];extra=''\nlet lab=s.level===2,G=gallery[s.deck[s.j]],idx=s.anon?2:+s.same,prior=+s.prior\nswitch(s.n){\ncase 'start':\ntitle('You want a 45-minute homework limit. My science team needs a full hour to build a circuit. What are we voting on?|你想把作业限在 45 分钟内。我们科技队做个电路就要一小时。你要大家表决什么？','Choose your promise|说出你的承诺')\nextra='\u003cdiv class=brief>'+t('Win a one-week trial for Class 7C. You have three credibility shields. Lose all three and the hearing ends.|为七（3）班争取试行一周。你有三枚信誉盾，全部失去就会休会。')+'\u003c/div>'\noffer('At 45 minutes we stop, even on project nights. I’ll find school time for any overflow.|包括项目在内，到 45 分钟就停。剩下的我来争取校内时间。','claim',()=>s.strict=true)\noffer('Cap routine work first. I’ll negotiate a separate limit for project nights.|先把常规作业限在 45 分钟。项目日另外协商上限。','claim',()=>s.strict=false)\nbreak\ncase 'claim':\ntitle(s.strict?'You’ll need the lab then. First, why 45? Has anyone tried actually stopping there?|那你得争取实验室。先说说为什么是 45 分钟，真有人到点就停过吗？':'So we could still have a very long night. Did any class try your routine-work limit?|那我们还是可能熬夜。有哪个班真的试过常规作业限时吗？','Open the hearing|听证开始')\nunordered(()=>offer('7B stopped at 45 for five nights. Each night 26 out of 30 finished routine work.|七（2）班连续五晚到 45 分钟停笔，每晚 30 人中有 26 人做完常规作业。','records',()=>{record(1);s.proof.push(archive()[0][1])}),\n()=>lose('7A averaged 45 minutes without a rule. That makes it a tested limit.|七（1）班没限时也平均用 45 分钟，这个上限算是试过了。','An average of 45 could include 20 and 70. Who actually tested a stop?|20 和 70 平均也是 45。谁真的试过到点停？'),\n()=>lose('82% of students want shorter evenings. That gives the limit a mandate.|82% 的学生希望少做作业，所以 45 分钟有民意基础。','I’d vote for shorter evenings too. Did the poll test this limit?|我也想早点休息。问卷试过这个上限吗？'))\nbreak\ncase 'records':match();break\ncase 'press':\ntitle(lab?(s.prior?'A teacher sent invitations. The earlier quiz was on the invitation list.|老师发的邀请。邀请名单上还有上一次测验的成绩。':'They signed up themselves. We kept the previous quiz scores too.|他们自己报名的。上一次的测验成绩也留着。'):'Thirty minus twenty-six. I never checked the individual slips. Ask how the teacher recorded them.|30 减 26。我没查过每张纸条，得问老师怎么登记的。','On the record|证词已记录')\noffer('Return to the files →|回到档案 →','records')\nbreak\ncase 'interpret':\ntitle(lab?'All right. Compare them for me. Do we risk using the lab?|好，你把两次分数比一比。我们还敢用实验室吗？':'You’ve got the slips and the key. Who should get those four seats?|纸条和编号说明都有了。四个辅导位该给谁？','Make your case|陈述你的推理')\nextra=displayDocs()\nif(!lab){\nunordered(...[0,1,2].map(k=>()=>k===idx?offer(findings[0][k],'admit',()=>submitProof(findings[0][k],5)):lose(findings[0][k],'Can we match people across nights? Check the teacher’s key.|我们能把不同晚上的人对上号吗？看看编号说明。')))\n}else{\nunordered(()=>offer(s.prior?'The gap shrank from 22 to 12. The lab could help, but these groups started apart.|分差从 22 缩到 12。实验室可能有帮助，但两组起点不同。':'They started level and the lab group fell behind. Check what happened before expanding.|起点相同，后来实验室组落后了。先查清情况再扩大。','admit',()=>submitProof(findings[1][prior],10)),\n()=>lose(s.prior?'The lab gained ten more points. Give everyone lab time to gain ten extra points.|实验室组多进步十分。全员进实验室也能多涨十分。':'They started level. That isolates the lab as the cause of all twelve lost points.|起点一样，所以这十二分差距全是实验室造成的。','The groups weren’t assigned at random. Practice time or extra help could differ too.|两组并非随机分配。练习时间或额外辅导也可能不同。'),\n()=>lose(s.prior?'The lab finished twelve points behind. Close it for the trial.|实验室组低了十二分。试行期间关闭实验室。':'The students who chose the lab must have been weaker to begin with.|选实验室的学生本来就比较弱。','The earlier scores are part of the record. Compare how each group changed.|上次成绩也在案。两组各自发生了什么变化？'))\n}\nbreak\ncase 'admit':\nif(!lab){\ntitle(s.anon?'I assumed four slips meant the same four people. I can’t tell from these records.|我以为四张纸条就代表固定四个人。现在看来没法确定。':s.same?'You’re right to reserve the seats. I only guessed the names stayed the same. But these four need more than a chair.|确实该留座。我原先只是猜每晚都是同一批人。不过他们还需要具体帮助。':'Twenty students? I’d have saved seats for the wrong kids on four mornings. I withdraw my fixed list.|竟然有二十个人？固定名单会让我有四天把座位留错。我撤回名单。','First finding secured|首份结论已记录')\noffer(s.anon?'Take private sign-ups and request stable anonymous IDs. Show me the lab scores.|先私下报名，下次用固定匿名编号。再看看实验室成绩。':s.same?'Arrange private check-ins with the four. Now show me the lab results.|安排老师和四人分别面谈。现在看看实验室成绩。':'Use that evening’s slips for the next morning. Now show me the lab results.|按当晚纸条安排次日座位。现在看看实验室成绩。','records',()=>record(2))\n}else{\ntitle(s.prior?'I withdraw the claim that the lab cost twelve points. Still, there are only twelve benches for thirty students.|我撤回“实验室让大家少考十二分”的说法。但三十个人只有十二个工位。':'I concede we can’t prove the cause. But I won’t send the entire class into a room where scores fell.|我承认原因还没查明。但成绩下降了，我不愿让全班都去冒险。','Negotiate the circuit plan|协商电路项目')\nextra='\u003cp class=brief>'+t('Draw, build, test. Each step needs 20 minutes, Mon–Wed. Routine work takes 25, 35, 15 minutes. Thursday hand-in. The lab offers one Tuesday activity period.|周一至周三，画图、搭建、测试，每步 20 分钟。常规作业分别为 25、35、15 分钟。周四交。实验室仅周二活动课可用。')+'\u003c/p>'\noffer('Move ten minutes of Tuesday’s maths to Wednesday. One project step each night.|把周二十分钟数学作业挪到周三。每晚做一步项目。','trade',()=>s.plan=0)\noffer('Pilot Tuesday’s lab with twelve volunteers. Move the worksheet for everyone else.|周二先让十二名志愿者试用实验室。其余同学调整练习卷时间。','trade',()=>s.plan=1)\nif(!s.strict)offer('Allow 55 minutes Tuesday only. Keep Monday and Wednesday within 45.|只在周二允许 55 分钟，周一和周三仍不超过 45 分钟。','trade',()=>s.plan=2)\n}\nbreak\ncase 'trade':\ntitle([s.strict?'You promised school time. Now every evening is full. Where can a failed circuit be retested?|你承诺争取校内时间，现在每晚都排满了。电路坏了去哪儿补测？':'Maths agreed to the move. Now every evening is full. Where can we retest?|数学老师同意调时间。但每晚都排满了，怎么补测？',s.prior?'Who checks whether volunteers benefit? They could start ahead of everyone else.|谁来判断志愿者有没有受益？他们原来的分数就可能更高。':'You saw the drop. What would make you stop the lab pilot?|你也看到了成绩下降。什么情况下你会暂停试点？','You promised to negotiate. How do we stop Tuesday’s exception becoming the rule?|你说过要协商。怎么保证周二的例外不会变成常态？'][s.plan],'Put a safeguard in writing|写下保障条件')\nlet safe=['Book four Thursday retest seats before hand-in. Extend the deadline if more need help.|预订周四上交前的四个补测位。若还有人需要帮助就延期。',s.prior?'Record starting scores and compare changes with similar students. Keep the result provisional.|记录起点，和水平相近的同学比较变化，暂不下定论。':'Check practice time and quiz changes. Pause lab use if results drop again.|检查练习时间和测验变化。成绩再降就暂停使用。','One signed exception for this circuit only. It expires Wednesday.|只为本次电路项目签一次特批，周三失效。'][s.plan]\nlet weak=['Use Wednesday’s spare ten minutes to retest.|用周三剩下的十分钟补测。','Compare only the two groups’ final scores on Friday.|周五只比较两组最后一次成绩。','Keep 55 minutes available whenever a teacher assigns a project.|以后只要老师布置项目就可以用 55 分钟。'][s.plan]\nlet yes=()=>offer(safe,'gallery',()=>{s.proof.push(safe);progress(3)}),no=()=>lose(weak,['Wednesday is now 25 + 20. Moving the worksheet used that time.|周三现在是 25 加 20。练习卷已经占掉了那十分钟。','We just saw how a final score can hide what changed.|刚才已经看到，单看最后的成绩可能掩盖变化。','That would turn one exception into a standing policy.|这会把一次特批变成长期规定。'][s.plan])\ns.order[0]===1?(yes(),no()):(no(),yes());break\n\ncase 'gallery':\ntitle(s.follow?G[4]:G[2], 'Floor challenge '+(s.j+1)+'/2|现场交锋 '+(s.j+1)+'/2',G[1])\nlet comeback=G[5]\nif(!s.follow)comeback=({\n3:'A pause can preserve the work. Let’s store it and resume tomorrow.|暂停也可以保留进度。我们把电路收好，明天接着做。',\n5:'Time a wider sample before setting a grade-wide limit.|先扩大计时样本，再决定全年级的上限。',\n6:'Why would one extension force another? Require sign-off each time.|为什么延期一次就得次次延期？不妨逐次审批。',\n9:'Did winners ever have a choice? Compare both settings first.|往届冠军有得选吗？先比较两种环境。',\n10:'Were those teams faster already? Check their earlier times.|这些队之前是不是就更快？查一下早先的用时。'\n})[G[0]]||comeback\nif(s.follow)extra='\u003cdiv class=brief>'+t(G[2])+'\u003c/div>'\nif(!s.follow&&!s.used)extra='\u003cdiv class=note>'+t(s.j?'Last speaker. You still have one follow-up.|最后一位发言人。你还可以追问一次。':'One follow-up for two speakers. Spend it now or save it.|两位发言人共用一次追问机会。现在用，或留给下一位。')+'\u003c/div>';if(!s.follow&&!s.used)offer('⚡ '+G[3].replace('|','|⚡ '),'gallery',()=>{s.follow=true;s.used=true},'','pressBtn')\nunordered(()=>offer(comeback,'wonPoint',()=>{s.heard.push(G[0]);s.proof.push(comeback)}),()=>lose(G[6],G[8]),()=>lose(G[7],G[8]))\nbreak\ncase 'wonPoint':\ntitle('Point sustained. Let’s put that exchange on the record.|回应成立。这段交锋记入会议记录。',rules[G[0]][0],1)\nextra='\u003cdiv class=win>'+t(rules[G[0]][1])+'\u003c/div>\u003cp class=brief>'+t(G[2])+'\u003cbr>\u003cb>↳ '+t(s.proof.at(-1))+'\u003c/b>\u003c/p>'\noffer(s.j?'Call the vote →|进入表决 →':'Next speaker →|下一位 →',s.j?'close':'gallery',()=>{s.follow=false;if(s.j)progress(4);else s.j++},'','go')\nbreak\ncase 'close':\ntitle('The timetable is on the table. Give me a reason to vote for it, and tell me what we should check on Friday.|时间表有了。给我一个支持的理由，再说说周五要核对什么。','Your closing argument|你的结辩')\nextra='\u003cdiv class=brief>'+t(planName())+'\u003cbr>'+t(s.proof[1])+'\u003cbr>'+t(s.proof[2])+'\u003c/div>'\nunordered(()=>offer(s.anon?'Try one week. Take private sign-ups and review repeat demand using stable IDs.|试行一周，私下登记，用固定编号复核重复需求。':s.same?'Try one week. Check whether the same four still struggle and ask what support worked.|试行一周。看看那四人是否仍有困难，问清哪种支持有用。':'Try one week. Track who runs out of time each night and adjust support daily.|试行一周。每天记录谁做不完，按实际情况调整辅导。','end',()=>finish(s.plan===2?2:+s.same)),\n()=>lose('We found a workable timetable. Make the rule permanent across the grade.|时间表排得下。建议整个年级从此长期执行。','You’ve shown how one week could work. What have we learned about a whole term?|你证明了一周可以怎么安排。整个学期呢？'),\n()=>lose(s.same?'Rotate support randomly. Everyone has the same chance of needing help.|随机轮换辅导名额。大家需要帮助的可能性相同。':'Reserve all four places for the first four students for the week.|把整周名额留给第一晚的四位同学。','Does the register justify that allocation? Who will need help tomorrow?|登记簿支持这种分配吗？明天谁需要帮助？'))\nbreak\ncase 'end':\ntitle(s.end===3?'Three claims went unanswered or unsupported. Let’s adjourn. Review the record and bring a revised case.|有三次回应缺乏支持。先休会，看看记录再带着修订方案回来。':s.end===2?'I’ll sign the one-night exception. Wednesday it expires. You have my vote.|我愿意签这一次特批。周三失效。我投赞成票。':s.anon?'Private sign-ups let us help now without guessing names. I vote yes.|私下报名就能及时帮助同学，不用猜名单。我赞成。':s.same?'Those four won’t have to ask in public. You have my vote for the trial.|那四人不用当众求助了。我支持试行。':'Tomorrow’s seats follow tonight’s slips. You changed my mind. I vote yes.|按当晚纸条安排次日座位。你说服了我，我投赞成票。',endNames[s.end])\nif(s.end!==3&&s.plan===1)line='Twelve volunteers, with results checked on Friday. I’ll book the benches. You have my vote.|十二名志愿者，周五核对结果。我去订工位。你拿到我的票了。'\nextra='\u003cdiv class=brief>'+t('Endings discovered |已解锁结局 ')+earned.length+'/4　·　'+t('Shields |剩余信誉 ')+s.health+'/3\u003c/div>'+report()\noffer('New hearing · fresh records ↻|新听证 · 更换档案 ↻','new',null,'','go')\noffer('Replay these records|重试本组档案','retry',null,'','minor')\nbreak\n}\n}\nfunction planName(){return ['One step each night · 45 / 45 / 45|每晚一步 · 45 / 45 / 45','12 lab volunteers · others shift the worksheet|12 人试用实验室 · 其余人调整练习卷','One project exception · 45 / 55 / 35|一次项目特批 · 45 / 55 / 35'][s.plan]||''}\nfunction finish(i){s.end=i;if(!earned.includes(i)){earned.push(i);save('endings',JSON.stringify(earned))}}\nfunction choose(i){\nlet m=moves[i];if(!m)return\nif(m.next==='new')return begin()\nif(m.next==='retry'){let r=rounds,d=s.deck;rounds=s.caseNo-1;begin();s.deck=d;rounds=r;save('run',r);return}\ns.log.push([line,m.label,m.cost])\ns.warning=m.cost\nif(m.effect)m.effect()\ns.n=m.next\nif(m.cost){s.health--;s.errors.push([m.label,m.cost]);if(!s.health){finish(3);s.n='end'}}\nif(s.n==='end'&&s.end!==3)burst();else beep(!m.cost)\ns.order=mix([0,1,2]);draw()\n}\nfunction report(){\nlet parts=[s.strict?'45 minutes including projects|项目也计入 45 分钟':'45 for routine work, negotiate projects|常规作业 45 分钟，另议项目',s.proof[0],s.proof[1]]\nreturn '\u003cdiv class=summary>'+parts.map((p,i)=>p?'\u003cp>\u003cb>'+t(rules[i][0])+'\u003c/b>　'+t(p)+'\u003c/p>':'').join('')+(s.proof[2]?'\u003cp>\u003cb>'+t('Lab finding|实验室结论')+'\u003c/b>　'+t(s.proof[2])+'\u003c/p>':'')+(s.plan!=null?'\u003cp>\u003cb>'+t('Plan|时间表')+'\u003c/b>　'+t(planName())+'\u003c/p>':'')+(s.proof[3]?'\u003cp>'+t(s.proof[3])+'\u003c/p>':'')+s.proof.slice(4).map((a,i)=>'\u003cp>\u003cb>'+t(rules[gallery[s.deck[i]][0]][0])+'\u003c/b>　'+t(a)+'\u003c/p>').join('')+s.errors.map(([a,e])=>'\u003cp class=err>−1　'+t(a)+'\u003cbr>↳ '+t(e)+'\u003c/p>').join('')+'\u003c/div>'\n}\nfunction show(k){\nlet d=$('dialog')\nd.innerHTML='\u003cdiv class=row>\u003ch2>'+t(['Hearing record|听证笔记','Debate guide|辩论手册','Case 01 · The missing four|案件 01 · 消失的四人'][k])+'\u003c/h2>\u003cbutton onclick=\"this.closest(\\'dialog\\').close()\">×\u003c/button>\u003c/div>'+(k===0?(s.log.length?report()+s.log.map(([q,a,e])=>'\u003cp>'+t(q)+'\u003cbr>\u003cb>↳ '+t(a)+'\u003c/b>'+(e?'\u003cbr>−1 '+t(e):'')+'\u003c/p>').join(''):t('Your exchanges will appear here.|你的交锋会记录在这里。')):k===1?'\u003cp>'+t('Each unsupported move costs one shield. Read freely. You can press one gallery speaker for details. The lightning bolt marks that one chance.|缺乏依据的回应每次扣一盾。查阅档案不扣盾。旁听席交锋只有一次追问机会，用闪电标记。')+'\u003c/p>'+rules.map((r,i)=>'\u003cp>\u003cb>'+(s.heard.includes(i)?'✓ ':'')+t(r[0])+'\u003c/b>\u003cbr>'+t(r[1])+'\u003c/p>').join(''):chapters.map((a,i)=>'\u003cp>'+(s.level>i||s.end\u003c3?'✓ ':s.level===i?'◆ ':'◇ ')+t(a)+'\u003c/p>').join('')+'\u003ch2>'+t('Endings|结局')+'\u003c/h2>'+endNames.map((e,i)=>'\u003cp>'+(earned.includes(i)?'★ '+t(e):'◇ ???')+'\u003c/p>').join('')+'\u003cbutton class=go onclick=\"this.parentNode.close();begin()\">'+t('Abandon and restart|放弃本局并重新开始')+'\u003c/button>')\nd.showModal();d.scrollTop=0\n}\nfunction draw(){\nscene()\n$('html').lang=zh?'zh-CN':'en'\n$('header').innerHTML='\u003cstrong>\u003ci>ϟ\u003c/i> DEBATE \u003ci>ARENA\u003c/i>\u003c/strong>\u003cnav>\u003cbutton onclick=\"show(2)\">★ '+earned.length+'/4\u003c/button>\u003cbutton onclick=\"show(0)\">'+t('Notes|笔记')+'\u003c/button>\u003cbutton onclick=\"show(1)\">'+t('Guide|手册')+'\u003c/button>\u003cbutton aria-label=\"Sound\" onclick=\"sound=!sound;draw();beep(true)\">'+(sound?'♫':'×♫')+'\u003c/button>\u003cbutton onclick=\"zh=1-zh;save(\\'lang\\',zh);draw()\">'+t('中文|EN')+'\u003c/button>\u003c/nav>'\nlet last=s.log.at(-1)\n$('main').innerHTML=`\u003csection class=stage>${sky}${actor(false)}${actor(true)}\u003cdiv class=topic>\u003csmall class=gold>${t('Hearing|听证')} #${s.caseNo}　·　${t('The missing four|消失的四人')}\u003c/small>\u003ch1>${t('Should homework stop at 45 minutes?|每天作业该限时 45 分钟吗？')}\u003c/h1>\u003c/div>\u003cdiv id=bubble aria-live=polite>\u003csmall>${t(who)}\u003c/small>${t(line)}\u003c/div>\u003cdiv class=plate>${t('YOU|你')}\u003c/div>\u003cdiv class=\"plate opp\">${t('CHEN RUI|陈睿')}\u003c/div>\u003c/section>\u003csection class=desk>\n\u003cdiv class=row>\u003cbutton class=trail onclick=\"show(2)\">${chapters.map((x,i)=>'\u003ci class=\"'+(i===s.level?'active':i\u003cs.level?'done':'')+'\">'+(i\u003cs.level?'✓':i+1)+'\u003c/i>').join('')} \u003cspan>${t(chapters[s.level])}\u003c/span>\u003c/button>\u003cb class=shields>${t('Credibility|信誉')} ${[0,1,2].map(i=>'\u003ci class=\"'+(i\u003cs.health?'intact':'')+'\">\u003c/i>').join('')}\u003c/b>\u003c/div>\n${s.warning?'\u003cdiv class=lose role=alert>\u003cb>−1　\u003c/b>'+t(s.warning)+'\u003c/div>':last&&s.n!=='end'&&s.n!=='wonPoint'?'\u003cdiv class=echo>'+t('You · |你 · ')+t(last[1])+'\u003c/div>':''}\n\u003ch2>${t(heading)}\u003c/h2>${extra}\n${moves.map((m,i)=>'\u003cbutton class=\"'+m.type+'\" onclick=\"choose('+i+')\">'+(m.type==='choice'?'\u003cspan>'+String.fromCharCode(65+moves.slice(0,i).filter(x=>x.type==='choice').length)+'\u003c/span>':'')+t(m.label)+'\u003c/button>').join(' ')}\n\u003c/section>`\n$('footer').textContent=t('School council • Fictional records • New hearings change the evidence|学生会 · 虚构档案 · 每次新听证的证据可能不同')\nif(s.n==='wonPoint'||s.n==='admit'){\nlet stamp=document.createElement('strong');stamp.className='stamp';stamp.textContent=t(s.n==='wonPoint'?'SUSTAINED!|异议成立！':'ON RECORD|证据采纳');$('.stage').append(stamp)}\nwindow.scrollTo(0,0)\n}\nbegin()\n\u003c/script>\n\u003cstyle>\n.stamp{position:absolute;bottom:20px;left:50%;transform:translateX(-50%) rotate(-6deg);background:#ffcf52;color:#251940;border:3px solid #251940;box-shadow:4px 4px #251940;padding:6px 14px;font-size:22px;white-space:nowrap;animation:slam .36s ease-out}@keyframes slam{0%{opacity:0;transform:translateX(-50%) scale(2.4) rotate(-18deg)}75%{transform:translateX(-50%) scale(.9) rotate(-3deg)}}@media(max-width:760px){.stamp{font-size:13px;padding:4px;bottom:16px}}.stage{height:320px}.desk{padding:18px 28px 24px}.topic{padding-top:10px}#bubble{font-size:18px;padding:15px 19px;margin-top:3px}.trail,.shields{background:none;color:#6142ae;display:flex;align-items:center;gap:5px;padding:0;font-size:14px}.trail i{font-style:normal;background:#ebe5f6;border-radius:7px;width:26px;line-height:26px;color:#827598}.trail .active{background:#6848bd;color:white}.trail .done{background:#c2ede2;color:#184c43}.shields i{display:inline-block;width:18px;height:21px;background:#d5cfe0;clip-path:polygon(50% 0,100% 16%,92% 70%,50% 100%,8% 70%,0 16%)}.shields .intact{background:linear-gradient(90deg,#008980 50%,#11b6a0 50%)}.brief,.echo{font-size:15px;color:#514963;line-height:1.5}.echo{font-size:14px;margin-top:12px}.brief{background:#efeaf9;padding:10px 13px;border-radius:11px}.files,.exhibit{display:grid;grid-template-columns:1fr 1fr;gap:10px}.paper,.exhibit div{padding:14px;text-align:left;background:#fff;border:2px solid #dbd3e5;box-shadow:0 3px #e1d8ec;border-radius:10px}.paper small{color:#724ba7}.pinned{border-color:#0c9c88;background:#dbf7ef}.sheet{font-size:18px;font-variant-numeric:tabular-nums}.exhibit{margin-bottom:14px;font-size:15px}.exhibit p{font-variant-numeric:tabular-nums;margin-top:6px}.minor,.pressBtn{background:#e8dffb;color:#563299;margin-top:12px}.pressBtn{margin:0 0 4px;width:100%;text-align:left}.summary p{padding:9px 0;border-bottom:1px solid #ddd4e6}.err{color:#903b24}.choice{line-height:1.4}.desk h2{margin:10px 0}.go{margin-right:6px}.win{margin-bottom:10px}dialog{max-height:85dvh}dialog h2{margin:8px 0}\n@media(max-width:760px){.stage{height:auto;padding-bottom:145px}#bubble{font-size:15px;padding:10px 12px}.desk{padding:14px 12px}.trail span{display:none}.trail i{width:21px;line-height:22px}.shields{font-size:12px}.shields i{width:14px;height:17px}.exhibit{font-size:13px}.exhibit div,.paper{padding:9px}.brief,.note{font-size:14px}header{flex-wrap:wrap;justify-content:center;gap:6px}nav button{padding:6px 10px}.echo{font-size:13px}.paper small{font-size:9px}.paper{font-size:14px}.choice{padding:9px 7px}.desk button{font-size:14px}.actor{width:40%}.plate{width:40%}.files,.exhibit{gap:6px}.exhibit div{overflow-wrap:anywhere}.pressBtn{line-height:1.4}}\n\u003c/style>\u003c/html>\n"</script>
-<script type="application/json" id="club-data">{"schemaVersion":1,"motions":[{"id":1,"openingClaim":"c1","opponent":{"claim":["I oppose the cap. Some science projects take longer than 45 minutes.","我反对限时。有些科学项目做完要超过45分钟。"],"evidence":["The project log shows 30 minutes of assembly and 25 of testing. We took it apart each night because there was nowhere to leave it.","项目记录里，组装用了30分钟，测试用了25分钟。因为没地方存放，每天都得拆掉重装。"],"sound":["If we have to rebuild each evening, we may never finish testing. How can we avoid starting over?","如果每晚都要重装，测试可能一直做不完。怎么避免重复劳动？"],"strawman":["You want to ban all homework, so your plan would leave students with no practice.","你想禁止所有作业，那学生就完全没有练习了。"],"slippery_slope":["Cap homework and soon nobody will study at all, then every student will fail.","一限制作业时长，很快就没人学习，接着所有学生都会不及格。"],"ad_hominem":["Only a lazy student would want a homework cap, so it is a bad idea.","只有懒学生才想限制作业时长，所以这个主意不好。"]},"combinations":[{"claim":"c1","evidence":"e1","reasoning":"r1","accepted":true},{"claim":"c1","evidence":"e5","reasoning":"survey1","accepted":false},{"claim":"c1","evidence":"e9","reasoning":"r5","accepted":true}]},{"id":2,"openingClaim":"c2","opponent":{"claim":["Keep the usual warm-up: strategy games could take time away from puzzle practice.","保留常规热身：策略游戏可能挤占谜题练习的时间。"],"evidence":["Our last game ran ten minutes over. We had to drop the last two puzzles. Who calls time?","上次游戏超时十分钟，最后两道谜题没做成。这次谁负责叫停？"],"sound":["If the overrun repeats, it cuts into puzzle practice, so I favor keeping the existing warm-up.","如果再次超时，就会挤占谜题练习，因此我支持保留现有热身。"],"strawman":["Your game claim means you want games to replace every lesson.","你的游戏热身提议等于想用游戏取代每一节课。"],"slippery_slope":["Once we allow a five-minute game, games will take over the whole lesson and puzzle practice will disappear.","只要允许玩五分钟游戏，以后游戏就会占满整节课，解谜练习也就没了。"],"ad_hominem":["You like games too much to have a view worth hearing.","你太喜欢游戏，所以你的意见不值得听。"]},"combinations":[{"claim":"c2","evidence":"e2","reasoning":"r2","accepted":true},{"claim":"c2","evidence":"e6","reasoning":"survey2","accepted":false},{"claim":"c2","evidence":"e10","reasoning":"r6","accepted":true}]},{"id":3,"openingClaim":"c3","opponent":{"claim":["Keep the current start time: a later start would disrupt the bus route.","维持现有上课时间，推迟上课会打乱校车时刻。"],"evidence":["The bus office flagged one route that also serves another school. We need to know if any stops will be lost.","车队说有一条线路还接送另一所学校的学生。我想知道会不会取消站点。"],"sound":["A schedule change has transport costs, so I would keep the current start until a bus plan is ready.","改时刻会带来交通成本，所以在校车方案就绪前，我主张维持现有时间。"],"strawman":["You want school to start whenever students feel like showing up.","按照你的想法，学生想什么时候来，学校就什么时候开课。"],"slippery_slope":["Start one hour later and soon everyone will skip morning classes altogether.","只要推迟一小时，最后所有人都会干脆不上早课。"],"ad_hominem":["You only want a later school start because you are lazy.","你想推迟上课时间只是因为你懒。"]},"combinations":[{"claim":"c3","evidence":"e3","reasoning":"r3","accepted":true},{"claim":"c3","evidence":"e7","reasoning":"survey3","accepted":false},{"claim":"c3","evidence":"e11","reasoning":"r7","accepted":true}]},{"id":4,"openingClaim":"c4","opponent":{"claim":["Do not create the proposed quiet zone: it could reduce usable seating at peak time.","反对拟议的安静区方案：高峰时段可用的座位可能会减少。"],"evidence":["Our first floor plan blocked six seats at lunchtime. I want a count for the revised layout at the same hour.","初版布局在午休时挡住了六个座位。我想看新版在同一时段能坐多少人。"],"sound":["That seating loss shows why I would hold off on the proposed layout until we check usable seating at peak time.","这次减少了可用座位，所以我主张先核实拟议布局在高峰时段的可用座位数，再决定是否采用。"],"strawman":["Your proposal means nobody should ever be allowed to talk at school.","你的提议等于不准任何人在学校说话。"],"slippery_slope":["Create a quiet zone and the library will eventually bar all students from entering.","一设安静区，图书馆最后就会不让任何学生进门。"],"ad_hominem":["You dislike noise, so your library argument is not worth considering.","你讨厌噪音，所以你的图书馆方案不值得考虑。"]},"combinations":[{"claim":"c4","evidence":"e4","reasoning":"r4","accepted":true},{"claim":"c4","evidence":"e8","reasoning":"survey4","accepted":false},{"claim":"c4","evidence":"e12","reasoning":"r8","accepted":true}]},{"id":5,"openingClaim":"c5","opponent":{"claim":["Keep phones with students during lessons so urgent family messages can reach them.","上课时让学生随身带着手机，以便接收家长的紧急消息。"],"evidence":["A family once changed pickup at short notice by texting a pupil. How quickly could the office relay that message?","有家长临时发短信改了接送地点。如果改由办公室转达，多久能通知学生？"],"sound":["An unexpected pickup change can be time-sensitive. I would keep direct access unless the office can relay urgent messages promptly.","接送安排临时变动可能很紧急。除非办公室能及时转达，否则我主张保留学生直接接收的渠道。"],"strawman":["You want students to have no way to contact their families ever.","你是想让学生永远没办法联系家人。"],"slippery_slope":["Put phones in lockers during lessons and soon the school will cut off every form of contact with families.","上课时把手机放进储物柜，很快学校就会切断学生与家人的所有联系。"],"ad_hominem":["Only someone who never gets important messages would propose lockers, so the rule is wrong.","只有从没收到过重要消息的人才会提议存柜，所以这个规定不对。"]},"combinations":[{"claim":"c5","evidence":"e13","reasoning":"r9","accepted":true},{"claim":"c5","evidence":"e14","reasoning":"survey5","accepted":false},{"claim":"c5","evidence":"e15","reasoning":"r10","accepted":true}]},{"id":6,"openingClaim":"c6","opponent":{"claim":["Keep a no-AI rule for homework because students can submit generated answers as their own.","家庭作业仍应禁止使用 AI，因为学生可能把生成的答案当成自己的作业提交。"],"evidence":["Teachers missed three planted AI answers when they saw only the final work. What else could they check?","老师只看答案时，漏掉了三份预先放入的AI代写作业。还能查什么？"],"sound":["A correct final answer does not show who solved it. I would keep the ban unless a check can test students’ own reasoning.","答案正确不代表题目是学生自己解的。除非能检查学生本人的推理，否则我主张保留禁令。"],"strawman":["You want AI to write every assignment so students never have to think.","你想让 AI 代写所有作业，好让学生再也不用思考。"],"slippery_slope":["Permit a single AI hint and before long nobody at school will know how to solve a problem alone.","只要允许一次 AI 提示，很快全校就没人会独立解题了。"],"ad_hominem":["Students who ask for AI hints are lazy, so a hints policy must be a bad idea.","想要 AI 提示的学生都很懒，所以允许提示肯定是坏主意。"]},"combinations":[{"claim":"c6","evidence":"e16","reasoning":"r11","accepted":true},{"claim":"c6","evidence":"e17","reasoning":"survey6","accepted":false},{"claim":"c6","evidence":"e18","reasoning":"r12","accepted":true}]},{"id":7,"openingClaim":"c7","opponent":{"claim":["Keep weekend deadlines available for students who need more time to finish work.","保留周末截止的选项，给需要更多时间的学生留出余地。"],"evidence":["Eight pupils finished on Saturday last time. What time can we offer them before a Friday deadline?","上次有八人到周六才完成。如果周五截止，能给他们留出什么时间？"],"sound":["Removing the weekend option could hurt those students unless the school provides time before Friday’s deadline.","如果学校不在周五截止前安排时间，取消周末选项可能对这些学生不利。"],"strawman":["You want students to never do homework on any day.","你想让学生任何一天都不用做作业。"],"slippery_slope":["Remove weekend deadlines and soon students will stop doing assignments even on weekdays.","取消周末截止，很快学生连平日的作业也不做了。"],"ad_hominem":["The students proposing this are irresponsible, so there is nothing worth considering.","提出这项建议的学生不负责任，所以这个提议不值得考虑。"]},"combinations":[{"claim":"c7","evidence":"e19","reasoning":"r13","accepted":true},{"claim":"c7","evidence":"e20","reasoning":"survey7","accepted":false},{"claim":"c7","evidence":"e21","reasoning":"r14","accepted":true}]},{"id":8,"openingClaim":"c8","opponent":{"claim":["Keep an official uniform because a single standard is easier for staff to apply consistently.","保留指定校服，因为统一标准更便于工作人员一致地执行。"],"evidence":["Two teachers disagreed about the same shoes. There was no written example to consult.","两位老师对同一双鞋的判断不同，当时没有书面示例可查。"],"sound":["Ambiguous standards leave room for inconsistent decisions. I would keep uniforms until a written alternative proves clear in practice.","模糊的标准可能让不同的人作出不一致的判定。在书面替代方案实际证明足够清楚之前，我主张保留校服。"],"strawman":["You want the school to have no dress rules at all.","你是想让学校彻底取消所有着装规范。"],"slippery_slope":["Allow basic clothes instead of an official kit and soon no one will follow any school rule.","允许基本款替代指定校服，很快就没人遵守任何校规了。"],"ad_hominem":["Anyone against uniforms just wants to show off, so their proposal is worthless.","反对校服的人只想炫耀，所以他们的提议毫无价值。"]},"combinations":[{"claim":"c8","evidence":"e22","reasoning":"r15","accepted":true},{"claim":"c8","evidence":"e23","reasoning":"survey8","accepted":false},{"claim":"c8","evidence":"e24","reasoning":"r16","accepted":true}]},{"id":9,"openingClaim":"c9","opponent":{"claim":["Keep the same grade for all group members to reward cooperation rather than separate pieces of work.","小组成员继续同分，以奖励合作而不是各自完成的部分。"],"evidence":["The last report required teammates to review each other’s drafts. Will the new marks still reward that shared work?","上次交报告前组员要互审草稿。新评分办法还会奖励这部分合作吗？"],"sound":["One shared outcome gives students a reason to help each other. I would keep a joint grade unless an alternative preserves that incentive.","共同成果给学生一个相互帮助的理由。除非替代办法能保留这种动力，否则我主张继续给共同分。"],"strawman":["You want students to work alone and never collaborate.","你想让学生独自完成所有作业，再也不合作。"],"slippery_slope":["Grade one student’s work separately and soon students will refuse to help anyone in any class.","只要给某名学生的工作单独打分，很快学生在哪门课上都不愿帮助别人。"],"ad_hominem":["Students who want individual marks are selfish, so their grading plan is wrong.","想要个人分的学生都很自私，所以他们的评分方案不对。"]},"combinations":[{"claim":"c9","evidence":"e25","reasoning":"r17","accepted":true},{"claim":"c9","evidence":"e26","reasoning":"survey9","accepted":false},{"claim":"c9","evidence":"e27","reasoning":"r18","accepted":true}]}],"cards":{"claims":[{"id":"c1","type":"claim","topic":1,"textEn":"Test a 45-minute homework cap for one month.","textZh":"试行一个月，把每日作业限制在 45 分钟内。"},{"id":"c2","type":"claim","topic":2,"textEn":"Try a strategy-game warm-up before spatial-puzzle practice.","textZh":"做空间谜题前，先用策略游戏热身。"},{"id":"c3","type":"claim","topic":3,"textEn":"Try starting classes an hour later to see if students sleep longer.","textZh":"试行推迟一小时上课，观察学生睡眠是否增加。"},{"id":"c4","type":"claim","topic":4,"textEn":"Pilot a quiet zone rather than requiring silence throughout the library.","textZh":"先试行图书馆安静区，而不是要求全馆保持安静。"},{"id":"c5","type":"claim","topic":5,"textEn":"Pilot keeping phones in lockers during lessons, with the school office relaying urgent messages.","textZh":"试行上课时把手机放在储物柜里，紧急消息由校办公室转达。"},{"id":"c6","type":"claim","topic":6,"textEn":"Pilot allowing AI hints, but not AI-written answers, for designated homework.","textZh":"在指定的家庭作业中试行允许 AI 提示，但不允许 AI 代写答案。"},{"id":"c7","type":"claim","topic":7,"textEn":"Test a rule that no required homework is due or assigned for the weekend.","textZh":"试行周末不布置必做作业，也不把必做作业的截止时间安排在周末。"},{"id":"c8","type":"claim","topic":8,"textEn":"Allow a basic dress code instead of requiring one official uniform kit every day.","textZh":"允许基本着装规范，不要求学生每天穿同一套指定校服。"},{"id":"c9","type":"claim","topic":9,"textEn":"Give group projects a shared grade for the final product and an individual grade for each student’s work.","textZh":"小组作品计共同分，每名学生自己的工作另计个人分。"}],"evidence":[{"id":"e1","type":"evidence","topic":1,"textEn":"In a fictional trial, the class using the 45-minute cap reported less fatigue than before the trial. Its average quiz score stayed the same.","textZh":"在一次虚构试点中，实行 45 分钟上限的班级报告说，他们比试点前更少感到疲劳，小测平均分保持不变。","quality":"direct"},{"id":"e2","type":"evidence","topic":2,"textEn":"In the class simulation, students assigned the game warm-up solved more spatial puzzles than those assigned a word warm-up.","textZh":"在课堂模拟情境中，分到游戏热身组的学生比文字热身组解出了更多空间谜题。","quality":"direct"},{"id":"e3","type":"evidence","topic":3,"textEn":"In the trial scenario, the class starting an hour later averaged 40 more minutes of sleep than the matched comparison class.","textZh":"在模拟试点中，晚一小时上课的班级比条件相近的对照班平均多睡了 40 分钟。","quality":"direct"},{"id":"e4","type":"evidence","topic":4,"textEn":"In the library simulation, quiet-zone users reported fewer interruptions while the group area remained in use.","textZh":"在图书馆模拟情境中，安静区使用者报告受到的干扰更少，小组区也仍有人使用。","quality":"direct"},{"id":"e5","type":"evidence","topic":1,"textEn":"In a fictional class survey, 14 of 20 students said they felt tired after doing more than 45 minutes of homework.","textZh":"在一次虚构的班级调查中，20 名学生里有 14 人说，做超过 45 分钟的作业后会感到疲劳。","quality":"weak","feedback":"evidenceCapNotTested"},{"id":"e6","type":"evidence","topic":2,"textEn":"Most pupils in the class voted for video games as their favourite warm-up.","textZh":"班级投票中，多数同学最喜欢用电子游戏热身。","quality":"weak"},{"id":"e7","type":"evidence","topic":3,"textEn":"One pupil wrote in a diary, “I prefer starting classes later.”","textZh":"一名学生在日记里写道：“我更喜欢晚点上课。”","quality":"weak"},{"id":"e8","type":"evidence","topic":4,"textEn":"The library poster reads, “Quiet helps us concentrate.”","textZh":"图书馆海报写着：“安静有助于专注。”","quality":"weak"},{"id":"e9","type":"evidence","topic":1,"textEn":"In a simulated test of a science project that usually took more than 45 minutes at a stretch, the group left its equipment set up overnight. It finished on time in two homework sessions, each no longer than 45 minutes.","textZh":"在一次模拟测试中，小组把一个通常需要连续做超过 45 分钟的科学项目分成两次完成。器材装好后保留到第二天，每次用时不超过 45 分钟，最后按时交付。","quality":"direct","rebuttal":true},{"id":"e10","type":"evidence","topic":2,"textEn":"In three simulated sessions with a five-minute timer, the game warm-up ended on time every time. Each class kept all 20 minutes of puzzle practice.","textZh":"在三次设有五分钟计时的模拟课中，游戏热身每次都准时结束。每节课都保留了完整的 20 分钟谜题练习时间。","quality":"direct","rebuttal":true},{"id":"e11","type":"evidence","topic":3,"textEn":"In the simulated pilot, the transportation team shifted the affected bus route by one hour without canceling any stops.","textZh":"模拟试点中，交通团队将受影响的校车线路推迟一小时，没有取消任何站点。","quality":"direct","rebuttal":true},{"id":"e12","type":"evidence","topic":4,"textEn":"In matched simulated peak periods, staff counted 24 usable seats before the change and 24 usable seats with the proposed quiet-zone layout. The count excluded blocked seats in both layouts.","textZh":"在条件相近的模拟高峰时段，工作人员发现调整前有 24 个可用座位，拟议的安静区布局也有 24 个可用座位。两种布局的统计都排除了受阻、无法使用的座位。","quality":"direct","rebuttal":true},{"id":"e13","type":"evidence","topic":5,"textEn":"In a fictional pilot, a class using lockers averaged two phone-related interruptions per lesson, compared with six before the pilot.","textZh":"在一次虚构试点中，采用存柜规则的班级每节课平均有两次手机干扰，试点前为六次。","quality":"direct"},{"id":"e14","type":"evidence","topic":5,"textEn":"Most students surveyed said they liked their phones.","textZh":"受访学生中，多数说自己喜欢手机。","quality":"weak"},{"id":"e15","type":"evidence","topic":5,"textEn":"In the same pilot, office staff reached the affected students within five minutes in all four urgent family messages logged.","textZh":"在同一次试点中，校办公室记录了四条家长紧急消息，每次都在五分钟内联系到了相关学生。","quality":"direct","rebuttal":true},{"id":"e16","type":"evidence","topic":6,"textEn":"In a fictional trial, 18 of 24 students using hint-only tools solved a similar problem on their own the next day; 13 of 24 in the comparison class did.","textZh":"在一次虚构试验中，使用仅提示工具的 24 名学生中，18 人第二天独立解出一道类似题；对照班的 24 人中有 13 人解出。","quality":"direct"},{"id":"e17","type":"evidence","topic":6,"textEn":"Pupils said their favourite thing about AI was the quick reply.","textZh":"学生说AI最吸引他们的是回复快。","quality":"weak"},{"id":"e18","type":"evidence","topic":6,"textEn":"In the simulated pilot, explanation checks detected all three copied answers that teachers had planted. The checks did not cover untested assignments.","textZh":"在模拟试点中，解释题的检查发现了教师预先放入的三份照抄答案，但没有覆盖其他未经检查的作业。","quality":"direct","rebuttal":true},{"id":"e19","type":"evidence","topic":7,"textEn":"In a simulated month, a class with homework-free weekends reported less Monday fatigue, while its weekly quiz average stayed the same.","textZh":"在一个月的模拟情境中，周末无必做作业的班级报告周一疲劳更少，每周小测平均分保持不变。","quality":"direct"},{"id":"e20","type":"evidence","topic":7,"textEn":"Two parents described their weekends as packed with activities.","textZh":"两位家长说周末的活动排得很满。","quality":"weak"},{"id":"e21","type":"evidence","topic":7,"textEn":"In the same simulation, a Friday deadline and school study period let all eight students who needed extra time finish before the weekend.","textZh":"在同一模拟情境中，周五截止并安排校内自习，让八名需要额外时间的学生都在周末前完成了作业。","quality":"direct","rebuttal":true},{"id":"e22","type":"evidence","topic":8,"textEn":"In a fictional school price comparison, a replacement set that met the basic dress code cost 90 yuan; the required official kit cost 260 yuan.","textZh":"在一次虚构的校内价格比较中，换购一套符合基本着装规范的衣服要 90 元，指定校服套装要 260 元。","quality":"direct"},{"id":"e23","type":"evidence","topic":8,"textEn":"Most of one class voted for navy as their favourite colour.","textZh":"一个班的大部分同学投票选了最喜欢的藏青色。","quality":"weak"},{"id":"e24","type":"evidence","topic":8,"textEn":"In a two-week simulated trial with a one-page dress guide, staff logged four dress-code disagreements, the same number as in the prior two weeks under uniforms.","textZh":"在配有一页着装指南的两周模拟试点中，工作人员记录了四次着装争议，与上一段实行校服的两周相同。","quality":"direct","rebuttal":true},{"id":"e25","type":"evidence","topic":9,"textEn":"In a fictional grading exercise, one group’s version history showed that one member completed six sections and another completed one, yet both received the same final product grade.","textZh":"在一次虚构的评分练习中，一组的版本记录显示，一名成员完成了六个部分，另一名只完成一个，但两人的最终作品得分相同。","quality":"direct"},{"id":"e26","type":"evidence","topic":9,"textEn":"Most pupils surveyed said they enjoyed working with friends.","textZh":"多数受访同学说自己喜欢和朋友合作。","quality":"weak"},{"id":"e27","type":"evidence","topic":9,"textEn":"In a simulated trial with split grades, four of five groups met the joint peer-review deadline, the same as when grades were entirely shared.","textZh":"在采用拆分评分的模拟试点中，五组里有四组按时完成共同的互评环节，与全部采用共同分时相同。","quality":"direct","rebuttal":true}],"reasoning":[{"id":"r1","type":"reasoning","topic":1,"textEn":"The trial suggests a cap could reduce fatigue without hurting these quiz results, so it is worth testing here.","textZh":"试点表明时长上限可能减轻疲劳，又不影响这次小测成绩，所以值得在本校试行。"},{"id":"r2","type":"reasoning","topic":2,"textEn":"The comparison supports trying the warm-up for this kind of puzzle, not claiming that games improve every skill.","textZh":"这组对照支持在这类谜题前试用游戏热身，但不能证明游戏能提高所有能力。"},{"id":"r3","type":"reasoning","topic":3,"textEn":"The comparison suggests the extra morning time may improve sleep; a trial here can test whether that benefit repeats.","textZh":"这组对照表明早上多出的时间可能改善睡眠；本校可试点验证这一收益。"},{"id":"r4","type":"reasoning","topic":4,"textEn":"The simulated result supports separating quiet and group activities rather than banning group work everywhere.","textZh":"模拟结果支持将安静学习与小组活动分区，而不是全馆禁止小组学习。"},{"id":"r5","type":"reasoning","topic":1,"textEn":"Keeping the setup intact let the group pause without redoing its work. This project could meet a strict daily cap without one uninterrupted block.","textZh":"保留已装好的器材，让小组可以暂停而不用返工。这个项目不必连续做完，也能遵守严格的每日限时。","rebuttal":true},{"id":"r6","type":"reasoning","topic":2,"textEn":"The earlier warm-up overran. None of the three timed sessions overran. That supports trying the timed format while keeping all the practice time.","textZh":"先前的热身曾经超时。这三次计时热身都没有超时。这支持在不缩短练习时间的前提下，试行计时版热身。","rebuttal":true},{"id":"r7","type":"reasoning","topic":3,"textEn":"The route did need a new timetable, but the pilot kept every stop. It shows service coverage can be preserved, not that the change is free or disruption-free.","textZh":"这条线路确实需要调整时刻，但试点保留了所有站点。这说明可以维持服务覆盖，不代表调整没有成本或不会造成不便。","rebuttal":true},{"id":"r8","type":"reasoning","topic":4,"textEn":"Usable seating was unchanged at simulated peak time under the proposed layout. That answers Riley’s seating concern for this comparison, not for every quiet-zone design.","textZh":"拟议布局在模拟高峰时段没有减少可用座位。这回应了陈睿对本次布局比较的担忧，但不代表所有安静区设计都不会减少座位。","rebuttal":true},{"id":"r9","type":"reasoning","topic":5,"textEn":"Fewer recorded interruptions support trying lockers during lessons. This comparison alone does not prove lockers caused the decrease.","textZh":"记录到的干扰更少，支持试行上课存柜。这组比较本身不能证明干扰减少是存柜造成的。"},{"id":"r10","type":"reasoning","topic":5,"textEn":"The office route handled the urgent messages logged in the pilot. That supports retaining it as an exception, not promising every message will be immediate.","textZh":"办公室渠道处理了试点记录中的紧急消息。这支持保留该例外渠道，但不保证每条消息都能立即送达。","rebuttal":true},{"id":"r11","type":"reasoning","topic":6,"textEn":"The follow-up measured independent solving, not just submitted work. This supports trying hint-only help for this type of problem.","textZh":"后续测试衡量的是独立解题能力，而不只是上交的作业。这支持在这类题上试用仅提示式辅导。"},{"id":"r12","type":"reasoning","topic":6,"textEn":"Asking students to explain their steps can catch some answer copying. The simulated check supports trying that safeguard, not treating it as foolproof.","textZh":"要求学生解释步骤可以发现部分照抄。模拟检查支持试用这一措施，但不能把它当成万无一失的办法。","rebuttal":true},{"id":"r13","type":"reasoning","topic":7,"textEn":"The class reported less Monday fatigue without a lower quiz average during the trial. That supports a temporary test, not a claim about every school.","textZh":"试行期间，该班周一疲劳减少，小测平均分未下降。这支持短期试行，但不能推广到所有学校。"},{"id":"r14","type":"reasoning","topic":7,"textEn":"Providing study time at school gave these students another way to finish. This supports pairing the rule with a school study period.","textZh":"校内自习给这些学生提供了另一种完成作业的办法。这支持把周末规则与校内自习配套试行。","rebuttal":true},{"id":"r15","type":"reasoning","topic":8,"textEn":"Buying approved basics instead of a single required kit could lower replacement costs. The comparison does not show how much every family would save.","textZh":"购买符合规范的基本款，而不是指定套装，可能降低更换成本。这组比较不能说明每个家庭会省多少钱。"},{"id":"r16","type":"reasoning","topic":8,"textEn":"A written guide made flexible rules clear enough not to increase logged disputes during this pilot. That supports retaining the guide in a longer trial.","textZh":"在这个试点中，书面指南使弹性规则足够清楚，记录到的争议没有增多。这支持在更长期试点中继续使用指南。","rebuttal":true},{"id":"r17","type":"reasoning","topic":9,"textEn":"A product grade measures the outcome, not each person’s contribution. A separate individual grade can recognize work that the shared grade misses.","textZh":"作品分衡量的是成果，而不是每个人的贡献。单独的个人分可以体现共同分忽略的工作。"},{"id":"r18","type":"reasoning","topic":9,"textEn":"Keeping a shared grade held groups accountable for joint review in this trial. Separate individual marks need not remove that shared incentive.","textZh":"保留共同分，在本次试点中仍让各组对共同互评负责。增加个人分不一定会消除这种共同动力。","rebuttal":true},{"id":"survey1","topic":1,"type":"reasoning","textEn":"Fourteen students felt tired after 45 minutes, so stopping then should raise quiz scores.","textZh":"14人做题超过45分钟后感到疲劳，限时后他们的小测成绩应该会提高。"},{"id":"reach1","topic":1,"type":"reasoning","textEn":"With the class average unchanged, no student lost marks under the cap.","textZh":"班级均分没有变化，可见限时后没有学生分数下降。","gap":["The average can stay level if one score rises and another falls. Do we have individual scores?","有人升分、有人降分，均分也能不变。我们有每个人的分数吗？"]},{"id":"survey2","topic":2,"type":"reasoning","textEn":"Students like games, so they will solve more puzzles after playing.","textZh":"大家喜欢游戏，玩完应该能解出更多谜题。"},{"id":"reach2","topic":2,"type":"reasoning","textEn":"The extra puzzles solved show that strategy games improve reasoning in other subjects too.","textZh":"游戏组多解出了几道谜题，说明游戏也提高了其他学科的推理能力。","gap":["The test counted spatial puzzles. Which other subjects did it test?","测的是空间谜题。还测了哪门学科？"]},{"id":"survey3","topic":3,"type":"reasoning","textEn":"A student prefers starting classes later, so the class will sleep longer.","textZh":"有同学更喜欢晚点上课，说明全班都能睡得更久。"},{"id":"reach3","topic":3,"type":"reasoning","textEn":"Forty extra minutes on average means every pupil gained forty minutes.","textZh":"平均多睡40分钟，说明每位同学都多睡了40分钟。","gap":["An average describes a group. Do we know any one pupil’s change?","平均数描述全班。我们知道每个人多睡了多久吗？"]},{"id":"survey4","topic":4,"type":"reasoning","textEn":"The poster stresses quiet, so a new zone will reduce interruptions.","textZh":"海报强调安静的重要性，所以划区就能减少干扰。"},{"id":"reach4","topic":4,"type":"reasoning","textEn":"Fewer interruptions in the quiet zone mean the whole library became quieter.","textZh":"安静区内干扰减少，说明整个图书馆都更安静了。","gap":["Who reported fewer interruptions? Did the group area report the same change?","是谁报告干扰减少的？小组区也有同样的记录吗？"]},{"id":"survey5","topic":5,"type":"reasoning","textEn":"Students like their phones, so keeping them nearby causes classroom disruptions.","textZh":"大家喜欢手机，所以带手机进课堂就会干扰上课。"},{"id":"reach5","topic":5,"type":"reasoning","textEn":"The fall from six interruptions to two proves lockers alone prevented four interruptions per lesson.","textZh":"干扰从六次降到两次，说明仅靠存柜就能让每节课少受四次干扰。","gap":["We have before and after counts. Did anything else change during the pilot?","我们有前后两组次数。试点期间还有别的变化吗？"]},{"id":"survey6","topic":6,"type":"reasoning","textEn":"Fast answers let students work alone, so they have learned to solve problems independently.","textZh":"AI回复快，学生不用等老师，说明他们学会了独立解题。"},{"id":"reach6","topic":6,"type":"reasoning","textEn":"Eighteen successes show the hints taught those eighteen pupils how to solve the problem.","textZh":"18人做对了，说明这18人都是靠提示才学会解题的。","gap":["Thirteen succeeded without hints. How many of the eighteen might have succeeded anyway?","没用提示也有13人做对。那18人里有几人本来就会？"]},{"id":"survey7","topic":7,"type":"reasoning","textEn":"Two families had busy weekends, so moving the deadline will reduce Monday fatigue.","textZh":"两户家庭周末很忙，改截止时间就能减轻学生周一的疲劳。"},{"id":"reach7","topic":7,"type":"reasoning","textEn":"One month of stable quiz scores shows the new deadline will work for the full year.","textZh":"一个月的小测均分稳定，说明全年沿用新截止时间也不会影响成绩。","gap":["Did the month include exam weeks or long projects?","这个月包括考试周或长期项目吗？"]},{"id":"survey8","topic":8,"type":"reasoning","textEn":"A popular colour will settle disagreements over what pupils may wear.","textZh":"选大家喜欢的颜色就能解决着装争议。"},{"id":"reach8","topic":8,"type":"reasoning","textEn":"The price gap means every family will save 170 yuan this year.","textZh":"两套衣服相差170元，每个家庭今年都能省下170元。","gap":["Will every family replace a full set this year?","每个家庭今年都要换购整套衣服吗？"]},{"id":"survey9","topic":9,"type":"reasoning","textEn":"People like working with friends, so everyone deserves the same mark.","textZh":"大家喜欢和朋友合作，说明给所有人同分最公平。"},{"id":"reach9","topic":9,"type":"reasoning","textEn":"Six sections versus one means the first student deserves exactly six times the individual mark.","textZh":"一人写六节、另一人写一节，前者的个人分就该是后者的六倍。","gap":["Were the sections equally hard? Who did the editing and review?","每节难度相同吗？谁负责修改和互审？"]}]}}</script>
+<script type="application/json" id="club-data">{"schemaVersion":1,"motions":[{"id":1,"openingClaim":"c1","opponent":{"claim":["I oppose the cap. Some science projects take longer than 45 minutes.","我反对限时。有些科学项目做完要超过45分钟。"],"evidence":["The project log shows 30 minutes of assembly and 25 of testing. We took it apart each night because there was nowhere to leave it.","项目记录里，组装用了30分钟，测试用了25分钟。因为没地方存放，每天都得拆掉重装。"],"sound":["If we have to rebuild each evening, we may never finish testing. How can we avoid starting over?","如果每晚都要重装，测试可能一直做不完。怎么避免重复劳动？"],"strawman":["You want to ban all homework, so your plan would leave students with no practice.","你想禁止所有作业，那学生就完全没有练习了。"],"slippery_slope":["Cap homework and soon nobody will study at all, then every student will fail.","一限制作业时长，很快就没人学习，接着所有学生都会不及格。"],"ad_hominem":["Only a lazy student would want a homework cap, so it is a bad idea.","只有懒学生才想限制作业时长，所以这个主意不好。"]},"combinations":[{"claim":"c1","evidence":"e1","reasoning":"r1","accepted":true},{"claim":"c1","evidence":"e5","reasoning":"survey1","accepted":false},{"claim":"c1","evidence":"e9","reasoning":"r5","accepted":true}]},{"id":2,"openingClaim":"c2","opponent":{"claim":["Keep the usual warm-up: strategy games could take time away from puzzle practice.","保留常规热身：策略游戏可能挤占谜题练习的时间。"],"evidence":["Our last game ran ten minutes over. We had to drop the last two puzzles. Who calls time?","上次游戏超时十分钟，最后两道谜题没做成。这次谁负责叫停？"],"sound":["If the overrun repeats, it cuts into puzzle practice, so I favor keeping the existing warm-up.","如果再次超时，就会挤占谜题练习，因此我支持保留现有热身。"],"strawman":["Your game claim means you want games to replace every lesson.","你的游戏热身提议等于想用游戏取代每一节课。"],"slippery_slope":["Once we allow a five-minute game, games will take over the whole lesson and puzzle practice will disappear.","只要允许玩五分钟游戏，以后游戏就会占满整节课，解谜练习也就没了。"],"ad_hominem":["You like games too much to have a view worth hearing.","你太喜欢游戏，所以你的意见不值得听。"]},"combinations":[{"claim":"c2","evidence":"e2","reasoning":"r2","accepted":true},{"claim":"c2","evidence":"e6","reasoning":"survey2","accepted":false},{"claim":"c2","evidence":"e10","reasoning":"r6","accepted":true}]},{"id":3,"openingClaim":"c3","opponent":{"claim":["Keep the current start time: a later start would disrupt the bus route.","维持现有上课时间，推迟上课会打乱校车时刻。"],"evidence":["The bus office flagged one route that also serves another school. We need to know if any stops will be lost.","车队说有一条线路还接送另一所学校的学生。我想知道会不会取消站点。"],"sound":["A schedule change has transport costs, so I would keep the current start until a bus plan is ready.","改时刻会带来交通成本，所以在校车方案就绪前，我主张维持现有时间。"],"strawman":["You want school to start whenever students feel like showing up.","按照你的想法，学生想什么时候来，学校就什么时候开课。"],"slippery_slope":["Start one hour later and soon everyone will skip morning classes altogether.","只要推迟一小时，最后所有人都会干脆不上早课。"],"ad_hominem":["You only want a later school start because you are lazy.","你想推迟上课时间只是因为你懒。"]},"combinations":[{"claim":"c3","evidence":"e3","reasoning":"r3","accepted":true},{"claim":"c3","evidence":"e7","reasoning":"survey3","accepted":false},{"claim":"c3","evidence":"e11","reasoning":"r7","accepted":true}]},{"id":4,"openingClaim":"c4","opponent":{"claim":["Do not create the proposed quiet zone: it could reduce usable seating at peak time.","反对拟议的安静区方案：高峰时段可用的座位可能会减少。"],"evidence":["Our first floor plan blocked six seats at lunchtime. I want a count for the revised layout at the same hour.","初版布局在午休时挡住了六个座位。我想看新版在同一时段能坐多少人。"],"sound":["That seating loss shows why I would hold off on the proposed layout until we check usable seating at peak time.","这次减少了可用座位，所以我主张先核实拟议布局在高峰时段的可用座位数，再决定是否采用。"],"strawman":["Your proposal means nobody should ever be allowed to talk at school.","你的提议等于不准任何人在学校说话。"],"slippery_slope":["Create a quiet zone and the library will eventually bar all students from entering.","一设安静区，图书馆最后就会不让任何学生进门。"],"ad_hominem":["You dislike noise, so your library argument is not worth considering.","你讨厌噪音，所以你的图书馆方案不值得考虑。"]},"combinations":[{"claim":"c4","evidence":"e4","reasoning":"r4","accepted":true},{"claim":"c4","evidence":"e8","reasoning":"survey4","accepted":false},{"claim":"c4","evidence":"e12","reasoning":"r8","accepted":true}]},{"id":5,"openingClaim":"c5","opponent":{"claim":["Keep phones with students during lessons so urgent family messages can reach them.","上课时让学生随身带着手机，以便接收家长的紧急消息。"],"evidence":["A family once changed pickup at short notice by texting a pupil. How quickly could the office relay that message?","有家长临时发短信改了接送地点。如果改由办公室转达，多久能通知学生？"],"sound":["An unexpected pickup change can be time-sensitive. I would keep direct access unless the office can relay urgent messages promptly.","接送安排临时变动可能很紧急。除非办公室能及时转达，否则我主张保留学生直接接收的渠道。"],"strawman":["You want students to have no way to contact their families ever.","你是想让学生永远没办法联系家人。"],"slippery_slope":["Put phones in lockers during lessons and soon the school will cut off every form of contact with families.","上课时把手机放进储物柜，很快学校就会切断学生与家人的所有联系。"],"ad_hominem":["Only someone who never gets important messages would propose lockers, so the rule is wrong.","只有从没收到过重要消息的人才会提议存柜，所以这个规定不对。"]},"combinations":[{"claim":"c5","evidence":"e13","reasoning":"r9","accepted":true},{"claim":"c5","evidence":"e14","reasoning":"survey5","accepted":false},{"claim":"c5","evidence":"e15","reasoning":"r10","accepted":true}]},{"id":6,"openingClaim":"c6","opponent":{"claim":["Keep a no-AI rule for homework because students can submit generated answers as their own.","家庭作业仍应禁止使用 AI，因为学生可能把生成的答案当成自己的作业提交。"],"evidence":["Teachers missed three planted AI answers when they saw only the final work. What else could they check?","老师只看答案时，漏掉了三份预先放入的AI代写作业。还能查什么？"],"sound":["A correct final answer does not show who solved it. I would keep the ban unless a check can test students’ own reasoning.","答案正确不代表题目是学生自己解的。除非能检查学生本人的推理，否则我主张保留禁令。"],"strawman":["You want AI to write every assignment so students never have to think.","你想让 AI 代写所有作业，好让学生再也不用思考。"],"slippery_slope":["Permit a single AI hint and before long nobody at school will know how to solve a problem alone.","只要允许一次 AI 提示，很快全校就没人会独立解题了。"],"ad_hominem":["Students who ask for AI hints are lazy, so a hints policy must be a bad idea.","想要 AI 提示的学生都很懒，所以允许提示肯定是坏主意。"]},"combinations":[{"claim":"c6","evidence":"e16","reasoning":"r11","accepted":true},{"claim":"c6","evidence":"e17","reasoning":"survey6","accepted":false},{"claim":"c6","evidence":"e18","reasoning":"r12","accepted":true}]},{"id":7,"openingClaim":"c7","opponent":{"claim":["Keep weekend deadlines available for students who need more time to finish work.","保留周末截止的选项，给需要更多时间的学生留出余地。"],"evidence":["Eight pupils finished on Saturday last time. What time can we offer them before a Friday deadline?","上次有八人到周六才完成。如果周五截止，能给他们留出什么时间？"],"sound":["Removing the weekend option could hurt those students unless the school provides time before Friday’s deadline.","如果学校不在周五截止前安排时间，取消周末选项可能对这些学生不利。"],"strawman":["You want students to never do homework on any day.","你想让学生任何一天都不用做作业。"],"slippery_slope":["Remove weekend deadlines and soon students will stop doing assignments even on weekdays.","取消周末截止，很快学生连平日的作业也不做了。"],"ad_hominem":["The students proposing this are irresponsible, so there is nothing worth considering.","提出这项建议的学生不负责任，所以这个提议不值得考虑。"]},"combinations":[{"claim":"c7","evidence":"e19","reasoning":"r13","accepted":true},{"claim":"c7","evidence":"e20","reasoning":"survey7","accepted":false},{"claim":"c7","evidence":"e21","reasoning":"r14","accepted":true}]},{"id":8,"openingClaim":"c8","opponent":{"claim":["Keep an official uniform because a single standard is easier for staff to apply consistently.","保留指定校服，因为统一标准更便于工作人员一致地执行。"],"evidence":["Two teachers disagreed about the same shoes. There was no written example to consult.","两位老师对同一双鞋的判断不同，当时没有书面示例可查。"],"sound":["Ambiguous standards leave room for inconsistent decisions. I would keep uniforms until a written alternative proves clear in practice.","模糊的标准可能让不同的人作出不一致的判定。在书面替代方案实际证明足够清楚之前，我主张保留校服。"],"strawman":["You want the school to have no dress rules at all.","你是想让学校彻底取消所有着装规范。"],"slippery_slope":["Allow basic clothes instead of an official kit and soon no one will follow any school rule.","允许基本款替代指定校服，很快就没人遵守任何校规了。"],"ad_hominem":["Anyone against uniforms just wants to show off, so their proposal is worthless.","反对校服的人只想炫耀，所以他们的提议毫无价值。"]},"combinations":[{"claim":"c8","evidence":"e22","reasoning":"r15","accepted":true},{"claim":"c8","evidence":"e23","reasoning":"survey8","accepted":false},{"claim":"c8","evidence":"e24","reasoning":"r16","accepted":true}]},{"id":9,"openingClaim":"c9","opponent":{"claim":["Keep the same grade for all group members to reward cooperation rather than separate pieces of work.","小组成员继续同分，以奖励合作而不是各自完成的部分。"],"evidence":["The last report required teammates to review each other’s drafts. Will the new marks still reward that shared work?","上次交报告前组员要互审草稿。新评分办法还会奖励这部分合作吗？"],"sound":["One shared outcome gives students a reason to help each other. I would keep a joint grade unless an alternative preserves that incentive.","共同成果给学生一个相互帮助的理由。除非替代办法能保留这种动力，否则我主张继续给共同分。"],"strawman":["You want students to work alone and never collaborate.","你想让学生独自完成所有作业，再也不合作。"],"slippery_slope":["Grade one student’s work separately and soon students will refuse to help anyone in any class.","只要给某名学生的工作单独打分，很快学生在哪门课上都不愿帮助别人。"],"ad_hominem":["Students who want individual marks are selfish, so their grading plan is wrong.","想要个人分的学生都很自私，所以他们的评分方案不对。"]},"combinations":[{"claim":"c9","evidence":"e25","reasoning":"r17","accepted":true},{"claim":"c9","evidence":"e26","reasoning":"survey9","accepted":false},{"claim":"c9","evidence":"e27","reasoning":"r18","accepted":true}]}],"cards":{"claims":[{"id":"c1","type":"claim","topic":1,"textEn":"Test a 45-minute homework cap for one month.","textZh":"试行一个月，把每日作业限制在 45 分钟内。"},{"id":"c2","type":"claim","topic":2,"textEn":"Try a strategy-game warm-up before spatial-puzzle practice.","textZh":"做空间谜题前，先用策略游戏热身。"},{"id":"c3","type":"claim","topic":3,"textEn":"Try starting classes an hour later to see if students sleep longer.","textZh":"试行推迟一小时上课，观察学生睡眠是否增加。"},{"id":"c4","type":"claim","topic":4,"textEn":"Pilot a quiet zone rather than requiring silence throughout the library.","textZh":"先试行图书馆安静区，而不是要求全馆保持安静。"},{"id":"c5","type":"claim","topic":5,"textEn":"Pilot keeping phones in lockers during lessons, with the school office relaying urgent messages.","textZh":"试行上课时把手机放在储物柜里，紧急消息由校办公室转达。"},{"id":"c6","type":"claim","topic":6,"textEn":"Pilot allowing AI hints, but not AI-written answers, for designated homework.","textZh":"在指定的家庭作业中试行允许 AI 提示，但不允许 AI 代写答案。"},{"id":"c7","type":"claim","topic":7,"textEn":"Test a rule that no required homework is due or assigned for the weekend.","textZh":"试行周末不布置必做作业，也不把必做作业的截止时间安排在周末。"},{"id":"c8","type":"claim","topic":8,"textEn":"Allow a basic dress code instead of requiring one official uniform kit every day.","textZh":"允许基本着装规范，不要求学生每天穿同一套指定校服。"},{"id":"c9","type":"claim","topic":9,"textEn":"Give group projects a shared grade for the final product and an individual grade for each student’s work.","textZh":"小组作品计共同分，每名学生自己的工作另计个人分。"}],"evidence":[{"id":"e1","type":"evidence","topic":1,"textEn":"In a fictional trial, the class using the 45-minute cap reported less fatigue than before the trial. Its average quiz score stayed the same.","textZh":"在一次虚构试点中，实行 45 分钟上限的班级报告说，他们比试点前更少感到疲劳，小测平均分保持不变。","quality":"direct"},{"id":"e2","type":"evidence","topic":2,"textEn":"In the class simulation, students assigned the game warm-up solved more spatial puzzles than those assigned a word warm-up.","textZh":"在课堂模拟情境中，分到游戏热身组的学生比文字热身组解出了更多空间谜题。","quality":"direct"},{"id":"e3","type":"evidence","topic":3,"textEn":"In the trial scenario, the class starting an hour later averaged 40 more minutes of sleep than the matched comparison class.","textZh":"在模拟试点中，晚一小时上课的班级比条件相近的对照班平均多睡了 40 分钟。","quality":"direct"},{"id":"e4","type":"evidence","topic":4,"textEn":"In the library simulation, quiet-zone users reported fewer interruptions while the group area remained in use.","textZh":"在图书馆模拟情境中，安静区使用者报告受到的干扰更少，小组区也仍有人使用。","quality":"direct"},{"id":"e5","type":"evidence","topic":1,"textEn":"In a fictional class survey, 14 of 20 students said they felt tired after doing more than 45 minutes of homework.","textZh":"在一次虚构的班级调查中，20 名学生里有 14 人说，做超过 45 分钟的作业后会感到疲劳。","quality":"weak","feedback":"evidenceCapNotTested"},{"id":"e6","type":"evidence","topic":2,"textEn":"Most pupils in the class voted for video games as their favourite warm-up.","textZh":"班级投票中，多数同学最喜欢用电子游戏热身。","quality":"weak"},{"id":"e7","type":"evidence","topic":3,"textEn":"One pupil wrote in a diary, “I prefer starting classes later.”","textZh":"一名学生在日记里写道：“我更喜欢晚点上课。”","quality":"weak"},{"id":"e8","type":"evidence","topic":4,"textEn":"The library poster reads, “Quiet helps us concentrate.”","textZh":"图书馆海报写着：“安静有助于专注。”","quality":"weak"},{"id":"e9","type":"evidence","topic":1,"textEn":"In a simulated test of a science project that usually took more than 45 minutes at a stretch, the group left its equipment set up overnight. It finished on time in two homework sessions, each no longer than 45 minutes.","textZh":"在一次模拟测试中，小组把一个通常需要连续做超过 45 分钟的科学项目分成两次完成。器材装好后保留到第二天，每次用时不超过 45 分钟，最后按时交付。","quality":"direct","rebuttal":true},{"id":"e10","type":"evidence","topic":2,"textEn":"In three simulated sessions with a five-minute timer, the game warm-up ended on time every time. Each class kept all 20 minutes of puzzle practice.","textZh":"在三次设有五分钟计时的模拟课中，游戏热身每次都准时结束。每节课都保留了完整的 20 分钟谜题练习时间。","quality":"direct","rebuttal":true},{"id":"e11","type":"evidence","topic":3,"textEn":"In the simulated pilot, the transportation team shifted the affected bus route by one hour without canceling any stops.","textZh":"模拟试点中，交通团队将受影响的校车线路推迟一小时，没有取消任何站点。","quality":"direct","rebuttal":true},{"id":"e12","type":"evidence","topic":4,"textEn":"In matched simulated peak periods, staff counted 24 usable seats before the change and 24 usable seats with the proposed quiet-zone layout. The count excluded blocked seats in both layouts.","textZh":"在条件相近的模拟高峰时段，工作人员发现调整前有 24 个可用座位，拟议的安静区布局也有 24 个可用座位。两种布局的统计都排除了受阻、无法使用的座位。","quality":"direct","rebuttal":true},{"id":"e13","type":"evidence","topic":5,"textEn":"In a fictional pilot, a class using lockers averaged two phone-related interruptions per lesson, compared with six before the pilot.","textZh":"在一次虚构试点中，采用存柜规则的班级每节课平均有两次手机干扰，试点前为六次。","quality":"direct"},{"id":"e14","type":"evidence","topic":5,"textEn":"Most students surveyed said they liked their phones.","textZh":"受访学生中，多数说自己喜欢手机。","quality":"weak"},{"id":"e15","type":"evidence","topic":5,"textEn":"In the same pilot, office staff reached the affected students within five minutes in all four urgent family messages logged.","textZh":"在同一次试点中，校办公室记录了四条家长紧急消息，每次都在五分钟内联系到了相关学生。","quality":"direct","rebuttal":true},{"id":"e16","type":"evidence","topic":6,"textEn":"In a fictional trial, 18 of 24 students using hint-only tools solved a similar problem on their own the next day; 13 of 24 in the comparison class did.","textZh":"在一次虚构试验中，使用仅提示工具的 24 名学生中，18 人第二天独立解出一道类似题；对照班的 24 人中有 13 人解出。","quality":"direct"},{"id":"e17","type":"evidence","topic":6,"textEn":"Pupils said their favourite thing about AI was the quick reply.","textZh":"学生说AI最吸引他们的是回复快。","quality":"weak"},{"id":"e18","type":"evidence","topic":6,"textEn":"In the simulated pilot, explanation checks detected all three copied answers that teachers had planted. The checks did not cover untested assignments.","textZh":"在模拟试点中，解释题的检查发现了教师预先放入的三份照抄答案，但没有覆盖其他未经检查的作业。","quality":"direct","rebuttal":true},{"id":"e19","type":"evidence","topic":7,"textEn":"In a simulated month, a class with homework-free weekends reported less Monday fatigue, while its weekly quiz average stayed the same.","textZh":"在一个月的模拟情境中，周末无必做作业的班级报告周一疲劳更少，每周小测平均分保持不变。","quality":"direct"},{"id":"e20","type":"evidence","topic":7,"textEn":"Two parents described their weekends as packed with activities.","textZh":"两位家长说周末的活动排得很满。","quality":"weak"},{"id":"e21","type":"evidence","topic":7,"textEn":"In the same simulation, a Friday deadline and school study period let all eight students who needed extra time finish before the weekend.","textZh":"在同一模拟情境中，周五截止并安排校内自习，让八名需要额外时间的学生都在周末前完成了作业。","quality":"direct","rebuttal":true},{"id":"e22","type":"evidence","topic":8,"textEn":"In a fictional school price comparison, a replacement set that met the basic dress code cost 90 yuan; the required official kit cost 260 yuan.","textZh":"在一次虚构的校内价格比较中，换购一套符合基本着装规范的衣服要 90 元，指定校服套装要 260 元。","quality":"direct"},{"id":"e23","type":"evidence","topic":8,"textEn":"Most of one class voted for navy as their favourite colour.","textZh":"一个班的大部分同学投票选了最喜欢的藏青色。","quality":"weak"},{"id":"e24","type":"evidence","topic":8,"textEn":"In a two-week simulated trial with a one-page dress guide, staff logged four dress-code disagreements, the same number as in the prior two weeks under uniforms.","textZh":"在配有一页着装指南的两周模拟试点中，工作人员记录了四次着装争议，与上一段实行校服的两周相同。","quality":"direct","rebuttal":true},{"id":"e25","type":"evidence","topic":9,"textEn":"In a fictional grading exercise, one group’s version history showed that one member completed six sections and another completed one, yet both received the same final product grade.","textZh":"在一次虚构的评分练习中，一组的版本记录显示，一名成员完成了六个部分，另一名只完成一个，但两人的最终作品得分相同。","quality":"direct"},{"id":"e26","type":"evidence","topic":9,"textEn":"Most pupils surveyed said they enjoyed working with friends.","textZh":"多数受访同学说自己喜欢和朋友合作。","quality":"weak"},{"id":"e27","type":"evidence","topic":9,"textEn":"In a simulated trial with split grades, four of five groups met the joint peer-review deadline, the same as when grades were entirely shared.","textZh":"在采用拆分评分的模拟试点中，五组里有四组按时完成共同的互评环节，与全部采用共同分时相同。","quality":"direct","rebuttal":true}],"reasoning":[{"id":"r1","type":"reasoning","topic":1,"textEn":"The trial suggests a cap could reduce fatigue without hurting these quiz results, so it is worth testing here.","textZh":"试点表明时长上限可能减轻疲劳，又不影响这次小测成绩，所以值得在本校试行。"},{"id":"r2","type":"reasoning","topic":2,"textEn":"The comparison supports trying the warm-up for this kind of puzzle, not claiming that games improve every skill.","textZh":"这组对照支持在这类谜题前试用游戏热身，但不能证明游戏能提高所有能力。"},{"id":"r3","type":"reasoning","topic":3,"textEn":"The comparison suggests the extra morning time may improve sleep; a trial here can test whether that benefit repeats.","textZh":"这组对照表明早上多出的时间可能改善睡眠；本校可试点验证这一收益。"},{"id":"r4","type":"reasoning","topic":4,"textEn":"The simulated result supports separating quiet and group activities rather than banning group work everywhere.","textZh":"模拟结果支持将安静学习与小组活动分区，而不是全馆禁止小组学习。"},{"id":"r5","type":"reasoning","topic":1,"textEn":"Keeping the setup intact let the group pause without redoing its work. This project could meet a strict daily cap without one uninterrupted block.","textZh":"保留已装好的器材，让小组可以暂停而不用返工。这个项目不必连续做完，也能遵守严格的每日限时。","rebuttal":true},{"id":"r6","type":"reasoning","topic":2,"textEn":"The earlier warm-up overran. None of the three timed sessions overran. That supports trying the timed format while keeping all the practice time.","textZh":"先前的热身曾经超时。这三次计时热身都没有超时。这支持在不缩短练习时间的前提下，试行计时版热身。","rebuttal":true},{"id":"r7","type":"reasoning","topic":3,"textEn":"The route did need a new timetable, but the pilot kept every stop. It shows service coverage can be preserved, not that the change is free or disruption-free.","textZh":"这条线路确实需要调整时刻，但试点保留了所有站点。这说明可以维持服务覆盖，不代表调整没有成本或不会造成不便。","rebuttal":true},{"id":"r8","type":"reasoning","topic":4,"textEn":"Usable seating was unchanged at simulated peak time under the proposed layout. That answers Chen Rui’s seating concern for this comparison, not for every quiet-zone design.","textZh":"拟议布局在模拟高峰时段没有减少可用座位。这回应了陈睿对本次布局比较的担忧，但不代表所有安静区设计都不会减少座位。","rebuttal":true},{"id":"r9","type":"reasoning","topic":5,"textEn":"Fewer recorded interruptions support trying lockers during lessons. This comparison alone does not prove lockers caused the decrease.","textZh":"记录到的干扰更少，支持试行上课存柜。这组比较本身不能证明干扰减少是存柜造成的。"},{"id":"r10","type":"reasoning","topic":5,"textEn":"The office route handled the urgent messages logged in the pilot. That supports retaining it as an exception, not promising every message will be immediate.","textZh":"办公室渠道处理了试点记录中的紧急消息。这支持保留该例外渠道，但不保证每条消息都能立即送达。","rebuttal":true},{"id":"r11","type":"reasoning","topic":6,"textEn":"The follow-up measured independent solving, not just submitted work. This supports trying hint-only help for this type of problem.","textZh":"后续测试衡量的是独立解题能力，而不只是上交的作业。这支持在这类题上试用仅提示式辅导。"},{"id":"r12","type":"reasoning","topic":6,"textEn":"Asking students to explain their steps can catch some answer copying. The simulated check supports trying that safeguard, not treating it as foolproof.","textZh":"要求学生解释步骤可以发现部分照抄。模拟检查支持试用这一措施，但不能把它当成万无一失的办法。","rebuttal":true},{"id":"r13","type":"reasoning","topic":7,"textEn":"The class reported less Monday fatigue without a lower quiz average during the trial. That supports a temporary test, not a claim about every school.","textZh":"试行期间，该班周一疲劳减少，小测平均分未下降。这支持短期试行，但不能推广到所有学校。"},{"id":"r14","type":"reasoning","topic":7,"textEn":"Providing study time at school gave these students another way to finish. This supports pairing the rule with a school study period.","textZh":"校内自习给这些学生提供了另一种完成作业的办法。这支持把周末规则与校内自习配套试行。","rebuttal":true},{"id":"r15","type":"reasoning","topic":8,"textEn":"Buying approved basics instead of a single required kit could lower replacement costs. The comparison does not show how much every family would save.","textZh":"购买符合规范的基本款，而不是指定套装，可能降低更换成本。这组比较不能说明每个家庭会省多少钱。"},{"id":"r16","type":"reasoning","topic":8,"textEn":"A written guide made flexible rules clear enough not to increase logged disputes during this pilot. That supports retaining the guide in a longer trial.","textZh":"在这个试点中，书面指南使弹性规则足够清楚，记录到的争议没有增多。这支持在更长期试点中继续使用指南。","rebuttal":true},{"id":"r17","type":"reasoning","topic":9,"textEn":"A product grade measures the outcome, not each person’s contribution. A separate individual grade can recognize work that the shared grade misses.","textZh":"作品分衡量的是成果，而不是每个人的贡献。单独的个人分可以体现共同分忽略的工作。"},{"id":"r18","type":"reasoning","topic":9,"textEn":"Keeping a shared grade held groups accountable for joint review in this trial. Separate individual marks need not remove that shared incentive.","textZh":"保留共同分，在本次试点中仍让各组对共同互评负责。增加个人分不一定会消除这种共同动力。","rebuttal":true},{"id":"survey1","topic":1,"type":"reasoning","textEn":"Fourteen students felt tired after 45 minutes, so stopping then should raise quiz scores.","textZh":"14人做题超过45分钟后感到疲劳，限时后他们的小测成绩应该会提高。"},{"id":"reach1","topic":1,"type":"reasoning","textEn":"With the class average unchanged, no student lost marks under the cap.","textZh":"班级均分没有变化，可见限时后没有学生分数下降。","gap":["The average can stay level if one score rises and another falls. Do we have individual scores?","有人升分、有人降分，均分也能不变。我们有每个人的分数吗？"]},{"id":"survey2","topic":2,"type":"reasoning","textEn":"Students like games, so they will solve more puzzles after playing.","textZh":"大家喜欢游戏，玩完应该能解出更多谜题。"},{"id":"reach2","topic":2,"type":"reasoning","textEn":"The extra puzzles solved show that strategy games improve reasoning in other subjects too.","textZh":"游戏组多解出了几道谜题，说明游戏也提高了其他学科的推理能力。","gap":["The test counted spatial puzzles. Which other subjects did it test?","测的是空间谜题。还测了哪门学科？"]},{"id":"survey3","topic":3,"type":"reasoning","textEn":"A student prefers starting classes later, so the class will sleep longer.","textZh":"有同学更喜欢晚点上课，说明全班都能睡得更久。"},{"id":"reach3","topic":3,"type":"reasoning","textEn":"Forty extra minutes on average means every pupil gained forty minutes.","textZh":"平均多睡40分钟，说明每位同学都多睡了40分钟。","gap":["An average describes a group. Do we know any one pupil’s change?","平均数描述全班。我们知道每个人多睡了多久吗？"]},{"id":"survey4","topic":4,"type":"reasoning","textEn":"The poster stresses quiet, so a new zone will reduce interruptions.","textZh":"海报强调安静的重要性，所以划区就能减少干扰。"},{"id":"reach4","topic":4,"type":"reasoning","textEn":"Fewer interruptions in the quiet zone mean the whole library became quieter.","textZh":"安静区内干扰减少，说明整个图书馆都更安静了。","gap":["Who reported fewer interruptions? Did the group area report the same change?","是谁报告干扰减少的？小组区也有同样的记录吗？"]},{"id":"survey5","topic":5,"type":"reasoning","textEn":"Students like their phones, so keeping them nearby causes classroom disruptions.","textZh":"大家喜欢手机，所以带手机进课堂就会干扰上课。"},{"id":"reach5","topic":5,"type":"reasoning","textEn":"The fall from six interruptions to two proves lockers alone prevented four interruptions per lesson.","textZh":"干扰从六次降到两次，说明仅靠存柜就能让每节课少受四次干扰。","gap":["We have before and after counts. Did anything else change during the pilot?","我们有前后两组次数。试点期间还有别的变化吗？"]},{"id":"survey6","topic":6,"type":"reasoning","textEn":"Fast answers let students work alone, so they have learned to solve problems independently.","textZh":"AI回复快，学生不用等老师，说明他们学会了独立解题。"},{"id":"reach6","topic":6,"type":"reasoning","textEn":"Eighteen successes show the hints taught those eighteen pupils how to solve the problem.","textZh":"18人做对了，说明这18人都是靠提示才学会解题的。","gap":["Thirteen succeeded without hints. How many of the eighteen might have succeeded anyway?","没用提示也有13人做对。那18人里有几人本来就会？"]},{"id":"survey7","topic":7,"type":"reasoning","textEn":"Two families had busy weekends, so moving the deadline will reduce Monday fatigue.","textZh":"两户家庭周末很忙，改截止时间就能减轻学生周一的疲劳。"},{"id":"reach7","topic":7,"type":"reasoning","textEn":"One month of stable quiz scores shows the new deadline will work for the full year.","textZh":"一个月的小测均分稳定，说明全年沿用新截止时间也不会影响成绩。","gap":["Did the month include exam weeks or long projects?","这个月包括考试周或长期项目吗？"]},{"id":"survey8","topic":8,"type":"reasoning","textEn":"A popular colour will settle disagreements over what pupils may wear.","textZh":"选大家喜欢的颜色就能解决着装争议。"},{"id":"reach8","topic":8,"type":"reasoning","textEn":"The price gap means every family will save 170 yuan this year.","textZh":"两套衣服相差170元，每个家庭今年都能省下170元。","gap":["Will every family replace a full set this year?","每个家庭今年都要换购整套衣服吗？"]},{"id":"survey9","topic":9,"type":"reasoning","textEn":"People like working with friends, so everyone deserves the same mark.","textZh":"大家喜欢和朋友合作，说明给所有人同分最公平。"},{"id":"reach9","topic":9,"type":"reasoning","textEn":"Six sections versus one means the first student deserves exactly six times the individual mark.","textZh":"一人写六节、另一人写一节，前者的个人分就该是后者的六倍。","gap":["Were the sections equally hard? Who did the editing and review?","每节难度相同吗？谁负责修改和互审？"]}]}}</script>
 <script id="pilot-data" type="application/json">
 {
  "motion":["Should our class try a 45-minute daily homework cap for one month?","班级要不要试行一个月的每日作业 45 分钟上限？"],
@@ -4834,7 +4779,7 @@
  2. AUDIO & SHOUT BANNERS
  ===================================================================== */
  const Audio = (() => {
- let ctx = null;
+ let ctx = null;const sounding=new Set();
  let muted = localStorage.getItem("debate28_muted") === "true";
  function ensure() {
  if (muted) return null;
@@ -4856,11 +4801,12 @@
  g.gain.setValueAtTime(vol, t0);
  g.gain.exponentialRampToValueAtTime(0.001, t0 + dur);
  osc.connect(g); g.connect(c.destination);
- osc.start(t0); osc.stop(t0 + dur);
+ sounding.add(osc);osc.onended=()=>sounding.delete(osc);osc.start(t0); osc.stop(t0 + dur);
  }
  return {
+ theme: phase=>[[196,294,330,247],[220,262,247,220],[165,175,165,330],[294,370,440,587],[392,494,587,784]][phase].forEach((n,i)=>tone(n,.36,'triangle',.042,i*.16)),
  isMuted: () => muted,
- toggleMute: () => { muted = !muted; localStorage.setItem("debate28_muted", String(muted)); return muted; },
+ toggleMute: () => { muted = !muted;if(muted)for(const osc of sounding)osc.stop(); localStorage.setItem("debate28_muted", String(muted)); return muted; },
  blip: () => tone(540 + Math.random() * 70, 0.035, "triangle", 0.04),
  click: () => tone(520, 0.05, "sine", 0.06),
  flip: () => tone(360, 0.06, "sine", 0.06),
@@ -4868,7 +4814,7 @@
  holdIt: () => { [220, 277.2, 329.6, 440].forEach((f, i) => tone(f, 0.28, "sawtooth", 0.06, i * 0.02)); },
  objection: () => { [261.6, 329.6, 392.0, 523.2].forEach((f, i) => tone(f, 0.32, "sawtooth", 0.07, i * 0.02)); },
  penalty: () => { tone(210, 0.14, "sawtooth", 0.08, 0); tone(140, 0.22, "sawtooth", 0.08, 0.11); },
- fanfare: () => { [523.25, 659.25, 783.99, 1046.5].forEach((n, i) => tone(n, 0.28, "triangle", 0.1, i * 0.1)); }
+ fanfare: () => { Audio.theme(4); [523.25, 659.25, 783.99, 1046.5].forEach((n, i) => tone(n, 0.28, "triangle", 0.1, i * 0.1)); }
  };
  })();
 
@@ -5188,8 +5134,8 @@ function recess(col){
  renderSide();
  col.querySelector('#recess').scrollIntoView({block:'nearest'})
 }
-function startTrialCase(cData) {
- state.tip=null;state.spent=0;state.presses=0;
+function startTrialCase(cData,lead=null) {
+ state.lead=lead;state.room="idle";state.tip=null;state.spent=0;state.presses=0;
  resetCredibility();state.cityDecision=null;
  state.check=null;
  window.scrollTo(0,0);state.caseData = cData;
@@ -5213,9 +5159,9 @@ function startTrialCase(cData) {
  state.mobileDrawerOpen = false;
  state.clerkDismissed = localStorage.getItem('debate28_guide_seen')==='1';
  state.lastForgeError = false;
- state.telemetry = { build:"2.9.2",initialLanguage:lang,caseId: cData.id, startedAt: new Date().toISOString(), abConfig, langSwitches: 0, stages: {} };
+ state.telemetry = { build:"2.9.3",initialLanguage:lang,caseId: cData.id, startedAt: new Date().toISOString(), abConfig, langSwitches: 0, stages: {} };
  applyAutoUnlocks(0);
- Audio.gavel();
+ Audio.gavel();Audio.theme(0);
  render();
  runTypewriter(`“${t(cData.stages[0].statements[0].text)}”`);
  }
@@ -5241,7 +5187,7 @@ function startTrialCase(cData) {
  }
 
  function pressCurrent() {
- state.presses++;
+ state.room="press";state.presses++;Audio.theme(1);
  const st = state.caseData.stages[state.stageIdx];
  const sm = st.statements[state.stmtIdx];
  const slog = ensureLog(st.id);
@@ -5278,6 +5224,7 @@ function startTrialCase(cData) {
  if (!evId || !state.unlockedEv.has(evId) || state.phase!=="cross") return;
  if(!cited && ['ev_emergency','ev_stagger'].includes(evId) && st.requiredEvidenceId===evId)return jointExhibit(evId);
  if(!cited && state.caseData.id===BUILTIN_CASES[0].id && state.stageIdx<2 && evId===st.requiredEvidenceId)return examine(evId);
+ state.room="present";Audio.theme(2);
  const slog = ensureLog(st.id);
  if (!slog.firstPresentedEvidenceId) slog.firstPresentedEvidenceId = evId;
  slog.events.push({ ts: new Date().toISOString(), type: "present", stmtId: sm.id, evId });
@@ -5385,7 +5332,7 @@ function startTrialCase(cData) {
 
  function finishStage(st, orderedCards) {
  Audio.gavel();
- if(BUILTIN_CASES.includes(state.caseData))earn('wins',state.caseData.id+'/'+st.id);
+ Audio.theme(3);saveRuling(st);if(BUILTIN_CASES.includes(state.caseData))earn('wins',state.caseData.id+'/'+st.id);
  flushTypewriter();
  state.phase = "resolved";state.judgeExpr="impressed";
  state.feedback = null;
@@ -5425,7 +5372,7 @@ function startTrialCase(cData) {
  if (!tp) return;
  state.screen = "arena";
  state.arena = {
- topic: tp,
+ topic: tp, choices:choices(tp.fallacy),
  step: "fallacy", // fallacy | cer | done
  judgeExpr: "neutral",
  rivalCornered: false,
@@ -5441,6 +5388,8 @@ function startTrialCase(cData) {
  const ar = state.arena;
  if (!ar || ar.step !== "fallacy") return;
  const ok = choiceId === ar.topic.fallacy;
+ tally(ar.topic.fallacy,ok,'arena');
+ if(ok)snapshot(ar.topic.fallacy,ar.topic.title,both('热身|Warm-up'),ar.topic.opponentStmt,ar.topic.fallacyExplain,ar.topic.cards.find(x=>x.track==='A').text);
  if (ok) {
  flashShout("objection");
  ar.judgeExpr = "impressed"; ar.rivalCornered = true;
@@ -5673,6 +5622,11 @@ function nextFloor(a){
 function bindFloor(a,el){
  const refresh=()=>{render();el.querySelector('#floor-round').scrollIntoView({block:'nearest'})};
  el.querySelectorAll('[data-floor]').forEach(b=>b.onclick=()=>{
+  tally(a.floor.kind==='sound'?'ok':a.floor.kind,b.dataset.floor===a.floor.kind,'floor');
+  if(b.dataset.floor===a.floor.kind&&a.floor.kind!=='sound'){
+   const pair=x=>({en:x[0],zh:x[1]});
+   snapshot(a.floor.kind,pair(clubNames[a.id-1]),both('场下提问|From the floor'),pair(a.motion.opponent[a.floor.kind]),pair(a.motion.opponent.evidence),pair(floorReplies[a.floor.kind]))
+  }
   if(b.dataset.floor!==a.floor.kind){a.floor.wrong=b.dataset.floor;Audio.flip()}
   else{
    a.floor.won=true;Audio.fanfare();
@@ -5765,7 +5719,7 @@ function playClub(){
  }
 }
 function openFour(){
- const panel=document.createElement('dialog');panel.id='four-panel';
+ const panel=document.createElement('dialog');panel.id='four-panel';panel.setAttribute('aria-label',ui('消失的四人','The Missing Four'));
  panel.innerHTML='<button class="btn-secondary">← '+ui('返回大厅','Back to hub')+'</button><iframe title="The Missing Four"></iframe>';
  document.body.append(panel);panel.onclose=()=>panel.remove();panel.querySelector('button').onclick=()=>panel.close();
  panel.querySelector('iframe').srcdoc=JSON.parse(document.getElementById('four-source').textContent).replace("get('lang')??navigator.language.startsWith('zh')",lang==='zh'?'1':'0');
@@ -5909,11 +5863,11 @@ function hearingView(){
  }else{
  content=`<h2>${summary?(h.plan===0?ui('预留方案通过','Reserved seats approved'):ui('每日登记方案通过','Daily sign-ups approved')):ui('休会重议','Hearing adjourned')}</h2>
  <p>${T(c.statements[2])}</p>
- ${summary?`${hearingRecord(h)}<button class="btn-primary" id="next-city">${ui('第三案 · 幽灵拥堵 →','Case 03 · The Phantom Surge →')}</button>`:''}
+ ${summary?`<div class="encounter">${ui('操场边，陈睿按停秒表。“我总盯着人数，忘了那是一个个人。下一案换我帮你找漏掉的人。”','By the track, Chen stops his watch. “I kept counting seats and forgot the people. Next time I’ll help you find who’s missing.”')}</div>${hearingRecord(h)}<button class="btn-primary" id="next-city">${ui('第三案 · 幽灵拥堵 →','Case 03 · The Phantom Surge →')}</button>`:''}
  <button class="btn-secondary" id="retry-same">${ui('原档重试','Retry file')}</button> <button class="btn-secondary" id="new-file">${ui('更换档案','Change record')}</button>`;
  }
  el.innerHTML=`<div class="club hearing"><div class="rv-label">${title}　${ui('信誉','Credibility')} ${'◆'.repeat(h.health)+'◇'.repeat(3-h.health)}</div>
- <div class="hearing-grid"><div><div class="speaker">${rivalPortrait('chen',h.phase===2)}<b>${ui('陈睿 · 学生代表','Chen Rui · Student delegate')}</b></div>${content}${warning}</div>
+ <div class="hearing-grid"><div>${h.phase===0&&localStorage.getItem('debate28_path_1')?'<div class="encounter">'+ui('周主任把保温杯放在登记册上。“上次我数错班，这次可别把人次当人数。”','Zhou rests his flask on the register. “I miscounted classes. Don’t count visits as people.”')+'</div>':''}<div class="speaker">${rivalPortrait('chen',h.phase===2)}<b>${ui('陈睿 · 学生代表','Chen Rui · Student delegate')}</b></div>${content}${warning}</div>
  <aside><b>${ui('档案 · 查阅和追问不扣盾','File · Read and question freely')}</b><div class="rv-btns">${actions}</div><div class="club-talk">${book}</div>
  ${h.phase===0?`<p>${ui('用所选材料回应当前证词。三次不同的无据断言会导致休会。','Use this record to answer the selected statement. Three distinct unsupported submissions adjourn the hearing.')}</p>${verdicts.map((d,i)=>`<button class="btn-secondary" data-rule="${i}">${T(d)}</button>`).join(' ')}`:''}
  ${h.attempts.map((a,i)=>'<details><summary>'+ui('陈词草稿','Draft')+' '+(i+1)+'</summary>'+a.map(card).join('<br>')+'</details>').join('')}</aside></div></div>`;
@@ -5985,7 +5939,9 @@ function earn(key,value){
 function precedentBook(){
  const pages=BUILTIN_CASES.flatMap(c=>c.stages.map((s,i)=>{
   if(!book.wins.includes(c.id+'/'+s.id))return '';
-  const ev=c.evidence.find(e=>e.id===s.requiredEvidenceId);
+  const stored=journal.cases[c.id+'/'+s.id];
+  if(Array.isArray(stored)){const [title,stage,claim,record,fix]=stored;return archiveRow({title,stage,claim,record,fix})}
+  const ev=c.evidence.find(e=>e.id===s.requiredEvidenceId);if(!ev)return '';
   const label=c===BUILTIN_CASES[0]?[ui('以偏概全','Overgeneralisation'),ui('混杂因素','Confounding'),ui('样本范围','Sample scope'),ui('反例','Counterexample')][i]:'';
   return `<details><summary>${t(c.title)} · ${t(s.topic)}</summary>
    <b>${label}</b><p><del>${t(s.recordDiff.original)}</del></p>
@@ -5993,6 +5949,7 @@ function precedentBook(){
    <p style="color:#75ebbf">${t(s.recordDiff.revised)}</p></details>`
  })).filter(Boolean);
  return `<details class="ledger"><summary>${ui('判例簿','Precedent Book')} · ${pages.length} / ${BUILTIN_CASES.reduce((n,c)=>n+c.stages.length,0)}</summary>
+ ${Object.values(journal.history).map(archiveRow).join('')}
  ${pages.join('')||ui('？ 完成一次修正来记录判例。','? Make a correction to record a precedent.')}
  ${BUILTIN_CASES.map(c=>{const count=c.stages.filter(s=>!book.wins.includes(c.id+'/'+s.id)).length;return count?'<p>'+t(c.title)+' · ??? × '+count+'</p>':''}).join('')}</details>`
 }
@@ -6046,18 +6003,18 @@ function partner(){
  ui('追问两班放学后做什么。','Ask how the two classes spent their afternoons.'),
  ui('表头的日期覆盖几天？','How many days does the heading cover?'),
  ui('要推翻“每次”，找一个例外就够了。','One exception can overturn “every time”.')];
- return `${state.stageIdx===0&&!state.presses&&state.tip===null?'<div class="room">'+ui('庭前 · 林溪递来格子本。“我帮你查一次数据。周主任一心想让大家多睡，别忘了查样本量。”','Before the hearing, Lin Xi slides you her graph book. “One data check. Zhou wants us to sleep longer. Mind the sample size.”')+'</div>':''}<details class="ledger" ${state.tip===state.stageIdx?'open':''}><summary class="partner-art">${portrait('lin')}${ui('同桌林溪 · 数据搭档','Lin Xi · Data partner')} · ${state.tip===null?1:0}/1</summary>
- <p>${ui('“样本量呢？”林溪合上格子本。“开庭前说好，我只能帮你查一次。”','“What’s the sample size?” Lin shuts her graph book. “One data check per hearing. Make it count.”')}</p>
- ${state.tip===state.stageIdx?tips[state.stageIdx]:`<button class="btn-secondary" id="ask-lin" ${state.tip===null?'':'disabled'}>${ui('请林溪核对 · 消耗 1 次','Ask Lin · Spend 1')}</button>`}</details>`
+ return `${state.stageIdx===0&&!state.presses&&state.tip===null?'<div class="room">'+ui('听证前 · 林溪递来格子本。“我帮你查一次数据。周主任一心想让大家多睡，别忘了查样本量。”','Before the hearing, Lin Xi slides you her graph book. “One data check. Zhou wants us to sleep longer. Mind the sample size.”')+'</div>':''}<details class="ledger" ${state.tip===state.stageIdx?'open':''}><summary class="partner-art">${portrait('lin')}${ui('同桌林溪 · 数据搭档','Lin Xi · Data partner')} · ${state.tip===null?1:0}/1</summary>
+ <p>${ui('“样本量呢？”林溪合上格子本。“听证前说好，我只能帮你查一次。”','“What’s the sample size?” Lin shuts her graph book. “One data check per hearing. Make it count.”')}</p>
+ </details><div class="assist">${state.tip===state.stageIdx?tips[state.stageIdx]:`<button class="btn-secondary" id="ask-lin" ${state.tip===null?'':'disabled'}>${ui('请林溪核对 · 消耗 1 次','Ask Lin · Spend 1')}</button>`}</div>`
 }
 function responseScene(col){
  const slot=col.querySelector('.portrait-slot:nth-child(2)');
  const line=col.querySelector('.zhou');
- const words=[ui('我发的通知，我能记错？','I wrote that notice myself!'),ui('等等……只写了一个班？','Wait… just one class?'),ui('是我说大了。改吧。','I overstated it. Amend the record.')];
+ const words=state.caseData===BUILTIN_CASES[0]&&!state.stageIdx?[ui('我发的通知，我能记错？','I wrote that notice myself!'),ui('等等……只写了一个班？','Wait… just one class?'),ui('是我说大了。改吧。','I overstated it. Amend the record.')]:reactions();
  slot.scrollIntoView({block:'center'});
  const show=i=>{
   if(!line.isConnected)return;
-  slot.querySelector('.cast').outerHTML=rivalPortrait('dean',i===1,i===2);
+  slot.querySelector('.cast').outerHTML=rivalPortrait(state.caseData.rivalId,i===1,i===2);
   line.textContent=words[i];line.dataset.beat=i
  };
  if(window.matchMedia?.('(prefers-reduced-motion: reduce)').matches){line.textContent=words.join(' ');return}
@@ -6103,7 +6060,7 @@ function jointExhibit(id){
  if(d.showModal)d.showModal();else{d.open=true;d.close=()=>d.remove()}
 }
 // Bilingual activities. Persist only earned results, never in-progress answer keys.
-const labNames=['错在哪？搭建谬误|Build a Fallacy','餐桌协商|Dinner at home','太阳上的斑点|Galileo’s sunspots','换位答辩|Flip the Bench','五场连审|Five hearings','限时辨析|Fallacy Rush','每日一辩|Daily Debate'];
+const labNames=['错在哪？搭建谬误|Build a Fallacy','餐桌协商|Dinner at home','太阳上的斑点|Galileo’s sunspots','换位答辩|Flip the Bench','五场连审|Five hearings','限时辨析|Fallacy Rush','每日一辩|Daily Debate','八项辨析|Guided practice','推理链 · 进阶搭建|Argument lab · Advanced','苏格拉底的申辩|Socrates’ defence','变更案情|Changed facts','下一次晚餐|Next dinner','听证前 · 校园走访|Before the hearing · Campus visit','找出跳步|Find the missing link'];
 const L=s=>s.split('|')[lang==='zh'?0:1];
 const indices=n=>Array.from({length:n},(_,i)=>i);
 const panel=html=>'<article class="folio">'+html+'</article>';
@@ -6114,29 +6071,47 @@ const labRoot=()=>document.getElementById('arena-view');
 let lab,clock;
 function labMenu(){
  return `<details class="ledger lab-menu"><summary>${ui('课外活动 · 餐桌、历史与挑战','After school · Dinner, history & challenges')}</summary>
- <div class="hub-grid">${labNames.map((n,i)=>`<button class="club-topic" data-lab="${i}" ${i===3&&!localStorage.getItem('debate28_path_1')?'disabled':''}>${L(n)}${i===3&&!localStorage.getItem('debate28_path_1')?ui(' · 第一案后解锁',' · Finish Case 01'):''}</button>`).join('')}</div></details>`
+ <div class="hub-grid">${labNames.map((n,i)=>`<button class="club-topic" data-lab="${i}" ${i===11&&!journal.flags.dinner?'disabled':''} ${i===3&&!available().length?'disabled':''}>${L(n)}${i===3&&!available().length?ui(' · 完成任一案件',' · Finish a case'):''}</button>`).join('')}</div></details>`
 }
-function launchLab(mode){
+function launchLab(mode,params={}){
  clearInterval(clock);
- lab={mode,i:0,score:0,order:shuffle(indices(3)),picks:[],shields:3,hints:0,log:[]};
+ lab={mode,lesson:skillOrder.find(n=>journal.stats[lessons[n][0]]?.due)??0,...params,i:0,score:0,order:shuffle(indices(3)),picks:[],shields:3,hints:0,log:[]};
  state.screen='lab';
- if(mode===4)dealRun(lab);
+ if(mode===13)lab.order=shuffle([0,1]);
+ if(mode===4){dealRun(lab);lab.hints=journal.flags.scout?1:0}
+ if(mode===3)lab.file=params.file??available()[0]??0;
+ if(mode===10)initReplay(lab);
+ if(mode===5)lab.coach=coachRush;
  if(mode===6)dealDaily(lab,0);
  render();window.scrollTo(0,0)
 }
 function drawLab(){
  const a=lab,root=labRoot(),name=L(labNames[a.mode]);
  document.getElementById('stage-topic').textContent=name;
- const content=[buildRound,dinner,historyRound,flip,x=>runRound(x,portrait),rush,daily][a.mode](a);
+ const content=[buildRound,dinner,historyRound,flipMore,x=>runRound(x,portrait),rush,daily,guided,chain,socrates,replayFile,followDinner,visitSchool,bridge][a.mode](a);
  root.innerHTML=`<section class="club studio"><div class="rv-label">${ui('课外活动','After school')} / 0${a.mode+1}</div><h2>${name}</h2>${content}
  <div class="lab-foot">${action('exit',ui('返回大厅','Back to hub'))}</div></section>`;
  root.querySelectorAll('[data-act]').forEach(b=>b.onclick=()=>{
   if(a!==lab||state.screen!=='lab'||!b.isConnected)return;
   const k=b.dataset.act;
   if(k==='exit'){clearInterval(clock);state.screen='hub';render();window.scrollTo(0,0);return}
-  if(k==='again'){launchLab(a.mode);return}
+  if(k==='again'){launchLab(a.mode,{file:a.file});return}
+  if(k.startsWith('file-')){launchLab(a.mode,{file:+k.slice(5)});return}
+  if(k==='attend'){startTrialCase(BUILTIN_CASES[0],a.place+1);return}
+  if(k==='bridge'){launchLab(13);return}
+  if(k==='original'){startTrialCase(BUILTIN_CASES[a.file]);return}
+  if(k==='review'){launchLab(7);return}
+  if(k==='supperStart'){launchLab(1);return}
+  if(k==='supper'){launchLab(11);return}
+  if(k==='chain'){launchLab(8);return}
+  if(k==='history'){launchLab(9);return}
   Audio.click();
   if(a.act(k)===false)return;
+  if(a.mode===4&&a.i===5&&a.shields&&!journal.flags.scout){journal.flags.scout=true;persist()}
+  if(a.mode===0&&a.picks.length===2){
+   const kit=kits[a.i],row=kit[2][a.picks[1]],ok=row[1]===kit[0];
+   tally(kit[0],ok,'build');if(ok)practiceWin(kit,row,kit[1][a.picks[0]],'搭建谬误|Build a Fallacy')
+  }
   drawLab();
   if(!a.until||k==='start')window.scrollTo(0,0)
  })
@@ -6170,12 +6145,13 @@ function dinner(a){
   if(k==='retry'){a.blocked=null;a.order=shuffle(indices(3));return}
   if(k==='next'){a.i++;a.order=shuffle(indices(3));a.info=null;return}
   if(a.i<4){a.info=+k===a.i;return}
-  if(+k!==0){a.blocked=+k;return}
+  if(+k!==0){a.blocked=+k;journal.flags.dinner=a.blocked===1?'cousin':a.i===4?'grandma':'mum';persist();return}
+  if(a.i===5){journal.flags.dinner='agreed';persist()}
   a.i++;a.order=shuffle(indices(3))
  };
  if(a.blocked)return panel(ui('暂时搁置','Stalemate')+'<p>'+L(steps[a.i-4][1][a.blocked])+'</p>'+portrait(a.blocked===1?'cousin':a.i===4?'grandma':'mum')+'<strong role="status">'+L(replies[a.i-4][a.blocked])+'</strong>')+
-  action('retry',ui('换个说法','Try another response'),true)+action('again',ui('重新开始晚餐','Restart dinner'));
- if(a.i===6)return done(ui('达成协议！爸爸先放下手机。周日，表哥说他没漏接电话，奶奶想把饭后聊天也留下来。','Agreement! Dad puts his phone away first. On Sunday your cousin reports no missed calls. Grandma votes to keep the after-dinner chats.'));
+  action('supper',L(labNames[11]))+action('retry',ui('换个说法','Try another response'),true)+action('again',ui('重新开始晚餐','Restart dinner'));
+ if(a.i===6)return action('supper',L(labNames[11]))+done(ui('达成协议！爸爸先放下手机。周日，表哥说他没漏接电话，奶奶想把饭后聊天也留下来。','Agreement! Dad puts his phone away first. On Sunday your cousin reports no missed calls. Grandma votes to keep the after-dinner chats.'));
  if(a.i>=4)return panel(L(steps[a.i-4][0]))+options(steps[a.i-4][1],a.order);
  const f=family[a.i];
  return ui('晚饭时能看手机吗？奶奶、爸爸、妈妈和表哥各有心事。先听，不急着反驳。','Phones at dinner? Grandma, Dad, Mum and your cousin each have a worry. Listen before you answer.')+
@@ -6192,10 +6168,12 @@ function historyRound(a){
  ['伽利略这么有名，他说黑子在太阳附近就一定对。|Galileo is famous, so his view of where the spots lie must be right.','只凭名望 · 诉诸权威|Fame alone · Appeal to authority','名气不能决定位置。要对照观测，比较卫星说和太阳表面附近说。[1]|Compare observations against both the satellite and near-surface accounts. Fame cannot locate a spot. [1]']];
  a.act=k=>{if(k==='next'){a.i++;a.info=null;a.pin=null;a.order=shuffle([0,1,2])}
  else if(k.startsWith('pin'))a.pin=+k.slice(-1);
- else a.info=+k===a.i-1&&a.pin===a.i-1};
+ else {a.info=+k===a.i-1&&a.pin===a.i-1;
+ if(a.info){const n=a.i-1;historical('g'+n,'伽利略|Galileo',rows[n][0],records[n],rows[n][2],n?null:'appeal_tradition')}
+ }};
  const records=['观测记录 · 太阳黑子时现时隐。[1]|Observations · Spots appear and disappear. [1]','解释之争 · 沙伊纳提出卫星说，伽利略认为黑子在太阳表面或大气中。[1]|Rival explanations · Scheiner proposed satellites. Galileo placed spots on or near the Sun’s surface. [1]'];
  if(!a.i)return panel(ui('罗马，1613 年。伽利略讨论太阳黑子的三封信出版了。当时流行的亚里士多德宇宙观认为天体完美不变。望远镜下的暗斑究竟在哪里？[1]','Rome, 1613. Galileo’s three letters on sunspots appear in print. In the prevailing Aristotelian view the heavens are unchanging. Where are those dark marks seen through telescopes? [1]'))+notes+onward();
- if(a.i===3)return done(ui('1633 年，罗马宗教裁判所审判伽利略，涉及他对日心说的支持。他被迫放弃相关主张，余生遭软禁。[2] 黑子之争和这场审判是两件事。判决无法替代观测，黑子本身也证明不了地球绕太阳运行。','In 1633 the Roman Inquisition tried Galileo over his support for heliocentrism. He had to recant and spent his remaining years under house arrest. [2] This was separate from the sunspot debate. A verdict cannot settle an observation, and spots alone cannot establish Earth’s orbit.'))+notes;
+ if(a.i===3)return done(ui('1633 年，罗马宗教裁判所审判伽利略，涉及他对日心说的支持。他被迫放弃相关主张，余生遭软禁。[2] 黑子之争和这场审判是两件事。判决无法替代观测，黑子本身也证明不了地球绕太阳运行。','In 1633 the Roman Inquisition tried Galileo over his support for heliocentrism. He had to recant and spent his remaining years under house arrest. [2] This was separate from the sunspot debate. A verdict cannot settle an observation, and spots alone cannot establish Earth’s orbit.'))+notes+historyPages('g')+action('history',L(labNames[9]));
  const r=rows[a.i-1];
  return panel(ui('课堂模拟 · ','Dramatisation · ')+L(r[0]))+(a.info?panel(L(r[1])+'<p>'+L(r[2])+'</p>')+onward():
  ui('引用最相关的记录，再指出问题。','Cite the most relevant record, then name the flaw.')+records.map((x,i)=>action('pin'+i,L(x),a.pin===i)).join('')+
@@ -6227,7 +6205,7 @@ const kits=[
 ];
 const flawLabel=id=>id==='ok'?ui('理由成立','Sound reasoning'):clubT(plainFlaws[id]);
 function buildRound(a){
- if(a.i===4)return done(ui('成功构造','Targets built')+' · '+a.score+'/4');
+ if(a.i===4)return done(ui('成功构造','Targets built')+' · '+a.score+'/4')+action('chain',ui('进阶 · 八项搭建','Advanced · All eight'));
  const [goal,starts,ends]=kits[a.i];
  a.act=k=>{
   if(k==='next'){a.i++;a.picks=[];a.deck=null;return}
@@ -6258,7 +6236,8 @@ function rushDeal(a){
  a.question=[kit[1][Math.floor(n/4)%2],row,groups[Math.floor(n/8)]];
  const same=kit[2][2][1];
  const nearby=shuffle(Object.keys(plainFlaws).filter(x=>x!==kit[0]&&x!==same));
- a.buttons=shuffle([kit[0],same,...nearby.slice(0,2),'ok'])
+ a.buttons=a.coach?choices(kit[0]):shuffle([kit[0],same,...nearby.slice(0,2),'ok']);
+ if(a.coach)a.question[2]=familyFor(kit[0]).name.slice().reverse().join('|')
 }
 function finishRush(a){
  clearInterval(clock);a.finished=true;a.until=null;
@@ -6278,14 +6257,14 @@ function rush(a){
   }
   if(Date.now()>=a.until){finishRush(a);return}
   const [opening,row,group]=a.question,ok=row[1]===k;
-  a.log.push({opening,row,group,ok,k});
+  a.coach?.(a,opening,row,ok);a.log.push({opening,row,group,ok,k});
   a.streak=ok?a.streak+1:0;
   a.score+=Math.min(5,a.streak);rushDeal(a)
  };
  const best=ui('个人最佳','Personal best')+' · '+a.best;
  if(a.finished)return done(best+' · '+ui('本局','Score')+' '+a.score+report(a.log))+
  a.log.filter(x=>!x.ok).map(x=>panel(L(x.opening)+' '+L(x.row[0])+'<p>'+flawLabel(x.k)+' → '+flawLabel(x.row[1])+'</p>'+L(x.row[2]))).join('');
- if(!a.until)return panel(best+'<p>'+ui('60 秒。选最贴切的判断。连续答对每题多得一分，最高五分。结束后复盘。','60 seconds. Pick the best diagnosis. Each consecutive hit adds one point per answer up to five. Review misses afterwards.')+'</p>')+action('start',ui('开始','Start'),true);
+ if(!a.until)return (a.coach?panel(familyReport())+action('review',ui('复习错题','Review missed patterns')):'')+panel(best+'<p>'+ui('60 秒。选最贴切的判断。连续答对每题多得一分，最高五分。结束后复盘。','60 seconds. Pick the best diagnosis. Each consecutive hit adds one point per answer up to five. Review misses afterwards.')+'</p>')+action('start',ui('开始','Start'),true);
  return `<b id="seconds">${Math.ceil((a.until-Date.now())/1000)}</b>s · ${a.score} pts · ×${Math.min(a.streak+1,5)}`+
  panel(L(a.question[0])+' '+L(a.question[1][0]))+a.buttons.map(x=>action(x,flawLabel(x))).join('')
 }
@@ -6338,15 +6317,16 @@ const files=[
 function dealRun(a){
  a.run=[0,...shuffle([1,2,3]).slice(0,2),4,5].map(j=>{
   const f=files[j],v=shuffle(f[4])[0];
-  return {f,v,order:shuffle(indices(3)),group:j===5?'时段|Time periods':j===4?'变化|Change':'范围|Scope'}
+  return {f,v,order:shuffle(indices(3)),slot:Math.random()<.5?0:1,group:j>=4?groups[1]:groups[2]}
  })
 }
 function runRound(a,showPortrait=()=> ''){
  const r=a.run[a.i];
- if(!r||(!a.shields&&a.result==null))return done((!a.shields?ui('信誉耗尽','Out of credibility'):ui('五场结束','Run complete'))+report(a.log));
- const {f,v,order}=r,dual=a.i>=3;
+ if(!r||(!a.shields&&a.result==null))return (a.i===5&&a.shields?panel(ui('解锁 · 林溪每轮开局可协助一次','Unlocked · Lin can help once at the start of each run')):'')+done((!a.shields?ui('信誉耗尽','Out of credibility'):ui('五场结束','Run complete'))+report(a.log));
+ const {f,v,order}=r,dual=a.i>=3||a.single;
  const verdicts=['认可|Accept','反对|Object','保留判断|Reserve judgment'];
  a.act=k=>{
+  if(k.startsWith('quote')){a.selected=+k.at(-1);return}
   if(k==='hint'){a.hints--;a.help=true;return}
   if(k.startsWith('p')){
    const j=+k[1];
@@ -6357,24 +6337,26 @@ function runRound(a,showPortrait=()=> ''){
   if(k.startsWith('reward')||k==='next'){
    if(k==='reward0')a.shields=Math.min(3,a.shields+1);
    if(k==='reward1')a.hints++;
-   a.peek=k==='reward2';a.i++;a.picks=[];a.help=false;a.result=null;return
+   a.selected=null;a.peek=k==='reward2';a.i++;a.picks=[];a.help=false;a.result=null;return
   }
-  const ok=+k===v[1]&&a.picks.includes(1)&&(!dual||a.picks.includes(0));
+  const ok=(r.slot==null||a.selected===r.slot)&&+k===v[1]&&a.picks.includes(1)&&(!dual||a.picks.includes(0));
   a.result=ok;a.log.push({group:r.group,ok});
   if(!ok)a.shields--;
-  else if(f[0]===0&&v[1]===0)earn('stamps',BUILTIN_CASES[0].id+'/fair')
+  else if(v[1]===0)earn('stamps',BUILTIN_CASES[f[0]].id+'/fair')
  };
- const header=ui('平行案卷 · 独立于主线','Alternate records · Separate from the story')+' · '+(a.i+1)+'/5 · ♦ '+a.shields+'/3'+
- panel('<div class="speaking">'+showPortrait(BUILTIN_CASES[f[0]].rivalId)+t(BUILTIN_CASES[f[0]].rivalName)+'<p>'+L(f[1])+'</p></div>');
+ const header=ui('平行案卷 · 独立于主线','Alternate records · Separate from the story')+' · '+(a.i+1)+(a.single?'/1 · ♦ ':'/5 · ♦ ')+a.shields+'/3'+
+ panel('<div class="speaking">'+showPortrait(BUILTIN_CASES[f[0]].rivalId)+t(BUILTIN_CASES[f[0]].rivalName)+'</div>')+
+ ui('哪句话需要合并两份记录判断？','Which statement requires checking both records?')+
+ [0,1].map(n=>action('quote'+n,(n+1)+' · '+L(n===(r.slot??0)?f[1]:f[3]),a.selected===n)).join('');
  const docs=[f[2],v[0],f[3]];
- if(a.result!=null)return header+panel((a.result?'✓ ':'−1 ♦ ')+L(verdicts[v[1]])+' · '+L(v[2])+'<p>'+L(docs[0])+' / '+L(docs[1])+'</p>')+
- (a.i===4||!a.shields?onward():ui('下一场前选一项','Choose one before the next hearing')+optionsReward(a));
+ if(a.result!=null)return header+panel((a.selected!==r.slot?ui('旁注在单独的记录里。要查的是：','The side note has its own record. Check this claim instead · ')+L(f[1])+'<br>':'')+(a.result?'✓ ':'−1 ♦ ')+L(verdicts[v[1]])+' · '+L(v[2])+'<p>'+L(docs[0])+' / '+L(docs[1])+'</p>')+
+ (a.single||a.i===4||!a.shields?onward():ui('下一场前选一项','Choose one before the next hearing')+optionsReward(a));
  return header+(a.peek?panel(L(r.group)):'')+
  (a.hints&&!a.help?action('hint',ui('问林溪','Ask Lin')+' · '+a.hints):'')+
  (a.help?panel(ui('逐项核对，缺失的记录不能当成零。','Check each part. A missing figure is not zero.')):'')+
  (dual?ui('标记两份相关记录，再判断。','Pin both relevant records, then rule.'):panel(L(docs[0]))+ui('补上另一份相关记录，再判断。','Pin the other relevant record, then rule.'))+
  order.filter(i=>dual||i!==0).map(i=>action('p'+i,L(docs[i]),a.picks.includes(i))).join('')+
- (a.picks.length===(dual?2:1)?options(verdicts,[0,1,2]):'')
+ (a.picks.length===(dual?2:1)&&(r.slot==null||a.selected!=null)?options(verdicts,[0,1,2]):'')
 }
 function optionsReward(a){
  return (a.shields<3?action('reward0',ui('恢复一点信誉','Restore one shield')):'')+action('reward1',ui('增加一次求助','Gain one hint'))+action('reward2',ui('预览下一场考点','Preview next skill'))
@@ -6489,6 +6471,353 @@ function daily(a){
  (a.practice?'':share(a.result))+action('practice',ui('再练习','Practise again'))+yesterday;
  return header+(a.practice?ui('练习','Practice'):ui('每天一次计分机会','One scored attempt today'))+a.decks.map((deck,j)=>'<h3>'+L(['证据|Evidence','推理|Reasoning'][j])+' · '+measure+'</h3>'+deck.map((i,n)=>action(''+j+i,'ABC'[n]+' · '+L(cards[j][i]),a.picks[j]===i)).join('')).join('')+(!a.picks.includes(null)?action('submit',ui('提交','Submit'),true):'')+yesterday
 }
+// #10 #23. Tools are opt-in for authors via ?tools=1.
+const toolsOn=new URLSearchParams(location.search).get('tools')==='1';
+const $one=q=>document.querySelector(q);
+let opener;
+function showPanel(){
+ const box=$one('#modal-backdrop');
+ if(box.classList.contains('hidden'))opener=document.activeElement;
+ box.classList.remove('hidden');
+ $one('#btn-close-modal').focus();
+}
+function hidePanel(){
+ $one('#modal-backdrop').classList.add('hidden');
+ opener?.focus();
+}
+document.addEventListener('keydown',e=>{
+ const box=$one('#modal-backdrop');
+ if(box.classList.contains('hidden')||$one('dialog[open]'))return;
+ if(e.key==='Escape'){e.preventDefault();hidePanel();return}
+ if(e.key!=='Tab')return;
+ const nodes=[...box.querySelectorAll('button,input,summary,textarea,a[href]')].filter(b=>!b.disabled&&b.getClientRects().length);
+ const first=nodes[0],last=nodes.at(-1);
+ if(!box.contains(document.activeElement)||document.activeElement===(e.shiftKey?first:last)){
+  e.preventDefault();(e.shiftKey?last:first).focus()
+ }
+});
+document.addEventListener('click',e=>{
+ const b=e.target.closest('button');
+ if(!b||e.detail||!b.closest('#arena-view,#hub-view,#stage-col'))return;
+ const kind=b.dataset.kind;
+ setTimeout(()=>{
+  if(b.isConnected||$one('dialog[open]')||!$one('#modal-backdrop').classList.contains('hidden'))return;
+  const active=$one('#arena-view:not(.hidden)')||$one('#trial-view:not(.hidden)')||$one('#hub-view:not(.hidden)');
+  if(!active)return;
+  const selectors=kind?[club.e&&club.r?'#club-submit':kind==='e'?'[data-kind=r]':'[data-kind=e]']:
+   ['#draft-replay','[data-pick]','#draft-submit:not(:disabled)','[data-edit]','.club-retry','#club-next:not(:disabled)','[data-floor]','[data-kind=e]','[data-afal]','#a-back-hub','#a-submit:not(:disabled)','[data-acid]','#btn-next-stage','#btn-replay','[data-sidx]','[data-act]','[data-motion]'];
+  if(b.dataset.acid&&!active.querySelector('#a-submit:not(:disabled)'))selectors.unshift('[data-acid]:not([aria-pressed=true])');
+  for(const q of selectors){const n=active.querySelector(q);if(n&&!n.disabled){n.focus();break}}
+ })
+},true);
+// #42 #43. Branches change the witness account, not the facts on file.
+const voices=[
+ ['我替全年级争取睡眠！|I’m fighting for everyone’s sleep!','等一下，我把两件事说成一件了？|Wait. Did I put two things together?','杯盖都凉了。我重说。|Even my tea’s gone cold. Let me try again.'],
+ ['规则就得一视同仁。|One rule for everyone.','接送登记也算？|Pickup records count too?','我会在校规旁写清例外。|I’ll write the exceptions beside the rule.'],
+ ['看红色数字就够了。|Just look at the red figures.','这列的表头呢？|Where’s the column heading?','我会把复核结果放在旁边。|I’ll print the audit beside the figures.'],
+ ['整座城都堵了！|The whole city is stuck!','等等，哪个时段？|Wait. Which time window?','好，把时段写进记录。|Fine. Put the time window on record.'],
+ ['创意都归我的委托人。|My client owns every creative choice.','连生成细节也算吗？|Even the generated details?','请分开记录指令和手绘。|Separate the prompt from the brushwork.'],
+ ['老办法经得起考验。|Our old schedule stood the test of time.','这张排班表又是什么？|What’s this rota, then?','我先看覆盖时间，再谈惯例。|Coverage first, custom second.']
+];
+function reactions(){
+ const i=BUILTIN_CASES.indexOf(state.caseData);
+ const lines=(voices[i]||['我坚持原话。|I stand by it.','让我再读一遍。|Let me reread that.','我改口。|I withdraw that.']).map(L);
+ lines[1]=ui('“','“')+t(state.caseData.stages[state.stageIdx].recordDiff.original)+'” '+lines[1];
+ return lines
+}
+function campus(c){
+ if(c===BUILTIN_CASES[0]&&!state.stageIdx&&!state.presses&&!state.lead)return '<div class="encounter"><b>'+ui('早读前 · 先去哪儿查？','Before roll call · Follow a lead')+'</b><br>'+
+ [ui('看公告栏','Read the notice'),ui('找值日生','Ask the class monitor')].map((v,i)=>'<button class="btn-secondary" data-lead="'+i+'">'+v+'</button>').join('')+'</div>';
+ if(c===BUILTIN_CASES[0]&&state.lead&&!state.stageIdx)return panel(state.lead===1?ui('笔记 · 通知只发给试点班。','Notebook · Only the pilot class got the notice.'):ui('值日生 · 周三我给试点班开过辅导教室的门。','Monitor · I unlocked the pilot class’s tutoring room on Wednesday.'));
+ const city=c===BUILTIN_CASES[3];
+ if(c===BUILTIN_CASES[0])return '';
+ const unlocked=city?localStorage.getItem('debate28_path_2'):localStorage.getItem('debate28_path_1');
+ if(!unlocked)return '';
+ const hints=[
+ [],['看存放地点。|Check the storage location.','班额也变了吗？|Did class sizes change too?','谁走路上学？|Who walks to school?','雨天谁接孩子？|Who collected children in the rain?'],
+ ['哪些科目交了报告？|Which subjects reported?','谁复核了标记？|Who reviewed the flags?','区分润色与代写。|Separate editing from ghostwriting.','数学组的前后数字呢？|Compare maths before and after.'],
+ ['哪些人有通行证？|Who has permits?','乘客增加还是车次减少？|More riders or fewer trains?','晚班店员怎么看？|Ask the evening staff.','急救员需要哪两份记录？|Which two records would a paramedic need?'],
+ ['查操作日志。|Read the process log.','谁在控制光线？|Who controls the light?','训练素材来自哪里？|Where did the training works come from?','区分原图与编辑。|Separate raw and edited work.'],
+ ['看试点之后。|Look past the pilot.','比较总工时。|Compare total hours.','看两组的交接。|Check both teams’ handoff.','旧预测应验了吗？|Did the old forecast hold?']
+ ];
+ const tip=hints[BUILTIN_CASES.indexOf(c)]?.[state.stageIdx];
+ if(!tip)return '';
+ return '<div class="encounter">'+(city?ui('陈睿按停秒表。“这次我帮你听听谁被漏掉了。”','Chen stops his watch. “This time I’ll listen for the people left out.”'):ui('林溪 · 记录核查','Lin Xi · Record check'))+' '+(state.tip===null?'<button class="btn-secondary" id="ask-lin">'+ui('求助 · 使用唯一一次机会','Ask once · Spend 1/1')+'</button>':state.tip===state.stageIdx?L(tip):'0/1')+'</div>'
+}
+function bindCampus(col){
+ col.querySelectorAll('[data-lead]').forEach(b=>b.onclick=()=>{
+  state.lead=1+Number(b.dataset.lead);
+  if(state.lead===2)state.revealedFacts.add('monitor');
+  render(true)
+ })
+}
+function branchLine(){
+ if(state.caseData!==BUILTIN_CASES[0]||state.stageIdx!==1||!state.lead)return '';
+ return state.lead===1?ui('周主任：“公告上确实只有一个班。那就只看这个班的成绩吧。”','Zhou · “One class on the notice, yes. Let’s stick to its scores.”'):ui('周主任：“值日生跟你说了辅导的事？我还以为大家只是去自习。”','Zhou · “The monitor told you about tutoring? I thought it was just study hall.”')
+}
+// #24 #44 #45. Each adjacent pair shares the same setting and a sound repair.
+const siblings=['ad_hominem','false_dilemma','correlation_causation','appeal_tradition'];
+const secondLines=[
+ ['提议人连书都不爱读，方案没价值。|The proposer hates books, so the plan is worthless.','阅读习惯不能判定方案价值。|Reading habits do not measure the proposal’s worth.'],
+ ['要么一律准许迟交，要么一次也不行。|We must allow every late paper or refuse every one.','还可以个别审批。|Individual decisions are possible.'],
+ ['换桌后出勤率上升，就是课桌提高了出勤率。|Attendance rose after the swap. The desks caused the rise.','没有排除其他变化。|Other changes were not ruled out.'],
+ ['历届都买了，今年当然也得买。|Every past class bought one, so we have to.','旧做法不能替代今年的需求。|Past practice cannot establish this year’s need.']
+];
+const lessons=kits.concat(kits.map((k,i)=>[siblings[i],k[1],[k[2][2],[secondLines[i][0],siblings[i],secondLines[i][1]],k[2][0],k[2][3]]]));
+const skillOrder=[0,4,1,5,2,6,3,7];
+const familyFor=id=>flawFamilies.find(f=>f.ids.includes(id));
+const escText=s=>String(s??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;');
+function loadJournal(){
+ try{
+ const obj=JSON.parse(localStorage.getItem('debate293_journal'));
+ if(obj?.v===1&&['stats','first','history','flags','cases'].every(k=>obj[k]&&typeof obj[k]==='object'))return obj
+ }catch{}
+ return {v:1,stats:{},first:{},history:{},flags:{},cases:{}}
+}
+const journal=loadJournal();
+function persist(){try{localStorage.setItem('debate293_journal',JSON.stringify(journal))}catch{}}
+const both=s=>({zh:s.split('|')[0],en:s.split('|')[1]});
+function snapshot(key,title,stage,claim,record,fix){
+ if(!key||journal.first[key])return;
+ journal.first[key]={title,stage,claim,record,fix};persist()
+}
+function saveRuling(st,c=state.caseData,j=state.stageIdx){
+ const i=BUILTIN_CASES.indexOf(c);
+ if(i<0)return;
+ const key=c.id+'/'+st.id;
+ const data=[c.title,st.topic,st.recordDiff.original,c.evidence.find(e=>e.id===st.requiredEvidenceId).desc,st.recordDiff.revised];
+ if(!journal.cases[key])journal.cases[key]=data;
+ const pattern=[[2,6],[,6,2],[2],[,6],[],[,6,5,7]][i][j];
+ if(pattern!=null)snapshot(lessons[pattern][0],...data);
+ persist()
+}
+// Preserve the recorded win order on the first upgrade from 2.9.2.
+for(const key of book.wins){
+ if(typeof key!=='string'||journal.cases[key])continue;
+ const [cid,sid]=key.split('/'),c=BUILTIN_CASES.find(x=>x.id===cid);
+ const j=c?.stages.findIndex(st=>st.id===sid);
+ if(j>=0)saveRuling(c.stages[j],c,j)
+}
+function archiveRow(x){
+ const read=k=>escText(t(x?.[k]));
+ return '<details class="archive"><summary>'+read('title')+' · '+read('stage')+'</summary><del>'+read('claim')+'</del><p>'+read('record')+'</p><ins>'+read('fix')+'</ins></details>'
+}
+function tally(id,ok,source){
+ if(!familyFor(id)&&id!=='ok')return;
+ const p=journal.stats[id]??={right:0,total:0};
+ p.total++;p.right+=Number(ok);
+ if(!ok)p.due=source||'other';
+ else if(source!==p.due)delete p.due;
+ persist()
+}
+function practiceWin(k,row,opening,stage){
+ if(row[1]==='ok')return;
+ snapshot(row[1],both(stage),both(k[1][0]),both(row[0]),both(opening),both(k[2][3][0]))
+}
+function progress(id){
+ const p=journal.stats[id],first=journal.first[id];
+ return '<p>'+ui('判断正确','Correct')+' '+(p?p.right+'/'+p.total:'—')+(p?.due?ui(' · 待复习',' · Review due'):'')+'</p>'+
+ (first?archiveRow(first):'<small>??? · '+ui('首次举证','First precedent')+'</small>')+
+ '<button class="btn-secondary" data-practice="'+id+'">'+(p?.due?ui('换句复习','Review a new line'):ui('辨析练习','Practise'))+'</button>'
+}
+function familyReport(){
+ return flawFamilies.map(f=>{
+ const stats=f.ids.map(id=>journal.stats[id]).filter(Boolean);
+ return clubT(f.name)+' '+stats.reduce((n,x)=>n+x.right,0)+'/'+stats.reduce((n,x)=>n+x.total,0)
+ }).join(' · ')
+}
+function choices(id){
+ const pair=familyFor(id).ids,idx=flawFamilies.indexOf(familyFor(id));
+ return shuffle([...pair,...flawFamilies[[3,0,1,2][idx]].ids,'ok'])
+}
+function guided(a){
+ const k=lessons[a.lesson],id=k[0],fam=familyFor(id);
+ const p=journal.stats[id],due=p?.due;
+ if(a.line==null){
+  a.line=due==='0'?1:due?0:shuffle([0,1,2,3])[0];
+  a.choices=choices(id)
+ }
+ const row=k[2][a.line],opening=k[1][a.line%2];
+ a.act=key=>{
+  if(key==='begin'){a.begun=true;return}
+  if(key.startsWith('family')){a.family=+key.at(-1);return}
+  if(key==='more'){Object.assign(a,{line:null,answer:null,family:null,begun:false,lesson:skillOrder[(skillOrder.indexOf(a.lesson)+1)%8]});return}
+  if(key==='retry'){a.answer=null;a.family=null;a.line=a.line===0?1:0;a.choices=choices(id);return}
+  a.answer=key;
+  tally(id,key===row[1],String(a.line));
+  if(key===row[1])practiceWin(k,row,opening,'辨析练习|Guided practice')
+ };
+ if(!a.begun)return panel('<b>'+flawLabel(id)+'</b><p>'+t(FALLACY_CODEX.find(x=>x.id===id).def)+'</p>'+clubT(fam.ask)+'<p>'+ui('容易混淆 · ','Compare · ')+flawLabel(fam.ids.find(x=>x!==id))+'</p>')+action('begin',ui('试一题','Try it'),true);
+ const intro=panel(L(opening)+' '+L(row[0]));
+ if(a.family==null&&!p?.right)return intro+ui('先判断该问哪类问题。','Which question would you ask first?')+flawFamilies.map((f,i)=>action('family'+i,clubT(f.ask))).join('')+action('family4',ui('目前没发现漏洞','No clear gap'));
+ if(!a.answer)return intro+(a.family!=null?panel(a.family===4?flawLabel('ok'):clubT(flawFamilies[a.family].name)):'')+a.choices.map(v=>action(v,flawLabel(v))).join('');
+ const correct=a.answer===row[1], expected=row[1]==='ok'?4:flawFamilies.indexOf(familyFor(row[1]));
+ const diagnosis=a.family==null?'':(a.family===expected?'✓ ':ui('再看分类 · ','Check the family · '))+(expected===4?flawLabel('ok'):clubT(flawFamilies[expected].name))+'<br>';
+ return intro+panel(diagnosis+(correct?'✓ ':flawLabel(a.answer)+' → ')+flawLabel(row[1])+'<p>'+L(row[2])+'</p>'+(row[1]==='ok'?'':clubT(familyFor(row[1]).ask))+'<p>'+L(k[2][3][0])+'</p>')+action(correct?'more':'retry',correct?ui('下一个概念','Next pattern'):ui('换句再试','Try a different line'),true)
+}
+function chain(a){
+ if(a.i>=8)return done(ui('完成八项 · ','Eight patterns · ')+a.score+'/8')+action('bridge',L(labNames[13]));
+ const k=lessons[skillOrder[a.i]],goal=k[0],links=k[2], [first,last]=a.picks;
+ a.deck??=shuffle([0,1,2,3]);
+ a.act=key=>{
+  if(key==='next'){a.i++;a.picks=[];a.deck=null;a.verdict=null;return}
+  if(a.picks.length<2){a.picks.push(+key);a.deck=shuffle([0,1,2,3]);return}
+  const at=first!==3?1:last!==3?2:0;
+  const target=at&&links[at===1?first:last][1]===goal;
+  a.verdict={at,pick:+key,win:!!target&&+key===at&&(first===3||last===3)};
+  tally(goal,a.verdict.win,'chain');
+  if(a.verdict.win){a.score++;earn('built',goal);practiceWin(k,links[at===1?first:last],k[1][0],'推理链|Argument lab')}
+ };
+ const intro=panel((a.i+1)+'/8 · '+ui('让两句回应中只有一句犯这个错，再指出它。','Write two responses with exactly one instance of this error. Then locate it.')+'<p>'+flawLabel(goal)+'</p>'+L(k[1][0]));
+ const display=a.picks.map((j,i)=>'<p>'+(i+1)+' · '+L(links[j][0])+'</p>').join('');
+ if(last==null)return intro+display+options(links.map(r=>r[0]),a.deck.filter(j=>j!==first));
+ if(!a.verdict)return intro+display+options(['都成立|Both sound','第一句|First response','第二句|Second response'],[1,2,0]);
+ return intro+panel((a.verdict.win?'✓ ':ui('再看断点','Check the break'))+a.picks.map((v,i)=>'<p>'+(i+1)+' · '+(v===3?L(links[v][0]):'<mark>'+L(links[v][0])+'</mark>')+' — '+flawLabel(links[v][1])+' · '+L(links[v][2])+'</p>').join(''))+panel(ui('修正 · ','Repair · ')+L(k[1][0])+' '+L(links[3][0]))+onward()
+}
+function coachRush(a,opening,row,ok){
+ const k=kits.find(x=>x[1].includes(opening));
+ const id=row[1]==='ok'?k[0]:row[1];
+ tally(id,ok,String(lessons.find(x=>x[0]===id)?.[2].indexOf(row)??-1));
+ if(ok)practiceWin(k,row,opening,'限时辨析|Rush')
+}
+// #47. The dialogue is an interpretation of Plato, not a trial transcript.
+function socrates(a){
+ const notes='<details class="archive"><summary>'+ui('史料与改编','Sources and dramatisation')+'</summary>'+ui('以下质询为课堂虚构。柏拉图的作品是文学叙述，不能视作庭审逐字稿。','The classroom claims are invented. Plato’s literary account is not a verbatim transcript.')+'<p><a target="_blank" rel="noopener" href="https://classics.mit.edu/Plato/apology.html">[1] Plato, Apology 24d–26a</a> · <a target="_blank" rel="noopener" href="https://plato.stanford.edu/entries/socrates/">[2] Stanford Encyclopedia of Philosophy · Socrates §2</a></p></details>';
+ const rows=[
+ ['只有苏格拉底会带坏青年，其余人全都能教好他们。|Only Socrates harms the young. Everyone else improves them.','[1] 24d–25b · 苏格拉底问，人人都擅长训练马吗？|[1] 24d–25b · Socrates asks whether everyone is skilled at training horses.','笼统概括|Unsupported generalisation','驯马的类比让我们质疑“人人”，却不能证明苏格拉底没造成伤害。|The analogy challenges “everyone”. It cannot establish that Socrates did no harm.'],
+ ['如果有人受了影响，他一定是故意的。|If anyone was harmed, he must have meant it.','[1] 25c–26a · 苏格拉底区分了无意伤害与故意伤害。|[1] 25c–26a · Socrates distinguishes unintended from deliberate harm.','遗漏可能性|Overlooked alternative','发生伤害与存心伤害需要分别举证。|Harm and intent require separate evidence.']];
+ a.act=k=>{
+  if(k==='next'){a.i++;a.pin=null;a.info=null;return}
+  if(k.startsWith('pin')){a.pin=+k.at(-1);return}
+  const i=a.i-1;
+  a.info=a.pin===i&&+k===i;
+  if(a.info){const x=rows[i];historical('s'+i,'苏格拉底|Socrates',x[0],x[1],x[3],i?'false_dilemma':'hasty_generalization')}
+ };
+ if(!a.i)return panel(ui('雅典，公元前399年。苏格拉底被控不敬神、带坏青年。陪审员要裁决，判决可能关乎生死。请读柏拉图笔下他与米利都的问答，把指控和证据分开。[1][2]','Athens, 399 BCE. Socrates faces charges of impiety and corrupting the young. The jurors’ decision could cost him his life. Read Plato’s account of his exchange with Meletus and separate accusations from evidence. [1][2]'))+notes+onward();
+ if(a.i===3)return done(ui('陪审团判他有罪，他被判死刑，后在雅典被处决。[2] 今天我们评估的是推理，不重判他的一生。','The jury convicted Socrates. He was sentenced to death and executed in Athens. [2] We can examine these arguments without pretending to retry his life.'))+notes+historyPages('s');
+ const x=rows[a.i-1];
+ return panel(ui('课堂改编 · ','Dramatisation · ')+L(x[0]))+notes+(a.info?archiveRow(journal.history['s'+(a.i-1)])+panel(L(x[3]))+onward():
+ ui('引用记录，再判断漏洞。','Cite a record, then identify the gap.')+rows.map((v,i)=>action('pin'+i,L(v[1]),a.pin===i)).join('')+(a.pin!=null?options(rows.map(x=>x[2]),[1,0]):'')+(a.info===false?panel(ui('这句涉及“所有人”还是“故意”？','Is this about everyone or about intent?')):''))
+}
+function historyPages(key){return Object.keys(journal.history).filter(id=>id.startsWith(key)).map(id=>archiveRow(journal.history[id])).join('')}
+function historical(key,title,claim,record,fix,id){
+ const pair=[both(title),both('课堂质询 · |Classroom challenge · '+(Number(key[1])+1)),both(claim),both(record),both(fix)];
+ pair[1].zh+=Number(key[1])+1;
+ const [name,stage,original,source,revision]=pair;
+ journal.history[key]??={title:name,stage,claim:original,record:source,fix:revision};
+ if(id)snapshot(id,...pair);
+ persist()
+}
+// #48. A second conversation carries the actual unresolved concern.
+function followDinner(a){
+ const prior=journal.flags.dinner;
+ const trial=prior==='agreed',person=trial?'dad':prior;
+ const lines={
+ dad:'爸爸：“上周教练打来，表哥接到了。今晚我在等医院通知，也能用同样办法吗？”|Dad · “Your cousin got the coach’s call last week. I’m waiting for the clinic today. Could we do that again?”',
+ cousin:'表哥：“上回没谈妥。我今天还在等教练通知，手机放哪儿？”|Cousin · “We never settled it. Where should I keep my phone while I wait for the coach?”',
+ grandma:'奶奶：“昨天饭没凉，我的故事却没讲完。今天能听我讲完吗？”|Grandma · “Dinner stayed warm yesterday, but I never finished my story. Can we finish it today?”',
+ mum:'妈妈：“轮流刷手机还是没法聊天。今天要不要换个办法？”|Mum · “Taking turns scrolling still breaks up the conversation. Could we try something else?”'};
+ const offers={dad:'沿用上周的办法，只接医院来电。|Reuse last week’s plan for the clinic call.',cousin:'先试一餐，只给教练开铃声。|Try one meal with the ringer on for the coach alone.',grandma:'先听完故事，急电响了再暂停。|Finish the story together. Pause only for urgent calls.',mum:'手机一起放在餐边柜，只给急电开铃。|Put phones on the sideboard together and allow urgent calls.'};
+ a.act=k=>{a.choice=+k;if(a.choice===0){journal.flags.next=person;persist()}};
+ if(!lines[person])return action('supperStart',ui('先共进晚餐','Start dinner'));
+ a.deck??=shuffle([0,1,2]);
+ return panel(portrait(person)+L(lines[person]))+(a.choice===0?done(ui('大家同意饭后核对一下，看看有没有漏接电话，也听听奶奶是否说完了故事。','After dinner everyone will check for missed calls and ask whether Grandma finished her story.')):options([offers[person],'为了公平，每人都能看五分钟。|For fairness, everyone gets five minutes of scrolling.','所有来电一律饭后再回。|Return every call after dinner.'],a.deck)+(a.choice?panel(a.choice===1?ui('时间平分了，可谁在听？','Equal time, but who’s listening?'):ui('有些电话等不了。','Some calls can’t wait.')):''))
+}
+// #50. Each row uses a specific record. The first draft is defensible.
+// The other two extend the scope, reverse the record or assume causation.
+const defences=[defence,[
+ [0,'上课时手机锁在走廊柜里。|During class, phones stayed in hallway lockers.','学生不能带手机进校。|Phones could not enter school.','放学后也不许取手机。|Phones stayed locked after dismissal.','管理的是上课时间，放学可以取回。|The restriction ends at dismissal.'],
+ [2,'同期也缩小了班额。|Classes also got smaller.','同期班额保持不变。|Class size stayed fixed.','纪律改善只能归功于锁柜。|Only lockers could explain better behaviour.','44 人变 28 人，不能单独归因。|The change from 44 to 28 complicates attribution.'],
+ [3,'调查只涵盖步行区家庭。|The survey covers walking families.','调查包括校车家庭。|Bus families were represented.','地铁通勤者也都回答了。|All subway commuters answered too.','标题限定步行十分钟范围。|The heading limits coverage to a ten-minute walk.']
+],[
+ [1,'34% 是英语作文的标记率。|34% is the English essay flag rate.','全校各科标记率均为 34%。|All subjects showed a 34% flag rate.','数学也记录了 34%。|Maths also reported 34%.','清单没有其他学科的检测结果。|The inventory excludes the other subjects.'],
+ [2,'部分标记属于误报。|Some flags were false positives.','每次标记都是抄袭。|Every flag identified plagiarism.','所有标记都是误报。|All flags were false positives.','复核发现过半误报，不能断定其余结果。|The audit confirms over half were false positives. It does not clear every flag.'],
+ [3,'语法检查要保留提示记录。|Grammar checks require prompt logs.','可以让工具写整篇。|The tool may write the whole essay.','提纲也能交给工具生成。|The tool may supply the outline.','规则要求手写提纲，限定语法检查。|Handwritten outlines and limited grammar checks are specified.']
+],[
+ [0,'限行针对两条主干道。|The restriction covers two avenues.','全市全天禁止私家车。|Private cars are banned citywide all day.','晚上九点仍在限行。|The restriction still applies at 9 pm.','条款写明两条路和 7 至 19 时。|The order specifies two avenues and 07:00–19:00.'],
+ [2,'施工期间班次减少。|Service frequency fell during upgrades.','施工期间班次增加。|Service increased during upgrades.','拥挤只能由限行造成。|Only the car restriction explains crowding.','班次减少三成会改变运力。|A 30% service cut changes capacity.'],
+ [3,'总收入下降，日间收入上升。|Total takings fell while daytime sales rose.','白天也下跌了 9%。|Daytime sales also fell 9%.','日间增长说明总收入也增长。|Daytime growth proves total growth.','同批店铺日间增加 14%，总额减少 9%。|The same shops gained 14% by day but lost 9% overall.']
+],[
+ [1,'日志记载一次提示。|The log records one prompt.','每个阴影都由人手绘。|Every shadow was hand-painted.','日志显示多轮手绘。|The log documents repeated brush edits.','四秒生成记录没有证明手绘过程。|A four-second generation log does not show brushwork.'],
+ [2,'摄影师能控制构图。|Photographers control framing.','镜头自动决定全部构图。|The lens alone sets the frame.','摄影师无法选择曝光时机。|Photographers cannot choose shutter timing.','构图与时机都是直接选择。|The comparison lists framing and timing as direct choices.'],
+ [4,'判例区分原始输出和人工编排。|The ruling distinguishes raw output from human arrangement.','所有原始输出均获保护。|All raw outputs are protected.','人工编排从来无关。|Human arrangement never matters.','先核对判例中人实际做了什么。|The ruling considers the human contribution.']
+],[
+ [1,'试点平均收入小幅上涨。|Average pilot revenue rose slightly.','每家公司收入都上涨。|Every firm’s revenue rose.','所有公司都停止了试点。|Every firm stopped the pilot.','平均增长 1.4%，92% 选择继续。|The mean rose 1.4% and 92% continued.'],
+ [2,'成功企业缩短到 32 小时。|Successful teams cut hours to 32.','四天各工作十小时。|They worked four ten-hour days.','开会时间没有变化。|Meeting time stayed fixed.','减少会议让工时得以缩短。|Meeting cuts helped shorten the week.'],
+ [3,'轮班示例覆盖七天。|The model rota covers seven days.','周五无人上班。|Nobody works Friday.','两组都在周日休息。|Both teams are off on Sunday.','乙组覆盖周四到周日。|Team B covers Thursday through Sunday.']
+],[
+ [0,'每天有四人未完成。|Four were unfinished each day.','每天有六人未完成。|Six were unfinished each day.','每天三十人都完成了。|All thirty finished daily.','30 减 26 等于 4。|30 minus 26 leaves four.'],
+ [1,'一周累计二十人次。|There were twenty unfinished entries.','共有二十个不同学生。|Twenty distinct students were involved.','同四人连续五天未完成。|The same four were unfinished all week.','匿名记录不能跨天核对身份。|Anonymous entries cannot identify repeat students.'],
+ [2,'次日有四个辅导位。|Four seats are available tomorrow.','这四个位置已指定给固定学生。|Those seats already have permanent names.','明天有二十个位置。|There are twenty seats tomorrow.','名额不代表名单。|A seat count does not identify recipients.']
+]];
+function available(){
+ return [0,1,2,3,4,5,6].filter(i=>i===6?localStorage.getItem('debate28_path_2'):localStorage.getItem('debate28_path_'+({0:1,3:3}[i]||'none'))||journal.flags[BUILTIN_CASES[i].id]||BUILTIN_CASES[i].stages.every(s=>book.wins.includes(BUILTIN_CASES[i].id+'/'+s.id))&&i!==0)
+}
+const fileTitle=i=>i===6?ui('消失的四人','The Missing Four'):t(BUILTIN_CASES[i].title);
+function flipMore(a){
+ const i=a.file;
+ const select=available().filter(n=>n!==i).map(n=>action('file-'+n,fileTitle(n))).join('');
+ if(!i)return flip(a)+(a.i===0&&a.draft==null?select:'');
+ if(a.i===3)return done(fileTitle(i)+' · '+a.score+'/9')+select;
+ const [idx,claim,b,c,why]=defences[i][a.i],optionsText=[claim,b,c];
+ const doc=i===6?L(['周一至周五每天 30 人中 26 人完成。|26 of 30 finished daily, Monday to Friday.','每天四张匿名纸条，无固定编号。|Four anonymous slips each day, no stable IDs.','明日辅导 · 四个位置，名单待定。|Tomorrow · Four help seats, names pending.'][idx]):t(BUILTIN_CASES[i].evidence[idx].desc);
+ a.act=k=>{
+  if(k==='next'){a.i++;a.draft=null;a.result=null;a.order=shuffle(indices(3));return}
+  if(a.draft==null){a.draft=+k;return}
+  const hold=k==='defend';
+  if(!hold)a.draft=+k;
+  a.result=a.draft===0?(hold?3:2):0;a.score+=a.result
+ };
+ const intro=panel('<div class="speaking">'+portrait(i===6?'chen':BUILTIN_CASES[i].rivalId)+fileTitle(i)+' · '+(a.i+1)+'/3<p>'+doc+'</p></div>');
+ if(a.draft==null)return intro+ui('准确 +3，主动改对 +2，被纠正 +0。','Accurate +3, voluntary correction +2, forced correction +0.')+options(optionsText,a.order)+(a.i?'':select);
+ return intro+panel(L(optionsText[a.draft]))+(a.result==null?action('defend',ui('坚持原稿','Stand by this'),true)+ui('或修改','Or revise')+options(optionsText,a.order.filter(j=>j!==a.draft)):panel(ui('林溪核查','Lin’s check')+' +'+a.result+' · '+L(why)+'<p>'+L(claim)+'</p>')+onward())
+}
+// #46. Never synthesize facts. Rotate only complete, authored files.
+function alternate(c){launchLab(10,{file:BUILTIN_CASES.indexOf(c)})}
+function initReplay(a){
+ a.file??=0;
+ const f=files.find(f=>f[0]===a.file),k='variant'+a.file;
+ const j=((journal.flags[k]??Math.floor(Math.random()*3))+1)%3;
+ journal.flags[k]=j;persist();
+ a.run=[{f,v:f[4][j],order:shuffle(indices(3)),group:groups[2],slot:Math.random()<.5?0:1}];
+ a.single=true
+}
+function replayFile(a){
+ if(a.i)return done(ui('复核完毕','File reviewed')+' · '+Number(a.log[0].ok)+'/1')+action('original',ui('进入原案','Open original'));
+ return runRound(a,portrait)+(!a.log.length?'<details class="archive"><summary>'+ui('更换案件','Switch file')+'</summary>'+files.filter(f=>f[0]!==a.file).map(f=>action('file-'+f[0],fileTitle(f[0]))).join('')+'</details>':'')
+}
+// Optional pre-hearing visit. The testimony acknowledges the note the player kept.
+function visitSchool(a){
+ const places=[ui('公告栏','Notice board'),ui('值日生','Class monitor')];
+ const evidence=[ui('周一执行。试点班比平时晚半小时到校。其他班按原时间。','Effective Monday. The pilot class arrives thirty minutes later. Other classes keep their schedules.'),ui('周三放学，我给试点班开了辅导室。隔壁班像平时一样放学了。','On Wednesday I unlocked the tutoring room for the pilot class. The other class went home as usual.')];
+ const notes=[[ui('记下参加的班级','Note the class list'),ui('记下公告用的墨水颜色','Note the ink colour')],[ui('记下两班课后安排的差异','Note the different afternoon plans'),ui('记下钥匙的颜色','Note the key colour')]];
+ a.act=k=>{
+  if(k.startsWith('place')){a.place=+k.at(-1);a.err=false;a.order=shuffle([0,1]);return}
+  a.err=k!=='note0';a.ready=!a.err
+ };
+ const i=a.place;
+ return panel('<div class="speaking">'+portrait('lin')+ui('林溪把格子本撕下一页。“铃响前只够跑一处。挑一条能在听证会上核对的线索。”','Lin tears a page from her notebook. “One stop before the bell. Bring something we can check at the hearing.”')+'</div>')+
+ (i==null?places.map((v,j)=>action('place'+j,v)).join(''):panel('<b>'+places[i]+'</b><p>'+evidence[i]+'</p>')+
+ (a.ready?panel(ui('已记入笔记 · ','Notebook · ')+notes[i][0])+action('attend',ui('带着笔记去听证','Take the note to the hearing'),true):
+ a.order.map(j=>action('note'+j,notes[i][j])).join('')+(a.err?panel(ui('这项细节能核实谁参加或还有什么改变吗？','Does this detail tell you who took part or what else changed?')):'')))
+}
+// Linked inference drill. Both transitions can be tested independently.
+function bridge(a){
+ const start=ui('周五有一名队员申请晚交作业。','One player asked for an extension on Friday.');
+ const middle=['老师同意了这一次申请。|The teacher approved this request.','因此每个队员肯定都要延期。|So every player must need an extension.'];
+ const end=['先登记各人需要的时间，再决定是否调整。|Check individual time needs before changing the rule.','接下来一定没人按时交，最终再也没人学习。|Soon nobody will meet a deadline and eventually nobody will study.'];
+ const [m,n]=a.picks;
+ const target=m?1:n?2:0;
+ a.act=k=>{
+  if(a.picks.length<2){a.picks.push(+k);a.order=shuffle([0,1]);return}
+  a.choice=+k;tally(m?'hasty_generalization':'slippery_slope',target===a.choice,'bridge')
+ };
+ const head=panel(start+(m!=null?'<p>① '+L(middle[m])+'</p>':'')+(n!=null?'<p>② '+L(end[n])+'</p>':''));
+ if(n==null)return head+ui('补完论证，找出最早的跳步。','Complete the argument, then locate the first unsupported step.')+options(m==null?middle:end,a.order);
+ if(a.choice==null)return head+options(['没有跳步|Neither','第一步|First step','第二步|Second step'],[1,2,0]);
+ return head+panel((target===a.choice?'✓ ':ui('再看依据 · ','Check the evidence · '))+(m?ui('① 一个人不能代表全队。','① One player cannot represent the team.'):ui('① 这里只记录老师的决定。','① This records one teacher decision.'))+'<p>'+(n?ui('② 没有依据说明拖延必然扩散。','② There is no evidence that delays must spread.'):ui('② 先调查，再决定。','② Check first, then decide.'))+'</p>')+done(ui('修正 · ','Repair · ')+start+' '+L(middle[0])+' '+L(end[0]))
+}
+
 function renderHub() {
  const el=document.getElementById('hub-view');
  const story=[BUILTIN_CASES[0],null,BUILTIN_CASES.find(c=>c.id==='case_phantom_surge')];
@@ -6586,6 +6915,7 @@ function renderTrial(preserveText) {
  if(!state.credit.remaining){recess(col);return}
  if(state.phase==="review"){renderCheck(col);renderSide();return}
  if (state.phase === "ending") {
+ if(BUILTIN_CASES.includes(c)){journal.flags[c.id]=true;persist()}
  if(!state.spent&&BUILTIN_CASES.includes(c))earn('stamps',c.id+'/clean');
  col.innerHTML = `
  <div class="ruling-card" style="border-color:var(--gold);">
@@ -6603,11 +6933,17 @@ function renderTrial(preserveText) {
  <div style="display:flex; gap:0.6rem; flex-wrap:wrap; margin-top:0.5rem;">
  <button class="btn-primary" id="btn-replay">${school?ui("重新听证","Replay hearing"):ui("重新审理本案","Replay trial")}</button>
  <button class="btn-secondary" id="btn-to-hub-end">${ui("返回大厅选择下一案", "Back to Hub")}</button>
- <button class="btn-secondary" id="btn-export-log">${ui("导出试玩日志", "Export Log")}</button>
+ <button class="btn-secondary" id="btn-export-log" ${toolsOn?"":"hidden style=display:none"}>${ui("导出试玩日志", "Export Log")}</button>
  </div>
  </div>
  `;
- document.getElementById("btn-replay").onclick = () => startTrialCase(c);
+ document.getElementById("btn-replay").onclick = () => BUILTIN_CASES.includes(c)?alternate(c):startTrialCase(c);
+ if(BUILTIN_CASES.includes(c)){
+ const b=col.querySelector('#btn-replay');
+ b.textContent=ui('重玩 · 变更案情','Replay · Changed facts');
+ b.insertAdjacentHTML('afterend','<button class="btn-secondary" id="original">'+ui('原案重玩','Original case')+'</button>');
+ col.querySelector('#original').onclick=()=>startTrialCase(c);
+ }
  document.getElementById("btn-to-hub-end").onclick = () => { state.screen = "hub"; render(); };
  document.getElementById("btn-export-log").onclick = exportLog;appendReview(col);
  if(c===BUILTIN_CASES[0]){
@@ -6626,6 +6962,7 @@ function renderTrial(preserveText) {
  return;
  }
 
+ if(state.stageIdx===0&&state.phase==='cross'&&!state.clerkDismissed)localStorage.setItem('debate28_guide_seen','1');
  const clerkHtml = (state.stageIdx === 0 && state.phase === "cross" && !state.clerkDismissed) ? `
  <div class="clerk-guide">
  <div>
@@ -6737,14 +7074,14 @@ function renderTrial(preserveText) {
 
  const fullQuote = `“${t(sm.text)}”`;
  const zhou=c===BUILTIN_CASES[0];
- const scene=zhou&&state.stageIdx===0&&state.phase==='resolved';
+ const scene=state.phase==='resolved';
  const resolved=state.phase==="resolved";
  const shownQuote=resolved ? '“'+t(st.recordDiff.revised)+'”' : preserveText && typeTarget===fullQuote ? (typeShown||fullQuote) : fullQuote;
 
  col.innerHTML = `
  ${meterHtml()}
  ${clerkHtml}
- ${zhou&&state.phase==='cross'?partner():''}
+ ${state.phase==='cross'?campus(c)+(zhou?partner():''):''}
  <div class="stage-box">
  <div class="portraits-row">
  <div class="portrait-slot">
@@ -6759,15 +7096,17 @@ function renderTrial(preserveText) {
  ${scene?'<div class="zhou" aria-live="polite"></div>':''}
  <div class="dialogue-box" id="dialogue-box">
  <span class="speaker-tag">🎙️ ${t(c.rivalName)}${resolved?ui(" · 修正证词"," · Revised testimony"):""}</span>
- <div class="dialogue-text" id="dialogue-text">${shownQuote}</div>
+ ${!resolved&&branchLine()?'<p class="room">'+branchLine()+'</p>':''}<div class="dialogue-text" id="dialogue-text">${shownQuote}</div>
  </div>
  </div>
- ${zhou?`<div class="room">${state.presses%2?ui('后排传来翻纸声。','Papers rustle in the back row.'):ui('书记员把铅笔搁在本子上。','The clerk rests a pencil on the notebook.')}</div>`:''}
+ <div class="room" id="audience">${state.room==='present'?ui('书记员记下材料编号。','The clerk logs the exhibit number.'):state.room==='press'?ui('后排传来翻纸声。','Papers rustle in the back row.'):ui('书记员把铅笔搁在本子上。','The clerk rests a pencil on the notebook.')}</div>
+ ${scene?'<p class="room">'+(school?ui('主持人：“铅笔比橡皮耐用。原话也留下。”','Chair · “Keep the original. We’re running out of erasers.”'):ui('审判长：“两版都记下。下次我带两支笔。”','Judge · “Keep both versions. Next time I’ll bring two pens.”'))+'</p>':''}
  ${lowerHtml}
  `;
 
  bindTrialHandlers(st);
  if(scene)responseScene(col);
+ bindCampus(col);
  const ask=col.querySelector('#ask-lin');
  if(ask)ask.onclick=()=>{if(state.tip===null){state.tip=state.stageIdx;render(true)}};
  renderSide();
@@ -6920,7 +7259,7 @@ function renderTrial(preserveText) {
  <div class="forge-card">
  <strong style="color:var(--gold);">${ui("第一步：识破反方发言中的逻辑谬误", "Step 1: Identify the Logical Fallacy")}</strong>
  <div class="fallacy-grid">
- ${FALLACY_CODEX.map(f => `<button class="fallacy-btn" data-afal="${f.id}">${clubT(plainFlaws[f.id])}<small style="display:block;opacity:.8">${t(f.name)}</small></button>`).join("")}
+ ${ar.choices.map(id=>`<button class="fallacy-btn" data-afal="${id}">${flawLabel(id)}</button>`).join('')}
  </div>
  </div>
  ` : ""}
@@ -6935,7 +7274,7 @@ function renderTrial(preserveText) {
  <div class="blind-grid">
  ${ar.shuffledCards.map(c => {
  const sel = selSet.has(c.id);
- return `<button class="blind-card ${sel ? "selected" : ""}" data-acid="${c.id}">
+ return `<button class="blind-card ${sel ? "selected" : ""}" data-acid="${c.id}" aria-pressed="${sel}">
  <span>${t(c.text)}</span>
  ${sel ? `<span style="color:var(--gold); font-weight:900;">✓</span>` : ""}
  </button>`;
@@ -6993,8 +7332,8 @@ function renderTrial(preserveText) {
  function openCodexModal() {
  document.getElementById("modal-title").textContent = ui("📖 逻辑谬误图鉴（八大核心谬误）", "📖 Logical Fallacy Codex (8 Core Fallacies)");
  document.getElementById("modal-body").innerHTML = `
- ${precedentBook()}
- <input type="text" id="codex-q" placeholder="${ui("搜索谬误名称或示例...", "Search fallacies...")}" />
+ ${precedentBook()}<div class="archive">${familyReport()}</div>
+ <input type="text" id="codex-q" aria-label="${ui('搜索图鉴','Search codex')}" placeholder="${ui("搜索谬误名称或示例...", "Search fallacies...")}" />
  <div id="codex-items" style="display:flex; flex-direction:column; gap:0.65rem;"></div>
  `;
  const renderList = () => {
@@ -7009,23 +7348,24 @@ function renderTrial(preserveText) {
    <p style="color:#a9c9f9;margin:.4rem 0 .8rem">${clubT(group.ask)}</p>
    ${entries.map(f=>`<article class="setting-card" data-flaw="${f.id}">
     <strong style="color:var(--gold)">${clubT(plainFlaws[f.id])}</strong>${book.built.includes(f.id)?ui(' ✓ 已构造',' ✓ Built'):''}
-    <small>${t(f.name)}</small><p>${t(f.def)}</p>
+    <small>${t(f.name)}</small>${progress(f.id)}<p>${t(f.def)}</p>
     <p style="color:#93c5fd">${t(f.example)}</p>
     <p style="color:#6ee7b7">${ui('应对方法 · ','Response · ')}${t(f.counter)}</p>
    </article>`).join('')}</section>`
  }).join('');
  document.getElementById('codex-items').innerHTML=list||`<p role="status">${ui('没找到。试试“证据”或“情绪”。','No matches. Try “evidence” or “emotion”.')}</p>`;
+ document.querySelectorAll('[data-practice]').forEach(b=>b.onclick=()=>{hidePanel();launchLab(7,{lesson:lessons.findIndex(k=>k[0]===b.dataset.practice)})});
  };
  document.getElementById("codex-q").oninput = renderList;
  renderList();
- document.getElementById("modal-backdrop").classList.remove("hidden");
+ showPanel();
  }
 
  let observeReason=false;
 function beforeRuling(){
  if(!observeReason)return submitForge();
  const box=document.createElement('dialog');
- box.style.cssText='margin:auto;max-width:min(92vw,490px);background:#182339;color:#f3f5ff;border:1px solid #94a3b8;border-radius:16px;padding:22px;line-height:1.6';
+ box.setAttribute('aria-label',ui('口述理由','Explain your reasoning'));box.style.cssText='margin:auto;max-width:min(92vw,490px);background:#182339;color:#f3f5ff;border:1px solid #94a3b8;border-radius:16px;padding:22px;line-height:1.6';
  box.innerHTML=`<strong>${ui('哪条事实改变了你的论证？为什么？','Which fact changed your argument, and why?')}</strong>
  <p style="margin:12px 0">${ui('请先口头回答。观察者只记录能否解释，不记录姓名或声音。','Answer aloud first. The observer records only whether the explanation was given. No names or audio.')}</p>
  <div class="rv-btns">${[['explained',ui('说清了依据','Explained')],['unclear',ui('尚未说清','Unclear')],['skipped',ui('跳过记录','Skip')]].map(([v,label])=>`<button class="btn-secondary" data-observed="${v}">${label}</button>`).join('')}</div>`;
@@ -7039,7 +7379,7 @@ function beforeRuling(){
 }
 
 function openSettingsModal() {
- document.getElementById("modal-title").textContent = ui("⚙️ 设置、A/B 试玩与自检", "⚙️ Settings, A/B Playtest & Self-Tests");
+ document.getElementById("modal-title").textContent = ui("⚙️ 设置", "⚙️ Settings");
  document.getElementById("modal-body").innerHTML = `
  <div class="setting-card">
  <strong style="color:var(--gold);">${ui("1. 立论交互 A/B 模式", "1. Counter-Forge A/B Mode")}</strong>
@@ -7054,7 +7394,7 @@ function openSettingsModal() {
  }).join("")}
  </div>
  <div class="setting-card">
- <strong style="color:var(--gold);">${ui("2. 文字速度与日志", "2. Text Speed & Telemetry")}</strong>
+ <strong style="color:var(--gold);">${ui("文字速度", "Text speed")}</strong>
  <div style="display:flex; gap:0.45rem; flex-wrap:wrap;">
  ${["normal", "fast", "instant"].map(sp => `<button class="btn-secondary ${textSpeed === sp ? "btn-primary" : ""}" data-spd="${sp}">${sp}</button>`).join("")}
  <button class="btn-secondary" id="m-export-log">${ui("导出试玩日志", "Export Log")}</button>
@@ -7075,7 +7415,12 @@ function openSettingsModal() {
  <div id="m-lint-out" style="font-size:0.8rem;"></div>
  </div>
  `;
- document.getElementById("modal-backdrop").classList.remove("hidden");
+ if(!toolsOn){
+  const cards=document.querySelectorAll('#modal-body .setting-card');
+  cards[0].querySelectorAll('strong,label:has([name=abm])').forEach(e=>e.remove());
+  for(const el of [cards[2],cards[3],document.getElementById('m-export-log')])el.style.display='none';
+ }
+ showPanel();
 
  document.getElementById('restore-guide').onclick=e=>{
   localStorage.removeItem('debate28_guide_seen');state.clerkDismissed=false;
@@ -7141,8 +7486,8 @@ function openSettingsModal() {
  document.getElementById("btn-settings").onclick = openSettingsModal;
  document.getElementById("cover-codex-btn").onclick = openCodexModal;
  document.getElementById("btn-codex").onclick = openCodexModal;
- document.getElementById("btn-close-modal").onclick = () => document.getElementById("modal-backdrop").classList.add("hidden");
- document.getElementById("modal-backdrop").onclick = (e) => { if (e.target.id === "modal-backdrop") document.getElementById("modal-backdrop").classList.add("hidden"); };
+ document.getElementById("btn-close-modal").onclick = () => hidePanel();
+ document.getElementById("modal-backdrop").onclick = (e) => { if (e.target.id === "modal-backdrop") hidePanel(); };
  document.getElementById("btn-mute").onclick = () => { Audio.toggleMute(); render(true); };
  document.getElementById("start-case1-btn").onclick = () => startTrialCase(BUILTIN_CASES[0]);
  document.getElementById("open-hub-btn").onclick = () => { Audio.click(); state.screen = "hub"; render(); };
