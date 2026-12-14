@@ -92,6 +92,7 @@ with sync_playwright() as p:
         page.reload()
         click('#open-hub-btn')
         assert '9/9' in page.locator('#hub-view').inner_text()
+        click('#extras summary')
         click('#play-four')
         frame=page.frame_locator('#four-panel iframe')
         frame.locator('.choice').first.click()
@@ -100,6 +101,8 @@ with sync_playwright() as p:
         topics=json.loads(page.locator('#arena-json').text_content())
         assert len(topics)==6
         for t in topics:
+            if not page.locator('#extras').evaluate('el=>el.open'):
+                click('#extras summary')
             click(f'[data-play-arena="{t["id"]}"]')
             click(f'[data-afal="{t["fallacy"]}"]')
             for c in t['cards']:
