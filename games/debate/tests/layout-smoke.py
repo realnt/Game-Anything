@@ -59,6 +59,10 @@ def check(page, width, lang):
     if width < 768:
         loc('#btn-mob-ev').click()
     loc(f'[data-pres-ev="{stage["requiredEvidenceId"]}"]').click()
+    if page.locator('dialog.paper').count():
+        scope = page.locator('[data-field="1"]').inner_text().startswith(('Scope', '适用范围'))
+        page.locator(f'[data-field="{int(scope)}"]').click()
+        page.locator('#quote-field').click()
     assert loc('#topbar-brand[data-call]').is_visible()
     assert stage['recordDiff']['revised'][lang] in loc('#dialogue-text').inner_text()
     inspect('ruling', '#topbar-brand, #dialogue-text, .ruling-note')
