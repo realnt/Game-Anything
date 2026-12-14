@@ -52,6 +52,17 @@ with sync_playwright() as p:
                     hit('#btn-hold')
                 if width<768:hit('#btn-mob-ev')
                 hit('[data-pres-ev="'+s['requiredEvidenceId']+'"]')
+                if page.locator('dialog.paper').count():
+                    if page.locator('#joint-title').count():
+                        page.locator('[data-field="2"]').click()
+                        page.locator('[data-field="0"]').click()
+                        page.locator('#quote-field').click()
+                        assert page.locator('.paper [role=status]').inner_text() != '2/2'
+                        page.locator('[data-field="1"]').click()
+                    else:
+                        scope = page.locator('[data-field="1"]').inner_text().startswith(('Scope', '适用范围'))
+                        page.locator(f'[data-field="{int(scope)}"]').click()
+                    page.locator('#quote-field').click()
                 if s.get('counterForge'):
                     combo=s['counterForge']['validCombos'][0]
                     for role in ['claim','evidence','reasoning']:
@@ -64,6 +75,7 @@ with sync_playwright() as p:
                     const a=el.getBoundingClientRect(), b=document.querySelector('#dialogue-text').getBoundingClientRect();
                     return a.bottom<=b.top || b.bottom<=a.top || a.right<=b.left || b.right<=a.left
                 }""")
+                page.locator(".ruling-note p").wait_for(state="visible")
                 assert page.locator('.ruling-note p').inner_text().strip()
                 assert page.locator('#shield-count').get_attribute('aria-label')=='3/3'
                 hit('#btn-next-stage')
@@ -91,7 +103,14 @@ with sync_playwright() as p:
                     if route==0:hit('#city-again')
                 assert page.evaluate("['0','1'].every(i=>localStorage.getItem('debate28_city_'+i)==='1')")
             hit('#btn-to-hub-end')
+            assert page.locator('[data-play-case="'+c['id']+'"] .seal').count() or c not in (cases[0],cases[3])
             print(width,language,c['id'],'PASS',flush=True)
+        page.reload()
+        hit('#open-hub-btn')
+        assert page.locator('[data-story="0"] .seal').count() >= 1
+        assert page.locator('[data-story="2"] .seal').count() == 2
+        assert page.evaluate('JSON.parse(localStorage.debate29_book).wins.length') == 24
+        assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')
         assert not errors,errors
         page.close()
     browser.close()
