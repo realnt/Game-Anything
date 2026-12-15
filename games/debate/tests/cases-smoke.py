@@ -16,6 +16,7 @@ with sync_playwright() as p:
             page.locator(q).click()
         if language=='en':hit('#cover-lang-btn')
         hit('#open-hub-btn')
+        assert not page.locator('#resume-vote').count()
         cases=json.loads(page.locator('#builtin-cases-json').text_content())
         assert len(cases)==6
         assert page.locator('#hub-view .section-heading').count()==3
@@ -87,6 +88,15 @@ with sync_playwright() as p:
             assert page.locator('.diff-grid').count()>=4
             assert page.locator('.ruling-note').count()==4
             if c['id']=='case_phantom_surge':
+                # #61. Leave before voting and resume after a cold start.
+                assert page.locator('[data-inquiry="0"]').is_visible()
+                saved=page.evaluate("localStorage.debate29_book")
+                hit('#btn-to-hub-end')
+                assert page.locator('#resume-vote').is_visible()
+                page.reload()
+                hit('#open-hub-btn')
+                hit('#resume-vote')
+                assert not page.locator('#trial-view').is_visible()
                 hit('[data-inquiry="0"]')
                 for route in range(2):
                     for answer in [1,2]:
@@ -102,7 +112,18 @@ with sync_playwright() as p:
                     assert page.evaluate('document.body.scrollWidth<=innerWidth')
                     if route==0:hit('#city-again')
                 assert page.evaluate("['0','1'].every(i=>localStorage.getItem('debate28_city_'+i)==='1')")
-            hit('#btn-to-hub-end')
+                hit('#btn-back-hub')
+                hit('#resume-vote')
+                hit('[data-inquiry="1"]')
+                hit('[data-minute="0"]')
+                assert '2/2' in page.locator('.city-vote small').inner_text()
+                assert page.evaluate("localStorage.debate29_book")==saved
+                hit('#btn-back-hub')
+                hit('[data-story="2"]')
+                assert page.locator('#stage-pill').inner_text()=='1 / 4'
+                hit('#btn-back-hub')
+            else:
+                hit('#btn-to-hub-end')
             assert page.locator('[data-play-case="'+c['id']+'"] .seal').count() or c not in (cases[0],cases[3])
             print(width,language,c['id'],'PASS',flush=True)
         page.reload()
