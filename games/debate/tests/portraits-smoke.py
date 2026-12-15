@@ -43,7 +43,7 @@ def check(page, width, lang):
         hub()
         page.click('[data-play-case="'+case['id']+'"]')
         partner = ['lin'] if case['rivalId'] == 'dean' else []
-        expect(*partner, 'chair' if case['track'] == 'school' else 'judge', case['rivalId'])
+        expect('chair' if case['track'] == 'school' else 'judge', case['rivalId'], *partner)
     for selector in ['[data-story="1"]', '[data-motion="1"]']:
         hub()
         page.click(selector)
