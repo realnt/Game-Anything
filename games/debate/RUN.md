@@ -1,5 +1,48 @@
 # Debate Arena / 辩论竞技场
 
+## Debate Arena 2.9.6 releases
+
+Use the repository root on `debate/unified-v2.8`. Both builds read the standard
+`games/debate/standalone/Debate-Arena-v2.8.html`. The filename is historical.
+Each command replaces only its own output directory.
+
+```sh
+npm ci --include=dev
+npm run build
+npm run build:offline
+```
+
+Serve `dist/` over HTTP. Keep its hashed assets beside `index.html`. The classic
+investigation loads on demand. For offline play or a Release attachment, share
+only `dist-offline/OPEN_ME.html` and open it directly in a browser. Progress uses
+browser storage and may differ between web origins and local file paths.
+
+### Git hosting
+
+Connect the repository using the host’s GitHub integration and grant it access
+to this repository. Select production branch `debate/unified-v2.8` and leave
+the root directory at the repository root. Only the output directory should
+be published. A private repository does not restrict access to the hosted game
+or hide the JavaScript and game data downloaded by visitors.
+
+| Setting | Cloudflare Pages | Vercel |
+| --- | --- | --- |
+| Framework preset | None | Other |
+| Build command | `npm run build` | `npm run build` |
+| Output directory | `dist` | `dist` |
+| Node.js | Environment variable `NODE_VERSION=26.15.0` | Project Settings → Node.js Version → `26.x` |
+
+Use the host’s default dependency installation with development dependencies
+enabled. If overriding the install command, use `npm ci --include=dev` so
+esbuild is present. No runtime server or environment secrets are needed.
+
+After both builds, run `node games/debate/tests/build-smoke.mjs` with Playwright
+Chromium installed or set `CHROME_BIN` to an existing Chromium executable.
+The check serves the web output over loopback and opens the offline output
+with networking disabled. It covers both languages and two viewport sizes.
+
+## Earlier homework-level prototype
+
 Open `games/debate/game/index.html` directly, or run
 `node harness/cli/ga.mjs serve games/debate` from the repository root and open
 `game/index.html`. No connection is needed for direct file play. Add `?lang=en`

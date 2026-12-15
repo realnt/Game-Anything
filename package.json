@@ -52,6 +52,8 @@
     ".github/{pull_request_template.md,gitleaks-games.toml,verify-games.mjs}"
   ],
   "scripts": {
+    "build": "node games/debate/build.mjs",
+    "build:offline": "node games/debate/build.mjs --offline",
     "pack:archive": "node scripts/pack-npm.mjs",
     "test": "node scripts/test-run.mjs",
     "test:changed": "node scripts/test-run.mjs --changed"

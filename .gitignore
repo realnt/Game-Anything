@@ -74,3 +74,7 @@ __pycache__/
 /games/ex-english-rpg/design/archive/gouache-runtime/**
 /harness/kits/genre-templates/room-management/design/*-target.md
 /legacy/bank-run/design/concept.md
+
+# Debate Arena release builds
+/dist/
+/dist-offline/

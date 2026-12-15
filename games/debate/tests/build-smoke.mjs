@@ -1,0 +1,68 @@
+// Run from the repository root after both builds. Requires Playwright Chromium.
+import assert from 'node:assert/strict';
+import { readFile, readdir } from 'node:fs/promises';
+import { createServer } from 'node:http';
+import { extname, resolve } from 'node:path';
+import { pathToFileURL } from 'node:url';
+import { chromium } from 'playwright';
+
+assert.deepEqual(await readdir('dist-offline'), ['OPEN_ME.html']);
+assert.deepEqual((await readdir('dist')).sort(), ['assets', 'index.html']);
+const assets = await readdir('dist/assets');
+const types = { '.html': 'text/html', '.css': 'text/css', '.js': 'text/javascript', '.webp': 'image/webp' };
+const routes = new Map([['/', 'dist/index.html']]);
+for (const name of assets) {
+  assert.match(name, /^[\w-]+-[\w]+\.(js|webp|css)$/);
+  routes.set('/assets/' + name, 'dist/assets/' + name);
+}
+for (const file of ['dist-offline/OPEN_ME.html', ...routes.values()]) {
+  if (!file.endsWith('.webp')) assert.doesNotMatch(await readFile(file, 'utf8'), /sourceMappingURL|runSelfTests|m-run-tests/);
+}
+const browser = await chromium.launch({ executablePath: process.env.CHROME_BIN || undefined });
+const server = createServer(async (req, res) => {
+  const file = routes.get(req.url);
+  if (!file) return res.writeHead(404).end();
+  res.writeHead(200, { 'Content-Type': types[extname(file)] });
+  res.end(await readFile(file));
+});
+try {
+  await new Promise(done => server.listen(0, '127.0.0.1', done));
+  const web = 'http://127.0.0.1:' + server.address().port + '/';
+  for (const offline of [false, true]) for (const width of [390, 1280]) for (const lang of ['zh', 'en']) {
+    const page = await browser.newPage({ viewport: { width, height: 844 }, hasTouch: width === 390 });
+    page.setDefaultTimeout(6000);
+    const errors = [], urls = [];
+    page.on('pageerror', e => errors.push(e.message));
+    page.on('request', r => urls.push(r.url()));
+    page.on('requestfailed', r => errors.push(r.url()));
+    page.on('response', r => { if (!r.ok()) errors.push(r.url()) });
+    await page.context().setOffline(offline);
+    await page.goto(offline ? pathToFileURL(resolve('dist-offline/OPEN_ME.html')).href : web);
+    const hit = q => width === 390 ? page.tap(q) : page.click(q);
+    if (lang === 'en') await hit('#cover-lang-btn');
+    await page.locator('.cover-art img').evaluate(img => img.decode());
+    await hit('#cover-settings-btn');
+    assert.equal(await page.locator('#m-run-tests').count(), 0);
+    await hit('#btn-close-modal');
+    await hit('#start-case1-btn');
+    await page.waitForSelector('#dialogue-text');
+    await page.locator('#stage-col img').evaluateAll(imgs => Promise.all(imgs.map(i => i.decode())));
+    await hit('#btn-back-hub');
+    await hit('#extras summary');
+    const classic = () => urls.some(u => u.includes('/assets/classic-'));
+    assert(!classic());
+    await hit('#play-four');
+    const frame = page.frameLocator('#four-panel iframe');
+    await frame.locator('.choice').first().click();
+    assert.equal(await frame.locator('.choice').count(), 3);
+    assert.equal(classic(), !offline);
+    if (offline) assert(!urls.some(u => /^https?:/.test(u)));
+    assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+    assert.deepEqual(errors, []);
+    await page.close();
+    console.log(offline ? 'offline' : 'web', width, lang, 'PASS');
+  }
+} finally {
+  server.close();
+  await browser.close();
+}
