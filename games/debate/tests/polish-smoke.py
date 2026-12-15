@@ -1,4 +1,4 @@
-"""#59–61. Offline bilingual checks. Optionally pass an extracted release HTML."""
+"""#59–62. Offline bilingual checks. Optionally pass an extracted release HTML."""
 import os
 import sys
 from pathlib import Path
@@ -72,8 +72,22 @@ def check(page, width, language):
     hit('#btn-lang')
     hit('#btn-back-hub')
     hit('[data-story="1"]')
+    # #62. A misplaced ruling must guide sentence selection before evidence.
+    for sentence in (0,1,3):
+        hit(f'[data-q="{sentence}"]')
+        for verdict in (0,1,2):
+            hit(f'[data-rule="{verdict}"]')
+            message=loc('.hearing [role=alert]').inner_text()
+            assert ('First select' if language=='en' else '请先选出') in message
+            assert ('seating proposal' if language=='en' else '座位安排建议') in message if sentence==3 else ('count' if language=='en' else '人数') in message
+            assert not any(k in message for k in ['跨天','标记','身份','across nights','mark','identif'])
+            assert loc('.hearing .rv-label').inner_text().count('◆')==3
+            assert loc('[data-q][aria-pressed=true]').get_attribute('data-q')==str(sentence)
+            assert not loc('[data-compose]').count()
+    hit('[data-q="2"]')
+    assert not loc('.hearing [role=alert]').count()
     hit('[data-rule="0"]')
-    assert ('across nights' if language=='en' else '跨天') in loc('.hearing [role=alert]').inner_text()
+    assert ('all week' if language=='en' else '一整周') in loc('.hearing [role=alert]').inner_text()
     assert loc('.hearing .rv-label').inner_text().count('◆')==3
     page.evaluate("localStorage.debate28_path_3='1'")
     page.reload()

@@ -1,6 +1,6 @@
 # Debate Arena / 辩论竞技场
 
-## Debate Arena 2.9.6 releases
+## Debate Arena 2.9.7 releases
 
 Use the repository root on `debate/unified-v2.8`. Both builds read the standard
 `games/debate/standalone/Debate-Arena-v2.8.html`. The filename is historical.

@@ -3,7 +3,7 @@
 <head>
  <meta charset="UTF-8" />
  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
- <title>Debate Arena 2.9.6 | 异议！晚半小时的早晨</title>
+ <title>Debate Arena 2.9.7 | 异议！晚半小时的早晨</title>
  <style>
  :root {
  --bg-deep: #0b0f19;
@@ -487,7 +487,7 @@ button,summary{scroll-margin-top:134px}
  <div style="margin-top: 12px;display:flex; flex-direction:column; gap:0.7rem; align-items:center;">
  <button class="btn-primary" id="start-case1-btn" style="width:100%;max-width:300px"></button>
 <button class="btn-secondary" id="open-hub-btn" style="width:100%;max-width:300px"></button>
-<small style="color:#94a3b8">DEBATE ARENA　/　2.9.6 PLAYTEST</small>
+<small style="color:#94a3b8">DEBATE ARENA　/　2.9.7 PLAYTEST</small>
  </div>
  </div>
  </section>
@@ -5228,7 +5228,7 @@ function startTrialCase(cData,lead=null) {
  state.mobileDrawerOpen = false;
  state.clerkDismissed = localStorage.getItem('debate28_guide_seen')==='1';
  state.lastForgeError = false;
- state.telemetry = { build:"2.9.6",initialLanguage:lang,caseId: cData.id, startedAt: new Date().toISOString(), abConfig, langSwitches: 0, stages: {} };
+ state.telemetry = { build:"2.9.7",initialLanguage:lang,caseId: cData.id, startedAt: new Date().toISOString(), abConfig, langSwitches: 0, stages: {} };
  applyAutoUnlocks(0);
  Audio.gavel();Audio.theme(0);
  render();
@@ -5944,7 +5944,7 @@ function hearingView(){
  el.innerHTML=`<div class="club hearing"><div class="rv-label">${title}　${ui('信誉','Credibility')} ${'◆'.repeat(h.health)+'◇'.repeat(3-h.health)}</div>
  <div class="hearing-grid"><div>${h.phase===0&&localStorage.getItem('debate28_path_1')?'<div class="encounter">'+ui('周主任把保温杯放在登记册上。“上次我数错班，这次可别把人次当人数。”','Zhou rests his flask on the register. “I miscounted classes. Don’t count visits as people.”')+'</div>':''}<div class="speaker">${rivalPortrait('chen',h.phase===2)}<b>${ui('陈睿 · 学生代表','Chen Rui · Student delegate')}</b></div>${content}${warning}</div>
  <aside><b>${ui('档案 · 查阅和追问不扣盾','File · Read and question freely')}</b><div class="rv-btns">${actions}</div><div class="club-talk">${book}</div>
- ${h.phase===0?`<p>${ui('书记员：每天差几人，看总数。是不是同一批人，要看能否跨天认出同一个人。试选判断不扣盾，三次不同的无据陈词会休会。','Clerk: Totals tell you how many. Can the records identify the same person across nights? Try a ruling for free. Three distinct unsupported submissions adjourn the hearing.')}</p>${verdicts.map((d,i)=>`<button class="btn-secondary" data-rule="${i}">${T(d)}</button>`).join(' ')}`:''}
+ ${h.phase===0?`<p>${h.quote!==2?ui('书记员：先选出陈睿的主张，再作判断。试选不扣盾。','Clerk: Select Chen’s claim before ruling. Trying a ruling costs no shields.'):ui('书记员：每天差几人，看总数。是不是同一批人，要看能否跨天认出同一个人。试选判断不扣盾，三次不同的无据陈词会休会。','Clerk: Totals tell you how many. Can the records identify the same person across nights? Try a ruling for free. Three distinct unsupported submissions adjourn the hearing.')}</p>${verdicts.map((d,i)=>`<button class="btn-secondary" data-rule="${i}">${T(d)}</button>`).join(' ')}`:''}
  ${h.attempts.map((a,i)=>'<details><summary>'+ui('陈词草稿','Draft')+' '+(i+1)+'</summary>'+a.map(card).join('<br>')+'</details>').join('')}</aside></div></div>`;
  const bind=(attr,fn)=>el.querySelectorAll('[data-'+attr+']').forEach(b=>b.onclick=()=>fn(b.dataset[attr]));
  const on=(id,fn)=>{const b=el.querySelector('#'+id);if(b)b.onclick=fn};
@@ -5953,7 +5953,11 @@ function hearingView(){
  on('ask',()=>{if(!h.pressed.includes(h.quote))h.pressed.push(h.quote);if(h.quote===2)h.file='register';h.message=null;Audio.flip();render()});
  bind('rule',n=>{
   if(h.quote!==2||h.file!=='register'||!register||!h.opened){
-   h.message=h.quote!==2?['Four each night could be different students. Find the claim about who they are. What would let you match one student across nights?','每晚都差四人，可能每天都换人。找到判断身份的那句话。凭什么能跨天认出同一人？']:!register?['Ask whether each slip carries a mark that stays with one student all week.','追问纸条上有没有一整周都属于同一人的标记。']:!h.opened?['Check how the teacher identifies students across days.','先查老师如何跨日识别同一人。']:['Show the register alongside the statement about identity.','请把登记簿拿给我，核对有关身份的原话。'];render();el.querySelector('[role=alert]').scrollIntoView({block:'nearest'});return
+   h.message=h.quote!==2
+    ? (h.quote===3
+      ? ['This is a seating proposal. First select the claim it relies on.','这是座位安排建议。请先选出这条建议所依据的主张。']
+      : ['This sentence reports a count. First select the claim Chen draws from the numbers.','这句话只是在报人数。请先选出陈睿根据人数得出的主张。'])
+    : !register?['Ask whether each slip carries a mark that stays with one student all week.','追问纸条上有没有一整周都属于同一人的标记。']:!h.opened?['Check how the teacher identifies students across days.','先查老师如何跨日识别同一人。']:['Show the register alongside the statement about identity.','请把登记簿拿给我，核对有关身份的原话。'];render();el.querySelector('[role=alert]').scrollIntoView({block:'nearest'});return
   }
   h.verdict=+n;go(1)
  });
