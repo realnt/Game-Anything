@@ -3,7 +3,7 @@
 <head>
  <meta charset="UTF-8" />
  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
- <title>Debate Arena 2.9.5 | 异议！晚半小时的早晨</title>
+ <title>Debate Arena 2.9.6 | 异议！晚半小时的早晨</title>
  <style>
  :root {
  --bg-deep: #0b0f19;
@@ -487,7 +487,7 @@ button,summary{scroll-margin-top:134px}
  <div style="margin-top: 12px;display:flex; flex-direction:column; gap:0.7rem; align-items:center;">
  <button class="btn-primary" id="start-case1-btn" style="width:100%;max-width:300px"></button>
 <button class="btn-secondary" id="open-hub-btn" style="width:100%;max-width:300px"></button>
-<small style="color:#94a3b8">DEBATE ARENA　/　2.9.5 PLAYTEST</small>
+<small style="color:#94a3b8">DEBATE ARENA　/　2.9.6 PLAYTEST</small>
  </div>
  </div>
  </section>
@@ -5228,7 +5228,7 @@ function startTrialCase(cData,lead=null) {
  state.mobileDrawerOpen = false;
  state.clerkDismissed = localStorage.getItem('debate28_guide_seen')==='1';
  state.lastForgeError = false;
- state.telemetry = { build:"2.9.5",initialLanguage:lang,caseId: cData.id, startedAt: new Date().toISOString(), abConfig, langSwitches: 0, stages: {} };
+ state.telemetry = { build:"2.9.6",initialLanguage:lang,caseId: cData.id, startedAt: new Date().toISOString(), abConfig, langSwitches: 0, stages: {} };
  applyAutoUnlocks(0);
  Audio.gavel();Audio.theme(0);
  render();
@@ -5573,10 +5573,15 @@ function startTrialCase(cData,lead=null) {
 
  document.getElementById("hub-view").classList.toggle("hidden", state.screen !== "hub");
  document.getElementById("trial-view").classList.toggle("hidden", state.screen !== "trial");
- document.getElementById("arena-view").classList.toggle("hidden", state.screen !== "arena" && state.screen !== "club" && state.screen !== "hearing" && state.screen !== "lab");
+ document.getElementById("arena-view").classList.toggle("hidden", state.screen !== "arena" && state.screen !== "club" && state.screen !== "hearing" && state.screen !== "lab" && state.screen !== "vote");
  document.getElementById("stage-pill").classList.toggle("hidden", state.screen !== "trial");
 
- if(state.screen==='lab'){drawLab()}else if(state.screen==="hearing"){hearingView()}else if (state.screen === "hub") {
+ if(state.screen==='vote'){
+  document.getElementById('stage-topic').textContent=ui('幽灵拥堵','The Phantom Surge');
+  const el=document.getElementById('arena-view');
+  el.innerHTML='<section class="city-vote"></section>';
+  cityVote(el.firstElementChild)
+ }else if(state.screen==='lab'){drawLab()}else if(state.screen==="hearing"){hearingView()}else if (state.screen === "hub") {
  document.getElementById("stage-topic").textContent = ui("案件大厅与辩论训练场", "Case Hub & Debate Arena");
  renderHub();
  } else if (state.screen === "trial") {
@@ -5939,7 +5944,7 @@ function hearingView(){
  el.innerHTML=`<div class="club hearing"><div class="rv-label">${title}　${ui('信誉','Credibility')} ${'◆'.repeat(h.health)+'◇'.repeat(3-h.health)}</div>
  <div class="hearing-grid"><div>${h.phase===0&&localStorage.getItem('debate28_path_1')?'<div class="encounter">'+ui('周主任把保温杯放在登记册上。“上次我数错班，这次可别把人次当人数。”','Zhou rests his flask on the register. “I miscounted classes. Don’t count visits as people.”')+'</div>':''}<div class="speaker">${rivalPortrait('chen',h.phase===2)}<b>${ui('陈睿 · 学生代表','Chen Rui · Student delegate')}</b></div>${content}${warning}</div>
  <aside><b>${ui('档案 · 查阅和追问不扣盾','File · Read and question freely')}</b><div class="rv-btns">${actions}</div><div class="club-talk">${book}</div>
- ${h.phase===0?`<p>${ui('用所选材料回应当前证词。三次不同的无据断言会导致休会。','Use this record to answer the selected statement. Three distinct unsupported submissions adjourn the hearing.')}</p>${verdicts.map((d,i)=>`<button class="btn-secondary" data-rule="${i}">${T(d)}</button>`).join(' ')}`:''}
+ ${h.phase===0?`<p>${ui('书记员：每天差几人，看总数。是不是同一批人，要看能否跨天认出同一个人。试选判断不扣盾，三次不同的无据陈词会休会。','Clerk: Totals tell you how many. Can the records identify the same person across nights? Try a ruling for free. Three distinct unsupported submissions adjourn the hearing.')}</p>${verdicts.map((d,i)=>`<button class="btn-secondary" data-rule="${i}">${T(d)}</button>`).join(' ')}`:''}
  ${h.attempts.map((a,i)=>'<details><summary>'+ui('陈词草稿','Draft')+' '+(i+1)+'</summary>'+a.map(card).join('<br>')+'</details>').join('')}</aside></div></div>`;
  const bind=(attr,fn)=>el.querySelectorAll('[data-'+attr+']').forEach(b=>b.onclick=()=>fn(b.dataset[attr]));
  const on=(id,fn)=>{const b=el.querySelector('#'+id);if(b)b.onclick=fn};
@@ -5948,7 +5953,7 @@ function hearingView(){
  on('ask',()=>{if(!h.pressed.includes(h.quote))h.pressed.push(h.quote);if(h.quote===2)h.file='register';h.message=null;Audio.flip();render()});
  bind('rule',n=>{
   if(h.quote!==2||h.file!=='register'||!register||!h.opened){
-   h.message=h.quote!==2?['Which statement identifies the people, rather than the count or the plan?','哪一句在判断身份，而不是人数或方案？']:!register?['Ask how I identified the students.','追问我是怎么确认身份的。']:!h.opened?['Check how the teacher identifies students across days.','先查老师如何跨日识别同一人。']:['Show the register alongside the statement about identity.','请把登记簿拿给我，核对有关身份的原话。'];return render()
+   h.message=h.quote!==2?['Four each night could be different students. Find the claim about who they are. What would let you match one student across nights?','每晚都差四人，可能每天都换人。找到判断身份的那句话。凭什么能跨天认出同一人？']:!register?['Ask whether each slip carries a mark that stays with one student all week.','追问纸条上有没有一整周都属于同一人的标记。']:!h.opened?['Check how the teacher identifies students across days.','先查老师如何跨日识别同一人。']:['Show the register alongside the statement about identity.','请把登记簿拿给我，核对有关身份的原话。'];render();el.querySelector('[role=alert]').scrollIntoView({block:'nearest'});return
   }
   h.verdict=+n;go(1)
  });
@@ -5983,12 +5988,13 @@ function campaignSummary(){
  const school=hearingEndings().length;
  const city=[0,1].filter(i=>localStorage.getItem('debate28_city_'+i)==='1').length;
  const hint=closed===3&&school+city===6?ui('六种结局都找到了。换个辩题，试试能否听出合理的质疑。','All six endings found. Can you spot a fair objection in a school debate?'):
- closed===3&&!city?ui('再进第三案，替市议会决定如何查明延误。','Return to Case 03 to investigate delays for the council.'):
+ localStorage.getItem('debate28_path_3')==='1'&&!city?ui('继续表决，替市议会决定如何查明延误。','Continue the vote to decide how to investigate delays.'):
  closed===3?ui('重审第二案可以换名单，第三案可以换调查方式。','Replay Case 02 with a different register or Case 03 with a different inquiry.'):
  ui('从推荐案件开始，练习用记录核对证词。','Start with the highlighted case to check testimony against records.');
  return `<section id="story-progress" class="credit">
  <div class="story-counts"><span>${ui('已结案','Cases closed')}<b>${closed}/3</b></span><span>${ui('第二案结局','Case 02 endings')}<b>${school}/4</b></span><span>${ui('第三案结局','Case 03 endings')}<b>${city}/2</b></span></div>
  <p>${hint}</p>
+ ${localStorage.getItem('debate28_path_3')==='1'?'<button class="btn-primary" id="resume-vote">'+(city?ui('第三案 · 重新表决','Case 03 · Replay vote'):ui('第三案 · 继续表决','Case 03 · Continue vote'))+'</button>':''}
  <p>${ui('校园辩题','School debates')} · ${clubDone.length}/9　${ui('配对证据与推理，回应质疑。更多案件可自由挑战。','Pair evidence with reasons and answer challenges. More cases are open to everyone.')}</p></section>`;
 }
 // Local progress is keyed by stable case and stage IDs. Read only built-in text.
@@ -6013,7 +6019,7 @@ function precedentBook(){
   if(Array.isArray(stored)){const [title,stage,claim,record,fix]=stored;return archiveRow({title,stage,claim,record,fix})}
   const ev=c.evidence.find(e=>e.id===s.requiredEvidenceId);if(!ev)return '';
   const label=c===BUILTIN_CASES[0]?[ui('以偏概全','Overgeneralisation'),ui('混杂因素','Confounding'),ui('样本范围','Sample scope'),ui('反例','Counterexample')][i]:'';
-  return `<details><summary>${t(c.title)} · ${t(s.topic)}</summary>
+  return `<details><summary>${t(c.title)} · ${t(s.topic)} · ${byline()}</summary>
    <b>${label}</b><p><del>${t(s.recordDiff.original)}</del></p>
    <b>${t(ev.title)}</b><p>${t(ev.desc)}</p>
    <p style="color:#75ebbf">${t(s.recordDiff.revised)}</p></details>`
@@ -6023,13 +6029,14 @@ function precedentBook(){
  ${pages.join('')||ui('？ 完成一次修正来记录判例。','? Make a correction to record a precedent.')}
  ${BUILTIN_CASES.map(c=>{const count=c.stages.filter(s=>!book.wins.includes(c.id+'/'+s.id)).length;return count?'<p>'+t(c.title)+' · ??? × '+count+'</p>':''}).join('')}</details>`
 }
+function byline(){return ui('举证人 ','Proven by ')+signature()}
 function stamps(c,i){
  const id=c?.id;
  const names=[];
  if(book.stamps.includes(id+'/clean'))names.push(ui('零损失','Clean Sweep'));
  if(book.stamps.includes(id+'/fair'))names.push(ui('公正判断','Fair Mind'));
  if((i===1&&hearingEndings().length===4)||(i===2&&[0,1].every(k=>localStorage.getItem('debate28_city_'+k)==='1')))names.push(ui('全结局','All Endings Found'));
- return names.map(n=>`<span class="seal">✓ ${n} · ${signature()}</span>`).join('')
+ return names.map(n=>`<span class="seal">✓ ${n} · ${byline()}</span>`).join('')
 }
 function examine(id){
  const first=id==='ev_schedule_notice';
@@ -6225,7 +6232,7 @@ function dinner(a){
  if(a.i>=4)return panel(L(steps[a.i-4][0]))+options(steps[a.i-4][1],a.order);
  const f=family[a.i];
  return ui('晚饭时能看手机吗？奶奶、爸爸、妈妈和表哥各有心事。先听，不急着反驳。','Phones at dinner? Grandma, Dad, Mum and your cousin each have a worry. Listen before you answer.')+
- panel('<div class="speaking">'+portrait(['grandma','dad','mum','cousin'][a.i])+'<b>'+L(f[0])+' · '+(a.i+1)+'/4</b><p>'+L(f[1])+'</p></div>')+
+ panel('<div class="speaking">'+portrait(['grandma','dad','mum','cousin'][a.i])+'<b>'+L(f[0])+' · '+(a.i+1)+'/4</b><p>'+(a.i===0?signature()+ui('，',', '):'')+L(f[1])+'</p></div>')+
  (a.info?panel(L(pressure[a.i])+' · '+L(f[2]))+onward():(a.info===false?ui('再听一次，哪句话在施压？','Listen again. Where does the pressure come from?'):'')+options(pressure,[2,0,3,1]))
 }
 function historyRound(a){
@@ -6556,12 +6563,14 @@ function hidePanel(){
  opener?.focus();
 }
 document.addEventListener('keydown',e=>{
- const box=$one('#modal-backdrop');
- if(box.classList.contains('hidden')||$one('dialog[open]'))return;
- if(e.key==='Escape'){e.preventDefault();hidePanel();return}
+ const dialog=$one('dialog[open]');
+ const box=dialog||$one('#modal-backdrop');
+ if(dialog?!dialog.matches('.paper'):box.classList.contains('hidden'))return;
+ if(!dialog&&e.key==='Escape'){e.preventDefault();hidePanel();return}
  if(e.key!=='Tab')return;
  const nodes=[...box.querySelectorAll('button,input,summary,textarea,a[href]')].filter(b=>!b.disabled&&b.getClientRects().length);
  const first=nodes[0],last=nodes.at(-1);
+ if(!first)return;
  if(!box.contains(document.activeElement)||document.activeElement===(e.shiftKey?first:last)){
   e.preventDefault();(e.shiftKey?last:first).focus()
  }
@@ -6716,7 +6725,7 @@ for(const key of book.wins){
 }
 function archiveRow(x){
  const read=k=>escText(t(x?.[k]));
- return '<details class="archive"><summary>'+read('title')+' · '+read('stage')+'</summary>'+signature(true)+'<br><del>'+read('claim')+'</del><p>'+read('record')+'</p><ins>'+read('fix')+'</ins></details>'
+ return '<details class="archive"><summary>'+read('title')+' · '+read('stage')+' · '+byline()+'</summary><br><del>'+read('claim')+'</del><p>'+read('record')+'</p><ins>'+read('fix')+'</ins></details>'
 }
 function tally(id,ok,source){
  if(!familyFor(id)&&id!=='ok')return;
@@ -6963,6 +6972,11 @@ function renderHub() {
  <div class="hub-grid">
  ${ARENA_TOPICS.map(tp=>`<button class="btn-secondary" data-play-arena="${tp.id}">${ui('热身 · ','Drill · ')}${t(tp.title)}</button>`).join('')}
  <button class="btn-secondary" id="play-four">${ui('经典调查 · 消失的四人','Classic investigation · The Missing Four')}</button></div></details>`;
+ const vote=el.querySelector('#resume-vote');
+ if(vote)vote.onclick=()=>{
+  document.getElementById('stage-col').replaceChildren();
+  state.cityDecision=null;state.screen='vote';state.telemetry=null;render();window.scrollTo(0,0)
+ };
  el.querySelectorAll('[data-lab]').forEach(b=>b.onclick=()=>launchLab(+b.dataset.lab));
  el.querySelector('[data-story="1"]').onclick=()=>openHearing();
  el.querySelectorAll('[data-motion]').forEach(b=>b.onclick=()=>startClub(+b.dataset.motion));
@@ -7089,7 +7103,7 @@ function renderTrial(preserveText) {
  <li>${ui("点击「✋ 等等！」追问细节，或选中案卷材料后点「⚡ 异议！」出示。", "Press HOLD IT! to question details, or select a record and press OBJECTION! to present.")}</li>
  </ul>
  </div>
- <button class="btn-secondary" id="btn-dismiss-clerk" style="padding:0.25rem 0.6rem; font-size:0.76rem;">✕</button>
+ <button class="btn-secondary" id="btn-dismiss-clerk" aria-label="${ui('收起提示','Dismiss guide')}" style="padding:0.25rem 0.6rem; font-size:0.76rem;">✕</button>
  </div>
  ` : "";
 
@@ -7198,7 +7212,6 @@ function renderTrial(preserveText) {
  col.innerHTML = `
  ${meterHtml()}
  ${clerkHtml}
- ${state.phase==='cross'?campus(c)+(zhou?partner():''):''}
  <div class="stage-box">
  <div class="portraits-row">
  <div class="portrait-slot">
@@ -7206,7 +7219,7 @@ function renderTrial(preserveText) {
  ${portrait(school?'chair':'judge',state.judgeExpr)}
  </div>
  <div class="portrait-slot">
- <div class="portrait-label">🎙️ ${t(c.rivalName)}</div>
+ <div class="portrait-label" aria-hidden="true">🎙️ ${t(c.rivalName)}</div>
  ${rivalPortrait(c.rivalId || "vance", state.witnessCornered && !resolved, resolved)}
  </div>
  </div>
@@ -7216,6 +7229,7 @@ function renderTrial(preserveText) {
  ${!resolved&&branchLine()?'<p class="room">'+branchLine()+'</p>':''}<div class="dialogue-text" id="dialogue-text">${shownQuote}</div>
  </div>
  </div>
+ ${state.phase==='cross'?campus(c)+(zhou?partner():''):''}
  <div class="room" id="audience">${state.room==='present'?ui('书记员记下材料编号。','The clerk logs the exhibit number.'):state.room==='press'?ui('后排传来翻纸声。','Papers rustle in the back row.'):ui('书记员把铅笔搁在本子上。','The clerk rests a pencil on the notebook.')}</div>
  ${scene?'<p class="room">'+(school?ui('主持人：“铅笔比橡皮耐用。原话也留下。”','Chair · “Keep the original. We’re running out of erasers.”'):ui('审判长：“两版都记下。下次我带两支笔。”','Judge · “Keep both versions. Next time I’ll bring two pens.”'))+'</p>':''}
  ${lowerHtml}
@@ -7615,6 +7629,7 @@ function openSettingsModal() {
  document.getElementById("btn-back-hub").onclick = () => {
  clearInterval(clock);
  Audio.click();
+ if(state.screen==='vote')document.getElementById('arena-view').replaceChildren();
  state.screen = state.screen === "hub" ? "cover" : "hub";
  render();
  };
