@@ -53,6 +53,11 @@ try {
     assert(!classic());
     await hit('#play-four');
     const frame = page.frameLocator('#four-panel iframe');
+    const sound = frame.locator('header button[aria-label]');
+    await sound.waitFor();
+    assert.equal(await sound.getAttribute('aria-label'), lang === 'en' ? 'Mute sound' : '静音');
+    await sound.click();
+    assert.equal(await sound.getAttribute('aria-label'), lang === 'en' ? 'Turn sound on' : '开启声音');
     await frame.locator('.choice').first().click();
     assert.equal(await frame.locator('.choice').count(), 3);
     assert.equal(classic(), !offline);
