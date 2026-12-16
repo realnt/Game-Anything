@@ -92,6 +92,19 @@ with sync_playwright() as p:
             if c['id']=='case_phantom_surge':
                 # #61. Leave before voting and resume after a cold start.
                 assert page.locator('[data-inquiry="0"]').is_visible()
+                # #74. The player should know the limits of each option, not the outcome.
+                def check_inquiries():
+                    choices=page.locator('.city-vote [data-inquiry]')
+                    assert choices.count()==2
+                    audit,shift=choices.all_inner_texts()
+                    for text,phrases in [
+                        (audit,('一周后','看不到现场') if language=='zh' else ('for a week','not what happened at the gate')),
+                        (shift,('当天','仅限这个早高峰') if language=='zh' else ('that day','only for that morning rush'))
+                    ]:
+                        assert all(phrase in text for phrase in phrases),text
+                        assert '90' not in text and '10' not in text,text
+                    assert page.evaluate('document.body.scrollWidth<=innerWidth')
+                check_inquiries()
                 saved=page.evaluate("localStorage.debate29_book")
                 hit('#btn-to-hub-end')
                 assert page.locator('#resume-vote').is_visible()
@@ -101,6 +114,7 @@ with sync_playwright() as p:
                 hit('#more-cases summary')
                 hit('#resume-vote')
                 assert not page.locator('#trial-view').is_visible()
+                check_inquiries()
                 hit('[data-inquiry="0"]')
                 for route in range(2):
                     for answer in [1,2]:

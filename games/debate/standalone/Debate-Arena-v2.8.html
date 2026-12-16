@@ -7048,7 +7048,7 @@ function renderHub() {
  function cityVote(host){
  const d=state.cityDecision??={route:null,answer:null,order:shuffle([0,1,2])};
  const routes=[
- [ui('调取一周的全部急救通行记录，核对每辆车的等待时间。','Audit a week of emergency entries and measure each wait.'),
+ [ui('查一周的急救通行记录。一周后能核对每辆车的等待时间，但看不到现场。','Audit the logs for a week. You’ll learn each ambulance’s wait, but not what happened at the gate.'),
  ui('一周后 · 8 次请求全部放行，其中 2 次等了 90 秒，其余都在 10 秒内通过。','One week later · All eight requests cleared. Two took 90 seconds and the rest took at most ten.'),
  ui('8 次都通过了，但有两次等了 90 秒。逐次排查这两次。','All eight passed. Investigate the two 90-second waits.'),
  ui('8 次都通过了，可见没人等过。','All eight passed, so nobody waited.'),
@@ -7057,7 +7057,7 @@ function renderHub() {
  ui('另外六次等了多久？','How long did the other six wait?'),
  ui('追查两次等待','Two waits under review'),
  ui('交通组保留逐车计时，下周公布两次等待的调查结果。','The team keeps timing each crossing and will report on the two waits next week.')],
- [ui('先派人值守一个早高峰，记录每次请求和放行时间。','Staff the gate for one morning rush and log each request and entry.'),
+ [ui('派人到现场给急救车计时。当天就有结果，但仅限这个早高峰。','Time emergency vehicles at the gate. Get results that day, but only for that morning rush.'),
  ui('值守当天 · 早高峰有 3 次请求，都在 10 秒内放行。其余时段没有记录。','On duty · All three morning requests cleared within ten seconds. No other hours were observed.'),
  ui('这三次都很快。下一班去查晚高峰，再决定是否全天值守。','These three were quick. Check the evening rush before deciding on all-day staffing.'),
  ui('值守解决了所有延误，应永久增派人手。','Staffing eliminated every delay. Make it permanent.'),
