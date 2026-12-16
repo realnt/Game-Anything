@@ -41,12 +41,36 @@ try {
     const hit = q => width === 390 ? page.tap(q) : page.click(q);
     if (lang === 'en') await hit('#cover-lang-btn');
     await page.locator('.cover-art img').evaluate(img => img.decode());
+    // #68: mute before entering a case, then unmute in Settings without stale controls.
+    const mute = lang === 'en' ? 'Mute sound' : '静音';
+    const unmute = lang === 'en' ? 'Turn sound on' : '开启声音';
+    const label = q => page.locator(q).getAttribute('aria-label');
+    assert.equal(await label('#cover-mute'), mute);
+    await hit('#cover-mute');
+    await page.reload();
+    assert.equal(await label('#cover-mute'), unmute);
     await hit('#cover-settings-btn');
+    assert.equal(await label('#settings-mute'), unmute);
+    await hit('#settings-mute');
+    assert.equal(await label('#cover-mute'), mute);
     assert.equal(await page.locator('#m-run-tests').count(), 0);
     await hit('#btn-close-modal');
     await hit('#start-case1-btn');
     await page.waitForSelector('#dialogue-text');
     await page.locator('#stage-col img').evaluateAll(imgs => Promise.all(imgs.map(i => i.decode())));
+    assert.equal(await label('#btn-mute'), mute);
+    await hit('#btn-dismiss-clerk');
+    if (width === 390) await hit('#btn-mob-ev');
+    const score = '[data-sel-ev="ev_score_table"]';
+    await hit(score);
+    assert.equal(await page.locator(score).innerText(), lang === 'en' ? 'Deselect' : '取消选择');
+    await hit(score);
+    assert.equal(await page.locator('.ev-item.selected').count(), 0);
+    if (width === 390) await hit('#btn-close-drawer');
+    await hit('#btn-obj');
+    // With the selection cleared, Objection opens the drawer or prompts; never spend a shield.
+    assert.equal(await label('#shield-count'), '3/3');
+    if (width === 390) await hit('#btn-close-drawer');
     await hit('#btn-back-hub');
     await hit('#extras summary');
     const classic = () => urls.some(u => u.includes('/assets/classic-'));

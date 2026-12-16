@@ -477,6 +477,7 @@ button,summary{scroll-margin-top:134px}
  <div class="cover-topbar">
  <button class="btn-secondary" id="cover-codex-btn">📖 <span id="cover-codex-label">谬误图鉴</span></button>
  <button class="btn-secondary" id="cover-lang-btn">EN</button>
+ <button class="btn-secondary" id="cover-mute" data-mute>🔊</button>
  <button class="btn-secondary" id="cover-settings-btn">⚙️ <span id="cover-settings-label">设置</span></button>
  </div>
  <div class="cover-panel"><div class="cover-art"></div>
@@ -504,7 +505,7 @@ button,summary{scroll-margin-top:134px}
  </div>
  <div class="header-right">
  <button class="btn-secondary" id="btn-codex">📖</button>
- <button class="btn-secondary" id="btn-mute">🔊</button>
+ <button class="btn-secondary" id="btn-mute" data-mute>🔊</button>
  <button class="btn-secondary" id="btn-lang">EN</button>
  <button class="btn-secondary" id="btn-settings">⚙️</button>
  </div>
@@ -5544,6 +5545,7 @@ function startTrialCase(cData,lead=null) {
  7. RENDERING VIEWS
  ===================================================================== */
  function render(preserveText = false) {
+ syncSoundButtons();
  document.documentElement.lang = lang === "zh" ? "zh-CN" : "en";
  const isCover = state.screen === "cover";
  document.getElementById("cover-screen").classList.toggle("hidden", !isCover);
@@ -5567,7 +5569,6 @@ function startTrialCase(cData,lead=null) {
  }
 
  showBrand();
- document.getElementById("btn-mute").textContent = Audio.isMuted() ? "🔇" : "🔊";
  document.getElementById("btn-lang").textContent = lang === "zh" ? "EN" : "中文";
  document.getElementById("btn-codex").textContent = `📖 ${ui("图鉴", "Fallacy Guide")}`;
  document.getElementById("btn-back-hub").textContent = state.screen === "hub" ? ui("← 封面", "← Cover") : ui("← 大厅", "← Hub");
@@ -7276,7 +7277,7 @@ function renderTrial(preserveText) {
  <div style="font-size:0.82rem; color:var(--text-soft);">${t(ev.desc)}</div>
  ${state.credit.remaining && state.phase === "cross" ? `
  <div class="ev-foot">
- <button class="btn-secondary" data-sel-ev="${ev.id}" style="padding:0.35rem 0.65rem; font-size:0.78rem;">${sel ? ui("✓ 已选中", "✓ Selected") : ui("选中", "Select")}</button>
+ <button class="btn-secondary" data-sel-ev="${ev.id}" aria-pressed="${sel}" style="padding:0.35rem 0.65rem; font-size:0.78rem;">${sel ? ui("取消选择", "Deselect") : ui("选中", "Select")}</button>
  <button class="btn-objection" data-pres-ev="${ev.id}" style="padding:0.35rem 0.7rem; font-size:0.78rem; flex:0;">${ui("⚡ 出示", "⚡ Present")}</button>
  </div>
  ` : ""}
@@ -7286,10 +7287,11 @@ function renderTrial(preserveText) {
 
  body.querySelectorAll("[data-sel-ev]").forEach(b => b.onclick = () => {
  Audio.click();
- state.selectedEvId = b.dataset.selEv;
+ state.selectedEvId = state.selectedEvId === b.dataset.selEv ? null : b.dataset.selEv;
  state.newEvIds.delete(b.dataset.selEv);
  if (state.lastForgeError) { ensureLog(st.id).checkedFileAfterError += 1; state.lastForgeError = false; }
  renderSide();
+ body.querySelector(`[data-sel-ev="${CSS.escape(b.dataset.selEv)}"]`)?.focus({preventScroll:true});
  });
  body.querySelectorAll("[data-pres-ev]").forEach(b => b.onclick = () => presentEvidence(b.dataset.presEv));
  } else {
@@ -7514,11 +7516,23 @@ function beforeRuling(){
  box.showModal()
 }
 
+function syncSoundButtons() {
+ const muted = Audio.isMuted();
+ const label = muted ? ui("开启声音", "Turn sound on") : ui("静音", "Mute sound");
+ document.querySelectorAll("button[data-mute]").forEach(button => {
+  button.title = label;
+  button.setAttribute("aria-label", label);
+  button.textContent = (muted ? "🔇" : "🔊") + (button.id === "settings-mute" ? " " + label : "");
+  button.onclick = () => { Audio.toggleMute(); syncSoundButtons(); };
+ });
+}
+
 function openSettingsModal() {
  document.getElementById("modal-title").textContent = ui("⚙️ 设置", "⚙️ Settings");
  document.getElementById("modal-body").innerHTML = `
  <div class="setting-card">
  <strong style="color:var(--gold);">${ui("1. 立论交互 A/B 模式", "1. Argument building modes")}</strong>
+ <button type="button" class="btn-secondary" id="settings-mute" data-mute></button>
  <button type="button" class="btn-secondary" id="restore-guide">${ui('重新显示操作提示','Show gameplay tips again')}</button>
  <label><input id="observe-reason" type="checkbox" ${observeReason?'checked':''}> ${ui('观察模式：提交陈词后先口述理由，再看裁定','Observation mode: explain your reasoning before the ruling')}</label>
  ${["AB", "BA", "A", "B"].map(m => {
@@ -7560,6 +7574,7 @@ function openSettingsModal() {
  profilePanel.id='settings-player';
  document.getElementById('modal-body').prepend(profilePanel);
  editPlayer(profilePanel);
+ syncSoundButtons();
  showPanel();
 
  document.getElementById('restore-guide').onclick=e=>{
@@ -7628,7 +7643,6 @@ function openSettingsModal() {
  document.getElementById("btn-codex").onclick = openCodexModal;
  document.getElementById("btn-close-modal").onclick = () => hidePanel();
  document.getElementById("modal-backdrop").onclick = (e) => { if (e.target.id === "modal-backdrop") hidePanel(); };
- document.getElementById("btn-mute").onclick = () => { Audio.toggleMute(); render(true); };
  document.getElementById("start-case1-btn").onclick = () => startTrialCase(BUILTIN_CASES[0]);
  document.getElementById("open-hub-btn").onclick = () => { Audio.click(); state.screen = "hub"; render(); };
  document.getElementById("btn-back-hub").onclick = () => {
