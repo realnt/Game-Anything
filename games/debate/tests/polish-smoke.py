@@ -31,6 +31,17 @@ def check(page, width, language):
     page.reload()
     if language=='en':
         hit('#cover-lang-btn')
+    en=language=='en'
+    assert loc('#cover-codex-label').inner_text()==('Fallacy Guide' if en else '谬误图鉴')
+    hit('#cover-codex-btn')
+    assert ('Fallacy Guide' if en else '逻辑谬误图鉴') in loc('#modal-title').inner_text()
+    assert loc('#codex-q').get_attribute('aria-label')==('Search Fallacy Guide' if en else '搜索图鉴')
+    loc('#codex-q').fill('Straw man' if en else '稻草人')
+    assert loc('[data-flaw="strawman"]').is_visible()
+    hit('#btn-close-modal')
+    hit('#cover-settings-btn')
+    assert loc('[data-spd]').all_inner_texts()==(['Normal','Fast','Instant'] if en else ['正常','快速','立即显示'])
+    hit('#btn-close-modal')
     name=loc('#cover-player input')
     assert name.input_value()==('Shen Yan' if language=='en' else '沈言')
     custom='Alex' if language=='zh' else '小明'
@@ -60,6 +71,7 @@ def check(page, width, language):
     hit('#btn-back-hub')
     assert not loc('#resume-vote').count()
     assert loc('[data-story="0"] .seal bdi').inner_text()==custom
+    assert ('Fallacy Guide' if en else '图鉴') in loc('#btn-codex').inner_text()
     hit('#btn-codex')
     hit('#modal-body .ledger > summary')
     assert loc('#modal-body .ledger details summary bdi').inner_text()==custom
