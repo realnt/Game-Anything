@@ -68,6 +68,7 @@ def check(p, w, lang):
         key('Escape')
         assert loc(btn+':focus').count()
     enter('#open-hub-btn')
+    enter('#school-debates summary')
     enter('[data-motion="1"]')
     motion = json.loads(loc('#club-data').text_content())['motions'][0]
     for combo in [motion['combinations'][0], motion['combinations'][2]]:
