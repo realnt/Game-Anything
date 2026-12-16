@@ -59,6 +59,7 @@ def check(page, width, lang):
     if width < 768:
         loc('#btn-mob-ev').click()
     loc(f'[data-pres-ev="{stage["requiredEvidenceId"]}"]').click()
+    loc('#present-submit').click()
     if page.locator('dialog.paper').count():
         scope = page.locator('[data-field="1"]').inner_text().startswith(('Scope', '适用范围'))
         page.locator(f'[data-field="{int(scope)}"]').click()

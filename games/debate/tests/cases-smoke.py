@@ -53,6 +53,7 @@ with sync_playwright() as p:
                     hit('#btn-hold')
                 if width<768:hit('#btn-mob-ev')
                 hit('[data-pres-ev="'+s['requiredEvidenceId']+'"]')
+                hit('#present-submit')
                 if page.locator('dialog.paper').count():
                     if page.locator('#joint-title').count():
                         page.locator('[data-field="2"]').click()
