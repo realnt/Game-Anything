@@ -363,7 +363,8 @@
 .folio,.ledger,.paper{background:#182339;color:#edf4ff;padding:14px;margin:14px 0;border:1px solid #384d6c;border-radius:12px}
 .folio{border-left:4px solid #57d6bd}.studio mark{background:#ffdea0;color:#312004}
 .ledger summary{cursor:pointer;color:#86e3cd;font-weight:700}
-.ledger details{margin:12px 0}.ledger a{color:#9bf}.lab-menu .hub-grid{margin-top:14px}
+.ledger details{margin:12px 0}.ledger a{color:#9bf}.lab-menu .hub-grid,.hub-group .hub-grid{margin-top:14px}
+.hub-group>summary{padding:12px 14px;margin:-12px -14px}
 .lab-foot{margin-top:20px;border-top:1px solid #47607d}
 .studio input{width:100%;padding:12px;background:#0a1526;color:#fadd92;border:1px solid #435572}
 .paper{margin:auto;width:min(94vw,460px);background:#f9f3df;color:#1e2637;border-top:7px solid #ae3737}
@@ -6997,6 +6998,8 @@ function renderHub() {
  const el=document.getElementById('hub-view');
  const story=[BUILTIN_CASES[0],null,BUILTIN_CASES.find(c=>c.id==='case_phantom_surge')];
  const more=getAllCases().filter(c=>!story.some(x=>x?.id===c.id));
+ // Keep deliberate expansion on a language switch or trip back from a topic, not across reloads.
+ const keepOpen=id=>el.querySelector(id)?.open?'open':'';
  const completed=story.map((_,i)=>localStorage.getItem('debate28_path_'+(i+1))==='1');
  const next=completed.indexOf(false);
  const names=[ui('晚半小时的早晨','Half an Hour Later'),ui('消失的四人','The Missing Four'),ui('幽灵拥堵','The Phantom Surge')];
@@ -7010,13 +7013,17 @@ function renderHub() {
    <span>${names[i]}<span class="hub-note">${next===i?ui('推荐 · ','Up next · '):''}${skills[i]}</span>${stamps(c,i)}</span><b>→</b>
   </button>`).join('')}</div>
  ${labMenu()}
- <div class="section-heading">${ui('校园辩题','School debates')}</div>
+ <details id="school-debates" class="ledger hub-group" ${keepOpen('#school-debates')}>
+ <summary>${ui('校园辩题','School debates')} · ${clubNames.length}</summary>
  <div class="hub-grid">${clubNames.map((n,i)=>`<button class="club-topic" data-motion="${i+1}"><small>${clubDone.includes(i+1)?'✓':'0'+(i+1)}</small><span>${clubT(n)}</span><b>→</b></button>`).join('')}</div>
- <div class="section-heading">${ui('更多案件','More cases')}</div>
+ </details>
+ <details id="more-cases" class="ledger hub-group" ${keepOpen('#more-cases')}>
+ <summary>${ui('更多案件','More cases')} · ${more.length}</summary>
  <div class="hub-grid">${more.map(c=>`
   <div class="hub-card"><div><div class="badge badge-blue">${c.track==='school'?ui('校园听证','School hearing'):ui('公共法庭','Public court')}</div>
   <h3>${t(c.title)}</h3><p class="hub-note">${stamps(c)}${t(c.premise)}</p></div>
   <button class="btn-primary" data-play-case="${c.id}">${c.track==='school'?ui('开始听证 →','Start hearing →'):ui('开庭审理 →','Open trial →')}</button></div>`).join('')}</div>
+ </details>
  <details class="hub-extra" id="extras"><summary>${ui('选做练习 · 六道快速热身与经典调查','Optional practice · Six quick drills and the classic investigation')}</summary>
  <p>${ui('热身只练识别谬误和三句立论。经典版另有实验室调查与排期协商，不计入主线进度。','Practise spotting a fallacy and building an argument. The classic investigation adds lab and timetable negotiations outside the story campaign.')}</p>
  <div class="hub-grid">

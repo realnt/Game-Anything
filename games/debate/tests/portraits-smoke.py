@@ -41,11 +41,13 @@ def check(page, width, lang):
     cases = json.loads(page.locator('#builtin-cases-json').text_content())
     for case in cases:
         hub()
+        page.click('#more-cases summary')
         page.click('[data-play-case="'+case['id']+'"]')
         partner = ['lin'] if case['rivalId'] == 'dean' else []
         expect('chair' if case['track'] == 'school' else 'judge', case['rivalId'], *partner)
     for selector in ['[data-story="1"]', '[data-motion="1"]']:
         hub()
+        page.click('#school-debates summary')
         page.click(selector)
         expect('chen')
     hub()

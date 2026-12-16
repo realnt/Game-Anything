@@ -22,7 +22,7 @@ for(const width of [390,1280])for(const lang of ['zh','en']){
  assert(all('.test-row').length>=5);assert.equal(all('.test-row.fail').length,0);
  hit('#btn-close-modal');hit('#open-hub-btn');
  // #32 #39 No duplicated native cases. Classic investigation and drills are optional.
- assert.equal(all('#hub-view .section-heading').length,3);
+ assert.equal(all('#hub-view .hub-group:not([open])').length,2);
  assert.equal(all('[data-story]').length,3);
  assert.equal(all('[data-motion]').length,9);
  assert.equal(all('[data-play-case]').length,6);
@@ -30,6 +30,7 @@ for(const width of [390,1280])for(const lang of ['zh','en']){
  assert.equal(all('#extras [data-play-arena]').length,6);
  assert(!q('#extras').open && q('#extras #play-four'));
  assert.equal(q('.suggested').dataset.story,'0');
+ hit('#school-debates summary');hit('#more-cases summary');
  // #35 Check both names and search by each as well as example.
  hit('#btn-codex');
  const search=value=>{q('#codex-q').value=value;q('#codex-q').oninput()};

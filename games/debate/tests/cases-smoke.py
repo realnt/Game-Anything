@@ -19,7 +19,7 @@ with sync_playwright() as p:
         assert not page.locator('#resume-vote').count()
         cases=json.loads(page.locator('#builtin-cases-json').text_content())
         assert len(cases)==6
-        assert page.locator('#hub-view .section-heading').count()==3
+        assert page.locator('#hub-view .hub-group:not([open])').count()==2
         assert page.locator('#extras').evaluate('el=>!el.open')
         assert page.locator('.suggested').get_attribute('data-story')=='0'
         assert page.evaluate('document.body.scrollWidth<=innerWidth')
@@ -28,6 +28,7 @@ with sync_playwright() as p:
         assert page.locator('[data-flaw]').count()==8
         assert page.locator('#codex-items').evaluate('el=>el.scrollWidth<=el.clientWidth+1')
         hit('#btn-close-modal')
+        hit('#more-cases summary')
         for c in cases:
             hit('[data-play-case="'+c['id']+'"]')
             if c==cases[0]:

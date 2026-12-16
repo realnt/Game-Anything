@@ -7,6 +7,7 @@ import json
 source = Path(__file__).resolve().parents[1]/'standalone/Debate-Arena-v2.8.html'
 
 def homework(page):
+    page.locator('#school-debates summary').click()
     page.locator('[data-motion="1"]').click()
     page.locator('#pilot-start').click()
     # Exercise every triple through rendered buttons. Use real taps below for revision.

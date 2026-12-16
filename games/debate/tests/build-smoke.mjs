@@ -55,6 +55,12 @@ try {
     assert.equal(await label('#cover-mute'), mute);
     assert.equal(await page.locator('#m-run-tests').count(), 0);
     await hit('#btn-close-modal');
+    // #68: the first visit presents the story, not thirteen extra choices.
+    await hit('#open-hub-btn');
+    assert.equal(await page.locator('[data-story]:visible').count(), 3);
+    assert(await page.locator('[data-story="0"].suggested').isVisible());
+    assert.equal(await page.locator('[data-motion]:visible, .hub-card:visible').count(), 0);
+    await hit('#btn-back-hub');
     await hit('#start-case1-btn');
     await page.waitForSelector('#dialogue-text');
     await page.locator('#stage-col img').evaluateAll(imgs => Promise.all(imgs.map(i => i.decode())));
@@ -126,6 +132,28 @@ try {
     await page.reload();
     assert.match(await progress(), /stage_1_scope/);
     await hit('#open-hub-btn');
+    for (const [group, button, count, view] of [
+      ['#school-debates', '[data-motion]', 9, '.club-talk'],
+      ['#more-cases', '[data-play-case]', 4, '#dialogue-text']
+    ]) {
+      const summary = group + ' > summary';
+      const choices = page.locator(group + ' ' + button);
+      assert.equal(await choices.count(), count);
+      assert(await page.locator(summary).isVisible());
+      if (width === 390) await hit(summary);
+      else await page.locator(summary).press('Enter');
+      assert.equal(await page.locator(group + ' ' + button + ':visible').count(), count);
+      assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+      await hit('#btn-lang');
+      await hit('#btn-lang');
+      if (width === 390) await choices.first().tap();
+      else await choices.first().click();
+      await page.locator(view).waitFor();
+      await hit('#btn-back-hub');
+      assert(await choices.first().isVisible());
+      await hit(summary);
+      assert.equal(await page.locator('[data-motion]:visible, .hub-card:visible').count(), 0);
+    }
     await hit('#extras summary');
     const classic = () => urls.some(u => u.includes('/assets/classic-'));
     assert(!classic());

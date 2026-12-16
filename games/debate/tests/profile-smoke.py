@@ -81,6 +81,7 @@ def exercise(page, width, lang, path):
     hit('#modal-body .ledger details summary')
     assert loc('#modal-body .ledger bdi').first.inner_text()==long[:16]
     hit('#btn-close-modal')
+    hit('#school-debates summary')
     hit('[data-motion="1"]')
     hit('[data-kind=e]:first-of-type')
     hit('#btn-settings')

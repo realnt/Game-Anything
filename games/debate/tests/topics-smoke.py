@@ -22,6 +22,7 @@ with sync_playwright() as p:
         click('#open-hub-btn')
         data=json.loads(page.locator('#club-data').text_content())
         assert page.locator('[data-motion]').count()==len(data['motions'])==9
+        click('#school-debates summary')
         for motion in data['motions']:
             click(f'[data-motion="{motion["id"]}"]')
             lang = 0 if english else 1

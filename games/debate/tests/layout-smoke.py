@@ -39,6 +39,7 @@ def check(page, width, lang):
     loc('#btn-codex').click()
     inspect('guide', '[data-flaw]')
     loc('#btn-close-modal').click()
+    loc('#school-debates summary').click()
     loc('[data-motion="1"]').click()
     loc('[data-kind="r"]').last.scroll_into_view_if_needed()
     inspect('cards', '.club-card')
