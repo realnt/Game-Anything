@@ -97,6 +97,8 @@ with sync_playwright() as p:
                 assert page.locator('#resume-vote').is_visible()
                 page.reload()
                 hit('#open-hub-btn')
+                assert not page.locator('#more-cases').evaluate('el=>el.open')
+                hit('#more-cases summary')
                 hit('#resume-vote')
                 assert not page.locator('#trial-view').is_visible()
                 hit('[data-inquiry="0"]')
