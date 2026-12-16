@@ -21,6 +21,7 @@ with sync_playwright() as p:
                 if width < 768:
                     hit('#btn-mob-ev')
                 hit(f'[data-pres-ev="{evidence}"]')
+                hit('#present-submit')
                 if page.locator('dialog.paper').count():
                     scope = page.locator('[data-field="1"]').inner_text().startswith(('Scope', '适用范围'))
                     page.locator(f'[data-field="{int(scope)}"]').click()

@@ -18,6 +18,7 @@ with sync_playwright() as p:
             if w < 768:
                 hit('#btn-mob-ev')
             hit('[data-pres-ev=ev_' + x + ']')
+            hit('#present-submit')
             if g.locator('dialog.paper').count():
                 if g.locator('#joint-title').count():
                     g.locator('[data-field="0"]').click()

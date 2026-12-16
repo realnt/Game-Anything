@@ -368,6 +368,8 @@
 .studio input{width:100%;padding:12px;background:#0a1526;color:#fadd92;border:1px solid #435572}
 .paper{margin:auto;width:min(94vw,460px);background:#f9f3df;color:#1e2637;border-top:7px solid #ae3737}
 .paper::backdrop{background:#05091bcc}
+.present-context p{margin:.65rem 0}
+.present-actions{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1rem}
 .paper [data-field]{width:100%;display:block;padding:14px;text-align:left;background:transparent;color:inherit;border:1px dashed #887955;margin:8px 0}
 .paper [aria-pressed=true]{background:#ffe398;border:2px solid #955d00;font-size:1.1em}
 .paper p[role]{color:#922b21;margin:14px 0}
@@ -5288,6 +5290,48 @@ function startTrialCase(cData,lead=null) {
  render(true);
  }
 
+ // Confirm direct Case File submissions before any scoring, telemetry or exhibit puzzle.
+ function confirmPresentation(evId) {
+ const c = state.caseData;
+ const st = c.stages[state.stageIdx];
+ const sm = st.statements[state.stmtIdx];
+ const ev = c.evidence.find(e => e.id === evId);
+ if (!ev || !state.unlockedEv.has(evId) || state.phase !== "cross" || !state.credit.remaining ||
+     document.getElementById("present-confirm")) return;
+
+ const d = document.createElement("dialog");
+ d.id = "present-confirm";
+ d.className = "paper";
+ d.setAttribute("aria-labelledby", "present-confirm-title");
+ d.setAttribute("aria-describedby", "present-confirm-context");
+ d.innerHTML = `
+ <h3 id="present-confirm-title">${ui("出示这份材料？", "Present this record?")}</h3>
+ <div class="present-context" id="present-confirm-context">
+ <p><strong>${ui("针对的证词：", "Statement challenged: ")}</strong><span id="present-statement"></span></p>
+ <p><strong>${ui("出示的材料：", "Record to present: ")}</strong><span id="present-record"></span></p>
+ </div>
+ <div class="present-actions">
+ <button class="btn-secondary" id="present-cancel" autofocus>${ui("取消", "Cancel")}</button>
+ <button class="btn-primary" id="present-submit">${ui("确认出示", "Confirm Present")}</button>
+ </div>`;
+ d.querySelector("#present-statement").textContent = `“${t(sm.text)}”`;
+ d.querySelector("#present-record").textContent = t(ev.title);
+ const close = () => {
+ if (d.open && typeof d.close === "function") d.close();
+ d.remove();
+ };
+ d.addEventListener("close", () => d.remove(), { once: true });
+ d.querySelector("#present-cancel").onclick = close;
+ d.querySelector("#present-submit").onclick = () => {
+ close();
+ if (state.caseData !== c || c.stages[state.stageIdx] !== st || st.statements[state.stmtIdx] !== sm) return;
+ presentEvidence(evId);
+ };
+ document.body.append(d);
+ if (typeof d.showModal === "function") d.showModal();
+ else { d.open = true; d.querySelector("#present-cancel").focus(); }
+ }
+
  function presentEvidence(evId,cited=false) {
  if(!state.credit.remaining)return;
  const st = state.caseData.stages[state.stageIdx];
@@ -7293,7 +7337,7 @@ function renderTrial(preserveText) {
  renderSide();
  body.querySelector(`[data-sel-ev="${CSS.escape(b.dataset.selEv)}"]`)?.focus({preventScroll:true});
  });
- body.querySelectorAll("[data-pres-ev]").forEach(b => b.onclick = () => presentEvidence(b.dataset.presEv));
+ body.querySelectorAll("[data-pres-ev]").forEach(b => b.onclick = () => confirmPresentation(b.dataset.presEv));
  } else {
  body.innerHTML = state.recordDiffs.length
  ? state.recordDiffs.map((d, i) => `

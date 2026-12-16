@@ -83,6 +83,7 @@ def counterfactual(page,folder,en):
         def present(name):
             if page.viewport_size['width']<768:page.locator('#btn-mob-ev').click()
             page.locator(f'[data-pres-ev="{name}"]').click()
+            page.locator('#present-submit').click()
             if page.locator('dialog.paper').count():
                 scope = page.locator('[data-field="1"]').inner_text().startswith(('Scope', '适用范围'))
                 page.locator(f'[data-field="{int(scope)}"]').click()

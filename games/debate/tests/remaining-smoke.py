@@ -99,11 +99,13 @@ def check(p, w, lang):
     if w == 390:
         click('#btn-mob-ev')
     click('[data-pres-ev="ev_score_table"]')
+    click('#present-submit')
     presented = loc('#audience').inner_text()
     assert pressed != presented
     if w == 390:
         click('#btn-mob-ev')
     click('[data-pres-ev="ev_schedule_notice"]')
+    click('#present-submit')
     loc('[data-field="1"]').press('Enter')
     loc('#quote-field').press('Enter')
     assert presented == loc('#audience').inner_text()

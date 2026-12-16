@@ -66,6 +66,11 @@ def check(page, width, language):
         for _ in range(10):
             page.keyboard.press(key)
             assert page.evaluate("document.activeElement.matches('dialog.paper button')")
+    assert page.evaluate("document.activeElement.closest('#present-confirm') !== null")
+    hit('#present-submit')
+    for key in ('Tab','Shift+Tab'):
+        page.keyboard.press(key)
+        assert page.evaluate("document.activeElement.matches('dialog.paper button')")
     hit('[data-field="1"]')
     hit('#quote-field')
     hit('#btn-back-hub')
