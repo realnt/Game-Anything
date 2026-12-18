@@ -81,8 +81,12 @@ with sync_playwright() as p:
             hit('#btn-lang')
             assert labels['repeat'][language != 'en'] in page.locator('.decision-feedback').inner_text()
             assert page.evaluate("document.activeElement.id === 'btn-lang'")
+            assert page.locator('#decision-announcement').text_content() == ''
             hit('#btn-lang')
             present('ev_schedule_notice', bad_citation=True)
+            assert page.locator('#btn-next-stage').is_visible()
+            assert not page.locator('#stage-col .decision-feedback').count()
+            assert page.locator('#decision-announcement').text_content() == ''
             hit('#btn-next-stage')
             hit('[data-sidx="2"]')
             # #53 The same table probes causation here. Stage 1 above is still penalised.
@@ -129,12 +133,16 @@ with sync_playwright() as p:
             assert page.evaluate('document.body.scrollWidth<=innerWidth')
             hit('#resume-stage')
             shields(3)
+            assert page.locator('#decision-announcement').text_content() == ''
             assert '1' in page.locator('#tab-records').text_content()
             for card in ['c_over','c_ok','r_bad','r_ok']:
                 pick(card)
             hit('#btn-submit-forge')
+            assert page.locator('#decision-announcement').text_content() == ''
             hit('#btn-next-stage')
             shields(3)
+            hit('#btn-back-hub')
+            assert page.locator('#decision-announcement').text_content() == ''
             assert not errors, errors
             print(width, language, 'PASS', flush=True)
             page.close()

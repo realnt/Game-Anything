@@ -43,7 +43,13 @@ with sync_playwright() as p:
             click('#argue')
             assert g.locator('.hearing .rv-label').inner_text().count('◆')==2
             assert '2/3' in panel.locator('.shield-result.repeat').inner_text()
+            click('#btn-lang')
+            assert ('相同的提交不再扣信誉盾' if en else 'Same submission') in panel.inner_text()
+            assert g.locator('#decision-announcement').text_content() == ''
+            click('#btn-lang')
             click('#revise')
+            assert not panel.count()
+            assert g.locator('#decision-announcement').text_content() == ''
             click(f'[data-rule="{v}"]')
             click('#btn-lang')
             assert g.locator('[data-compose][aria-pressed=true]').count()==3
@@ -53,6 +59,8 @@ with sync_playwright() as p:
             assert '1/3' in panel.locator('.shield-result.spent').inner_text()
             click('[data-plan="1"]' if v or run==3 else '[data-plan="0"]')
             assert g.locator('#next-city').count()==1
+            assert not panel.count()
+            assert g.locator('#decision-announcement').text_content() == ''
             assert f'{run+1}/4' in g.locator('#ending-list').inner_text()
             assert g.evaluate('document.body.scrollWidth<=innerWidth')
             shields=g.locator('.hearing .rv-label').inner_text()

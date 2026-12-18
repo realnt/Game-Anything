@@ -5101,6 +5101,7 @@ function newCheck(previous){
  return {variant:k,choice:null,error:null,order:shuffle([0,1,2]),history:previous?previous.history:[]};
 }
 function renderCheck(col){
+ clearDecisionAnnouncement();
  const r=state.check, data=reviewData, v=data.variants[r.variant], tr=rvText;
  const prompt=ui('乙班与试点班无关。乙班只办了两场活动，书记员想把这句证词写入纪要。你会签字吗？','Class B is separate from the pilot. It held exactly two workshops. Should the clerk enter this statement in the minutes?');
  document.getElementById('stage-pill').textContent=ui('复核','Review');
@@ -5204,6 +5205,10 @@ function shieldStatus(cost,remaining){
 function shieldResult(cost,remaining){
  return `<strong class="shield-result ${cost}">${shieldStatus(cost,remaining)}</strong>`
 }
+function clearDecisionAnnouncement(){
+ const live=document.getElementById('decision-announcement');
+ if(live.textContent)live.textContent='';
+}
 function announceDecision(root){
  const panel=root.querySelector('.decision-feedback');
  if(!panel)return;
@@ -5219,7 +5224,7 @@ function announceDecision(root){
 function meterHtml(){
  const m=state.credit;
  return `<details class="credit"><summary><span>${shieldName()} <b id="shield-count" aria-label="${m.remaining}/3">${'◆'.repeat(m.remaining)+'◇'.repeat(3-m.remaining)}</b></span><span>${ui('使用规则','How shields work')}</span></summary>
- <p>${ui('每次新的无依据举证或陈词扣 1 枚信誉盾。查档、追问、试选引文、补齐或调整陈词、原样重交、结案复核不扣。用完后可从当前阶段继续。','A new unsupported exhibit or argument costs one credibility shield. Reading, questions, citation attempts, completing or reordering an argument, identical retries, and final review are free. If you run out, resume this stage.')}</p></details>`
+ <p>${ui('每次新的无依据举证或陈词扣 1 枚信誉盾。查档、追问、试选引文、提交前选牌和调序、仅顺序有误、原样重交、结案复核都不扣。用完后可从当前阶段继续。','A new unsupported exhibit or argument costs one credibility shield. Reading, questions, citation attempts, picking and ordering cards before submission, order-only errors, identical retries, and final review are free. If you run out, resume this stage.')}</p></details>`
 }
 function recess(col){
  flushTypewriter();
@@ -5622,6 +5627,8 @@ function startTrialCase(cData,lead=null) {
  7. RENDERING VIEWS
  ===================================================================== */
  function render(preserveText = false) {
+ // Only explicit decision actions publish. Do not retain or replay an old locale/ruling.
+ clearDecisionAnnouncement();
  syncSoundButtons();
  document.documentElement.lang = lang === "zh" ? "zh-CN" : "en";
  const isCover = state.screen === "cover";
@@ -7225,7 +7232,7 @@ function renderTrial(preserveText) {
  <ul>
  <li>${ui("用箭头或数字键切换证词；随时翻查案卷，关闭后自动回到当前原句。", "Use the arrow or number keys to switch statements. Close the case file to return to the same statement.")}</li>
  <li>${ui("点击「✋ 等等！」追问细节，或选中案卷材料后点「⚡ 异议！」出示。", "Press HOLD IT! to question details, or select a record and press OBJECTION! to present.")}</li>
- <li>${ui("新的无依据举证或陈词扣 1 枚信誉盾。查档、追问、试选引文、补齐或调序、原样重交和结案复核都不扣。", "A new unsupported exhibit or argument costs one credibility shield. Reading, questions, citation attempts, completing or reordering cards, identical retries, and final review are free.")}</li>
+ <li>${ui("新的无依据举证或陈词扣 1 枚信誉盾。查档、追问、试选引文、提交前选牌或调序、原样重交及结案复核不扣。", "A new unsupported exhibit or argument costs one credibility shield. Reading, questions, citation attempts, picking or reordering cards before submission, identical retries, and final review are free.")}</li>
  </ul>
  </div>
  <button class="btn-secondary" id="btn-dismiss-clerk" aria-label="${ui('收起提示','Dismiss guide')}" style="padding:0.25rem 0.6rem; font-size:0.76rem;">✕</button>
