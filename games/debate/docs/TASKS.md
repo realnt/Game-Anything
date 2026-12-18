@@ -2,12 +2,13 @@
 
 Use [GitHub Issues](https://github.com/realnt/Game-Anything/issues) for the latest assignees, status and evidence. These boxes describe a short milestone, not a second issue tracker.
 
-## Make the campaign easier to play
+## 18 December 2026 · Current milestone
 
-- [ ] [#68](https://github.com/realnt/Game-Anything/issues/68): review and verify the proposed confirmation in [PR #70](https://github.com/realnt/Game-Anything/pull/70). The dialog shows the current testimony and exhibit in both languages. Cancel or Escape keeps the selection and does not spend credibility; confirmed wrong evidence still uses the normal feedback and score.
-- [ ] [#68](https://github.com/realnt/Game-Anything/issues/68) and [#64](https://github.com/realnt/Game-Anything/issues/64): after an approved merge and production rollout, verify the deployed revision and replay the specific cancel/confirm checks. Separately record a physical-phone run through the case file, final vote and saved progress on reload in both languages. Record device/browser and build; do not count Chromium emulation as physical-phone evidence.
-- [ ] [#71](https://github.com/realnt/Game-Anything/issues/71): review these documents against the active branch, check the links and commands, and record the reviewed commit before closing the documentation issue.
+- [ ] **P1 · [#64](https://github.com/realnt/Game-Anything/issues/64) · Physical QA.** Match the live build, then use touch in Chinese and English through all three cases. Check the file drawer, cancel, one confirmed mismatch, correction, council vote, reload and resume. Record device, browser, build and results per case. Keep failures open. Browser automation and release evidence are separate.
+- [ ] **P2 · [#77](https://github.com/realnt/Game-Anything/issues/77) · Council recommendations.** Review both languages first. On the same weekly audit, let the learner investigate the two waits individually or compare them with the other six. Show the resulting action. Keep two inquiry endings. Regression on both builds precedes separate live checks. Work can proceed alongside [#64](https://github.com/realnt/Game-Anything/issues/64) with each run tied to its build.
+- [ ] **Optional observation.** Ask what the record supports, what remains uncertain and whether the learner wanted to finish. Keep anonymous observations separate from software checks.
 
-## After that
+## Completed baseline
 
-- [ ] Use the public release and [#53’s baseline](https://github.com/realnt/Game-Anything/issues/53) as a reference. Open a scoped issue before changing the city finale. Preserve the two existing investigations, expose the tradeoff at the decision point, and define what a defensible alternate decision and its consequence would look like.
+- [x] [#71](https://github.com/realnt/Game-Anything/issues/71) established the contributor documents. [#68](https://github.com/realnt/Game-Anything/issues/68) covered selection, sound, confirmation and optional hub groups.
+- [x] [#61](https://github.com/realnt/Game-Anything/issues/61) added vote resume. [#74](https://github.com/realnt/Game-Anything/issues/74) exposed costs before choosing an inquiry. Keep these as regression checks.
