@@ -6642,6 +6642,8 @@ document.addEventListener('click',e=>{
  const kind=b.dataset.kind;
  setTimeout(()=>{
   if(b.isConnected||$one('dialog[open]')||!$one('#modal-backdrop').classList.contains('hidden'))return;
+  // A successful CER already handled focus. Preserve the existing fallback on failure.
+  if(b.id==='btn-submit-forge'&&(state.screen!=='trial'||state.phase!=='forge'))return;
   const active=$one('#arena-view:not(.hidden)')||$one('#trial-view:not(.hidden)')||$one('#hub-view:not(.hidden)');
   if(!active)return;
   const selectors=kind?[club.e&&club.r?'#club-submit':kind==='e'?'[data-kind=r]':'[data-kind=e]']:

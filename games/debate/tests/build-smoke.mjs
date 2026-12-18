@@ -159,9 +159,54 @@ try {
     else await next.press('Enter');
     assert.match(await page.locator('#stage-pill').innerText(), /2 \/ 4/);
     assert.equal(await next.count(), 0);
+
+    // Actual keyboard CER in Case 01 stage 2: focus and scroll Continue once.
+    // An intentional focus move made during the rerender must not be undone by
+    // the delegated keyboard fallback after the event has finished.
+    await hit('[data-sidx="2"]');
+    await hit('#btn-hold');
+    if (width === 390) await hit('#btn-mob-ev');
+    await hit('[data-pres-ev="ev_tutoring_schedule"]');
+    await hit('#present-submit');
+    await hit('[data-field="0"]');
+    await hit('#quote-field');
+    for (const id of ['s2_c_ok', 's2_e_ok', 's2_r_bad']) await hit('[data-cid="' + id + '"]');
+    const submit = page.locator('#btn-submit-forge');
+    await submit.press('Enter');
+    assert.equal(await next.count(), 0);
+    await hit('[data-cid="s2_r_bad"]');
+    await hit('[data-cid="s2_r_ok"]');
+    await submit.evaluate(button => {
+      const calls = { focus: 0, scroll: 0 };
+      const scroll = Element.prototype.scrollIntoView;
+      const countFocus = e => { if (e.target.id === 'btn-next-stage') calls.focus++; };
+      document.addEventListener('focusin', countFocus);
+      Element.prototype.scrollIntoView = function(...args) {
+        if (this.id === 'btn-next-stage') calls.scroll++;
+        return scroll.apply(this, args);
+      };
+      button.addEventListener('click', () => {
+        if (document.activeElement.id === 'btn-next-stage') {
+          document.querySelector('#btn-lang').focus({ preventScroll: true });
+        }
+      }, { once: true });
+      window.finishContinueProbe = () => {
+        document.removeEventListener('focusin', countFocus);
+        Element.prototype.scrollIntoView = scroll;
+        return { ...calls, active: document.activeElement.id };
+      };
+    });
+    await submit.press('Enter');
+    await page.evaluate(() => new Promise(done => requestAnimationFrame(() => requestAnimationFrame(done))));
+    assert.deepEqual(await page.evaluate(() => window.finishContinueProbe()), { focus: 1, scroll: 1, active: 'btn-lang' });
+    assert.equal(await next.evaluate(e => getComputedStyle(e).visibility), 'visible');
+    const beforeReload = await progress();
+    assert.match(beforeReload, /stage_1_scope/);
+    assert.match(beforeReload, /stage_2_scores/);
+    assert.equal(JSON.parse(beforeReload).wins.filter(x => x.endsWith('/stage_2_scores')).length, 1);
     await page.reload();
     assert(await page.locator('#start-case1-btn').isVisible());
-    assert.equal(await progress(), beforeSwitch);
+    assert.equal(await progress(), beforeReload);
     await hit('#open-hub-btn');
     for (const [group, button, count, view] of [
       ['#school-debates', '[data-motion]', 9, '.club-talk'],
