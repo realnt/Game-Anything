@@ -6685,6 +6685,8 @@ document.addEventListener('click',e=>{
   if(b.isConnected||$one('dialog[open]')||!$one('#modal-backdrop').classList.contains('hidden'))return;
   // A successful CER already handled focus. Preserve the existing fallback on failure.
   if(b.id==='btn-submit-forge'&&(state.screen!=='trial'||state.phase!=='forge'))return;
+  // The completed first-case review focuses its verdict heading, not the replay button.
+  if(b.matches('[data-reason]')&&state.screen==='trial'&&state.caseData===BUILTIN_CASES[0]&&state.phase==='ending')return;
   const active=$one('#arena-view:not(.hidden)')||$one('#trial-view:not(.hidden)')||$one('#hub-view:not(.hidden)');
   if(!active)return;
   const selectors=kind?[club.e&&club.r?'#club-submit':kind==='e'?'[data-kind=r]':'[data-kind=e]']:
