@@ -76,14 +76,35 @@ with sync_playwright() as p:
             seen.append(a)
             if j == 0:
                 hit('[data-verdict="' + str((a + 1) % 3) + '"]')
-                hit('[data-reason="' + str(a) + '"]')
+                wrong_reason = g.locator(f'[data-reason="{a}"]')
+                if w == 390:
+                    wrong_reason.tap()
+                else:
+                    wrong_reason.press('Enter')
                 assert g.locator('.rv-error').count()
             hit('[data-verdict="' + str(a) + '"]')
             hit('#btn-lang')
             assert g.locator('[aria-pressed=true][data-verdict]').count() == 1
             hit('#btn-lang')
             assert g.evaluate('document.body.scrollWidth<=innerWidth')
-            hit('[data-reason="' + str(a) + '"]')
+            reason = g.locator(f'[data-reason="{a}"]')
+            if w == 390:
+                reason.tap()
+            else:
+                reason.press('Enter')
+            # Wait for the deferred document-level keyboard focus fallback.
+            g.evaluate("new Promise(done => requestAnimationFrame(() => requestAnimationFrame(done)))")
+            # The concluded verdict comes before any optional exercise, including for keyboard users.
+            result = g.locator('.review-result')
+            assert result.locator('p').first.inner_text().strip()
+            assert g.locator('.ruling-card > :first-child').evaluate("e => e.matches('.review-result')")
+            assert result.locator('[role=heading]').evaluate("e => e === document.activeElement")
+            next_case = g.locator('#to-four')
+            assert next_case.evaluate("e => { const r = e.getBoundingClientRect(); return r.top >= 0 && r.bottom <= innerHeight; }")
+            g.keyboard.press('Tab')
+            assert next_case.evaluate("e => e === document.activeElement")
+            assert g.locator('#after-school').evaluate("e => e.previousElementSibling.matches('.review-result')")
+            assert ('Optional' if en else '选做') in g.locator('#after-school').inner_text()
             if j != 2:
                 hit('#swap-file')
         assert g.locator('.review-result p').count() == 3
