@@ -246,6 +246,11 @@
  .fallacy-btn:hover { border-color: var(--crimson); background: rgba(230, 57, 70, 0.14); }
 
  /* Ruling & Diffs */
+ .stage-continue {
+ display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:.55rem;
+ padding:.55rem .8rem;background:var(--bg-panel);border:1px solid var(--border-gold);border-radius:12px;
+ }
+ .stage-continue button{min-height:44px;max-width:100%;white-space:normal}
  .ruling-card {
  background: var(--bg-panel); border: 2px solid var(--emerald);
  border-radius: 16px; padding: 1.15rem; display: flex; flex-direction: column; gap: 0.85rem;
@@ -5379,10 +5384,10 @@ function startTrialCase(cData,lead=null) {
  getDeck(st);
  slog.modeUsed = getStageMode(state.stageIdx);
  state.feedback = { kind: "unlock", witnessLine: st.breakDialogue?.witness, text: st.breakDialogue?.chair };
+ render(true);
  } else {
  finishStage(st, null);
  }
- render(true);
  return;
  }
 
@@ -5443,7 +5448,6 @@ function startTrialCase(cData,lead=null) {
  return;
  }
  finishStage(st, res.orderedCards);
- render(true);
  }
 
  function finishStage(st, orderedCards) {
@@ -5457,6 +5461,11 @@ function startTrialCase(cData,lead=null) {
  state.recordDiffs.push({ stageId: st.id, topic: st.topic, original: st.recordDiff.original, revised: st.recordDiff.revised });
  }
  state.lastResolution = { stage: st, orderedCards };
+ render(true);
+ const next = document.getElementById("btn-next-stage");
+ next.focus({preventScroll:true});
+ const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+ next.scrollIntoView({block:'center',behavior:reduceMotion?'instant':'smooth'});
  }
 
  function advanceStage() {
@@ -6139,7 +6148,6 @@ function responseScene(col){
  const slot=col.querySelector('.portrait-slot:nth-child(2)');
  const line=col.querySelector('.zhou');
  const words=state.caseData===BUILTIN_CASES[0]&&!state.stageIdx?[ui('我发的通知，我能记错？','I wrote that notice myself!'),ui('等等……只写了一个班？','Wait… just one class?'),ui('是我说大了。改吧。','I overstated it. Amend the record.')]:reactions();
- slot.scrollIntoView({block:'center'});
  const show=i=>{
   if(!line.isConnected)return;
   slot.querySelector('.cast').outerHTML=rivalPortrait(state.caseData.rivalId,i===1,i===2);
@@ -7204,7 +7212,7 @@ function renderTrial(preserveText) {
  </div>
  ` : "";
 
- let lowerHtml = "";
+ let lowerHtml = "", nextHtml = "";
  if (state.phase === "cross") {
  lowerHtml = `
  <div class="stmt-nav-row">
@@ -7267,6 +7275,12 @@ function renderTrial(preserveText) {
  const res = state.lastResolution;
  const prompts = lang === "zh" ? ["我主张……", "案卷显示……", "这足以说明……"] : ["I claim...", "The record shows...", "This establishes..."];
  const isLast = state.stageIdx + 1 >= c.stages.length;
+ const nextLabel = isLast && c===BUILTIN_CASES[0] ? ui("核对最后一份证词 →","Review final statement →") :
+  isLast ? ui("查看结案修正单 →", "Final Record →") : ui("下一阶段 →", "Next Stage →");
+ nextHtml = `<div class="stage-continue">
+ <strong id="stage-clear">${ui("本阶段已完成","Stage complete")}</strong>
+ <button class="btn-primary" id="btn-next-stage" aria-describedby="stage-clear">${nextLabel}</button>
+ </div>`;
  lowerHtml = `
  <div class="ruling-card">
  ${res.orderedCards ? `
@@ -7281,9 +7295,6 @@ function renderTrial(preserveText) {
  <div class="diff-col rev"><div style="font-size:0.72rem; color:var(--text-muted); font-weight:800;">${ui("修正后", "Revised")}</div><div>${t(res.stage.recordDiff.revised)}</div></div>
  </div>
  ${rulingNote(c,state.stageIdx)}
- <div style="display:flex; justify-content:flex-end;">
- <button class="btn-primary" id="btn-next-stage">${isLast && c===BUILTIN_CASES[0] ? ui("核对最后一份证词 →","Review final statement →") : isLast ? ui("查看结案修正单 →", "Final Record →") : ui("下一阶段 →", "Next Stage →")}</button>
- </div>
  </div>
  `;
  }
@@ -7297,6 +7308,7 @@ function renderTrial(preserveText) {
  col.innerHTML = `
  ${meterHtml()}
  ${clerkHtml}
+ ${nextHtml}
  <div class="stage-box">
  <div class="portraits-row">
  <div class="portrait-slot">

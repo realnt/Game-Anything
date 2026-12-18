@@ -29,7 +29,8 @@ try {
   await new Promise(done => server.listen(0, '127.0.0.1', done));
   const web = 'http://127.0.0.1:' + server.address().port + '/';
   for (const offline of [false, true]) for (const width of [390, 1280]) for (const lang of ['zh', 'en']) {
-    const page = await browser.newPage({ viewport: { width, height: 844 }, hasTouch: width === 390 });
+    const reducedMotion = (width === 390) !== (lang === 'en') ? 'reduce' : 'no-preference';
+    const page = await browser.newPage({ viewport: { width, height: 844 }, hasTouch: width === 390, reducedMotion });
     page.setDefaultTimeout(6000);
     const errors = [], urls = [];
     page.on('pageerror', e => errors.push(e.message));
@@ -117,6 +118,7 @@ try {
     await hit(present);
     await hit('#present-submit');
     assert.equal(await label('#shield-count'), '2/3');
+    assert.equal(await page.locator('#btn-next-stage').count(), 0);
     assert.notEqual(await page.locator('#audience').innerText(), before);
     // Explicitly confirming a valid record still leads to its citation puzzle and persists the ruling.
     await hit(`[data-sidx="${target}"]`);
@@ -125,12 +127,41 @@ try {
     assert.equal(await page.locator('#present-statement').textContent(), `“${stage.statements[target].text[lang]}”`);
     await hit('#present-submit');
     assert(await page.locator('#paper-title').isVisible());
+    // #80: an incorrect citation must not unlock Continue or spend another shield.
+    await hit('[data-field="0"]');
+    await hit('#quote-field');
+    assert.equal(await page.locator('#btn-next-stage').count(), 0);
+    assert.equal(await label('#shield-count'), '2/3');
     await hit('[data-field="1"]');
     await hit('#quote-field');
-    await page.locator('#btn-next-stage').waitFor({ state: 'visible' });
-    assert.match(await progress(), /stage_1_scope/);
+    const next = page.locator('#btn-next-stage');
+    // Check immediately on DOM attachment, not after waiting for an animation to reveal it.
+    assert.equal(await next.evaluate(e => getComputedStyle(e).visibility), 'visible');
+    assert.equal(await next.count(), 1);
+    assert.equal(await page.evaluate(() => document.activeElement.id), 'btn-next-stage');
+    await page.waitForFunction(() => {
+      const btn = document.querySelector('#btn-next-stage').getBoundingClientRect();
+      return btn.top >= document.querySelector('header.topbar').getBoundingClientRect().bottom && btn.bottom <= innerHeight;
+    });
+    const beforeSwitch = await progress();
+    assert.match(beforeSwitch, /stage_1_scope/);
+    const name = lang === 'en' ? 'Next Stage' : '下一阶段';
+    const translated = lang === 'en' ? '下一阶段' : 'Next Stage';
+    assert((await next.innerText()).includes(name));
+    await page.locator('#btn-lang').focus();
+    await page.keyboard.press('Enter');
+    assert.equal(await next.evaluate(e => getComputedStyle(e).visibility), 'visible');
+    assert((await next.innerText()).includes(translated));
+    assert.equal(await page.evaluate(() => document.activeElement.id), 'btn-lang');
+    assert.equal(await progress(), beforeSwitch);
+    await hit('#btn-lang');
+    if (width === 390) await next.tap();
+    else await next.press('Enter');
+    assert.match(await page.locator('#stage-pill').innerText(), /2 \/ 4/);
+    assert.equal(await next.count(), 0);
     await page.reload();
-    assert.match(await progress(), /stage_1_scope/);
+    assert(await page.locator('#start-case1-btn').isVisible());
+    assert.equal(await progress(), beforeSwitch);
     await hit('#open-hub-btn');
     for (const [group, button, count, view] of [
       ['#school-debates', '[data-motion]', 9, '.club-talk'],
