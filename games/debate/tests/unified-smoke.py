@@ -1,15 +1,22 @@
-"""Run with Python 3, playwright and installed Chrome. No web server required."""
+"""Run with Python Playwright; set DEBATE_URL to test a built page instead of source."""
 from playwright.sync_api import sync_playwright
 from pathlib import Path
+from os import environ
+
+source_url = (Path(__file__).parent.parent / 'standalone/Debate-Arena-v2.8.html').resolve().as_uri()
+url = environ.get('DEBATE_URL', source_url)
+offline = url.startswith('file:')
 with sync_playwright() as p:
-    b = p.chromium.launch(channel='chrome')
+    b = p.chromium.launch(executable_path=environ.get('CHROME_BIN')) if environ.get('CHROME_BIN') else p.chromium.launch(channel='chrome')
     for (w, en) in [(390, True), (390, False), (1280, True), (1280, False)]:
-        g = b.new_page(viewport=dict(width=w, height=844))
+        g = b.new_page(viewport=dict(width=w, height=844), has_touch=w == 390)
         g.set_default_timeout(7000)
         errors = []
         g.on('pageerror', lambda e: errors.append(e))
-        g.context.set_offline(True)
-        g.goto((Path(__file__).parent.parent / 'standalone/Debate-Arena-v2.8.html').resolve().as_uri())
+        requests = []
+        g.on('request', lambda req: requests.append(req.url))
+        g.context.set_offline(offline)
+        g.goto(url)
 
         def hit(q):
             g.locator(q).click()
@@ -137,18 +144,130 @@ with sync_playwright() as p:
                     card(f'ps{i}_{role}_ok')
                 hit('#btn-submit-forge')
             stage()
-        hit('[data-inquiry="1"]')
-        hit('[data-minute="0"]')
-        assert g.locator('#city-outcome').is_visible()
+        def activate(item):
+            if w == 390:
+                item.tap()
+            else:
+                item.focus()
+                g.keyboard.press('Enter')
+                # Let the app's keyboard focus fallback finish before assertions.
+                g.evaluate("new Promise(done => requestAnimationFrame(() => requestAnimationFrame(done)))")
+
+        def vote(inquiry_words):
+            region = g.locator('.city-vote')
+            assert '90' not in region.inner_text() and '10 秒' not in region.inner_text()
+            activate(region.locator('[data-inquiry]').filter(has_text=inquiry_words))
+            assert g.locator('#city-minute-prompt').evaluate('e => document.activeElement === e')
+            return region
+
+        def minutes(words):
+            return g.locator('[data-minute]').filter(has_text=words)
+
+        def flags():
+            return g.evaluate("['debate28_city_0','debate28_city_1'].map(k=>localStorage.getItem(k))")
+
+        def wrong(words, feedback, expected_flags):
+            shields = g.locator('#shield-count:visible')
+            before = (shields.count(), g.evaluate("localStorage.getItem('debate29_book')"))
+            activate(minutes(words))
+            assert g.locator('.city-vote [role=alert]').inner_text() == feedback
+            assert not g.locator('#city-outcome').count()
+            assert flags() == expected_flags
+            assert (shields.count(), g.evaluate("localStorage.getItem('debate29_book')")) == before
+            assert minutes(words).evaluate('e => document.activeElement === e')
+
+        en_text = {
+            'audit': 'Audit the logs', 'morning': 'Time emergency vehicles',
+            'none': 'nobody waited', 'all': 'every crossing takes that long',
+            'none_feedback': 'Does passing mean passing immediately?',
+            'all_feedback': 'How long did the other six wait?',
+            'single': 'Investigate those two waits separately',
+            'single_result': 'report on the two waits next week',
+            'compare': 'Compare the groups before proposing a change',
+            'compare_result': 'prepare a side-by-side comparison',
+            'staff': 'Staffing eliminated every delay', 'evening': 'Check the evening rush',
+            'outside': 'Nobody will wait over ten seconds in the evening',
+            'staff_feedback': 'Do we have comparable mornings without staff?',
+            'outside_feedback': 'Did the log cover the evening rush?',
+            'evening_result': 'defers permanent staffing',
+        }
+        zh_text = {
+            'audit': '查一周', 'morning': '派人到现场',
+            'none': '没人等过', 'all': '每次都要等这么久',
+            'none_feedback': '通过和立即通过是一回事吗？',
+            'all_feedback': '另外六次等了多久？',
+            'single': '逐次排查这两次等待', 'single_result': '下周公布两次等待的调查结果',
+            'compare': '先比较两组，再提出改动', 'compare_result': '把两组通行记录并排比较',
+            'staff': '值守解决了所有延误', 'evening': '下一班去查晚高峰',
+            'outside': '晚高峰也不会有人等超过 10 秒',
+            'staff_feedback': '有没有相同时段、无人值守的记录可以比较？',
+            'outside_feedback': '记录覆盖晚高峰了吗？',
+            'evening_result': '暂缓永久增员',
+        }
+        copy, translated = (en_text, zh_text) if en else (zh_text, en_text)
+
+        def conclude(key, expected_flags):
+            activate(minutes(copy[key]))
+            outcome = g.locator('#city-outcome')
+            assert outcome.is_visible()
+            assert outcome.evaluate('e => document.activeElement === e')
+            assert copy[key] in outcome.inner_text()
+            assert copy[key + '_result'] in outcome.inner_text()
+            assert flags() == expected_flags
+            hit('#btn-lang')
+            assert translated[key] in outcome.inner_text()
+            assert translated[key + '_result'] in outcome.inner_text()
+            assert flags() == expected_flags
+            assert g.evaluate('document.documentElement.scrollWidth <= innerWidth')
+            hit('#btn-lang')
+
+        region = vote(copy['audit'])
+        assert region.locator('[data-minute]').count() == 4
+        wrong(copy['none'], copy['none_feedback'], [None, None])
+        wrong(copy['all'], copy['all_feedback'], [None, None])
+        first = 'compare' if w == 390 else 'single'
+        conclude(first, ['1', None])
+        assert '1/2' in region.inner_text()
+        assert '2/2' not in region.inner_text()
         hit('#btn-to-hub-end')
-        for reload in [False, True]:
-            if reload:
-                g.reload()
-                hit('#open-hub-btn')
-            summary=g.locator('#story-progress').inner_text()
-            assert all(k in summary for k in ['3/3','1/4','1/2']), summary
-            assert g.locator('[data-story] small').all_inner_texts()==['✓']*3
-            assert g.evaluate('document.body.scrollWidth<=innerWidth')
+
+        def hub_after_reload(ending_count):
+            g.reload()
+            hit('#open-hub-btn')
+            summary = g.locator('#story-progress').inner_text()
+            assert all(k in summary for k in ['3/3', '1/4', ending_count]), summary
+            assert g.locator('[data-story] small').all_inner_texts() == ['✓'] * 3
+            assert g.evaluate('document.body.scrollWidth <= innerWidth')
+
+        hub_after_reload('1/2')
+        activate(g.locator('#resume-vote'))
+        region = vote(copy['audit'])
+        conclude('single' if first == 'compare' else 'compare', ['1', None])
+        assert '1/2' in region.inner_text()
+        activate(g.locator('#city-again'))
+        assert ('All three morning requests' if en else '早高峰有 3 次请求') in region.locator('b').first.inner_text()
+        wrong(copy['staff'], copy['staff_feedback'], ['1', None])
+        wrong(copy['outside'], copy['outside_feedback'], ['1', None])
+        conclude('evening', ['1', '1'])
+        assert '2/2' in region.inner_text()
+        hit('#btn-back-hub')
+        hub_after_reload('2/2')
+
+        # Resume older one-ending and two-ending records written with the same flags.
+        if w == 390:
+            g.evaluate("localStorage.removeItem('debate28_city_0')")
+            hub_after_reload('1/2')
+            activate(g.locator('#resume-vote'))
+            region = vote(copy['audit'])
+            conclude(first, ['1', '1'])
+            hit('#btn-back-hub')
+            hub_after_reload('2/2')
+        activate(g.locator('#btn-codex'))
+        assert g.locator('#codex-q').is_visible()
+        hit('#btn-close-modal')
+        hit('#extras summary')
+        assert g.locator('#play-four').is_visible()
         assert not errors, errors
-        print(w, en, 'full campaign and reload PASS', flush=True)
+        assert not offline or not any(r.startswith(('http:', 'https:')) for r in requests)
+        print(w, en, 'three cases, both audit minutes, rejection/retry, morning route and reload PASS', flush=True)
         g.close()
