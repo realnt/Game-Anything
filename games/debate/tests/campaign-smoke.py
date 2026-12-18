@@ -1,14 +1,16 @@
 """Offline tests for all three Case 02 registers, retry protection and campaign progression."""
 from pathlib import Path
+from os import environ
 from playwright.sync_api import sync_playwright
-url=(Path(__file__).resolve().parents[1]/'standalone/Debate-Arena-v2.8.html').as_uri()
+url=environ.get('DEBATE_URL',(Path(__file__).resolve().parents[1]/'standalone/Debate-Arena-v2.8.html').as_uri())
 with sync_playwright() as p:
-    b=p.chromium.launch(channel='chrome')
+    chromium=environ.get('CHROME_BIN')
+    b=p.chromium.launch(executable_path=chromium) if chromium else p.chromium.launch(channel='chrome')
     for w,en in [(390,False),(1280,True),(390,True),(1280,False)]:
         g=b.new_page(viewport={'width':w,'height':844})
         errors=[]
         g.on('pageerror',lambda e:errors.append(str(e)))
-        g.context.set_offline(True)
+        g.context.set_offline(url.startswith('file:'))
         g.set_default_timeout(5000)
         g.goto(url)
         def click(q):
@@ -18,9 +20,13 @@ with sync_playwright() as p:
         click('[data-story="1"]')
         for run,v in enumerate([1,2,0,0]):
             assert g.locator('[data-rule="0"]').inner_text()==("Accept the claim" if en else "认可原话")
+            assert ('provisional verdicts' if en else '试选判断') in g.locator('.shield-start').inner_text()
             click('[data-q="2"]')
             click('[data-rule="0"]')
             assert not g.locator('[data-compose]').count()
+            panel=g.locator('.hearing .decision-feedback')
+            assert ('No credibility shield lost' if en else '不扣信誉盾') in panel.locator('.shield-result.free').inner_text()
+            assert '3/3' in panel.inner_text()
             click('#ask')
             click('[data-file="key"]')
             click('[data-file="register"]')
@@ -30,9 +36,13 @@ with sync_playwright() as p:
             for k in ['claims','facts','reasons']:
                 click(f'[data-compose="{k}{v}"]')
             click('#argue')
-            assert g.locator('[role=alert]').count()==1
+            assert panel.count()==1
+            assert '2/3' in panel.locator('.shield-result.spent').inner_text()
+            assert g.locator('#decision-announcement').text_content() == panel.inner_text().strip()
+            assert not panel.locator('[role=status], [role=alert]').count()
             click('#argue')
             assert g.locator('.hearing .rv-label').inner_text().count('◆')==2
+            assert '2/3' in panel.locator('.shield-result.repeat').inner_text()
             click('#revise')
             click(f'[data-rule="{v}"]')
             click('#btn-lang')
@@ -40,6 +50,7 @@ with sync_playwright() as p:
             click('#btn-lang')
             click('#argue')
             click('[data-plan="2"]')
+            assert '1/3' in panel.locator('.shield-result.spent').inner_text()
             click('[data-plan="1"]' if v or run==3 else '[data-plan="0"]')
             assert g.locator('#next-city').count()==1
             assert f'{run+1}/4' in g.locator('#ending-list').inner_text()

@@ -94,7 +94,7 @@ def check(page, width, language):
         hit(f'[data-q="{sentence}"]')
         for verdict in (0,1,2):
             hit(f'[data-rule="{verdict}"]')
-            message=loc('.hearing [role=alert]').inner_text()
+            message=loc('.hearing .decision-feedback').inner_text()
             assert ('First select' if language=='en' else '请先选出') in message
             assert ('seating proposal' if language=='en' else '座位安排建议') in message if sentence==3 else ('count' if language=='en' else '人数') in message
             assert not any(k in message for k in ['跨天','标记','身份','across nights','mark','identif'])
@@ -102,9 +102,9 @@ def check(page, width, language):
             assert loc('[data-q][aria-pressed=true]').get_attribute('data-q')==str(sentence)
             assert not loc('[data-compose]').count()
     hit('[data-q="2"]')
-    assert not loc('.hearing [role=alert]').count()
+    assert not loc('.hearing .decision-feedback').count()
     hit('[data-rule="0"]')
-    assert ('all week' if language=='en' else '一整周') in loc('.hearing [role=alert]').inner_text()
+    assert ('all week' if language=='en' else '一整周') in loc('.hearing .decision-feedback').inner_text()
     assert loc('.hearing .rv-label').inner_text().count('◆')==3
     page.evaluate("localStorage.debate28_path_3='1'")
     page.reload()
