@@ -7046,50 +7046,76 @@ function renderHub() {
 }
 
  function cityVote(host){
- const d=state.cityDecision??={route:null,answer:null,order:shuffle([0,1,2])};
- const routes=[
- [ui('查一周的急救通行记录。一周后能核对每辆车的等待时间，但看不到现场。','Audit the logs for a week. You’ll learn each ambulance’s wait, but not what happened at the gate.'),
- ui('一周后 · 8 次请求全部放行，其中 2 次等了 90 秒，其余都在 10 秒内通过。','One week later · All eight requests cleared. Two took 90 seconds and the rest took at most ten.'),
- ui('8 次都通过了，但有两次等了 90 秒。逐次排查这两次。','All eight passed. Investigate the two 90-second waits.'),
- ui('8 次都通过了，可见没人等过。','All eight passed, so nobody waited.'),
- ui('两次等了 90 秒，说明每次都要等这么久。','Two waited 90 seconds, so every crossing takes that long.'),
- ui('通过和立即通过是一回事吗？','Does passing mean passing immediately?'),
- ui('另外六次等了多久？','How long did the other six wait?'),
- ui('追查两次等待','Two waits under review'),
- ui('交通组保留逐车计时，下周公布两次等待的调查结果。','The team keeps timing each crossing and will report on the two waits next week.')],
- [ui('派人到现场给急救车计时。当天就有结果，但仅限这个早高峰。','Time emergency vehicles at the gate. Get results that day, but only for that morning rush.'),
- ui('值守当天 · 早高峰有 3 次请求，都在 10 秒内放行。其余时段没有记录。','On duty · All three morning requests cleared within ten seconds. No other hours were observed.'),
- ui('这三次都很快。下一班去查晚高峰，再决定是否全天值守。','These three were quick. Check the evening rush before deciding on all-day staffing.'),
- ui('值守解决了所有延误，应永久增派人手。','Staffing eliminated every delay. Make it permanent.'),
- ui('晚高峰也不会有人等超过 10 秒。','Nobody will wait over ten seconds in the evening either.'),
- ui('有没有相同时段、无人值守的记录可以比较？','Do we have comparable mornings without staff?'),
- ui('记录覆盖晚高峰了吗？','Did the log cover the evening rush?'),
- ui('增查晚高峰','Evening check scheduled'),
- ui('值守组安排晚高峰复查，保留同一套计时方式，暂缓永久增员。','The team schedules an evening check with the same timing method and defers permanent staffing.')]
- ];
- const seen=routes.filter((_,i)=>{try{return localStorage.getItem('debate28_city_'+i)==='1'}catch{return false}});
- const r=routes[d.route];
- host.innerHTML=`<h3>${ui('第三案 · 市议会表决','Case 03 · Council vote')}</h3>
- <p>${ui('周二 9:12，一辆救护车通过了。议员问：“那我们能保证没有车被耽搁吗？”','An ambulance passed at 09:12 on Tuesday. A councillor asks, “Can we guarantee nobody was delayed?”')}</p>
- ${!r?`<b>${ui('本周只能安排一项调查。你选哪项？','You can fund one check this week. Which one?')}</b>${routes.map((x,i)=>`<button class="btn-secondary" data-inquiry="${i}">${x[0]}</button>`).join('')}`:
- `<p>${r[0]}</p><b>${r[1]}</b>${d.answer===0?
- `<div class="ruling-note" id="city-outcome"><b>${r[7]}</b><p>${r[2]}</p><p>${r[8]}</p></div><button class="btn-secondary" id="city-again">${ui('换一项调查','Try the other inquiry')}</button>`:
- `<p>${ui('哪句话可以写进会议纪要？','What can go in the minutes?')}</p>${d.order.map(i=>`<button class="btn-secondary" aria-pressed="${d.answer===i}" data-minute="${i}">${r[i+2]}</button>`).join('')}${d.answer===null?'':`<p role="alert">${r[d.answer+4]}</p>`}`}`}
- <small>${ui('已解锁结局','Endings unlocked')} ${seen.length}/2 · ${seen.map(x=>x[7]).join(' · ')}</small>`;
- function choose(i){d.route=i;d.answer=null;d.order=shuffle([0,1,2]);cityVote(host)}
- host.querySelectorAll('[data-inquiry]').forEach(b=>b.onclick=()=>choose(+b.dataset.inquiry));
- host.querySelectorAll('[data-minute]').forEach(b=>b.onclick=()=>{
-  d.answer=+b.dataset.minute;
-  if(d.answer===0){
-   try{localStorage.setItem('debate28_city_'+d.route,'1')}catch{}
-   Audio.fanfare()
+  const d=state.cityDecision??={route:null,answer:null,order:[]};
+  const routes=[
+   {
+    inquiry:ui('查一周的急救通行记录。一周后能核对每辆车的等待时间，但看不到现场。','Audit the logs for a week. You’ll learn each ambulance’s wait, but not what happened at the gate.'),
+    finding:ui('一周后 · 8 次请求全部放行，其中 2 次等了 90 秒，其余都在 10 秒内通过。','One week later · All eight requests cleared. Two took 90 seconds and the rest took at most ten.'),
+    ending:ui('追查两次等待','Two waits under review'),
+    minutes:[
+     {
+      text:ui('8 次通行中有两次等了 90 秒。逐次排查这两次等待。','Two of the eight crossings took 90 seconds. Investigate those two waits separately.'),
+      next:ui('交通组保留逐车计时，下周公布两次等待的调查结果。','The team keeps timing each crossing and will report on the two waits next week.')
+     },{
+      text:ui('8 次都通过了，可见没人等过。','All eight passed, so nobody waited.'),
+      question:ui('通过和立即通过是一回事吗？','Does passing mean passing immediately?')
+     },{
+      text:ui('两次等了 90 秒，说明每次都要等这么久。','Two waited 90 seconds, so every crossing takes that long.'),
+      question:ui('另外六次等了多久？','How long did the other six wait?')
+     },{
+      text:ui('两次等了 90 秒，另六次在 10 秒内通过。先比较两组，再提出改动。','Two crossings took 90 seconds; the other six cleared within 10 seconds. Compare the groups before proposing a change.'),
+      next:ui('交通组先把两组通行记录并排比较，再决定是否建议改动。','The team will prepare a side-by-side comparison of the logs before recommending any change.')
+     }
+    ]
+   },{
+    inquiry:ui('派人到现场给急救车计时。当天就有结果，但仅限这个早高峰。','Time emergency vehicles at the gate. Get results that day, but only for that morning rush.'),
+    finding:ui('值守当天 · 早高峰有 3 次请求，都在 10 秒内放行。其余时段没有记录。','On duty · All three morning requests cleared within ten seconds. No other hours were observed.'),
+    ending:ui('增查晚高峰','Evening check scheduled'),
+    minutes:[
+     {
+      text:ui('这三次都很快。下一班去查晚高峰，再决定是否全天值守。','These three were quick. Check the evening rush before deciding on all-day staffing.'),
+      next:ui('值守组安排晚高峰复查，保留同一套计时方式，暂缓永久增员。','The team schedules an evening check with the same timing method and defers permanent staffing.')
+     },{
+      text:ui('值守解决了所有延误，应永久增派人手。','Staffing eliminated every delay. Make it permanent.'),
+      question:ui('有没有相同时段、无人值守的记录可以比较？','Do we have comparable mornings without staff?')
+     },{
+      text:ui('晚高峰也不会有人等超过 10 秒。','Nobody will wait over ten seconds in the evening either.'),
+      question:ui('记录覆盖晚高峰了吗？','Did the log cover the evening rush?')
+     }
+    ]
+   }
+  ];
+  const endingKey=i=>'debate28_city_'+i;
+  const seen=routes.filter((_,i)=>{try{return localStorage.getItem(endingKey(i))==='1'}catch{return false}});
+  const r=routes[d.route];
+  const answer=r?.minutes[d.answer];
+  host.innerHTML=`<h3>${ui('第三案 · 市议会表决','Case 03 · Council vote')}</h3>
+  <p>${ui('周二 9:12，一辆救护车通过了。议员问：“那我们能保证没有车被耽搁吗？”','An ambulance passed at 09:12 on Tuesday. A councillor asks, “Can we guarantee nobody was delayed?”')}</p>
+  ${!r?`<b>${ui('本周只能安排一项调查。你选哪项？','You can fund one check this week. Which one?')}</b>${routes.map((x,i)=>`<button class="btn-secondary" data-inquiry="${i}">${x.inquiry}</button>`).join('')}`:
+  `<p>${r.inquiry}</p><b>${r.finding}</b>${answer?.next?
+  `<div class="ruling-note" id="city-outcome" tabindex="-1"><b>${r.ending}</b><p>${answer.text}</p><p>${answer.next}</p></div><button class="btn-secondary" id="city-again">${ui('换一项调查','Try the other inquiry')}</button>`:
+  `<p id="city-minute-prompt" tabindex="-1">${ui('哪句话可以写进会议纪要？','What can go in the minutes?')}</p>${d.order.map(i=>`<button class="btn-secondary" aria-pressed="${d.answer===i}" data-minute="${i}">${r.minutes[i].text}</button>`).join('')}${answer?.question?`<p role="alert">${answer.question}</p>`:''}`}`}
+  <small>${ui('已解锁结局','Endings unlocked')} ${seen.length}/2 · ${seen.map(x=>x.ending).join(' · ')}</small>`;
+  function choose(i){
+   d.route=i;d.answer=null;d.order=shuffle([...routes[i].minutes.keys()]);
+   cityVote(host);
+   host.querySelector('#city-minute-prompt').focus()
   }
-  cityVote(host);
-  host.querySelector('[role=alert],#city-outcome')?.scrollIntoView({block:'nearest'})
- });
- const again=host.querySelector('#city-again');
- if(again)again.onclick=()=>choose(1-d.route)
-}
+  host.querySelectorAll('[data-inquiry]').forEach(b=>b.onclick=()=>choose(+b.dataset.inquiry));
+  host.querySelectorAll('[data-minute]').forEach(b=>b.onclick=()=>{
+   d.answer=+b.dataset.minute;
+   const supports=r.minutes[d.answer].next;
+   if(supports){
+    try{const key=endingKey(d.route);if(localStorage.getItem(key)!=='1')localStorage.setItem(key,'1')}catch{}
+    Audio.fanfare()
+   }
+   cityVote(host);
+   host.querySelector(supports?'#city-outcome':`[data-minute="${d.answer}"]`).focus({preventScroll:true});
+   host.querySelector('[role=alert],#city-outcome')?.scrollIntoView({block:'nearest'})
+  });
+  const again=host.querySelector('#city-again');
+  if(again)again.onclick=()=>choose(1-d.route)
+ }
 function renderTrial(preserveText) {
  const school=state.caseData.track==="school";
  const c = state.caseData;
