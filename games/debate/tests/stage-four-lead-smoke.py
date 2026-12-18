@@ -1,0 +1,223 @@
+"""Case 01 Stage 4: neutral testimony names, useful wrong turn, unchanged remedy."""
+from itertools import product
+from os import environ
+from pathlib import Path
+
+from playwright.sync_api import sync_playwright
+
+url = environ.get(
+    "DEBATE_URL",
+    (Path(__file__).resolve().parents[1] / "standalone/Debate-Arena-v2.8.html").as_uri(),
+)
+english = {
+    "labels": ("1. Sign-up sheet coverage", "2. Attendance rules"),
+    "other": ("1. 报名表范围", "2. 出席规则"),
+    "lead": "ask about a specific date",
+    "no_record": "No new record yet",
+    "instruction": "ask about a specific date",
+    "notice": "Pilot Class Week 1 Activity Notice",
+    "required": "compulsory",
+    "testimony": "Every",
+    "review": "Review",
+}
+chinese = {
+    "labels": english["other"],
+    "other": english["labels"],
+    "lead": "追问一个具体日期",
+    "no_record": "本次未新增材料",
+    "instruction": "针对一个具体日期追问",
+    "notice": "试点班首周活动通知",
+    "required": "必须参加",
+    "testimony": "每一次",
+    "review": "复核",
+}
+
+with sync_playwright() as p:
+    executable = environ.get("CHROME_BIN")
+    browser = p.chromium.launch(**({"executable_path": executable} if executable else {"channel": "chrome"}))
+    for width in (390, 1280):
+        for (words, en), lin_open in product(((english, True), (chinese, False)), (False, True)):
+            touch = width == 390
+            spent_earlier = not lin_open and touch == en
+            page = browser.new_page(viewport={"width": width, "height": 844}, has_touch=touch)
+            page.set_default_timeout(8000)
+            page.context.set_offline(url.startswith("file:"))
+            errors, requests = [], []
+            page.on("pageerror", lambda e: errors.append(str(e)))
+            page.on("console", lambda m: errors.append(m.text) if m.type == "error" else None)
+            page.on("request", lambda r: requests.append(r.url))
+            page.goto(url)
+
+            def hit(selector):
+                target = page.locator(selector)
+                (target.tap if touch else target.click)()
+
+            def drawer():
+                if touch and not page.locator("#side-col").evaluate("e => e.classList.contains('open')"):
+                    hit("#btn-mob-ev")
+
+            def close_drawer():
+                if touch and page.locator("#side-col").evaluate("e => e.classList.contains('open')"):
+                    hit("#btn-close-drawer")
+
+            def evidence(record, citation=None):
+                drawer()
+                hit(f'[data-pres-ev="{record}"]')
+                hit("#present-submit")
+                if citation is not None:
+                    hit(f'[data-field="{citation}"]')
+                    hit("#quote-field")
+
+            def choose(index):
+                control = page.get_by_role("button", name=words["labels"][index], exact=True)
+                if touch:
+                    control.tap()
+                else:
+                    control.press("Enter")
+                    page.evaluate("new Promise(done => requestAnimationFrame(() => requestAnimationFrame(done)))")
+                    assert control.evaluate("e => e === document.activeElement")
+                assert control.get_attribute("aria-pressed") == "true"
+                other = page.get_by_role("button", name=words["labels"][1 - index], exact=True)
+                assert other.get_attribute("aria-pressed") == "false"
+
+            def shields(count):
+                assert page.locator("#shield-count").get_attribute("aria-label") == f"{count}/3"
+
+            def forge(prefix):
+                for role in ("c", "e", "r"):
+                    hit(f'[data-cid="{prefix}_{role}_ok"]')
+                hit("#btn-submit-forge")
+
+            if en:
+                hit("#cover-lang-btn")
+            hit("#start-case1-btn")
+            hit("#btn-dismiss-clerk")
+            assert not page.locator(".stmt-topic").count()
+            if spent_earlier:
+                hit("#ask-lin")
+            evidence("ev_schedule_notice", 1)
+            hit("#btn-next-stage")
+            hit('[data-sidx="2"]')
+            hit("#btn-hold")
+            evidence("ev_tutoring_schedule", 0)
+            forge("s2")
+            hit("#btn-next-stage")
+            hit('[data-sidx="1"]')
+            evidence("ev_signup_sheet")
+            hit("#btn-next-stage")
+            assert "4 / 4" in page.locator("#stage-pill").inner_text()
+
+            controls = page.locator(".stmt-topic")
+            assert controls.all_inner_texts() == list(words["labels"])
+            assert controls.first.get_attribute("aria-pressed") == "true"
+            assert controls.last.get_attribute("aria-pressed") == "false"
+            assert controls.evaluate_all("els => els.every(e => e.getBoundingClientRect().height >= 44)")
+            assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+            if spent_earlier:
+                assert page.locator("#ask-lin").is_disabled()
+            elif lin_open:
+                hit("#ask-lin")
+                tip = page.locator(".assist").inner_text()
+                assert words["lead"] in tip
+                assert words["notice"] not in tip and words["required"] not in tip
+                assert "Wednesday" not in tip and "周三" not in tip
+            hold = page.locator("#btn-hold")
+            page.evaluate("""() => {
+                window.stageFourScrolls = [];
+                const scroll = window.scrollBy;
+                window.scrollBy = function(options) {
+                    window.stageFourScrolls.push(options);
+                    return scroll.apply(this, arguments);
+                };
+            }""")
+            for attempt in range(2):
+                if touch:
+                    hold.tap()
+                else:
+                    hold.press("Enter")
+                page.evaluate("new Promise(done => requestAnimationFrame(() => requestAnimationFrame(done)))")
+                note = page.locator(".stage-four-followup")
+                assert note.count() == 1
+                assert words["no_record"] in note.inner_text() and words["instruction"] in note.inner_text()
+                bounds = note.evaluate("""e => {
+                    const rect = e.getBoundingClientRect();
+                    return { top: rect.top, bottom: rect.bottom, viewport: innerHeight,
+                      header: document.querySelector('header.topbar').getBoundingClientRect().bottom };
+                }""")
+                assert bounds["header"] <= bounds["top"] < bounds["bottom"] <= bounds["viewport"], (
+                    width, en, lin_open, attempt, bounds
+                )
+                assert hold.get_attribute("aria-describedby") == note.get_attribute("id") == "stage-four-followup"
+                assert not note.get_attribute("role") and not note.get_attribute("aria-live")
+                position = page.evaluate("scrollY")
+                scrolls = page.evaluate("window.stageFourScrolls")
+                if not touch:
+                    assert hold.evaluate("e => e === document.activeElement")
+                if attempt == 0:
+                    assert len(scrolls) <= 1 and all(s["behavior"] == "instant" for s in scrolls)
+                    first_scrolls, first_position = scrolls, position
+                else:
+                    assert scrolls == first_scrolls
+                    assert abs(first_position - position) <= 1
+                shields(3)
+            drawer()
+            assert not page.locator('[data-pres-ev="ev_week1_notice"]').count()
+            close_drawer()
+
+            hit("#btn-lang")
+            assert controls.all_inner_texts() == list(words["other"])
+            assert controls.first.get_attribute("aria-pressed") == "true"
+            assert page.locator(".stage-four-followup").is_visible()
+            hit("#btn-lang")
+            choose(1)
+            assert not page.locator(".stage-four-followup").count()
+            drawer()
+            assert not page.locator('[data-pres-ev="ev_week1_notice"]').count()
+            close_drawer()
+            hit("#btn-hold")
+            shields(3)
+            assert words["notice"] in page.locator(".feedback-panel.unlock").inner_text()
+            assert not page.locator(".stage-four-followup").count()
+            drawer()
+            button = page.locator('[data-pres-ev="ev_week1_notice"]')
+            assert button.count() == 1
+            assert words["required"] in button.evaluate("e => e.closest('.ev-item').innerText")
+            close_drawer()
+
+            # Correct document alone is not enough; the selected testimony is still checked.
+            choose(0)
+            evidence("ev_week1_notice")
+            shields(2)
+            assert not page.locator("#btn-submit-forge").count()
+            evidence("ev_week1_notice")
+            shields(2)
+            choose(1)
+            drawer()
+            if touch:
+                hit('[data-pres-ev="ev_week1_notice"]')
+                assert words["testimony"] in page.locator("#present-statement").inner_text()
+                hit("#present-cancel")
+                shields(2)
+                hit('[data-pres-ev="ev_week1_notice"]')
+                hit("#present-submit")
+            else:
+                hit('[data-sel-ev="ev_week1_notice"]')
+                hit("#btn-obj")
+                assert not page.locator("#present-confirm").count()
+            assert page.locator("#btn-submit-forge").is_visible()
+            shields(2)
+            forge("s4")
+            shields(2)
+            assert page.locator("#btn-next-stage").is_visible()
+            hit("#btn-next-stage")
+            assert words["review"] in page.locator("#stage-pill").inner_text()
+            stored = page.evaluate("JSON.parse(localStorage.getItem('debate29_book')).wins")
+            assert stored.count("case_half_hour_morning/stage_4_every") == 1
+            page.reload()
+            assert page.evaluate("JSON.parse(localStorage.getItem('debate29_book')).wins") == stored
+            assert not errors, errors
+            if url.startswith("file:"):
+                assert not any(request.startswith(("http:", "https:")) for request in requests)
+            print(width, "EN" if en else "ZH", "touch" if touch else "keyboard", "Lin open" if lin_open else "Lin closed", "PASS", flush=True)
+            page.close()
+    browser.close()
