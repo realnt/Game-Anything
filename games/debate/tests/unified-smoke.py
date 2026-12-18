@@ -150,6 +150,8 @@ with sync_playwright() as p:
             else:
                 item.focus()
                 g.keyboard.press('Enter')
+                # Let the app's keyboard focus fallback finish before assertions.
+                g.evaluate("new Promise(done => requestAnimationFrame(() => requestAnimationFrame(done)))")
 
         def vote(inquiry_words):
             region = g.locator('.city-vote')

@@ -6629,6 +6629,8 @@ document.addEventListener('keydown',e=>{
 document.addEventListener('click',e=>{
  const b=e.target.closest('button');
  if(!b||e.detail||!b.closest('#arena-view,#hub-view,#stage-col'))return;
+ // The council vote restores focus itself after each rerender.
+ if(b.matches('[data-inquiry],[data-minute],#city-again'))return;
  const kind=b.dataset.kind;
  setTimeout(()=>{
   if(b.isConnected||$one('dialog[open]')||!$one('#modal-backdrop').classList.contains('hidden'))return;
