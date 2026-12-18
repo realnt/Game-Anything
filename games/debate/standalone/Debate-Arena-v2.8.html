@@ -5133,6 +5133,7 @@ function renderCheck(col){
    Audio.penalty();renderCheck(col);announceDecision(col);return;
   }
   r.history.push(r.variant);if(v.verdict===0)earn('stamps',state.caseData.id+'/fair');state.phase='ending';Audio.fanfare();render(true);col.scrollTop=0;
+  if(state.caseData===BUILTIN_CASES[0])col.querySelector('.review-result .rv-label').focus();
  });
 }
 function appendReview(col){
@@ -6752,7 +6753,7 @@ function afterSchool(col){
    ui('周主任划掉了“全年级”。“改成‘乘校车的30人中有24人支持’。明天再问问步行的同学。”','Zhou crosses out “the grade”. “Let’s say 24 of 30 bus riders. Tomorrow I’ll ask the walkers.”')):
   (scene.all?ui('林溪：“再看回收数。有没有人没投票？”','Lin Xi · “Compare the returns with enrolment. Who didn’t vote?”'):
    ui('林溪：“那90位没坐校车的同学投票了吗？”','Lin Xi · “Did the other 90 students get a vote?”'));
- box.innerHTML=`<div class="speaking">${portrait('dean',accepted?'conceding':'neutral')}<b>${ui('放学后 · 校车新提案','After school · A new bus proposal')}</b>
+ box.innerHTML=`<div class="speaking">${portrait('dean',accepted?'conceding':'neutral')}<b>${ui('选做 · 放学后校车提案','Optional · After-school bus proposal')}</b>
  <p>${ui('周主任拧开保温杯。“我想让大家多睡会儿。上回我把一个班说成了全年级。这次的标题能发吗？”','Zhou opens his flask. “I want everyone to sleep longer. Last time I turned one class into a whole grade. Can I print this headline?”')}</p></div>
  <strong>${ui('全级八成学生支持校车晚发十分钟','80% of the grade backs a bus ten minutes later')}</strong>
  <p>${scene.all?ui('年级共120人，收齐120张选票，96人支持。','All 120 students in the grade voted. 96 voted yes.'):ui('年级共120人，只问了30名乘校车的同学，24人支持。','Of 120 students, only the 30 bus riders were asked. 24 voted yes.')}</p>
@@ -7222,10 +7223,15 @@ function renderTrial(preserveText) {
  document.getElementById("btn-export-log").onclick = exportLog;appendReview(col);
  if(c===BUILTIN_CASES[0]){
    campaignWin(1);
-   col.querySelector('.ruling-card').insertAdjacentHTML('afterbegin',`<section class="encounter" id="after-school"></section><button id="flip-now" class="btn-secondary">${L(labNames[3])} →</button>`);
+   const result=col.querySelector('.review-result');
+   const heading=result.querySelector('.rv-label');
+   heading.setAttribute('role','heading');heading.setAttribute('aria-level','2');heading.tabIndex=-1;
+   result.insertAdjacentHTML('afterend',`<section class="encounter" id="after-school"></section><button id="flip-now" class="btn-secondary">${L(labNames[3])} →</button>`);
    afterSchool(col);
    col.querySelector('#flip-now').onclick=()=>launchLab(3);
-   col.querySelector('.review-result').insertAdjacentHTML('beforeend',` <button class="btn-secondary" id="to-four">${ui("第二案 · 消失的四人 →","Case 02 · The Missing Four →")}</button>`);
+   const retry=result.querySelector('#swap-file');
+   retry.className='btn-secondary';
+   retry.insertAdjacentHTML('beforebegin',`<button class="btn-primary" id="to-four">${ui("第二案 · 消失的四人 →","Case 02 · The Missing Four →")}</button>`);
    col.querySelector('#to-four').onclick=()=>openHearing()
  }
  if(c.id==='case_phantom_surge'){

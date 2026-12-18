@@ -84,6 +84,15 @@ with sync_playwright() as p:
             hit('#btn-lang')
             assert g.evaluate('document.body.scrollWidth<=innerWidth')
             hit('[data-reason="' + str(a) + '"]')
+            # The concluded verdict comes before any optional exercise, including for keyboard users.
+            result = g.locator('.review-result')
+            assert result.locator('p').first.inner_text().strip()
+            assert g.locator('.ruling-card > :first-child').evaluate("e => e.matches('.review-result')")
+            assert result.locator('[role=heading]').evaluate("e => e === document.activeElement")
+            g.keyboard.press('Tab')
+            assert g.locator('#to-four').evaluate("e => e === document.activeElement")
+            assert g.locator('#after-school').evaluate("e => e.previousElementSibling.matches('.review-result')")
+            assert ('Optional' if en else '选做') in g.locator('#after-school').inner_text()
             if j != 2:
                 hit('#swap-file')
         assert g.locator('.review-result p').count() == 3
