@@ -1,6 +1,6 @@
 # Debate Arena handover
 
-Baseline reviewed on 2026-12-16. For current state, check the active branch, open issues, and the actual production build separately.
+Baseline reviewed on 2026-12-18. For current state, check the active branch, open issues, and the actual production build separately.
 
 ## Decisions that matter
 
@@ -9,10 +9,10 @@ Baseline reviewed on 2026-12-16. For current state, check the active branch, ope
 - **Keep two delivery formats from one source.** The active source is [the editable campaign](../standalone/Debate-Arena-v2.8.html) on `debate/unified-v2.8`; `main` and [older entries](../RUN.md#earlier-homework-level-prototype) are different. The older content-book exporter does not export the campaign.
 - **Do not overstate verification.** A regression can show a route works. Learner interest or learning transfer requires actual observation. Phone-sized Chromium is not a physical-phone run.
 
-## Resume from here
+## Resume from here · 2026-12-18
 
-1. [PR #69](https://github.com/realnt/Game-Anything/pull/69) was merged into the campaign branch: sound controls and evidence deselection. [PR #70](https://github.com/realnt/Game-Anything/pull/70) is a separate candidate for direct-present confirmation under [#68](https://github.com/realnt/Game-Anything/issues/68). Check current status before retesting.
-2. [#64](https://github.com/realnt/Game-Anything/issues/64) records the Pages release and the remaining physical-device check. [Open the live game](https://debate-arena-53t.pages.dev/); compare the published build to the commit under test. Record language, device/browser and replay result.
-3. Once those are verified, prioritise the city decision. Keep the two existing investigations; make the resource tradeoff and the effect of the final recommendation clearer before adding another mode.
+1. Campaign head reviewed at `1c75fa4`. [#68](https://github.com/realnt/Game-Anything/issues/68) and [#74](https://github.com/realnt/Game-Anything/issues/74) record previous production browser checks. The audit and morning observation each currently accept one minute. This planning review inspected source and evidence only.
+2. [#64](https://github.com/realnt/Game-Anything/issues/64) remains open for physical phones. Check the [live game](https://debate-arena-53t.pages.dev/) against its deployment before testing. Use a clean profile without removing existing saves.
+3. [#77](https://github.com/realnt/Game-Anything/issues/77) defines the next audit choice. A second supported recommendation is planned. Preserve the other inquiry and the two stored endings. No human learning outcome has been established.
 
-Start with the [milestone checklist](TASKS.md), and use [AGENTS.md](../AGENTS.md) for reproducible checks. Leave the original vision, design and editorial history intact.
+Use the [milestone checklist](TASKS.md) and [contributor guide](../AGENTS.md).
