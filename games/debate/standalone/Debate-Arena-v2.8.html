@@ -204,7 +204,8 @@
  .stmt-nav-row.named-statements { flex-wrap:wrap; }
  .named-statements .stmt-dots { flex:1 1 15rem; min-width:0; }
  .stmt-topic { flex:1 1 0; width:auto; height:auto; min-width:44px; min-height:44px; padding:.35rem .5rem; white-space:normal; }
- .stage-four-followup { color:var(--text-soft); margin:.45rem 0 0; }
+ .stage-four-actions { flex-wrap:wrap; }
+ .stage-four-followup { flex:0 0 100%; color:var(--text-soft); margin:0; }
 
  .feedback-panel {
  background: var(--bg-panel); border: 1px solid var(--border-subtle);
@@ -6642,7 +6643,7 @@ document.addEventListener('click',e=>{
  const b=e.target.closest('button');
  if(!b||e.detail||!b.closest('#arena-view,#hub-view,#stage-col'))return;
  // These controls restore their own focus after a rerender.
- if(b.matches('[data-inquiry],[data-minute],#city-again,.stmt-topic'))return;
+ if(b.matches('[data-inquiry],[data-minute],#city-again,.stmt-topic,.stage-four-hold'))return;
  const kind=b.dataset.kind;
  setTimeout(()=>{
   if(b.isConnected||$one('dialog[open]')||!$one('#modal-backdrop').classList.contains('hidden'))return;
@@ -7223,7 +7224,6 @@ function renderTrial(preserveText) {
  <div>${t(state.feedback.text)}</div>
  ${(state.feedback.unlockedIds || []).length ? `<div style="margin-top:0.45rem; color:var(--gold); font-weight:800; font-size:0.82rem;">📥 ${ui("新材料已入卷：", "Added to File: ")}${state.feedback.unlockedIds.map(id => t(c.evidence.find(e => e.id === id)?.title)).join(" / ")}</div>` : ""}
  ${state.feedback.alreadyInFile ? `<div style="margin-top:0.35rem; color:var(--text-muted); font-size:0.8rem;">${ui("该记录已在案卷中，可随时复查。", "Already in Case File.")}</div>` : ""}
- ${stageFour && state.stmtIdx === 0 && state.feedback.kind === "press" ? `<p class="stage-four-followup">${ui("本次未新增材料。可以换一条证词，针对一个具体日期追问。", "No new record yet. Try another statement and ask about a specific date.")}</p>` : ""}
  </div>
  ` : "";
 
@@ -7413,6 +7413,32 @@ function renderTrial(preserveText) {
  }
  }
 
+ function pressFirstStageFour(event){
+ const first = !document.getElementById("stage-four-followup");
+ pressCurrent();
+ const hold = document.querySelector("#stage-col .stage-four-hold");
+ if(event.detail === 0)hold?.focus({preventScroll:true});
+ if(!first || !hold)return;
+ // Keep the note, including its next action, together with the existing controls.
+ const box = hold.closest(".stage-four-actions").getBoundingClientRect();
+ const top = document.querySelector("header.topbar").getBoundingClientRect().bottom;
+ const delta = box.bottom > innerHeight ? Math.ceil(box.bottom - innerHeight) : box.top < top ? Math.floor(box.top - top) : 0;
+ if(delta)window.scrollBy({top:delta,behavior:"instant"});
+ }
+
+ function bindFirstStageFourHold(hold){
+ hold.classList.add("stage-four-hold");
+ hold.parentElement.classList.add("stage-four-actions");
+ if(state.feedback?.kind === "press"){
+  const note=document.createElement("p");
+  note.id=note.className="stage-four-followup";
+  note.textContent=ui("本次未新增材料。可以换一条证词，针对一个具体日期追问。", "No new record yet. Try another statement and ask about a specific date.");
+  hold.before(note);
+  hold.setAttribute("aria-describedby",note.id);
+ }
+ hold.onclick=pressFirstStageFour;
+ }
+
  function bindTrialHandlers(st) {
  const dBox = document.getElementById("dialogue-box");
  if (dBox) dBox.onclick = flushTypewriter;
@@ -7430,7 +7456,10 @@ function renderTrial(preserveText) {
  const next = document.getElementById("btn-next");
  if (next) next.onclick = () => { if (state.stmtIdx < st.statements.length - 1) { Audio.flip(); state.stmtIdx += 1; state.feedback = null; render(); runTypewriter(`“${t(st.statements[state.stmtIdx].text)}”`); } };
  const hold = document.getElementById("btn-hold");
- if (hold) hold.onclick = pressCurrent;
+ if (hold) {
+ if(state.caseData===BUILTIN_CASES[0] && st.id==="stage_4_every" && state.stmtIdx===0)bindFirstStageFourHold(hold);
+ else hold.onclick=pressCurrent;
+ }
  const mobEv = document.getElementById("btn-mob-ev");
  if (mobEv) mobEv.onclick = () => { Audio.flip(); state.mobileDrawerOpen = true; renderSide(); };
  const obj = document.getElementById("btn-obj");

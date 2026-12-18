@@ -1,4 +1,5 @@
 """Case 01 Stage 4: neutral testimony names, useful wrong turn, unchanged remedy."""
+from itertools import product
 from os import environ
 from pathlib import Path
 
@@ -13,6 +14,7 @@ english = {
     "other": ("1. 报名表范围", "2. 出席规则"),
     "lead": "ask about a specific date",
     "no_record": "No new record yet",
+    "instruction": "ask about a specific date",
     "notice": "Pilot Class Week 1 Activity Notice",
     "required": "compulsory",
     "testimony": "Every",
@@ -23,6 +25,7 @@ chinese = {
     "other": english["labels"],
     "lead": "追问一个具体日期",
     "no_record": "本次未新增材料",
+    "instruction": "针对一个具体日期追问",
     "notice": "试点班首周活动通知",
     "required": "必须参加",
     "testimony": "每一次",
@@ -33,9 +36,9 @@ with sync_playwright() as p:
     executable = environ.get("CHROME_BIN")
     browser = p.chromium.launch(**({"executable_path": executable} if executable else {"channel": "chrome"}))
     for width in (390, 1280):
-        for words, en in ((english, True), (chinese, False)):
+        for (words, en), lin_open in product(((english, True), (chinese, False)), (False, True)):
             touch = width == 390
-            spent_earlier = touch == en
+            spent_earlier = not lin_open and touch == en
             page = browser.new_page(viewport={"width": width, "height": 844}, has_touch=touch)
             page.set_default_timeout(8000)
             page.context.set_offline(url.startswith("file:"))
@@ -112,19 +115,54 @@ with sync_playwright() as p:
             assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
             if spent_earlier:
                 assert page.locator("#ask-lin").is_disabled()
-            else:
+            elif lin_open:
                 hit("#ask-lin")
                 tip = page.locator(".assist").inner_text()
                 assert words["lead"] in tip
                 assert words["notice"] not in tip and words["required"] not in tip
                 assert "Wednesday" not in tip and "周三" not in tip
-            for _ in range(2):
-                hit("#btn-hold")
-                assert words["no_record"] in page.locator(".stage-four-followup").inner_text()
+            hold = page.locator("#btn-hold")
+            page.evaluate("""() => {
+                window.stageFourScrolls = [];
+                const scroll = window.scrollBy;
+                window.scrollBy = function(options) {
+                    window.stageFourScrolls.push(options);
+                    return scroll.apply(this, arguments);
+                };
+            }""")
+            for attempt in range(2):
+                if touch:
+                    hold.tap()
+                else:
+                    hold.press("Enter")
+                page.evaluate("new Promise(done => requestAnimationFrame(() => requestAnimationFrame(done)))")
+                note = page.locator(".stage-four-followup")
+                assert note.count() == 1
+                assert words["no_record"] in note.inner_text() and words["instruction"] in note.inner_text()
+                bounds = note.evaluate("""e => {
+                    const rect = e.getBoundingClientRect();
+                    return { top: rect.top, bottom: rect.bottom, viewport: innerHeight,
+                      header: document.querySelector('header.topbar').getBoundingClientRect().bottom };
+                }""")
+                assert bounds["header"] <= bounds["top"] < bounds["bottom"] <= bounds["viewport"], (
+                    width, en, lin_open, attempt, bounds
+                )
+                assert hold.get_attribute("aria-describedby") == note.get_attribute("id") == "stage-four-followup"
+                assert not note.get_attribute("role") and not note.get_attribute("aria-live")
+                position = page.evaluate("scrollY")
+                scrolls = page.evaluate("window.stageFourScrolls")
+                if not touch:
+                    assert hold.evaluate("e => e === document.activeElement")
+                if attempt == 0:
+                    assert len(scrolls) <= 1 and all(s["behavior"] == "instant" for s in scrolls)
+                    first_scrolls, first_position = scrolls, position
+                else:
+                    assert scrolls == first_scrolls
+                    assert abs(first_position - position) <= 1
                 shields(3)
-                drawer()
-                assert not page.locator('[data-pres-ev="ev_week1_notice"]').count()
-                close_drawer()
+            drawer()
+            assert not page.locator('[data-pres-ev="ev_week1_notice"]').count()
+            close_drawer()
 
             hit("#btn-lang")
             assert controls.all_inner_texts() == list(words["other"])
@@ -180,6 +218,6 @@ with sync_playwright() as p:
             assert not errors, errors
             if url.startswith("file:"):
                 assert not any(request.startswith(("http:", "https:")) for request in requests)
-            print(width, "EN" if en else "ZH", "touch" if touch else "keyboard", "PASS", flush=True)
+            print(width, "EN" if en else "ZH", "touch" if touch else "keyboard", "Lin open" if lin_open else "Lin closed", "PASS", flush=True)
             page.close()
     browser.close()
