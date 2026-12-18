@@ -357,7 +357,10 @@
  .credit p,.ruling-note p{margin:.25rem 0 0;color:#d1deee}
  #shield-count,.ruling-note b,.city-vote h3{color:#ffce6d}
  #shield-count{letter-spacing:.16em}
- .debit{font-weight:700;color:#ffc4bb}
+ .shield-result{font-weight:750;color:#a8e2d5}
+ .shield-result.spent{color:#ffc4bb}
+ .decision-feedback{overflow-wrap:anywhere}
+ #decision-announcement{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
  .ruling-note{border-left:3px solid #64c9ce}
  .city-vote{display:grid;gap:.7rem;min-width:0;overflow-wrap:anywhere}
  .city-vote button{white-space:normal;text-align:left;line-height:1.5}
@@ -523,6 +526,7 @@ button,summary{scroll-margin-top:134px}
  <button class="btn-secondary" id="btn-settings">⚙️</button>
  </div>
  </header>
+ <p id="decision-announcement" role="status" aria-atomic="true"></p>
 
  <!-- UNIFIED HUB VIEW -->
  <section id="hub-view" class="hub-wrap hidden"></section>
@@ -5102,16 +5106,18 @@ function newCheck(previous){
  return {variant:k,choice:null,error:null,order:shuffle([0,1,2]),history:previous?previous.history:[]};
 }
 function renderCheck(col){
+ clearDecisionAnnouncement();
  const r=state.check, data=reviewData, v=data.variants[r.variant], tr=rvText;
  const prompt=ui('乙班与试点班无关。乙班只办了两场活动，书记员想把这句证词写入纪要。你会签字吗？','Class B is separate from the pilot. It held exactly two workshops. Should the clerk enter this statement in the minutes?');
  document.getElementById('stage-pill').textContent=ui('复核','Review');
  document.getElementById('stage-topic').textContent=ui('最后一份证词','One last statement');
  col.innerHTML=`<section class="ruling-card check">
  <div class="rv-label">${ui('结案前复核','Final review')}　 /　 ${r.history.length+1}</div>
+ <p>${ui('结案复核不扣信誉盾。','Final review does not spend credibility shields.')}</p>
+ ${r.error!==null?`<div class="rv-error decision-feedback">${shieldResult('free',null)}<p>${tr(r.error)}</p></div>`:''}
  <h2>${prompt}</h2><blockquote>“${tr(data.claim)}”</blockquote>
  <div class="rv-pair">${v.days.map((d,i)=>`<article><b>${i?ui('周四','Thursday'):ui('周二','Tuesday')}</b><p>${tr(data.records[d])}</p></article>`).join('')}</div>
  <div class="rv-btns">${data.verdicts.map((a,i)=>`<button class="${i===r.choice?'btn-primary':'btn-secondary'}" aria-pressed="${i===r.choice}" data-verdict="${i}">${tr(a)}</button>`).join('')}</div>
- ${r.error!==null?`<p class="rv-error" role="alert">${tr(r.error)}</p>`:''}
  ${r.choice===null?'':`<b>${ui('哪条理由支撑你的判断？','What supports your verdict?')}</b>`+r.order.map(i=>`<button class="btn-secondary rv-line" data-reason="${i}">${tr(data.reasons[i])}</button>`).join('')}
  </section>`;
  col.querySelectorAll('[data-verdict]').forEach(b=>b.onclick=()=>{r.choice=+b.dataset.verdict;r.error=null;Audio.click();renderCheck(col)});
@@ -5124,7 +5130,7 @@ function renderCheck(col){
     v.verdict===2?['缺了一页，能证明有人被要求参加，或者获准缺席吗？','Can a missing page establish either a requirement or permission to stay away?']:
     v.verdict===1?['周四缺席要请假。这对“两场都”有什么影响？','An absence on Thursday needs permission. What does that mean for “both”?']:
     ['两份记录都在。哪一句要求学生必须到场？','Both records are here. Does either require attendance?'];
-   Audio.penalty();renderCheck(col);return;
+   Audio.penalty();renderCheck(col);announceDecision(col);return;
   }
   r.history.push(r.variant);if(v.verdict===0)earn('stamps',state.caseData.id+'/fair');state.phase='ending';Audio.fanfare();render(true);col.scrollTop=0;
  });
@@ -5194,21 +5200,43 @@ function debit(key){
  if(fresh){state.spent++;meter.remaining--;meter.seen.add(id)}
  ensureLog(state.caseData.stages[state.stageIdx].id).events.push({type:'credibility',fresh,remaining:meter.remaining});
 }
+function shieldName(){return ui('信誉盾','Credibility shields')}
+function shieldStatus(cost,remaining){
+ const message=cost==='spent'?ui('扣除 1 枚信誉盾','Lost 1 credibility shield'):
+  cost==='repeat'?ui('相同的提交不再扣信誉盾','Same submission. No credibility shield lost'):
+  ui('不扣信誉盾','No credibility shield lost');
+ return remaining==null?message:`${message} · ${remaining}/3`
+}
+function shieldResult(cost,remaining){
+ return `<strong class="shield-result ${cost}">${shieldStatus(cost,remaining)}</strong>`
+}
+function clearDecisionAnnouncement(){
+ const live=document.getElementById('decision-announcement');
+ if(live.textContent)live.textContent='';
+}
+function announceDecision(root){
+ const panel=root.querySelector('.decision-feedback');
+ if(!panel)return;
+ // This persistent region is the only announcement. The visible panel does not trap focus.
+ document.getElementById('decision-announcement').textContent=panel.innerText.trim();
+ const box=panel.getBoundingClientRect();
+ const top=document.querySelector('header.topbar').getBoundingClientRect().bottom;
+ if(box.top<top||box.bottom>innerHeight){
+  const reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  panel.scrollIntoView({block:'center',behavior:reduce?'instant':'smooth'})
+ }
+}
 function meterHtml(){
  const m=state.credit;
- return `<details class="credit"><summary><span>${ui('信誉盾','Credibility')} <b id="shield-count" aria-label="${m.remaining}/3">${'◆'.repeat(m.remaining)+'◇'.repeat(3-m.remaining)}</b></span><span>${ui('扣盾规则','How it works')}</span></summary>
- <p>${ui('每次新的无据异议或陈词扣一盾。查档、追问、调换顺序、重复提交和结案练习不扣盾。三盾用完可从当前阶段继续。','Each new unsupported objection or argument costs one shield. Reading, asking questions, rearranging cards, repeating a submission and closing exercises are free. Resume this stage if you run out.')}</p></details>`
-}
-function creditFeedback(){
- const note=state.credit.notice;
- return !note?'':`<div class="debit" role="status">${note==='spent'?ui('扣除一盾','One shield spent'):note==='repeat'?ui('相同的提交不再扣盾','Same submission · no further cost'):ui('调整卡片不扣盾','No charge for arranging cards')} · ${state.credit.remaining}/3</div>`
+ return `<details class="credit"><summary><span>${shieldName()} <b id="shield-count" aria-label="${m.remaining}/3">${'◆'.repeat(m.remaining)+'◇'.repeat(3-m.remaining)}</b></span><span>${ui('使用规则','How shields work')}</span></summary>
+ <p>${ui('每次新的无依据举证或陈词扣 1 枚信誉盾。查档、追问、试选引文、提交前选牌和调序、仅顺序有误、原样重交、结案复核都不扣。用完后可从当前阶段继续。','A new unsupported exhibit or argument costs one credibility shield. Reading, questions, citation attempts, picking and ordering cards before submission, order-only errors, identical retries, and final review are free. If you run out, resume this stage.')}</p></details>`
 }
 function recess(col){
  flushTypewriter();
  col.innerHTML=`<section class="ruling-card" id="recess">${meterHtml()}
  <h2>${ui('休庭 · 重新核对','Recess · Check the record')}</h2>
- <p>${t(state.feedback.text)}</p>
- <p>${ui('已完成的裁定、查到的材料和草稿都保留。继续后补满三盾。','Your rulings, evidence and draft are safe. Continue with three fresh shields.')}</p>
+ <div class="decision-feedback">${shieldResult(state.credit.notice,state.credit.remaining)}<p>${t(state.feedback.text)}</p></div>
+ <p>${ui('已完成的裁定、查到的材料和草稿都保留。继续后补满 3 枚信誉盾。','Your rulings, evidence and draft are safe. Continue with three fresh credibility shields.')}</p>
  <button id="resume-stage" class="btn-primary">${ui('继续本阶段','Resume this stage')}</button></section>`;
  col.querySelector('#resume-stage').onclick=()=>{
   resetCredibility();state.judgeExpr='neutral';
@@ -5216,7 +5244,6 @@ function recess(col){
   render(true)
  };
  renderSide();
- col.querySelector('#recess').scrollIntoView({block:'nearest'})
 }
 function startTrialCase(cData,lead=null) {
  state.notice=null;state.ally=null;state.lead=lead;state.room="idle";state.tip=null;state.spent=0;state.presses=0;
@@ -5364,7 +5391,7 @@ function startTrialCase(cData,lead=null) {
   state.credit.notice=null;
   state.lastForgeError=false;
   state.judgeExpr='thinking';
-  state.feedback={kind:'press',text:found?{
+  state.feedback={kind:'press',freeProbe:true,text:found?{
    zh:'成绩确实涨了，但表里没有解释原因。对照刚找到的课后辅导安排，两个班还有什么不同？',
    en:'Scores rose, but the table cannot explain why. Compare the after-school tutoring schedules you found. What else differed between the classes?'
   }:{
@@ -5373,8 +5400,7 @@ function startTrialCase(cData,lead=null) {
   }};
   Audio.flip();
   render(true);
-  const hint=document.querySelector('#stage-col .feedback-panel');
-  hint.scrollIntoView({block:'center'});
+  announceDecision(document.getElementById('stage-col'));
   return
  }
  flashShout("objection");
@@ -5404,6 +5430,7 @@ function startTrialCase(cData,lead=null) {
  const map = sm.wrongEvidenceFeedback || {};
  state.feedback = { kind: "error", text: map[evId] || map.default || { zh: "这份材料并没有反驳我刚才这句话，请再核对案卷。", en: "That record does not overturn what I just said—please check the Case File." } };
  render(true);
+ announceDecision(col);
  }
 
  function evaluateForge(st, slotIds, factsSet, mode) {
@@ -5450,6 +5477,7 @@ function startTrialCase(cData,lead=null) {
  else state.credit.notice='arrange';
  state.feedback = { kind: "error", text: res.msg };
  render(true);
+ announceDecision(document.getElementById('stage-col'));
  return;
  }
  finishStage(st, res.orderedCards);
@@ -5604,6 +5632,8 @@ function startTrialCase(cData,lead=null) {
  7. RENDERING VIEWS
  ===================================================================== */
  function render(preserveText = false) {
+ // Only explicit decision actions publish. Do not retain or replay an old locale/ruling.
+ clearDecisionAnnouncement();
  syncSoundButtons();
  document.documentElement.lang = lang === "zh" ? "zh-CN" : "en";
  const isCover = state.screen === "cover";
@@ -5949,7 +5979,7 @@ function hearingRecord(h){
  <p>${T(c.plans[h.plan])}</p><p>${ui(ending[3],ending[2])}</p>
  <details id="ending-list"><summary>${ui('已解锁结局','Endings unlocked')} ${seen.length}/4</summary>${seen.map(k=>'<p>✓ '+T(outcomes[k])+'</p>').join('')}</details>
  <div class="club-talk"><strong>${T(lessons)}</strong><p>${ui(lessons[3],lessons[2])}</p></div>
- <details id="quick-check" ${h.practice!=null?'open':''}><summary>${ui('换个情境试一试 · 不扣盾','Try another example · No penalty')}</summary>
+ <details id="quick-check" ${h.practice!=null?'open':''}><summary>${ui('换个情境试一试 · 不扣信誉盾','Try another example · No credibility shield cost')}</summary>
  <p>${T(practice)}</p>
  ${reviewData.verdicts.map((a,i)=>`<button class="btn-secondary" data-practice="${i}" aria-pressed="${h.practice===i}">${ui(...a)}</button>`).join(' ')}
  <p role="status">${h.practice==null?'':h.practice===answer?ui('判断正确。','Correct. '):ui('再想想。','Try again. ')}${h.practice==null?'':T([
@@ -5966,10 +5996,11 @@ function hearingView(){
  
  function go(phase){h.phase=phase;h.message=null;render();window.scrollTo(0,0)}
  function reject(key,feedback){
-  if(!h.debited.has(key)){h.debited.add(key);h.health--;Audio.penalty()}
-  h.message=feedback;
+  const fresh=!h.debited.has(key);
+  if(fresh){h.debited.add(key);h.health--;Audio.penalty()}
+  h.message=feedback;h.messageCost=fresh?'spent':'repeat';
   if(h.health===0)h.phase=4;
-  render();el.querySelector('[role=alert]')?.scrollIntoView({block:'nearest'})
+  render();announceDecision(el)
  }
  const verdicts=reviewData.verdicts.map(([zh,en])=>[en,zh]);
  const register=h.pressed.includes(2);
@@ -5980,7 +6011,7 @@ function hearingView(){
  const actions=([
   ['summary',ui('班级周报','Class log')],['key',ui('编号说明','ID key')],...(register?[['register',ui('纸条登记簿','Slip register')]]:[])
  ]).map(([key,label])=>`<button class="btn-secondary" data-file="${key}" aria-pressed="${key===h.file}">${label}</button>`).join('');
- const warning=h.message?`<p role="alert" class="club-error">${T(h.message)}</p>`:'';
+ const warning=h.message?`<div class="decision-feedback club-error">${shieldResult(h.messageCost||'free',h.health)}<p>${T(h.message)}</p></div>`:'';
  let content='';
  if(h.phase===0){
  content=`<p>${ui('你代表七（3）班争取试行一周。陈睿想借用七（2）班的排座办法。先核对证词，再决定座位留给谁。','Win a one-week homework trial for Class 7C. Chen Rui wants to copy 7B’s seating plan. Check his testimony before promising anyone a seat.')}</p>
@@ -6002,10 +6033,12 @@ function hearingView(){
  ${summary?`<div class="encounter">${ui('操场边，陈睿按停秒表。“我总盯着人数，忘了那是一个个人。下一案换我帮你找漏掉的人。”','By the track, Chen stops his watch. “I kept counting seats and forgot the people. Next time I’ll help you find who’s missing.”')}</div>${hearingRecord(h)}<button class="btn-primary" id="next-city">${ui('第三案 · 幽灵拥堵 →','Case 03 · The Phantom Surge →')}</button>`:''}
  <button class="btn-secondary" id="retry-same">${ui('原档重试','Retry this case file')}</button> <button class="btn-secondary" id="new-file">${ui('更换档案','Switch case files')}</button>`;
  }
- el.innerHTML=`<div class="club hearing"><div class="rv-label">${title}　${ui('信誉','Credibility')} ${'◆'.repeat(h.health)+'◇'.repeat(3-h.health)}</div>
- <div class="hearing-grid"><div>${h.phase===0&&localStorage.getItem('debate28_path_1')?'<div class="encounter">'+ui('周主任把保温杯放在登记册上。“上次我数错班，这次可别把人次当人数。”','Zhou rests his flask on the register. “I miscounted classes. Don’t count visits as people.”')+'</div>':''}<div class="speaker">${rivalPortrait('chen',h.phase===2)}<b>${ui('陈睿 · 学生代表','Chen Rui · Student delegate')}</b></div>${content}${warning}</div>
- <aside><b>${ui('档案 · 查阅和追问不扣盾','Case file · Reading and asking questions cost no shields')}</b><div class="rv-btns">${actions}</div><div class="club-talk">${book}</div>
- ${h.phase===0?`<p>${h.quote!==2?ui('书记员：先选出陈睿的主张，再作判断。试选不扣盾。','Clerk: Select Chen’s claim before ruling. Trying a ruling costs no shields.'):ui('书记员：每天差几人，看总数。是不是同一批人，要看能否跨天认出同一个人。试选判断不扣盾，三次不同的无据陈词会休会。','Clerk: Totals tell you how many. Can the records identify the same person across nights? Try a ruling for free. Three distinct unsupported submissions adjourn the hearing.')}</p>${verdicts.map((d,i)=>`<button class="btn-secondary" data-rule="${i}">${T(d)}</button>`).join(' ')}`:''}
+ el.innerHTML=`<div class="club hearing"><div class="rv-label">${title}　${shieldName()} <span aria-label="${h.health}/3">${'◆'.repeat(h.health)+'◇'.repeat(3-h.health)}</span></div>
+ ${h.phase===0?`<p class="shield-start">${ui('新的无依据陈词或排座方案扣 1 枚信誉盾。查档、追问、试选判断、原样重交和结案练习不扣。用完可重试同一档案。','A new unsupported argument or seating plan costs one credibility shield. Reading, questions, provisional verdicts, identical retries and closing practice are free. If you run out, you can retry the same file.')}</p>`:''}
+ ${warning}
+ <div class="hearing-grid"><div>${h.phase===0&&localStorage.getItem('debate28_path_1')?'<div class="encounter">'+ui('周主任把保温杯放在登记册上。“上次我数错班，这次可别把人次当人数。”','Zhou rests his flask on the register. “I miscounted classes. Don’t count visits as people.”')+'</div>':''}<div class="speaker">${rivalPortrait('chen',h.phase===2)}<b>${ui('陈睿 · 学生代表','Chen Rui · Student delegate')}</b></div>${content}</div>
+ <aside><b>${ui('档案 · 查阅和追问不扣信誉盾','Case file · Reading and questions do not spend credibility shields')}</b><div class="rv-btns">${actions}</div><div class="club-talk">${book}</div>
+ ${h.phase===0?`<p>${h.quote!==2?ui('书记员：先选出陈睿的主张，再作判断。','Clerk: Select Chen’s claim before ruling.'):ui('书记员：每天差几人，看总数。是不是同一批人，要看能否跨天认出同一个人。','Clerk: Totals tell you how many. Can the records identify the same person across nights?')}</p>${verdicts.map((d,i)=>`<button class="btn-secondary" data-rule="${i}">${T(d)}</button>`).join(' ')}`:''}
  ${h.attempts.map((a,i)=>'<details><summary>'+ui('陈词草稿','Draft')+' '+(i+1)+'</summary>'+a.map(card).join('<br>')+'</details>').join('')}</aside></div></div>`;
  const bind=(attr,fn)=>el.querySelectorAll('[data-'+attr+']').forEach(b=>b.onclick=()=>fn(b.dataset[attr]));
  const on=(id,fn)=>{const b=el.querySelector('#'+id);if(b)b.onclick=fn};
@@ -6018,7 +6051,7 @@ function hearingView(){
     ? (h.quote===3
       ? ['This is a seating proposal. First select the claim it relies on.','这是座位安排建议。请先选出这条建议所依据的主张。']
       : ['This sentence reports a count. First select the claim Chen draws from the numbers.','这句话只是在报人数。请先选出陈睿根据人数得出的主张。'])
-    : !register?['Ask whether each slip carries a mark that stays with one student all week.','追问纸条上有没有一整周都属于同一人的标记。']:!h.opened?['Check how the teacher identifies students across days.','先查老师如何跨日识别同一人。']:['Show the register alongside the statement about identity.','请把登记簿拿给我，核对有关身份的原话。'];render();el.querySelector('[role=alert]').scrollIntoView({block:'nearest'});return
+    : !register?['Ask whether each slip carries a mark that stays with one student all week.','追问纸条上有没有一整周都属于同一人的标记。']:!h.opened?['Check how the teacher identifies students across days.','先查老师如何跨日识别同一人。']:['Show the register alongside the statement about identity.','请把登记簿拿给我，核对有关身份的原话。'];h.messageCost='free';render();announceDecision(el);return
   }
   h.verdict=+n;go(1)
  });
@@ -6131,8 +6164,9 @@ function examine(id){
  d.querySelector('#cancel-field').onclick=()=>d.close();
  d.querySelector('#quote-field').onclick=()=>{
   if(choice!==key){
-   d.querySelector('p[role]').textContent=choice<0?ui('哪一栏能核对这句话？','Which field checks the claim?'):
+   const hint=choice<0?ui('哪一栏能核对这句话？','Which field checks the claim?'):
     first?ui('分钟数告诉你推迟了多久。谁改了时间？','Minutes tell us how long. Who changed schedules?'):ui('日期说明何时辅导。两班还差在哪？','Dates tell us when. What else differed between classes?');
+   d.querySelector('p[role]').textContent=shieldStatus('free',state.credit.remaining)+' · '+hint;
    return
   }
   d.close();d.remove();presentEvidence(id,true)
@@ -6194,7 +6228,8 @@ function jointExhibit(id){
  d.querySelector('#cancel-field').onclick=()=>d.close();
  d.querySelector('#quote-field').onclick=()=>{
   if(!selected.has(0)||!selected.has(1)){
-   status.textContent=city?ui('通行许可不等于实际通过。核对车号。','Permission is not passage. Match the vehicle IDs.'):ui('要求不等于排班。哪几天还缺人？','A requirement is not a rota. Which days are missing?');return
+   const hint=city?ui('通行许可不等于实际通过。核对车号。','Permission is not passage. Match the vehicle IDs.'):ui('要求不等于排班。哪几天还缺人？','A requirement is not a rota. Which days are missing?');
+   status.textContent=shieldStatus('free',state.credit.remaining)+' · '+hint;return
   }
   d.close();d.remove();presentEvidence(id,true)
  };
@@ -6654,7 +6689,7 @@ document.addEventListener('click',e=>{
   const selectors=kind?[club.e&&club.r?'#club-submit':kind==='e'?'[data-kind=r]':'[data-kind=e]']:
    ['#draft-replay','[data-pick]','#draft-submit:not(:disabled)','[data-edit]','.club-retry','#club-next:not(:disabled)','[data-floor]','[data-kind=e]','[data-afal]','#a-back-hub','#a-submit:not(:disabled)','[data-acid]','#btn-next-stage','#btn-replay','[data-sidx]','[data-act]','[data-motion]'];
   if(b.dataset.acid&&!active.querySelector('#a-submit:not(:disabled)'))selectors.unshift('[data-acid]:not([aria-pressed=true])');
-  for(const q of selectors){const n=active.querySelector(q);if(n&&!n.disabled){n.focus();break}}
+  for(const q of selectors){const n=active.querySelector(q);if(n&&!n.disabled){n.focus({preventScroll:!!active.querySelector('.decision-feedback')});break}}
  })
 },true);
 // #42 #43. Branches change the witness account, not the facts on file.
@@ -7107,6 +7142,7 @@ function renderHub() {
   const r=routes[d.route];
   const answer=r?.minutes[d.answer];
   host.innerHTML=`<h3>${ui('第三案 · 市议会表决','Case 03 · Council vote')}</h3>
+  <p class="shield-result free">${ui('练习写纪要不扣信誉盾。','Drafting the minutes does not spend credibility shields.')}</p>
   <p>${ui('周二 9:12，一辆救护车通过了。议员问：“那我们能保证没有车被耽搁吗？”','An ambulance passed at 09:12 on Tuesday. A councillor asks, “Can we guarantee nobody was delayed?”')}</p>
   ${!r?`<b>${ui('本周只能安排一项调查。你选哪项？','You can fund one check this week. Which one?')}</b>${routes.map((x,i)=>`<button class="btn-secondary" data-inquiry="${i}">${x.inquiry}</button>`).join('')}`:
   `<p>${r.inquiry}</p><b>${r.finding}</b>${answer?.next?
@@ -7209,6 +7245,7 @@ function renderTrial(preserveText) {
  <ul>
  <li>${ui("用箭头或数字键切换证词；随时翻查案卷，关闭后自动回到当前原句。", "Use the arrow or number keys to switch statements. Close the case file to return to the same statement.")}</li>
  <li>${ui("点击「✋ 等等！」追问细节，或选中案卷材料后点「⚡ 异议！」出示。", "Press HOLD IT! to question details, or select a record and press OBJECTION! to present.")}</li>
+ <li>${ui("新的无依据举证或陈词扣 1 枚信誉盾。查档、追问、试选引文、提交前选牌或调序、原样重交及结案复核不扣。", "A new unsupported exhibit or argument costs one credibility shield. Reading, questions, citation attempts, picking or reordering cards before submission, identical retries, and final review are free.")}</li>
  </ul>
  </div>
  <button class="btn-secondary" id="btn-dismiss-clerk" aria-label="${ui('收起提示','Dismiss guide')}" style="padding:0.25rem 0.6rem; font-size:0.76rem;">✕</button>
@@ -7216,9 +7253,10 @@ function renderTrial(preserveText) {
  ` : "";
 
  const dotsHtml = st.statements.map((_, i) => `<button class="stmt-dot ${i === state.stmtIdx ? "active" : ""}" data-sidx="${i}">${i + 1}</button>`).join("");
+ const showDecision=state.feedback?.kind==="error"||state.feedback?.freeProbe;
  const fbHtml = state.feedback ? `
- <div class="feedback-panel ${state.feedback.kind}">
- ${state.feedback.kind==="error"?creditFeedback():""}
+ <div class="feedback-panel ${state.feedback.kind}${showDecision?' decision-feedback':''}">
+ ${showDecision?shieldResult(state.feedback.freeProbe?'free':state.credit.notice||'free',state.credit.remaining):''}
  ${state.feedback.question ? `<div style="color:#93c5fd; font-weight:800; margin-bottom:0.25rem;">❓ ${t(state.feedback.question)}</div>` : ""}
  ${state.feedback.witnessLine ? `<div style="color:#fca5a5; margin-bottom:0.35rem;"><strong>${t(c.rivalName)}:</strong> ${t(state.feedback.witnessLine)}</div>` : ""}
  <div>${t(state.feedback.text)}</div>
@@ -7237,7 +7275,7 @@ function renderTrial(preserveText) {
  <button class="btn-secondary" id="btn-next" ${state.stmtIdx >= st.statements.length - 1 ? "disabled" : ""}>→</button>
  </div>
  </div>
- ${fbHtml}
+ ${showDecision?'':fbHtml}
  <div class="action-bar cross-actions">
  <button class="btn-holdit" id="btn-hold">${ui("✋ 等等！", "✋ HOLD IT!")}</button>
  <button class="btn-mobile-ev" id="btn-mob-ev">📂 (${state.unlockedEv.size})</button>
@@ -7253,7 +7291,7 @@ function renderTrial(preserveText) {
  : (lang === "zh" ? ["已选 1", "已选 2", "已选 3"] : ["Pick 1", "Pick 2", "Pick 3"]);
  const selSet = new Set(state.forgeSlots.filter(Boolean));
  lowerHtml = `
- ${fbHtml}
+ ${showDecision?'':fbHtml}
  <div class="forge-card">
  <div style="display:flex; justify-content:space-between; align-items:center; gap:0.5rem; flex-wrap:wrap;">
  <strong style="color:var(--gold); font-size:0.95rem;">${ui("亲手立论 · 六选三", "Build your argument · Pick 3 of 6 cards")}</strong>
@@ -7324,6 +7362,7 @@ function renderTrial(preserveText) {
  ${meterHtml()}
  ${clerkHtml}
  ${nextHtml}
+ ${showDecision?fbHtml:''}
  <div class="stage-box">
  <div class="portraits-row">
  <div class="portrait-slot">
@@ -7465,7 +7504,7 @@ function renderTrial(preserveText) {
  const obj = document.getElementById("btn-obj");
  if (obj) obj.onclick = () => {
  if (window.innerWidth < 768 && !state.selectedEvId) { state.mobileDrawerOpen = true; renderSide(); return; }
- if (!state.selectedEvId) { state.credit.notice=null; state.feedback = { kind: "error", text: { zh: "请先在案卷中选中一份材料，再点击“异议！”。", en: "Select a record in the Case File first." } }; render(true); return; }
+ if (!state.selectedEvId) { state.credit.notice=null; state.feedback = { kind: "error", text: { zh: "请先在案卷中选中一份材料，再点击“异议！”。", en: "Select a record in the Case File first." } }; render(true); announceDecision(document.getElementById('stage-col')); return; }
  presentEvidence(state.selectedEvId);
  };
 
