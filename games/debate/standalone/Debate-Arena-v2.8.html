@@ -201,6 +201,10 @@
  border: 1px solid var(--border-subtle); font-size: 0.8rem; font-weight: 800; color: var(--text-muted);
  }
  .stmt-dot.active { background: var(--gold); color: #0b0f19; border-color: var(--gold); }
+ .stmt-nav-row.named-statements { flex-wrap:wrap; }
+ .named-statements .stmt-dots { flex:1 1 15rem; min-width:0; }
+ .stmt-topic { flex:1 1 0; width:auto; height:auto; min-width:44px; min-height:44px; padding:.35rem .5rem; white-space:normal; }
+ .stage-four-followup { color:var(--text-soft); margin:.45rem 0 0; }
 
  .feedback-panel {
  background: var(--bg-panel); border: 1px solid var(--border-subtle);
@@ -6139,7 +6143,7 @@ function partner(){
  ui('先数班级。时间变了多久和谁改了时间，是两件事。','Count classes first. How late and who started late are different questions.'),
  ui('追问两班放学后做什么。','Ask how the two classes spent their afternoons.'),
  ui('表头的日期覆盖几天？','How many days does the heading cover?'),
- ui('要推翻“每次”，找一个例外就够了。','One exception can overturn “every time”.')];
+ ui('先读两条证词，再追问一个具体日期。课表告诉你什么时候上课，不一定说明能否自选。','Read both statements, then ask about a specific date. A schedule tells you when, not whether attendance was optional.')];
  return `${state.stageIdx===0&&!state.presses&&state.tip===null?'<div class="room">'+ui('听证前 · 林溪递来格子本。“我帮你查一次数据。周主任一心想让大家多睡，别忘了查样本量。”','Before the hearing, Lin Xi slides you her graph book. “One data check. Zhou wants us to sleep longer. Mind the sample size.”')+'</div>':''}<details class="ledger" ${state.tip===state.stageIdx?'open':''}><summary class="partner-art">${portrait('lin')}${ui('同桌林溪 · 数据搭档','Lin Xi · Data partner')} · ${state.tip===null?1:0}/1</summary>
  <p>${ui('“样本量呢？”林溪合上格子本。“听证前说好，我只能帮你查一次。”','“What’s the sample size?” Lin shuts her graph book. “One data check per hearing. Make it count.”')}</p>
  </details><div class="assist">${state.tip===state.stageIdx?tips[state.stageIdx]:`<button class="btn-secondary" id="ask-lin" ${state.tip===null?'':'disabled'}>${ui('请林溪核对 · 消耗 1 次','Ask Lin · Spend 1')}</button>`}</div>`
@@ -6637,8 +6641,8 @@ document.addEventListener('keydown',e=>{
 document.addEventListener('click',e=>{
  const b=e.target.closest('button');
  if(!b||e.detail||!b.closest('#arena-view,#hub-view,#stage-col'))return;
- // The council vote restores focus itself after each rerender.
- if(b.matches('[data-inquiry],[data-minute],#city-again'))return;
+ // These controls restore their own focus after a rerender.
+ if(b.matches('[data-inquiry],[data-minute],#city-again,.stmt-topic'))return;
  const kind=b.dataset.kind;
  setTimeout(()=>{
   if(b.isConnected||$one('dialog[open]')||!$one('#modal-backdrop').classList.contains('hidden'))return;
@@ -7128,11 +7132,19 @@ function renderHub() {
   const again=host.querySelector('#city-again');
   if(again)again.onclick=()=>choose(1-d.route)
  }
+function stageFourTestimonyButtons(){
+  const topics=[ui("报名表范围", "Sign-up sheet coverage"), ui("出席规则", "Attendance rules")];
+  return topics.map((topic,i)=>{
+   const current=i===state.stmtIdx;
+   return `<button class="stmt-dot stmt-topic ${current ? "active" : ""}" data-sidx="${i}" aria-pressed="${current}">${i + 1}. ${topic}</button>`;
+  }).join("");
+ }
 function renderTrial(preserveText) {
  const school=state.caseData.track==="school";
  const c = state.caseData;
  const st = c.stages[state.stageIdx];
  const sm = st.statements[state.stmtIdx];
+ const stageFour = c === BUILTIN_CASES[0] && st.id === "stage_4_every";
  document.getElementById("stage-pill").textContent = `${state.stageIdx + 1} / ${c.stages.length}`;
  document.getElementById("stage-topic").textContent = `${t(c.title)} · ${t(st.topic)}`;
 
@@ -7211,14 +7223,15 @@ function renderTrial(preserveText) {
  <div>${t(state.feedback.text)}</div>
  ${(state.feedback.unlockedIds || []).length ? `<div style="margin-top:0.45rem; color:var(--gold); font-weight:800; font-size:0.82rem;">📥 ${ui("新材料已入卷：", "Added to File: ")}${state.feedback.unlockedIds.map(id => t(c.evidence.find(e => e.id === id)?.title)).join(" / ")}</div>` : ""}
  ${state.feedback.alreadyInFile ? `<div style="margin-top:0.35rem; color:var(--text-muted); font-size:0.8rem;">${ui("该记录已在案卷中，可随时复查。", "Already in Case File.")}</div>` : ""}
+ ${stageFour && state.stmtIdx === 0 && state.feedback.kind === "press" ? `<p class="stage-four-followup">${ui("本次未新增材料。可以换一条证词，针对一个具体日期追问。", "No new record yet. Try another statement and ask about a specific date.")}</p>` : ""}
  </div>
  ` : "";
 
  let lowerHtml = "", nextHtml = "";
  if (state.phase === "cross") {
  lowerHtml = `
- <div class="stmt-nav-row">
- <div class="stmt-dots">${dotsHtml}</div>
+ <div class="stmt-nav-row${stageFour ? " named-statements" : ""}">
+ <div class="stmt-dots" ${stageFour ? `role="group" aria-label="${ui("证词", "Testimony")}"` : ""}>${stageFour ? stageFourTestimonyButtons() : dotsHtml}</div>
  <div style="display:flex; gap:0.4rem;">
  <button class="btn-secondary" id="btn-prev" ${state.stmtIdx === 0 ? "disabled" : ""}>←</button>
  <button class="btn-secondary" id="btn-next" ${state.stmtIdx >= st.statements.length - 1 ? "disabled" : ""}>→</button>
@@ -7406,9 +7419,11 @@ function renderTrial(preserveText) {
  const dismiss = document.getElementById("btn-dismiss-clerk");
  if (dismiss) dismiss.onclick = () => { dismissGuide(); render(true); };
 
- document.querySelectorAll("[data-sidx]").forEach(b => b.onclick = () => {
+ document.querySelectorAll("[data-sidx]").forEach(b => b.onclick = event => {
+ const restoreFocus = event.detail === 0 && b.classList.contains("stmt-topic");
  Audio.flip(); state.stmtIdx = Number(b.dataset.sidx); state.feedback = null; render();
  runTypewriter(`“${t(st.statements[state.stmtIdx].text)}”`);
+ if(restoreFocus)document.querySelector(`#stage-col .stmt-topic[data-sidx="${state.stmtIdx}"]`)?.focus({preventScroll:true});
  });
  const prev = document.getElementById("btn-prev");
  if (prev) prev.onclick = () => { if (state.stmtIdx > 0) { Audio.flip(); state.stmtIdx -= 1; state.feedback = null; render(); runTypewriter(`“${t(st.statements[state.stmtIdx].text)}”`); } };
