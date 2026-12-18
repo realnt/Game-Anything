@@ -243,7 +243,7 @@ with sync_playwright() as p:
         conclude('single' if first == 'compare' else 'compare', ['1', None])
         assert '1/2' in region.inner_text()
         activate(g.locator('#city-again'))
-        assert '3' in region.locator('b').first.inner_text()
+        assert ('All three morning requests' if en else '早高峰有 3 次请求') in region.locator('b').first.inner_text()
         wrong(copy['staff'], copy['staff_feedback'], ['1', None])
         wrong(copy['outside'], copy['outside_feedback'], ['1', None])
         conclude('evening', ['1', '1'])
