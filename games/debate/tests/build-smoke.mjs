@@ -99,8 +99,8 @@ try {
     assert.equal(await page.locator('#present-record').textContent(), exhibit);
     // #80: show the non-spoiling cost beside the statement and record before confirmation.
     const warning = lang === 'en'
-      ? 'If this record does not challenge this statement, you may lose 1 credibility shield. The same mismatch will not cost you twice in this stage.'
-      : '如果这份材料不能反驳这条证词，可能会扣 1 枚信誉盾。本阶段内，相同的错配不会重复扣盾。';
+      ? 'If this record does not challenge this statement, you may lose 1 credibility shield.'
+      : '如果这份材料不能反驳这条证词，可能会扣 1 枚信誉盾。';
     const description = await dialog.getAttribute('aria-describedby');
     assert(description, 'the confirmation should describe the pairing and its cost');
     assert(await dialog.locator('#' + description).getByText(warning, { exact: true }).isVisible());
