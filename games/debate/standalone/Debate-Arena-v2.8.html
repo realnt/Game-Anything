@@ -6183,7 +6183,7 @@ function partner(){
  ui('先读两条证词，再追问一个具体日期。课表告诉你什么时候上课，不一定说明能否自选。','Read both statements, then ask about a specific date. A schedule tells you when, not whether attendance was optional.')];
  return `${state.stageIdx===0&&!state.presses&&state.tip===null?'<div class="room">'+ui('听证前 · 林溪递来格子本。“我帮你查一次数据。周主任一心想让大家多睡，别忘了查样本量。”','Before the hearing, Lin Xi slides you her graph book. “One data check. Zhou wants us to sleep longer. Mind the sample size.”')+'</div>':''}<details class="ledger" ${state.tip===state.stageIdx?'open':''}><summary class="partner-art">${portrait('lin')}${ui('同桌林溪 · 数据搭档','Lin Xi · Data partner')} · ${state.tip===null?1:0}/1</summary>
  <p>${ui('“样本量呢？”林溪合上格子本。“听证前说好，我只能帮你查一次。”','“What’s the sample size?” Lin shuts her graph book. “One data check per hearing. Make it count.”')}</p>
- </details><div class="assist">${state.tip===state.stageIdx?tips[state.stageIdx]:`<button class="btn-secondary" id="ask-lin" ${state.tip===null?'':'disabled'}>${ui('请林溪核对 · 消耗 1 次','Ask Lin · Spend 1')}</button>`}</div>`
+ </details><div class="assist">${state.tip===state.stageIdx?tips[state.stageIdx]:`<button class="btn-secondary" id="ask-lin" ${state.tip===null?'':'disabled'}>${ui('问林溪 · 使用本场唯一一次数据核对','Ask Lin · Use your one data check')}</button>`}</div>`
 }
 function responseScene(col){
  const slot=col.querySelector('.portrait-slot:nth-child(2)');

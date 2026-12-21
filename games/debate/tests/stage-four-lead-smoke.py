@@ -1,4 +1,4 @@
-"""Case 01 Stage 4: neutral testimony names, useful wrong turn, unchanged remedy."""
+"""Case 01: one Lin data check; Stage 4 lead, wrong turn, and unchanged remedy."""
 from itertools import product
 from os import environ
 from pathlib import Path
@@ -12,6 +12,7 @@ url = environ.get(
 english = {
     "labels": ("1. Sign-up sheet coverage", "2. Attendance rules"),
     "other": ("1. 报名表范围", "2. 出席规则"),
+    "ask": "Ask Lin · Use your one data check",
     "lead": "ask about a specific date",
     "no_record": "No new record yet",
     "instruction": "ask about a specific date",
@@ -23,6 +24,7 @@ english = {
 chinese = {
     "labels": english["other"],
     "other": english["labels"],
+    "ask": "问林溪 · 使用本场唯一一次数据核对",
     "lead": "追问一个具体日期",
     "no_record": "本次未新增材料",
     "instruction": "针对一个具体日期追问",
@@ -83,6 +85,27 @@ with sync_playwright() as p:
             def shields(count):
                 assert page.locator("#shield-count").get_attribute("aria-label") == f"{count}/3"
 
+            def check_label(words, enabled):
+                button = page.get_by_role("button", name=words["ask"], exact=True)
+                assert button.count() == 1, page.locator("#ask-lin").inner_text()
+                assert button.get_attribute("id") == "ask-lin"
+                assert button.is_enabled() == enabled
+                assert page.locator(".partner-art").inner_text().endswith("1/1" if enabled else "0/1")
+                assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+                return button
+
+            def spend_data_check():
+                button = check_label(words, enabled=True)
+                shields(3)
+                if touch:
+                    button.tap()
+                else:
+                    button.press("Enter")
+                assert not page.locator("#ask-lin").count()
+                assert page.locator(".partner-art").inner_text().endswith("0/1")
+                shields(3)
+                assert not page.locator("dialog[open]").count()
+
             def forge(prefix):
                 for role in ("c", "e", "r"):
                     hit(f'[data-cid="{prefix}_{role}_ok"]')
@@ -93,8 +116,9 @@ with sync_playwright() as p:
             hit("#start-case1-btn")
             hit("#btn-dismiss-clerk")
             assert not page.locator(".stmt-topic").count()
+            check_label(words, enabled=True)
             if spent_earlier:
-                hit("#ask-lin")
+                spend_data_check()
             evidence("ev_schedule_notice", 1)
             hit("#btn-next-stage")
             hit('[data-sidx="2"]')
@@ -114,9 +138,14 @@ with sync_playwright() as p:
             assert controls.evaluate_all("els => els.every(e => e.getBoundingClientRect().height >= 44)")
             assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
             if spent_earlier:
-                assert page.locator("#ask-lin").is_disabled()
+                check_label(words, enabled=False)
+                hit("#btn-lang")
+                check_label(chinese if en else english, enabled=False)
+                shields(3)
+                hit("#btn-lang")
+                check_label(words, enabled=False)
             elif lin_open:
-                hit("#ask-lin")
+                spend_data_check()
                 tip = page.locator(".assist").inner_text()
                 assert words["lead"] in tip
                 assert words["notice"] not in tip and words["required"] not in tip
