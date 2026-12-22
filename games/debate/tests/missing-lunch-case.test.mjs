@@ -78,3 +78,37 @@ test('every policy choice needs a CER, with isolated wrong-evidence and overclai
   }
   for (const lang of ['zh','en']) unique(p.verdicts.map(v => v.samples[0].reply[lang]));
 });
+
+// Grade the actual campaign code, not an assertion about the design fixture.
+import { runInNewContext } from 'node:vm';
+const source = readFileSync(new URL('../standalone/Debate-Arena-v2.8.html', import.meta.url),'utf8');
+const live = JSON.parse(source.match(/<script id="builtin-cases-json"[^>]*>([\s\S]*?)<\/script>/)[1])[0];
+const policy = live.policyHearing;
+const assess = runInNewContext('('+source.match(/function assessPolicy\(p,d\)[\s\S]*?\n\}/)[0]+')');
+test('playable records, branching responses and graded policy evidence match the reviewed bilingual examples',()=>{
+  assert.deepEqual(live.title,p.title); assert.deepEqual(live.premise,p.role);
+  assert.deepEqual(policy.opening,p.opening);
+  for(const record of live.evidence){ assert.deepEqual(record.desc,byId.get(record.id).text); assert.deepEqual(record.title,byId.get(record.id).source); }
+  assert.equal(live.evidence.length,byId.size);
+  for(const item of p.verdicts){
+    const stance=policy.claims.find(c=>JSON.stringify(c.text)===JSON.stringify(item.claim)).id;
+    for(const v of item.samples){
+      const reason=policy.reasons.find(r=>JSON.stringify(r.text)===JSON.stringify(v.reason)).id;
+      const error=assess({stance,records:v.records,reason},policy);
+      if(v.result==='supported'){
+        assert.equal(error,null);
+        assert.deepEqual(policy.claims.find(c=>c.id===stance).outcome,v.reply);
+      }else {assert.deepEqual(error,v.reply);}
+    }
+  }
+});
+test('one source can legitimately support different recommendations; not every extra record is relevant',()=>{
+  for(const stance of ['oppose_now','controlled_pilot']){
+    for(const records of [['ev_lunch_arrival_survey'],['ev_schedule_notice','ev_lunch_arrival_survey']]){
+      assert.equal(assess({stance,records,reason:'ask-before-extending'},policy),null);
+      assert.ok(assess({stance,records:[...records,'ev_score_table'],reason:'ask-before-extending'},policy));
+    }
+  }
+  assert.ok(assess({stance:'controlled_pilot',reason:'no-effect',records:['ev_score_table']},policy));
+  assert.ok(assess({stance:'oppose_now',reason:'silent-rejection',records:['ev_lunch_arrival_survey']},policy));
+});

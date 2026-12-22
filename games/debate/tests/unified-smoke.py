@@ -9,7 +9,7 @@ offline = url.startswith('file:')
 with sync_playwright() as p:
     b = p.chromium.launch(executable_path=environ.get('CHROME_BIN')) if environ.get('CHROME_BIN') else p.chromium.launch(channel='chrome')
     for (w, en) in [(390, True), (390, False), (1280, True), (1280, False)]:
-        g = b.new_page(viewport=dict(width=w, height=844), has_touch=w == 390)
+        g = b.new_page(viewport=dict(width=w, height=844 if w==390 else 720), has_touch=w == 390)
         g.set_default_timeout(7000)
         errors = []
         g.on('pageerror', lambda e: errors.append(e))
@@ -31,7 +31,7 @@ with sync_playwright() as p:
                     g.locator('[data-field="0"]').click()
                     g.locator('[data-field="1"]').click()
                 else:
-                    scope = g.locator('[data-field="1"]').inner_text().startswith(('Scope', '适用范围'))
+                    scope = x == 'schedule_notice'
                     g.locator(f'[data-field="{int(scope)}"]').click()
                 g.locator('#quote-field').click()
 
@@ -60,15 +60,59 @@ with sync_playwright() as p:
         hit('#btn-submit-forge')
         stage()
         hit('[data-sidx="1"]')
-        ev('signup_sheet')
+        ev('lunch_arrival_survey')
         stage()
         hit('[data-sidx="1"]')
         hit('#btn-hold')
-        ev('week1_notice')
+        ev('lunch_student_account')
         for x in ['r_ok', 'e_ok', 'c_ok']:
             card('s4_' + x)
         hit('#btn-submit-forge')
         stage()
+        def pick(group, value):
+            item = g.locator(f'[data-policy-{group}="{value}"]')
+            if w == 390: item.tap()
+            else: item.press('Enter')
+        paths = [
+            ('conditional', ['schedule_notice','lunch_student_account'], 'conditional-basis'),
+            ('oppose_now', ['lunch_arrival_survey','lunch_student_account'], 'oppose_now-basis'),
+            ('controlled_pilot', ['score_table','schedule_notice','tutoring_schedule'], 'controlled_pilot-basis'),
+            ('controlled_pilot', ['lunch_arrival_survey'], 'ask-before-extending'),
+            ('oppose_now', ['schedule_notice','lunch_arrival_survey'], 'ask-before-extending'),
+        ]
+        for n,(stance,records,reason_id) in enumerate(paths):
+            assert g.locator('#policy-next').is_disabled()
+            pick('stance',stance); hit('#policy-next')
+            if n<3:
+                unrelated=['ev_score_table','ev_score_table','ev_lunch_arrival_survey'][n]
+                pick('record',unrelated); hit('#policy-next');pick('reason',reason_id);hit('#policy-submit')
+                assert g.locator('.decision-feedback').is_visible() and not g.locator('#to-four').count()
+                hit('#policy-back');pick('record',unrelated)
+            for x in records: pick('record','ev_'+x)
+            if n==0: pick('record','ev_score_table')
+            hit('#policy-next')
+            pick('reason',stance+'-leap'); hit('#policy-submit')
+            assert g.locator('.decision-feedback .shield-result.free').is_visible()
+            assert not g.locator('#to-four').count()
+            if n==0: assert g.evaluate("localStorage.getItem('debate28_path_1')!=='1'")
+            if n==1:
+                pick('reason','silent-rejection'); hit('#policy-submit')
+                assert g.locator('.decision-feedback').is_visible()
+            if n==2:
+                pick('reason','no-effect'); hit('#policy-submit')
+                assert g.locator('.decision-feedback').is_visible()
+            if n==0:
+                pick('reason',reason_id); hit('#policy-submit')
+                assert g.locator('.decision-feedback').is_visible()
+                hit('#policy-back');pick('record','ev_score_table');hit('#policy-next')
+            pick('reason',reason_id);hit('#btn-lang');hit('#btn-lang')
+            assert g.locator('[data-policy-reason][aria-pressed=true]').count()==1
+            hit('#policy-submit')
+            assert g.locator('.policy-result').is_visible()
+            assert g.locator('details',has_text='My submitted argument' if en else '我提交的论证').count()>=1
+            assert g.evaluate('document.documentElement.scrollWidth<=innerWidth')
+            if n+1<len(paths): hit('#policy-again')
+        hit('#policy-practice')
         seen = []
         for j in range(3):
             q = g.locator('.rv-pair').inner_text()
@@ -95,7 +139,7 @@ with sync_playwright() as p:
             # Wait for the deferred document-level keyboard focus fallback.
             g.evaluate("new Promise(done => requestAnimationFrame(() => requestAnimationFrame(done)))")
             # The concluded verdict comes before any optional exercise, including for keyboard users.
-            result = g.locator('.review-result')
+            result = g.locator('.policy-result')
             assert result.locator('p').first.inner_text().strip()
             assert g.locator('.ruling-card > :first-child').evaluate("e => e.matches('.review-result')")
             assert result.locator('[role=heading]').evaluate("e => e === document.activeElement")
@@ -107,7 +151,7 @@ with sync_playwright() as p:
             assert ('Optional' if en else '选做') in g.locator('#after-school').inner_text()
             if j != 2:
                 hit('#swap-file')
-        assert g.locator('.review-result p').count() == 3
+        assert g.locator('.review-result:not(.policy-result) p').count() == 3
         print(w, 'English' if en else 'Chinese', seen, errors)
         assert g.locator('#flip-now').count()
         for attempt in range(2):
