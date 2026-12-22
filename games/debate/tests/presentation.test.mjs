@@ -28,3 +28,9 @@ for(const lang of ['zh','en']) test('presentation uses the stage and record, not
   }
  }
 });
+
+for(const lang of ['zh','en']) test('sensor citations keep the midday denominator: '+lang,()=>{
+ const [,verified,unchecked]=rules(lang).presentationFields('ev_sensors');
+ assert.match(verified,lang==='en'?/74% of midday vehicles/:/午间车辆中 74%/);
+ assert.match(unchecked,lang==='en'?/remaining midday vehicles/:/其余午间车辆/);
+});
