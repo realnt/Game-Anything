@@ -5548,7 +5548,7 @@ function startTrialCase(cData,lead=null) {
  const ar = state.arena;
  if (!ar || ar.step !== "fallacy") return;
  const ok = choiceId === ar.topic.fallacy;
- tally(ar.topic.fallacy,ok,'arena');
+ tally(ar.topic.fallacy,ok,'arena','unprompted');
  if(ok)snapshot(ar.topic.fallacy,ar.topic.title,both('热身|Warm-up'),ar.topic.opponentStmt,ar.topic.fallacyExplain,ar.topic.cards.find(x=>x.track==='A').text);
  if (ok) {
  flashShout("objection");
@@ -5790,7 +5790,8 @@ function nextFloor(a){
 function bindFloor(a,el){
  const refresh=()=>{render();el.querySelector('#floor-round').scrollIntoView({block:'nearest'})};
  el.querySelectorAll('[data-floor]').forEach(b=>b.onclick=()=>{
-  tally(a.floor.kind==='sound'?'ok':a.floor.kind,b.dataset.floor===a.floor.kind,'floor');
+  if(a.floor.won||!b.isConnected)return;
+  tally(a.floor.kind==='sound'?'ok':a.floor.kind,b.dataset.floor===a.floor.kind,'floor',a.floor.wrong?'prompted':'unprompted');
   if(b.dataset.floor===a.floor.kind&&a.floor.kind!=='sound'){
    const pair=x=>({en:x[0],zh:x[1]});
    snapshot(a.floor.kind,pair(clubNames[a.id-1]),both('场下提问|From the floor'),pair(a.motion.opponent[a.floor.kind]),pair(a.motion.opponent.evidence),pair(floorReplies[a.floor.kind]))
@@ -6288,7 +6289,7 @@ function drawLab(){
   if(a.mode===4&&a.i===5&&a.shields&&!journal.flags.scout){journal.flags.scout=true;persist()}
   if(a.mode===0&&a.picks.length===2){
    const kit=kits[a.i],row=kit[2][a.picks[1]],ok=row[1]===kit[0];
-   tally(kit[0],ok,'build');if(ok)practiceWin(kit,row,kit[1][a.picks[0]],'搭建谬误|Build a Fallacy')
+   tally(kit[0],ok,'build','prompted');if(ok)practiceWin(kit,row,kit[1][a.picks[0]],'搭建谬误|Build a Fallacy')
   }
   drawLab();
   if(!a.until||k==='start')window.scrollTo(0,0)
@@ -6813,14 +6814,27 @@ function snapshot(key,title,stage,claim,record,fix){
  if(!key||journal.first[key])return;
  journal.first[key]={title,stage,claim,record,fix};persist()
 }
-function saveRuling(st,c=state.caseData,j=state.stageIdx){
+// Only these ruled-on story records have an editorial fallacy mapping. Neither
+// reading a definition nor seeing another case is evidence of scored practice.
+const storyGuideMap={
+ 'case_half_hour_morning/stage_1_scope':'hasty_generalization',
+ 'case_half_hour_morning/stage_2_scores':'correlation_causation',
+ 'case_silent_locker/sl_s2':'correlation_causation',
+ 'case_silent_locker/sl_s3':'hasty_generalization',
+ 'case_ai_homework_ban/ai_s1':'hasty_generalization',
+ 'case_phantom_surge/ps_s2':'correlation_causation',
+ 'case_four_day/fd_s2':'correlation_causation',
+ 'case_four_day/fd_s3':'false_dilemma',
+ 'case_four_day/fd_s4':'appeal_tradition'
+};
+function saveRuling(st,c=state.caseData){
  const i=BUILTIN_CASES.indexOf(c);
  if(i<0)return;
  const key=c.id+'/'+st.id;
  const data=[c.title,st.topic,st.recordDiff.original,c.evidence.find(e=>e.id===st.requiredEvidenceId).desc,st.recordDiff.revised];
  if(!journal.cases[key])journal.cases[key]=data;
- const pattern=[[2,6],[,6,2],[2],[,6],[],[,6,5,7]][i][j];
- if(pattern!=null)snapshot(lessons[pattern][0],...data);
+ const pattern=storyGuideMap[key];
+ if(pattern)snapshot(pattern,...data);
  persist()
 }
 // Preserve the recorded win order on the first upgrade from 2.9.2.
@@ -6828,16 +6842,22 @@ for(const key of book.wins){
  if(typeof key!=='string'||journal.cases[key])continue;
  const [cid,sid]=key.split('/'),c=BUILTIN_CASES.find(x=>x.id===cid);
  const j=c?.stages.findIndex(st=>st.id===sid);
- if(j>=0)saveRuling(c.stages[j],c,j)
+ if(j>=0)saveRuling(c.stages[j],c)
 }
 function archiveRow(x){
  const read=k=>escText(t(x?.[k]));
  return '<details class="archive"><summary>'+read('title')+' · '+read('stage')+' · '+byline()+'</summary><br><del>'+read('claim')+'</del><p>'+read('record')+'</p><ins>'+read('fix')+'</ins></details>'
 }
-function tally(id,ok,source){
+function tally(id,ok,source,support){
  if(!familyFor(id)&&id!=='ok')return;
  const p=journal.stats[id]??={right:0,total:0};
  p.total++;p.right+=Number(ok);
+ // Optional counters on the v1 record. A v1 reader can ignore them; never
+ // backfill historical assistance or independent answers from aggregate totals.
+ if(support==='prompted'||support==='unprompted'){
+  const counts=(p.support??={})[support]??={right:0,total:0};
+  counts.total++;counts.right+=Number(ok)
+ }
  if(!ok)p.due=source||'other';
  else if(source!==p.due)delete p.due;
  persist()
@@ -6848,8 +6868,19 @@ function practiceWin(k,row,opening,stage){
 }
 function progress(id){
  const p=journal.stats[id],first=journal.first[id];
- return '<p>'+ui('判断正确','Correct')+' '+(p?p.right+'/'+p.total:'—')+(p?.due?ui(' · 待复习',' · Review due'):'')+'</p>'+
- (first?archiveRow(first):'<small>??? · '+ui('首次举证','First precedent')+'</small>')+
+ const seen=Object.entries(storyGuideMap).filter(([key,kind])=>kind===id&&Object.hasOwn(journal.cases,key)).length;
+ const rows=[ui('剧情中遇到：','Seen in a story: ')+(seen?seen+ui(' 条已裁定记录',seen===1?' ruled record':' ruled records'):ui('暂无对应记录','no mapped ruling yet')),
+  ui('计分练习：','Scored practice: ')+(p?.total?p.right+'/'+p.total+ui(' 次答对',' correct'):ui('尚未作答','not attempted'))+(p?.due?ui(' · 待复习',' · Review due'):'')];
+ if(p?.total){
+  const count=k=>p.support?.[k]?.total||0;
+  for(const [key,label] of [['prompted',ui('有题内提示','With an in-game cue')],['unprompted',ui('无题内提示','Without an in-game cue')]]){
+   const n=count(key);if(n)rows.push(label+' · '+p.support[key].right+'/'+n+ui(' 次答对',' correct'))
+  }
+  const unknown=p.total-count('prompted')-count('unprompted');
+  if(unknown>0)rows.push(ui('未记录提示情况：','Cue status not recorded: ')+unknown)
+ }
+ return '<ul class="guide-evidence">'+rows.map(row=>'<li>'+row+'</li>').join('')+'</ul>'+
+ (first?archiveRow(first):'')+
  '<button class="btn-secondary" data-practice="'+id+'">'+(p?.due?ui('换句复习','Review a new line'):ui('辨析练习','Practise'))+'</button>'
 }
 function familyReport(){
@@ -6876,7 +6907,7 @@ function guided(a){
   if(key==='more'){Object.assign(a,{line:null,answer:null,family:null,begun:false,lesson:skillOrder[(skillOrder.indexOf(a.lesson)+1)%8]});return}
   if(key==='retry'){a.answer=null;a.family=null;a.line=a.line===0?1:0;a.choices=choices(id);return}
   a.answer=key;
-  tally(id,key===row[1],String(a.line));
+  tally(id,key===row[1],String(a.line),'prompted');
   if(key===row[1])practiceWin(k,row,opening,'辨析练习|Guided practice')
  };
  if(!a.begun)return panel('<b>'+flawLabel(id)+'</b><p>'+t(FALLACY_CODEX.find(x=>x.id===id).def)+'</p>'+clubT(fam.ask)+'<p>'+ui('容易混淆 · ','Compare · ')+flawLabel(fam.ids.find(x=>x!==id))+'</p>')+action('begin',ui('试一题','Try it'),true);
@@ -6897,7 +6928,7 @@ function chain(a){
   const at=first!==3?1:last!==3?2:0;
   const target=at&&links[at===1?first:last][1]===goal;
   a.verdict={at,pick:+key,win:!!target&&+key===at&&(first===3||last===3)};
-  tally(goal,a.verdict.win,'chain');
+  tally(goal,a.verdict.win,'chain','prompted');
   if(a.verdict.win){a.score++;earn('built',goal);practiceWin(k,links[at===1?first:last],k[1][0],'推理链|Argument lab')}
  };
  const intro=panel((a.i+1)+'/8 · '+ui('让两句回应中只有一句犯这个错，再指出它。','Write two responses with exactly one instance of this error. Then locate it.')+'<p>'+flawLabel(goal)+'</p>'+L(k[1][0]));
@@ -6909,7 +6940,7 @@ function chain(a){
 function coachRush(a,opening,row,ok){
  const k=kits.find(x=>x[1].includes(opening));
  const id=row[1]==='ok'?k[0]:row[1];
- tally(id,ok,String(lessons.find(x=>x[0]===id)?.[2].indexOf(row)??-1));
+ tally(id,ok,String(lessons.find(x=>x[0]===id)?.[2].indexOf(row)??-1),'unprompted');
  if(ok)practiceWin(k,row,opening,'限时辨析|Rush')
 }
 // #47. The dialogue is an interpretation of Plato, not a trial transcript.
@@ -7042,7 +7073,7 @@ function bridge(a){
  const target=m?1:n?2:0;
  a.act=k=>{
   if(a.picks.length<2){a.picks.push(+k);a.order=shuffle([0,1]);return}
-  a.choice=+k;tally(m?'hasty_generalization':'slippery_slope',target===a.choice,'bridge')
+  a.choice=+k;tally(m?'hasty_generalization':'slippery_slope',target===a.choice,'bridge','unprompted')
  };
  const head=panel(start+(m!=null?'<p>① '+L(middle[m])+'</p>':'')+(n!=null?'<p>② '+L(end[n])+'</p>':''));
  if(n==null)return head+ui('补完论证，找出最早的跳步。','Complete the argument, then locate the first unsupported step.')+options(m==null?middle:end,a.order);
@@ -7655,7 +7686,8 @@ function renderTrial(preserveText) {
  function openCodexModal() {
  document.getElementById("modal-title").textContent = ui("📖 逻辑谬误图鉴（八大核心谬误）", "📖 Fallacy Guide (8 Core Fallacies)");
  document.getElementById("modal-body").innerHTML = `
- ${precedentBook()}<div class="archive">${familyReport()}</div>
+ <p>${ui('八种谬误的释义都可以阅读。查阅不会计分，剧情记录也不算练习。','All eight definitions are open. Reading a definition or meeting a pattern in a story does not count as a practice answer.')}</p>
+ ${precedentBook()}<div class="archive">${ui('计分练习 · 答对数 / 作答数','Scored practice · correct / attempts')}<br>${familyReport()}</div>
  <input type="text" id="codex-q" aria-label="${ui('搜索图鉴','Search Fallacy Guide')}" placeholder="${ui("搜索谬误名称或示例...", "Search by name or example...")}" />
  <div id="codex-items" style="display:flex; flex-direction:column; gap:0.65rem;"></div>
  `;
