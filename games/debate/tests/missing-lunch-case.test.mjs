@@ -102,13 +102,17 @@ test('playable records, branching responses and graded policy evidence match the
     }
   }
 });
-test('one source can legitimately support different recommendations; not every extra record is relevant',()=>{
+test('survey evidence supports a pause, not a controlled trial; alternative comparative reasoning transfers across two policies',()=>{
+  const survey=['ev_lunch_arrival_survey'];
+  assert.ok(assess({stance:'controlled_pilot',records:survey,reason:'ask-before-extending'},policy),
+    'A preference survey is not a reason for holding tutoring constant and comparing timetables.');
+  assert.equal(assess({stance:'oppose_now',records:survey,reason:'ask-before-extending'},policy),null);
   for(const stance of ['oppose_now','controlled_pilot']){
-    for(const records of [['ev_lunch_arrival_survey'],['ev_schedule_notice','ev_lunch_arrival_survey']]){
-      assert.equal(assess({stance,records,reason:'ask-before-extending'},policy),null);
-      assert.ok(assess({stance,records:[...records,'ev_score_table'],reason:'ask-before-extending'},policy));
+    for(const records of [['ev_score_table','ev_tutoring_schedule'],['ev_schedule_notice','ev_tutoring_schedule','ev_score_table']]){
+      assert.equal(assess({stance,records,reason:'compare-like-groups'},policy),null);
+      assert.ok(assess({stance,records:[...records,'ev_lunch_student_account'],reason:'compare-like-groups'},policy));
     }
   }
   assert.ok(assess({stance:'controlled_pilot',reason:'no-effect',records:['ev_score_table']},policy));
-  assert.ok(assess({stance:'oppose_now',reason:'silent-rejection',records:['ev_lunch_arrival_survey']},policy));
+  assert.ok(assess({stance:'oppose_now',reason:'silent-rejection',records:survey},policy));
 });

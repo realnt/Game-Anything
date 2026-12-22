@@ -26,7 +26,7 @@ with sync_playwright() as p:
                 hit(f'[data-pres-ev="{evidence}"]')
                 if page.locator('#present-submit').count(): hit('#present-submit')
                 if page.locator('dialog.paper').count():
-                    scope = page.locator('[data-field="1"]').inner_text().startswith(('Scope', '适用范围'))
+                    scope = evidence == 'ev_schedule_notice'
                     if bad_citation:
                         before = page.locator('#shield-count').get_attribute('aria-label')
                         page.locator(f'[data-field="{1-int(scope)}"]').click()

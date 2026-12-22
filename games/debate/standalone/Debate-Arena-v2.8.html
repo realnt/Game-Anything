@@ -1327,8 +1327,7 @@ button,summary{scroll-margin-top:134px}
         {
           "id": "ask-before-extending",
           "stance": [
-            "oppose_now",
-            "controlled_pilot"
+            "oppose_now"
           ],
           "needs": [
             "ev_lunch_arrival_survey"
@@ -1365,6 +1364,24 @@ button,summary{scroll-margin-top:134px}
           "error": {
             "zh": "没问就没有这项回答。缺少赞同的证据，和有证据证明反对，是同一回事吗？",
             "en": "That question was never asked. Is missing evidence of support the same as evidence of opposition?"
+          }
+        },
+        {
+          "id": "compare-like-groups",
+          "stance": [
+            "oppose_now",
+            "controlled_pilot"
+          ],
+          "needs": [
+            "ev_score_table",
+            "ev_tutoring_schedule"
+          ],
+          "allows": [
+            "ev_schedule_notice"
+          ],
+          "text": {
+            "zh": "两班涨幅不同，只有试点班加了辅导。先让两组辅导条件相同，再比较两组成绩，之后才决定是否扩大。",
+            "en": "Score gains differed, but only the pilot class added tutoring. Match the tutoring conditions, then compare the groups before expanding."
           }
         }
       ]
@@ -5265,6 +5282,7 @@ function assessPolicy(p,d) {
  const r=d.reasons.find(x=>x.id===p.reason);
  if(!d.claims.some(x=>x.id===p.stance)||!r||!p.records.length)return {zh:'先选立场、材料和理由。',en:'Choose a position, a record and a reason first.'};
  if(r.error)return r.error;
+ if(r.id==='ask-before-extending'&&p.stance==='controlled_pilot')return {zh:'问卷能说明还要问什么。要比较两组作息，哪项条件需要控制、为什么？',en:'The survey shows what to ask. To compare two timetables, which condition should be controlled, and why?'};
  if(!r.stance.includes(p.stance))return {zh:'材料可以是真的，但你的理由如何推出这项建议？换个理由或调整建议。',en:'A fact may be true without supporting this recommendation. Reconsider your reason or your position.'};
  if(r.misapplied?.length===p.records.length&&r.misapplied.every(x=>p.records.includes(x)))return r.gap;
  if(r.needs.some(x=>!p.records.includes(x)))return {zh:'理由中的每个事实都需要出处。还有哪句话没有对应材料？',en:'Every factual part of your reason needs a source. Which statement still has no supporting exhibit?'};
@@ -5282,16 +5300,21 @@ function renderPolicy(col){
  if(!p.order)p.order=shuffle(d.reasons.map(r=>r.id));
  const q=p.step;
  const choices=q===0?d.claims.map(x=>make('stance',x.id,t(x.text),x.id===p.stance)):q===1?records.map(x=>make('record',x.id,t(x.title),p.records.includes(x.id))):
- p.order.map(id=>d.reasons.find(x=>x.id===id)).filter(r=>(r.stance||[]).includes(p.stance)||r.id===p.stance+'-leap'||(p.stance==='oppose_now'&&r.id==='silent-rejection')||(p.stance==='controlled_pilot'&&r.id==='no-effect')||r.id===({conditional:'oppose_now-basis',oppose_now:'controlled_pilot-basis',controlled_pilot:'conditional-basis'})[p.stance]).map(x=>make('reason',x.id,t(x.text),x.id===p.reason));
+ p.order.map(id=>d.reasons.find(x=>x.id===id)).filter(r=>(r.stance||[]).includes(p.stance)||r.id===p.stance+'-leap'||(p.stance==='oppose_now'&&r.id==='silent-rejection')||(p.stance==='controlled_pilot'&&['ask-before-extending','no-effect'].includes(r.id))||r.id===({conditional:'oppose_now-basis',oppose_now:'controlled_pilot-basis',controlled_pilot:'conditional-basis'})[p.stance]).map(x=>make('reason',x.id,t(x.text),x.id===p.reason));
  document.getElementById('stage-pill').textContent=ui('结案','Decision');document.getElementById('stage-topic').textContent=t(state.caseData.title);
  const claim=d.claims.find(x=>x.id===p.stance);
  col.innerHTML=`<section class="ruling-card check policy"><div class="rv-label">${ui('学生代表发言','Your council recommendation')} · ${q+1}/3</div><h2 tabindex="-1" id="policy-heading">${labels[q]}</h2>
  ${q>0?`<p><b>${ui('我的立场','My position')}:</b> ${t(claim.text)}</p>`:''}
  ${q===2?`<p><b>${labels[1]}:</b> ${records.filter(e=>p.records.includes(e.id)).map(e=>t(e.title)).join(' · ')}</p>`:''}
- <p>${intro[q]}</p><div role="group" aria-labelledby="policy-heading">${choices.join('')}</div>
+ <p>${intro[q]}</p>${q>0?`<button class="btn-secondary" id="policy-file" aria-controls="side-col" ${innerWidth<768?'aria-expanded="'+state.mobileDrawerOpen+'"':''}>${ui('重读案卷原文','Reread the exhibits')}</button>`:''}<div role="group" aria-labelledby="policy-heading">${choices.join('')}</div>
  ${p.error?`<div class="rv-error decision-feedback">${shieldResult('free',null)}<p>${t(p.error)}</p></div>`:''}
  <div class="rv-btns">${q>0?`<button class="btn-secondary" id="policy-back">← ${labels[q-1]}</button>`:''}
  <button class="btn-primary" id="${q===2?'policy-submit':'policy-next'}" ${(q===0?!p.stance:q===1?!p.records.length:!p.reason)?'disabled':''}>${q===2?ui('交给委员会','Submit to council'):labels[q+1]+' →'}</button></div></section>`;
+ const opener=col.querySelector('#policy-file');if(opener)opener.onclick=()=>{
+  const small=innerWidth<768;state.sideTab='evidence';state.mobileDrawerOpen=small;renderSide();
+  if(small){opener.setAttribute('aria-expanded','true');document.getElementById('btn-close-drawer').focus()}
+  else{document.getElementById('tab-evidence').focus()}
+ };
  const move=n=>{p.step=n;p.error=null;renderPolicy(col);col.querySelector('#policy-heading').focus()};
  for(const group of ['stance','record','reason'])for(const b of col.querySelectorAll('[data-policy-'+group+']'))b.onclick=()=>{
   const id=b.getAttribute('data-policy-'+group);
@@ -5305,15 +5328,16 @@ function renderPolicy(col){
  else col.querySelector('#policy-submit').onclick=()=>{
   p.error=assessPolicy(p,d);
   if(p.error){renderPolicy(col);col.querySelector('#policy-submit').focus({preventScroll:true});announceDecision(col);return}
-  p.accepted=true;state.phase='ending';Audio.fanfare();render(true);col.querySelector('.policy-result .rv-label').focus();
+  p.accepted=true;state.phase=state.check?.history.length?'ending':'policy-result';Audio.gavel();render(true);col.querySelector('.policy-result .rv-label').focus();
  };
 }
-function appendPolicy(col){
+function appendPolicy(col,needsCheck=false){
  const p=state.policy,d=state.caseData.policyHearing,q=d.claims.find(x=>x.id===p.stance),r=d.reasons.find(x=>x.id===p.reason);
- col.querySelector('.ruling-card').insertAdjacentHTML('afterbegin',`<div class="review-result policy-result"><div class="rv-label" tabindex="-1">${ui('委员会裁决','The council responds')}</div>
- <p><b>${t(q.text)}</b><br>${t(q.outcome)}</p><button id="policy-again" class="btn-secondary">${ui('换个立场再辩','Defend another position')}</button>
+ col.querySelector('.ruling-card').insertAdjacentHTML('afterbegin',`<div class="review-result policy-result"><div class="rv-label" role="heading" aria-level="2" tabindex="-1">${ui('委员会裁决','The council responds')}</div>
+ <p><b>${t(q.text)}</b><br>${t(q.outcome)}</p>
+ ${needsCheck?`<p>${ui('建议已入纪要。再用另一班的档案独立核对一条证词，即可结案。','Your recommendation is in the minutes. Use a different class’s records for one independent check to finish the case.')}</p><button id="policy-practice" class="btn-primary">${ui('独立复核：乙班档案 →','Independent check: Class B →')}</button>`:''}<button id="policy-again" class="btn-secondary">${ui('换个立场再辩','Defend another position')}</button>
  <details><summary>${ui('我提交的论证','My submitted argument')}</summary><p>${state.caseData.evidence.filter(e=>p.records.includes(e.id)).map(e=>t(e.title)).join(' · ')}</p><p>${t(r.text)}</p></details>
- <button id="policy-practice" class="btn-secondary">${ui('选做：另一份证词','Optional: a different testimony')}</button></div>`);
+ ${needsCheck?'':`<button id="policy-practice" class="btn-secondary">${ui('再练一次独立复核','Practise the independent check again')}</button>`}</div>`);
  col.querySelector('#policy-again').onclick=()=>{state.policy=newPolicy();state.phase='policy';render(true);col.querySelector('#policy-heading').focus()};
  col.querySelector('#policy-practice').onclick=()=>{state.check=newCheck(state.check);state.phase='review';render(true);col.querySelector('h2').tabIndex=-1;col.querySelector('h2').focus()};
 }
@@ -5349,7 +5373,7 @@ function renderCheck(col){
  document.getElementById('stage-pill').textContent=ui('复核','Review');
  document.getElementById('stage-topic').textContent=ui('最后一份证词','One last statement');
  col.innerHTML=`<section class="ruling-card check">
- <div class="rv-label">${ui('选做：独立复核','Optional: separate review')}　 /　 ${r.history.length+1}</div>
+ <div class="rv-label">${ui('结案前独立复核','Independent final review')}　 /　 ${r.history.length+1}</div>
  <p>${ui('结案复核不扣信誉盾。','Final review does not spend credibility shields.')}</p>
  ${r.error!==null?`<div class="rv-error decision-feedback">${shieldResult('free',null)}<p>${tr(r.error)}</p></div>`:''}
  <h2>${prompt}</h2><blockquote>“${tr(data.claim)}”</blockquote>
@@ -5837,6 +5861,7 @@ function confirmPresentation(evId, opener) {
  if(state.phase==="ending")Audio.fanfare();
  window.scrollTo(0,0);
  render(true);
+ if(state.phase==='policy')document.getElementById('policy-heading')?.focus();
  }
  }
 
@@ -6932,7 +6957,7 @@ document.addEventListener('click',e=>{
   // A successful CER already handled focus. Preserve the existing fallback on failure.
   if(b.id==='btn-submit-forge'&&(state.screen!=='trial'||state.phase!=='forge'))return;
   // The completed first-case review focuses its verdict heading, not the replay button.
-  if(b.matches('[data-reason],#policy-submit')&&state.screen==='trial'&&state.caseData===BUILTIN_CASES[0]&&state.phase==='ending')return;
+  if(b.matches('[data-reason],#policy-submit')&&state.screen==='trial'&&state.caseData===BUILTIN_CASES[0]&&['policy-result','ending'].includes(state.phase))return;
   const active=$one('#arena-view:not(.hidden)')||$one('#trial-view:not(.hidden)')||$one('#hub-view:not(.hidden)');
   if(!active)return;
   const selectors=kind?[club.e&&club.r?'#club-submit':kind==='e'?'[data-kind=r]':'[data-kind=e]']:
@@ -7474,6 +7499,11 @@ function renderTrial(preserveText) {
  const col = document.getElementById("stage-col");
  if(!state.credit.remaining){recess(col);return}
  if(state.phase==='policy'){renderPolicy(col);renderSide();return}
+ if(state.phase==='policy-result'){
+  document.getElementById('stage-pill').textContent=ui('建议已提交','Recommendation filed');
+  document.getElementById('stage-topic').textContent=t(c.title);
+  col.innerHTML='<section class="ruling-card"></section>';appendPolicy(col,true);renderSide();return
+ }
  if(state.phase==="review"){renderCheck(col);renderSide();return}
  if (state.phase === "ending") {
  if(BUILTIN_CASES.includes(c)){journal.flags[c.id]=true;persist()}
@@ -7695,7 +7725,7 @@ function renderTrial(preserveText) {
  document.getElementById("tab-records").textContent = `${ui("📋 修正", "📋 Record")} (${state.recordDiffs.length})`;
  document.getElementById("tab-evidence").classList.toggle("active", state.sideTab === "evidence");
  document.getElementById("tab-records").classList.toggle("active", state.sideTab === "records");
- document.getElementById("drawer-anchor-text").textContent = `${ui("当前原句：", "Current: ")}${t(sm.text)}`;
+ document.getElementById("drawer-anchor-text").textContent = state.phase==="policy"?ui("结案陈词 · 案卷原文","Council recommendation · Case file"):`${ui("当前原句：", "Current: ")}${t(sm.text)}`;
 
  const isMob = window.innerWidth < 768;
  document.getElementById("side-col").classList.toggle("open", isMob && state.mobileDrawerOpen);
@@ -8124,8 +8154,15 @@ function openSettingsModal() {
  };
  document.getElementById("tab-evidence").onclick = () => { state.sideTab = "evidence"; renderSide(); };
  document.getElementById("tab-records").onclick = () => { state.sideTab = "records"; renderSide(); };
- document.getElementById("btn-close-drawer").onclick = () => { state.mobileDrawerOpen = false; renderSide(); };
- document.getElementById("drawer-backdrop").onclick = () => { state.mobileDrawerOpen = false; renderSide(); };
+ function closeSide(){
+  state.mobileDrawerOpen=false;renderSide();
+  if(state.phase==='policy'){const op=document.getElementById('policy-file');if(op){op.setAttribute('aria-expanded','false');op.focus()}}
+ }
+ document.getElementById("btn-close-drawer").onclick=closeSide;
+ document.getElementById("drawer-backdrop").onclick=closeSide;
+ document.addEventListener('keydown',ev=>{
+  if(ev.key==='Escape'&&state.screen==='trial'&&state.phase==='policy'&&state.mobileDrawerOpen){ev.preventDefault();closeSide()}
+ });
  window.addEventListener("resize", () => { if (state.screen === "trial") renderSide(); });
 
  render();

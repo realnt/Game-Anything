@@ -69,6 +69,7 @@ with sync_playwright() as p:
             card('s4_' + x)
         hit('#btn-submit-forge')
         stage()
+        assert g.locator('#policy-heading').evaluate('e=>e===document.activeElement')
         def pick(group, value):
             item = g.locator(f'[data-policy-{group}="{value}"]')
             if w == 390: item.tap()
@@ -77,12 +78,35 @@ with sync_playwright() as p:
             ('conditional', ['schedule_notice','lunch_student_account'], 'conditional-basis'),
             ('oppose_now', ['lunch_arrival_survey','lunch_student_account'], 'oppose_now-basis'),
             ('controlled_pilot', ['score_table','schedule_notice','tutoring_schedule'], 'controlled_pilot-basis'),
-            ('controlled_pilot', ['lunch_arrival_survey'], 'ask-before-extending'),
+            ('controlled_pilot', ['score_table','tutoring_schedule'], 'compare-like-groups'),
+            ('oppose_now', ['tutoring_schedule','score_table','schedule_notice'], 'compare-like-groups'),
             ('oppose_now', ['schedule_notice','lunch_arrival_survey'], 'ask-before-extending'),
         ]
         for n,(stance,records,reason_id) in enumerate(paths):
             assert g.locator('#policy-next').is_disabled()
             pick('stance',stance); hit('#policy-next')
+            if n==0:
+                def reread(keyboard_close=False):
+                    chosen=lambda: g.locator('[data-policy-record][aria-pressed=true],[data-policy-reason][aria-pressed=true]').evaluate_all('els=>els.map(e=>e.getAttribute("data-policy-record")||e.getAttribute("data-policy-reason"))')
+                    saved=chosen();op=g.locator('#policy-file')
+                    if w==390: op.tap()
+                    else: op.press('Enter')
+                    file=g.locator('#side-col')
+                    assert file.is_visible() and '07:30' in file.inner_text() and '16:30' in file.inner_text()
+                    assert ('Only question' if en else '唯一问题') in file.inner_text() and '72 → 80' in file.inner_text()
+                    if w==390:
+                        assert op.get_attribute('aria-expanded')=='true'
+                        if keyboard_close: g.keyboard.press('Escape')
+                        else: g.locator('#btn-close-drawer').tap()
+                        assert op.evaluate('e=>e===document.activeElement') and not file.is_visible()
+                    assert chosen()==saved
+                reread()
+            if n==2:
+                pick('record','ev_lunch_arrival_survey');hit('#policy-next')
+                pick('reason','ask-before-extending');hit('#policy-submit')
+                assert not g.locator('.policy-result').count(), 'a survey is not a controlled comparison'
+                assert g.locator('.decision-feedback').is_visible()
+                hit('#policy-back');pick('record','ev_lunch_arrival_survey')
             if n<3:
                 unrelated=['ev_score_table','ev_score_table','ev_lunch_arrival_survey'][n]
                 pick('record',unrelated); hit('#policy-next');pick('reason',reason_id);hit('#policy-submit')
@@ -102,13 +126,15 @@ with sync_playwright() as p:
                 pick('reason','no-effect'); hit('#policy-submit')
                 assert g.locator('.decision-feedback').is_visible()
             if n==0:
-                pick('reason',reason_id); hit('#policy-submit')
+                pick('reason',reason_id);reread(keyboard_close=True); hit('#policy-submit')
                 assert g.locator('.decision-feedback').is_visible()
                 hit('#policy-back');pick('record','ev_score_table');hit('#policy-next')
             pick('reason',reason_id);hit('#btn-lang');hit('#btn-lang')
             assert g.locator('[data-policy-reason][aria-pressed=true]').count()==1
             hit('#policy-submit')
             assert g.locator('.policy-result').is_visible()
+            assert not g.locator('#to-four').count(), 'Class B independent review must precede the case unlock'
+            assert g.evaluate("localStorage.getItem('debate28_path_1')!=='1' && !(JSON.parse(localStorage.debate293_journal||'{}').flags||{}).case_half_hour_morning")
             assert g.locator('details',has_text='My submitted argument' if en else '我提交的论证').count()>=1
             assert g.evaluate('document.documentElement.scrollWidth<=innerWidth')
             if n+1<len(paths): hit('#policy-again')
@@ -126,6 +152,7 @@ with sync_playwright() as p:
                 else:
                     wrong_reason.press('Enter')
                 assert g.locator('.rv-error').count()
+                assert not g.locator('#to-four').count() and g.evaluate("localStorage.getItem('debate28_path_1')!=='1'")
             hit('[data-verdict="' + str(a) + '"]')
             hit('#btn-lang')
             assert g.locator('[aria-pressed=true][data-verdict]').count() == 1
@@ -144,6 +171,7 @@ with sync_playwright() as p:
             assert g.locator('.ruling-card > :first-child').evaluate("e => e.matches('.review-result')")
             assert result.locator('[role=heading]').evaluate("e => e === document.activeElement")
             next_case = g.locator('#to-four')
+            assert g.evaluate("localStorage.debate28_path_1==='1' && JSON.parse(localStorage.debate293_journal).flags.case_half_hour_morning===true")
             assert next_case.evaluate("e => { const r = e.getBoundingClientRect(); return r.top >= 0 && r.bottom <= innerHeight; }")
             g.keyboard.press('Tab')
             assert next_case.evaluate("e => e === document.activeElement")

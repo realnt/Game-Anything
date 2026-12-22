@@ -118,7 +118,13 @@ for(const width of [390,1280])for(const lang of ['zh','en']){
    assert.equal(q('#shield-count').getAttribute('aria-label'),'3/3');
    hit('#btn-next-stage');
   }
-  if(q('.rv-pair')){
+  if(c.policyHearing){
+   assert(!q('#btn-to-hub-end'));
+   hit('[data-policy-stance="oppose_now"]');hit('#policy-next');
+   hit('[data-policy-record="ev_lunch_arrival_survey"]');hit('#policy-next');
+   hit('[data-policy-reason="ask-before-extending"]');hit('#policy-submit');
+   assert(q('.policy-result'));hit('#policy-practice');
+   assert(q('.rv-pair'));
    const days=q('.rv-pair').textContent;
    const choice=/缺页|missing/.test(days)?2:/统一|Required/.test(days)?1:0;
    hit('[data-verdict="'+choice+'"]');hit('[data-reason="'+choice+'"]');

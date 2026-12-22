@@ -86,7 +86,7 @@ def counterfactual(page,folder,en):
             page.locator(f'[data-pres-ev="{name}"]').click()
             if page.locator('#present-submit').count(): page.locator('#present-submit').click()
             if page.locator('dialog.paper').count():
-                scope = page.locator('[data-field="1"]').inner_text().startswith(('Scope', '适用范围'))
+                scope = name == 'ev_schedule_notice'
                 page.locator(f'[data-field="{int(scope)}"]').click()
                 page.locator('#quote-field').click()
         present('ev_schedule_notice')

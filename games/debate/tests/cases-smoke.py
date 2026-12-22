@@ -1,10 +1,10 @@
 """Run offline with Python Playwright and Chrome, optionally pass width and en/zh."""
 from pathlib import Path
 from playwright.sync_api import sync_playwright
-import json, sys
+import json, sys, os
 url=(Path(__file__).resolve().parents[1]/'standalone/Debate-Arena-v2.8.html').as_uri()
 with sync_playwright() as p:
-    browser=p.chromium.launch(channel='chrome')
+    browser=p.chromium.launch(**({'executable_path':os.environ['CHROME_BIN']} if os.environ.get('CHROME_BIN') else {'channel':'chrome'}))
     for width,language in ([(int(sys.argv[1]),sys.argv[2])] if len(sys.argv)>2 else [(w,l) for w in [390,1280] for l in ['zh','en']]):
         page=browser.new_page(viewport=dict(width=width,height=844))
         page.context.set_offline(True)
@@ -63,7 +63,7 @@ with sync_playwright() as p:
                         assert page.locator('.paper [role=status]').inner_text() != '2/2'
                         page.locator('[data-field="1"]').click()
                     else:
-                        scope = page.locator('[data-field="1"]').inner_text().startswith(('Scope', '适用范围'))
+                        scope = s['requiredEvidenceId'] == 'ev_schedule_notice'
                         page.locator(f'[data-field="{int(scope)}"]').click()
                     page.locator('#quote-field').click()
                 if s.get('counterForge'):
@@ -83,6 +83,13 @@ with sync_playwright() as p:
                 assert page.locator('#shield-count').get_attribute('aria-label')=='3/3'
                 hit('#btn-next-stage')
             if c==cases[0]:
+                # Finish the new hearing and still play the distinct workshop exercise.
+                assert not page.locator('#btn-to-hub-end').count()
+                hit('[data-policy-stance="oppose_now"]');hit('#policy-next')
+                hit('[data-policy-record="ev_lunch_arrival_survey"]');hit('#policy-next')
+                hit('[data-policy-reason="ask-before-extending"]');hit('#policy-submit')
+                assert page.locator('.policy-result').is_visible()
+                hit('#policy-practice')
                 txt=page.locator('.rv-pair').inner_text()
                 a=2 if '缺页' in txt or 'missing' in txt else 1 if '统一' in txt or 'Required' in txt else 0
                 hit(f'[data-verdict="{a}"]')
