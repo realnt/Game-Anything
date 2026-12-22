@@ -65,8 +65,9 @@ with sync_playwright() as p:
             def evidence(record, citation=None):
                 drawer()
                 hit(f'[data-pres-ev="{record}"]')
-                hit("#present-submit")
-                if citation is not None:
+                if citation is None:
+                    hit("#present-submit")
+                else:
                     hit(f'[data-field="{citation}"]')
                     hit("#quote-field")
 
@@ -232,7 +233,9 @@ with sync_playwright() as p:
             else:
                 hit('[data-sel-ev="ev_week1_notice"]')
                 hit("#btn-obj")
-                assert not page.locator("#present-confirm").count()
+                assert page.locator("#present-confirm").is_visible()
+                assert words["testimony"] in page.locator("#present-statement").inner_text()
+                hit("#present-submit")
             assert page.locator("#btn-submit-forge").is_visible()
             shields(2)
             forge("s4")

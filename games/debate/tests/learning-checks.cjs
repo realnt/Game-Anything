@@ -11,7 +11,7 @@ for(const width of [390,1280])for(const lang of ['zh','en']){
  }});
  const doc=dom.window.document, q=s=>doc.querySelector(s),all=s=>[...doc.querySelectorAll(s)];
  const hit=s=>{const b=q(s);assert(b&&!b.disabled,s);b.click();assert.deepEqual(errors,[])};
- const ev=id=>{if(width<768)hit('#btn-mob-ev');hit('[data-pres-ev="ev_'+id+'"]'); hit('#present-submit');
+ const ev=id=>{if(width<768)hit('#btn-mob-ev');hit('[data-pres-ev="ev_'+id+'"]'); if(q('#present-submit'))hit('#present-submit');
   if(q('dialog.paper')){
    if(q('#joint-title')){hit('[data-field="0"]');hit('[data-field="1"]')}
    else hit('[data-field="'+(id==='schedule_notice'?1:0)+'"]');
