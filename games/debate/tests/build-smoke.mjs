@@ -147,7 +147,8 @@ try {
     }
     await hit('#quote-field');
     assert.equal(await label('#shield-count'), '2/3');
-    assert.equal(await page.locator('#btn-next-stage').count(), 0);
+    assert.equal(await page.locator('.last-ruling').count(),0);
+    assert.equal(await page.locator('#stage-pill').innerText(),'1 / 4');
     assert.notEqual(await page.locator('#audience').innerText(), before);
     // A valid record has the same two-field picker; citing once persists the ruling.
     await hit(`[data-sidx="${target}"]`);
@@ -160,23 +161,24 @@ try {
     // #80: an incorrect citation must not unlock Continue or spend another shield.
     await hit('[data-field="0"]');
     await hit('#quote-field');
-    assert.equal(await page.locator('#btn-next-stage').count(), 0);
+    assert.equal(await page.locator('.last-ruling').count(),0);
+    assert.equal(await page.locator('#stage-pill').innerText(),'1 / 4');
     assert.equal(await label('#shield-count'), '2/3');
     await hit('[data-field="1"]');
     await hit('#quote-field');
-    const next = page.locator('#btn-next-stage');
+    const next = page.locator('#stage-arrival');
     // Check immediately on DOM attachment, not after waiting for an animation to reveal it.
     assert.equal(await next.evaluate(e => getComputedStyle(e).visibility), 'visible');
     assert.equal(await next.count(), 1);
-    assert.equal(await page.evaluate(() => document.activeElement.id), 'btn-next-stage');
+    assert.equal(await page.evaluate(() => document.activeElement.id), 'stage-arrival');
     await page.waitForFunction(() => {
-      const btn = document.querySelector('#btn-next-stage').getBoundingClientRect();
+      const btn = document.querySelector('#stage-arrival').getBoundingClientRect();
       return btn.top >= document.querySelector('header.topbar').getBoundingClientRect().bottom && btn.bottom <= innerHeight;
     });
     const beforeSwitch = await progress();
     assert.match(beforeSwitch, /stage_1_scope/);
-    const name = lang === 'en' ? 'Next Stage' : '下一阶段';
-    const translated = lang === 'en' ? '下一阶段' : 'Next Stage';
+    const name = lang === 'en' ? 'Current testimony' : '本轮证词';
+    const translated = lang === 'en' ? '本轮证词' : 'Current testimony';
     assert((await next.innerText()).includes(name));
     await page.locator('#btn-lang').focus();
     await page.keyboard.press('Enter');
@@ -185,12 +187,11 @@ try {
     assert.equal(await page.evaluate(() => document.activeElement.id), 'btn-lang');
     assert.equal(await progress(), beforeSwitch);
     await hit('#btn-lang');
-    if (width === 390) await next.tap();
-    else await next.press('Enter');
+    assert.equal(await page.locator('#btn-next-stage').count(),0);
     assert.match(await page.locator('#stage-pill').innerText(), /2 \/ 4/);
-    assert.equal(await next.count(), 0);
+    assert.equal(await page.locator('.last-ruling').getAttribute('data-completed-index'),'0');
 
-    // Actual keyboard CER in Case 01 stage 2: focus and scroll Continue once.
+    // Actual keyboard CER in Case 01 stage 2: focus and scroll the next testimony once.
     // An intentional focus move made during the rerender must not be undone by
     // the delegated keyboard fallback after the event has finished.
     await hit('[data-sidx="2"]');
@@ -202,20 +203,20 @@ try {
     for (const id of ['s2_c_ok', 's2_e_ok', 's2_r_bad']) await hit('[data-cid="' + id + '"]');
     const submit = page.locator('#btn-submit-forge');
     await submit.press('Enter');
-    assert.equal(await next.count(), 0);
+    assert.equal(await page.locator('.last-ruling').getAttribute('data-completed-index'),'0');
     await hit('[data-cid="s2_r_bad"]');
     await hit('[data-cid="s2_r_ok"]');
     await submit.evaluate(button => {
       const calls = { focus: 0, scroll: 0 };
       const scroll = Element.prototype.scrollIntoView;
-      const countFocus = e => { if (e.target.id === 'btn-next-stage') calls.focus++; };
+      const countFocus = e => { if (e.target.id === 'stage-arrival') calls.focus++; };
       document.addEventListener('focusin', countFocus);
       Element.prototype.scrollIntoView = function(...args) {
-        if (this.id === 'btn-next-stage') calls.scroll++;
+        if (this.id === 'stage-arrival') calls.scroll++;
         return scroll.apply(this, args);
       };
       button.addEventListener('click', () => {
-        if (document.activeElement.id === 'btn-next-stage') {
+        if (document.activeElement.id === 'stage-arrival') {
           document.querySelector('#btn-lang').focus({ preventScroll: true });
         }
       }, { once: true });

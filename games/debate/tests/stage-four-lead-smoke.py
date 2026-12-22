@@ -116,20 +116,20 @@ with sync_playwright() as p:
                 hit("#cover-lang-btn")
             hit("#start-case1-btn")
             hit("#btn-dismiss-clerk")
-            assert not page.locator(".stmt-topic").count()
+            assert page.locator('[data-sidx]').all_inner_texts()==(['1. Pilot classes','2. Score report'] if en else ['1. 试点班级','2. 成绩报告'])
             check_label(words, enabled=True)
             if spent_earlier:
                 spend_data_check()
             evidence("ev_schedule_notice", 1)
-            hit("#btn-next-stage")
+            assert page.locator('#stage-pill').inner_text() == '2 / 4'
             hit('[data-sidx="2"]')
             hit("#btn-hold")
             evidence("ev_tutoring_schedule", 0)
             forge("s2")
-            hit("#btn-next-stage")
+            assert page.locator('#stage-pill').inner_text() == '3 / 4'
             hit('[data-sidx="1"]')
             evidence("ev_lunch_arrival_survey")
-            hit("#btn-next-stage")
+            assert page.locator('#stage-pill').inner_text() == '4 / 4'
             assert "4 / 4" in page.locator("#stage-pill").inner_text()
 
             controls = page.locator(".stmt-topic")
@@ -239,9 +239,7 @@ with sync_playwright() as p:
             assert page.locator("#btn-submit-forge").is_visible()
             shields(2)
             forge("s4")
-            shields(2)
-            assert page.locator("#btn-next-stage").is_visible()
-            hit("#btn-next-stage")
+            assert page.locator('.last-ruling[data-completed-index="3"]').count()
             assert words["review"] in page.locator("#stage-pill").inner_text()
             stored = page.evaluate("JSON.parse(localStorage.getItem('debate29_book')).wins")
             assert stored.count("case_half_hour_morning/stage_4_every") == 1

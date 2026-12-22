@@ -204,6 +204,8 @@
  .stmt-nav-row.named-statements { flex-wrap:wrap; }
  .named-statements .stmt-dots { flex:1 1 15rem; min-width:0; }
  .stmt-topic { flex:1 1 0; width:auto; height:auto; min-width:44px; min-height:44px; padding:.35rem .5rem; white-space:normal; }
+ .last-ruling{font-size:.88rem;line-height:1.45;border-left:3px solid var(--gold);padding:.45rem .7rem;margin:.45rem 0;background:var(--bg-panel);overflow-wrap:anywhere}.last-ruling> b{color:var(--gold)}.last-ruling summary{cursor:pointer;min-height:32px;display:list-item;align-content:center}.last-ruling p{margin:.25rem 0}.last-ruling .ruling-reaction{display:flex;align-items:center;gap:.3rem;color:var(--text-muted)}.previous-face:empty{display:none}.last-ruling .previous-face .cast{width:28px;height:28px}.last-ruling .zhou{min-height:0;margin:0;padding:0;border:0}.stage-arrival{font-size:1rem;margin:0 0 .35rem;color:var(--gold)}.stage-arrival:focus-visible{outline:2px solid currentColor}
+ .hearing-tabs{flex-wrap:wrap}.hearing-tabs .stmt-topic{flex:1 1 7rem}@media(max-width:767px){.named-statements .stmt-dots{flex-basis:100%}.hearing-tabs .stmt-topic{flex-basis:calc(50% - .4rem)}}
  .stage-four-actions { flex-wrap:wrap; }
  .stage-four-followup { flex:0 0 100%; color:var(--text-soft); margin:0; }
 
@@ -691,6 +693,10 @@ button,summary{scroll-margin-top:134px}
                 "zh": "这份材料并没有回答究竟是哪些班级参加了试点。",
                 "en": "That record does not address which classes actually joined the pilot."
               }
+            },
+            "tabTitle": {
+              "zh": "试点班级",
+              "en": "Pilot classes"
             }
           },
           {
@@ -712,6 +718,10 @@ button,summary{scroll-margin-top:134px}
                 "zh": "我只说报告比较了两次平均分，这一点没有争议。你要质疑的是数字，还是从数字得出的结论？",
                 "en": "My statement only says the report compares two averages. We agree on that. Is your objection to the numbers or to a conclusion drawn from them?"
               }
+            },
+            "tabTitle": {
+              "zh": "成绩报告",
+              "en": "Score report"
             }
           }
         ],
@@ -760,6 +770,10 @@ button,summary{scroll-margin-top:134px}
                 "zh": "试点班晚到校、对照班沿用原作息，这点案卷已经确认了，你质疑什么？",
                 "en": "The case file already confirms that schedule split—what are you challenging here?"
               }
+            },
+            "tabTitle": {
+              "zh": "两班作息",
+              "en": "Class timetables"
             }
           },
           {
@@ -785,6 +799,10 @@ button,summary{scroll-margin-top:134px}
                 "zh": "成绩数字本身没有问题，请指出你真正质疑的推论。",
                 "en": "The exam numbers themselves are undisputed—which inference are you challenging?"
               }
+            },
+            "tabTitle": {
+              "zh": "两次统测",
+              "en": "Two exams"
             }
           },
           {
@@ -814,6 +832,10 @@ button,summary{scroll-margin-top:134px}
                 "zh": "这份记录并没有回答两班成绩对照的归因问题。",
                 "en": "How does that record challenge our comparison between the two classes?"
               }
+            },
+            "tabTitle": {
+              "zh": "涨幅比较",
+              "en": "Score gains"
             }
           }
         ],
@@ -963,6 +985,10 @@ button,summary{scroll-margin-top:134px}
                 "zh": "这句话只说谁答了什么。你要质疑的，是我如何解释他们的选择吗？",
                 "en": "That only says who answered what. Are you questioning my interpretation of their choice?"
               }
+            },
+            "tabTitle": {
+              "zh": "答卷意向",
+              "en": "Survey replies"
             }
           },
           {
@@ -984,6 +1010,10 @@ button,summary{scroll-margin-top:134px}
                 "zh": "判断答卷的意思得看原题。哪份材料记下了学生实际回答的问题？",
                 "en": "What record shows the question the students actually answered?"
               }
+            },
+            "tabTitle": {
+              "zh": "作息取舍",
+              "en": "Timetable trade-off"
             }
           }
         ],
@@ -1032,6 +1062,10 @@ button,summary{scroll-margin-top:134px}
                 "zh": "我没有说问卷记录了感受。你质疑的是另一句证词吗？",
                 "en": "I did not say the survey recorded experiences. Is there another statement you mean?"
               }
+            },
+            "tabTitle": {
+              "zh": "问卷范围",
+              "en": "Survey scope"
             }
           },
           {
@@ -1057,6 +1091,10 @@ button,summary{scroll-margin-top:134px}
                 "zh": "这份材料记录了谁说自己是否受益吗？",
                 "en": "Does this exhibit tell us who said they benefited or did not?"
               }
+            },
+            "tabTitle": {
+              "zh": "试点体验",
+              "en": "Pilot experiences"
             }
           }
         ],
@@ -1507,6 +1545,10 @@ button,summary{scroll-margin-top:134px}
                 "zh": "这份材料并没有写明上学期试行的具体手机管理规定。",
                 "en": "That record doesn't state last term's phone policy."
               }
+            },
+            "tabTitle": {
+              "zh": "手机规定",
+              "en": "Phone rule"
             }
           },
           {
@@ -1528,6 +1570,10 @@ button,summary{scroll-margin-top:134px}
                 "zh": "维护课堂秩序是双方共识，这份材料并没有反驳这句话。",
                 "en": "Protecting classroom focus is shared ground—check my previous statement."
               }
+            },
+            "tabTitle": {
+              "zh": "课堂目标",
+              "en": "Classroom goals"
             }
           }
         ],
@@ -1580,6 +1626,10 @@ button,summary{scroll-margin-top:134px}
                 "zh": "这些统计数字属实，请看我下一句的结论。",
                 "en": "Those numbers are accurate—listen to my conclusion next."
               }
+            },
+            "tabTitle": {
+              "zh": "违纪与成绩",
+              "en": "Conduct and scores"
             }
           },
           {
@@ -1609,6 +1659,10 @@ button,summary{scroll-margin-top:134px}
                 "zh": "这份材料并没有指出上学期还有哪项同步变量。",
                 "en": "That document doesn't identify another simultaneous variable."
               }
+            },
+            "tabTitle": {
+              "zh": "存柜安排",
+              "en": "Locker policy"
             }
           }
         ],
@@ -1754,6 +1808,10 @@ button,summary{scroll-margin-top:134px}
                 "zh": "做过调研本身属实，你质疑的是我对问卷范围的哪句描述？",
                 "en": "Running a survey is true—which specific claim about its scope are you challenging?"
               }
+            },
+            "tabTitle": {
+              "zh": "通勤调研",
+              "en": "Travel survey"
             }
           },
           {
@@ -1775,6 +1833,10 @@ button,summary{scroll-margin-top:134px}
                 "zh": "这份材料并不能核实刚交上来的那张家长问卷覆盖了哪些住户。",
                 "en": "That document doesn't check who the submitted parent survey covered."
               }
+            },
+            "tabTitle": {
+              "zh": "家庭反馈",
+              "en": "Family responses"
             }
           }
         ],
@@ -1823,6 +1885,10 @@ button,summary{scroll-margin-top:134px}
                 "zh": "门口有值班室座机是事实，请看我下一句的核心判断。",
                 "en": "The guardhouse landline exists—challenge my core claim in the next sentence."
               }
+            },
+            "tabTitle": {
+              "zh": "值班室",
+              "en": "School office"
             }
           },
           {
@@ -1852,6 +1918,10 @@ button,summary{scroll-margin-top:134px}
                 "zh": "这份材料并没有记录哪位学生在放学通勤时用到了手机。",
                 "en": "That document doesn't record any student needing a phone after dismissal."
               }
+            },
+            "tabTitle": {
+              "zh": "放学联络",
+              "en": "After-school calls"
             }
           }
         ],
@@ -2081,6 +2151,10 @@ button,summary{scroll-margin-top:134px}
                 "zh": "维护学术诚信是双方共识，这份材料并没有反驳这句话。",
                 "en": "Academic integrity is shared ground—check my next statement."
               }
+            },
+            "tabTitle": {
+              "zh": "诚信原则",
+              "en": "Academic honesty"
             }
           },
           {
@@ -2106,6 +2180,10 @@ button,summary{scroll-margin-top:134px}
                 "zh": "这份材料并没有核查 34% 究竟覆盖了哪些学科。",
                 "en": "That record doesn't tell us which subjects the 34% figure covers."
               }
+            },
+            "tabTitle": {
+              "zh": "检测结果",
+              "en": "Screening results"
             }
           }
         ],
@@ -2154,6 +2232,10 @@ button,summary{scroll-margin-top:134px}
                 "zh": "34% 被系统标红是客观记录，你质疑的是下一句的定性吧？",
                 "en": "34% being flagged is recorded—challenge my next claim."
               }
+            },
+            "tabTitle": {
+              "zh": "作文标记",
+              "en": "Flagged essays"
             }
           },
           {
@@ -2183,6 +2265,10 @@ button,summary{scroll-margin-top:134px}
                 "zh": "这份材料并没有检验自动检测器的准确率与误判率。",
                 "en": "That document doesn't test the detector's false-positive rate."
               }
+            },
+            "tabTitle": {
+              "zh": "标记含义",
+              "en": "What flags mean"
             }
           }
         ],
@@ -2328,6 +2414,10 @@ button,summary{scroll-margin-top:134px}
                 "zh": "先听我下一句关于英语组试行细则的具体说法。",
                 "en": "Challenge my specific claim about the guideline in the next sentence."
               }
+            },
+            "tabTitle": {
+              "zh": "作业自主性",
+              "en": "Independent work"
             }
           },
           {
@@ -2349,6 +2439,10 @@ button,summary{scroll-margin-top:134px}
                 "zh": "这份材料并不是英语组的试行细则原文。",
                 "en": "That document is not the English Department's guideline."
               }
+            },
+            "tabTitle": {
+              "zh": "英语组细则",
+              "en": "English policy"
             }
           }
         ],
@@ -2397,6 +2491,10 @@ button,summary{scroll-margin-top:134px}
                 "zh": "请针对我下一句关于各学科试点结果的明确判断提出异议。",
                 "en": "Challenge my explicit claim about department pilot results in the next sentence."
               }
+            },
+            "tabTitle": {
+              "zh": "在家用法",
+              "en": "Use at home"
             }
           },
           {
@@ -2426,6 +2524,10 @@ button,summary{scroll-margin-top:134px}
                 "zh": "这份材料并没有记录数学组引导式 AI 试点的实际结果。",
                 "en": "That record doesn't show the Math Department's guided AI pilot results."
               }
+            },
+            "tabTitle": {
+              "zh": "学科试行",
+              "en": "Subject pilots"
             }
           }
         ],
@@ -2658,6 +2760,10 @@ button,summary{scroll-margin-top:134px}
                 "zh": "试行公告只写了禁行规则，并没有记录午间地磁线圈到底拍到了什么车！",
                 "en": "The pilot notice only states the rules—it doesn't show which vehicles triggered the midday sensors!"
               }
+            },
+            "tabTitle": {
+              "zh": "午间车流",
+              "en": "Midday traffic"
             }
           },
           {
@@ -2679,6 +2785,10 @@ button,summary{scroll-margin-top:134px}
                 "zh": "我们双方都认同交通顺畅很重要，你质疑的是哪句具体说法？",
                 "en": "We both agree smooth traffic matters—which specific claim are you challenging?"
               }
+            },
+            "tabTitle": {
+              "zh": "市区交通",
+              "en": "City traffic"
             }
           }
         ],
@@ -2727,6 +2837,10 @@ button,summary{scroll-margin-top:134px}
                 "zh": "有人改乘公交是基本事实，这并没有和任何案卷材料矛盾。",
                 "en": "Some drivers shifting to transit is undisputed—what in that sentence contradicts the file?"
               }
+            },
+            "tabTitle": {
+              "zh": "出行方式",
+              "en": "Travel choices"
             }
           },
           {
@@ -2748,6 +2862,10 @@ button,summary{scroll-margin-top:134px}
                 "zh": "118% 是记录里的数字，我们同意。你质疑的是拥挤程度，还是对拥挤原因的解释？",
                 "en": "We agree on the recorded 118%. Are you disputing the crowding figure or the explanation for it?"
               }
+            },
+            "tabTitle": {
+              "zh": "早高峰客流",
+              "en": "Morning ridership"
             }
           },
           {
@@ -2777,6 +2895,10 @@ button,summary{scroll-margin-top:134px}
                 "zh": "这份材料并没有解释地铁2号线超载的原因。",
                 "en": "That record doesn't explain why Metro Line 2 overloaded."
               }
+            },
+            "tabTitle": {
+              "zh": "限行与地铁",
+              "en": "Roads and rail"
             }
           }
         ],
@@ -2926,6 +3048,10 @@ button,summary{scroll-margin-top:134px}
                 "zh": "总营业额下降，这点我们同意。关于另一个时段的结论，需要怎样的比较？",
                 "en": "We agree that total sales fell. What comparison would support a claim about a particular part of the day?"
               }
+            },
+            "tabTitle": {
+              "zh": "全月营收",
+              "en": "Monthly revenue"
             }
           },
           {
@@ -2947,6 +3073,10 @@ button,summary{scroll-margin-top:134px}
                 "zh": "这份材料能比较两个月的日间销售额吗？",
                 "en": "Does this record compare daytime sales across the two months?"
               }
+            },
+            "tabTitle": {
+              "zh": "日间销售",
+              "en": "Daytime sales"
             }
           }
         ],
@@ -2995,6 +3125,10 @@ button,summary{scroll-margin-top:134px}
                 "zh": "公共安全优先是双方共识，这份材料并没有反驳这句话。",
                 "en": "Public safety first is shared ground—that document doesn't contradict this sentence."
               }
+            },
+            "tabTitle": {
+              "zh": "急救通行",
+              "en": "Emergency access"
             }
           },
           {
@@ -3020,6 +3154,10 @@ button,summary{scroll-margin-top:134px}
                 "zh": "这份记录并没有规定升降柱对急救车的通行权限。",
                 "en": "That record doesn't govern bollard access for emergency vehicles."
               }
+            },
+            "tabTitle": {
+              "zh": "升降柱",
+              "en": "Road bollards"
             }
           }
         ],
@@ -3249,6 +3387,10 @@ button,summary{scroll-margin-top:134px}
                 "zh": "这句话陈述的是版权法的基本原则，我们双方并无分歧。",
                 "en": "That states a foundational principle of copyright law—we have no dispute on it."
               }
+            },
+            "tabTitle": {
+              "zh": "版权初衷",
+              "en": "Copyright aims"
             }
           },
           {
@@ -3274,6 +3416,10 @@ button,summary{scroll-margin-top:134px}
                 "zh": "申请表只是我当事人的申报书，并没有记录后台实际生成耗时和修改记录！",
                 "en": "The application only lists his claim—it doesn't show the actual server generation time or edit logs!"
               }
+            },
+            "tabTitle": {
+              "zh": "画面细节",
+              "en": "Image details"
             }
           }
         ],
@@ -3322,6 +3468,10 @@ button,summary{scroll-margin-top:134px}
                 "zh": "艺术家采用新工具是历史事实，你质疑的应该是下一句的类比吧？",
                 "en": "Artists adopting new tools is historical fact—check my analogy in the next statement."
               }
+            },
+            "tabTitle": {
+              "zh": "创作工具",
+              "en": "Artists’ tools"
             }
           },
           {
@@ -3347,6 +3497,10 @@ button,summary{scroll-margin-top:134px}
                 "zh": "这份材料并没有对比光学相机与概率采样的控制差异。",
                 "en": "That record doesn't compare optical camera control with prompt sampling."
               }
+            },
+            "tabTitle": {
+              "zh": "摄影作品",
+              "en": "Photography"
             }
           }
         ],
@@ -3492,6 +3646,10 @@ button,summary{scroll-margin-top:134px}
                 "zh": "艺术史存在风格启发是常识，并不与案卷中的任何记录冲突。",
                 "en": "Artistic inspiration in history is undisputed—it doesn't conflict with the file."
               }
+            },
+            "tabTitle": {
+              "zh": "艺术借鉴",
+              "en": "Artistic influence"
             }
           },
           {
@@ -3513,6 +3671,10 @@ button,summary{scroll-margin-top:134px}
                 "zh": "这份材料并没有核查模型的训练语料来源。",
                 "en": "That document does not audit the model's training corpus."
               }
+            },
+            "tabTitle": {
+              "zh": "训练素材",
+              "en": "Training material"
             }
           }
         ],
@@ -3561,6 +3723,10 @@ button,summary{scroll-margin-top:134px}
                 "zh": "我们都赞成需要清晰的法律边界，请针对我下一句的规则解读提出异议。",
                 "en": "We both want clear legal boundaries—challenge my interpretation of the rule in the next sentence."
               }
+            },
+            "tabTitle": {
+              "zh": "登记规则",
+              "en": "Registration rules"
             }
           },
           {
@@ -3586,6 +3752,10 @@ button,summary{scroll-margin-top:134px}
                 "zh": "这份材料并不是版权局关于 AI 版权登记的判例规则。",
                 "en": "That document is not the Copyright Office ruling on AI registration."
               }
+            },
+            "tabTitle": {
+              "zh": "图像案例",
+              "en": "Image registration"
             }
           }
         ],
@@ -3815,6 +3985,10 @@ button,summary{scroll-margin-top:134px}
                 "zh": "小微企业利润微薄是现实背景，并不与案卷数据矛盾。",
                 "en": "Tight profit margins for small firms are undisputed—check my next statement."
               }
+            },
+            "tabTitle": {
+              "zh": "企业成本",
+              "en": "Business costs"
             }
           },
           {
@@ -3840,6 +4014,10 @@ button,summary{scroll-margin-top:134px}
                 "zh": "这份风险评估摘要正是我们商会的理论测算，它支持我的说法，你怎么拿它反驳英国试点结果？",
                 "en": "That memo is our own theoretical projection—it supports me! Which record shows actual UK pilot results?"
               }
+            },
+            "tabTitle": {
+              "zh": "英国试点",
+              "en": "UK pilot"
             }
           }
         ],
@@ -3888,6 +4066,10 @@ button,summary{scroll-margin-top:134px}
                 "zh": "10 小时高强度加班容易出错，这并不和案卷冲突。",
                 "en": "10-hour fatigue causing errors is undisputed—challenge my claim in the next sentence."
               }
+            },
+            "tabTitle": {
+              "zh": "单日工时",
+              "en": "Shift length"
             }
           },
           {
@@ -3913,6 +4095,10 @@ button,summary{scroll-margin-top:134px}
                 "zh": "这份材料并没有记录员工每周实际工时与会议时间。",
                 "en": "That record doesn't measure actual weekly hours or meeting cuts."
               }
+            },
+            "tabTitle": {
+              "zh": "每周排班",
+              "en": "Weekly rota"
             }
           }
         ],
@@ -4058,6 +4244,10 @@ button,summary{scroll-margin-top:134px}
                 "zh": "医院需要全天候覆盖是事实，请看我下一句的推论。",
                 "en": "Hospitals needing 24/7 coverage is a fact—look at my conclusion in the next statement."
               }
+            },
+            "tabTitle": {
+              "zh": "医院值守",
+              "en": "Hospital cover"
             }
           },
           {
@@ -4079,6 +4269,10 @@ button,summary{scroll-margin-top:134px}
                 "zh": "这份材料并没有展示全天候医院的排班覆盖方案。",
                 "en": "That document doesn't show 24/7 hospital shift coverage."
               }
+            },
+            "tabTitle": {
+              "zh": "周五安排",
+              "en": "Friday cover"
             }
           }
         ],
@@ -4127,6 +4321,10 @@ button,summary{scroll-margin-top:134px}
                 "zh": "审慎评估经济规律是共识，请质疑我下一句的具体论据。",
                 "en": "Evaluating economic principles carefully is shared ground—challenge my specific claim next."
               }
+            },
+            "tabTitle": {
+              "zh": "改革依据",
+              "en": "Policy grounds"
             }
           },
           {
@@ -4152,6 +4350,10 @@ button,summary{scroll-margin-top:134px}
                 "zh": "这份材料并没有记录 1926 年五天工作制确立时的历史背景。",
                 "en": "That document doesn't cover the 1926 shift to the 5-day workweek."
               }
+            },
+            "tabTitle": {
+              "zh": "五天工作制",
+              "en": "Five-day week"
             }
           }
         ],
@@ -5206,7 +5408,7 @@ function editPlayer(root){
  caseData: BUILTIN_CASES[0],
  stageIdx: 0,
  stmtIdx: 0,
- phase: "cross", // cross | forge | resolved | ending
+ phase: "cross", // cross | forge | policy | policy-result | review | ending
  unlockedEv: new Set(),
  newEvIds: new Set(),
  selectedEvId: null,
@@ -5285,7 +5487,17 @@ function assessPolicy(p,d) {
  if(r.id==='ask-before-extending'&&p.stance==='controlled_pilot')return {zh:'问卷能说明还要问什么。要比较两组作息，哪项条件需要控制、为什么？',en:'The survey shows what to ask. To compare two timetables, which condition should be controlled, and why?'};
  if(!r.stance.includes(p.stance))return {zh:'材料可以是真的，但你的理由如何推出这项建议？换个理由或调整建议。',en:'A fact may be true without supporting this recommendation. Reconsider your reason or your position.'};
  if(r.misapplied?.length===p.records.length&&r.misapplied.every(x=>p.records.includes(x)))return r.gap;
- if(r.needs.some(x=>!p.records.includes(x)))return {zh:'理由中的每个事实都需要出处。还有哪句话没有对应材料？',en:'Every factual part of your reason needs a source. Which statement still has no supporting exhibit?'};
+ const missing=r.needs.filter(x=>!p.records.includes(x));
+ if(missing.length){
+  if(r.id==='conditional-basis'){
+   if(p.records.includes('ev_score_table')&&p.records.includes('ev_tutoring_schedule')&&missing.length===2)return {zh:'统测比较的是成绩，补充课表记录的是辅导。你的建议是保障午休：原作息改了什么，有学生说过休息得怎样吗？',en:'The exams compare scores; the extra timetable records tutoring. Your safeguard is about lunch: what changed at lunchtime, and how did a student describe their rest?'};
+   if(missing.includes('ev_lunch_student_account'))return {zh:'你说有人午休不够。哪份已读材料记录了亲身体验，而不只是安排或分数？',en:'Your reason says someone lacked rest. Which record describes a personal experience rather than a schedule or score?'};
+   return {zh:'个人体验有了。要判断保障针对什么变化，哪份材料能对照调整前后的午休安排？',en:'You have a personal account. To see what the safeguard would address, what compares the old and pilot lunch arrangements?'};
+  }
+  if(r.id==='oppose_now-basis'||r.id==='ask-before-extending')return missing.includes('ev_lunch_arrival_survey')?{zh:'你在判断学生同意的是什么。现有材料能让你看到他们回答的原问题吗？',en:'Your reason is about what students agreed to. Do your exhibits show the actual question they answered?'}:{zh:'你检查了问法，理由还引用了一名学生的实际感受。哪份材料记录了这段经历？',en:'You checked the wording. Your reason also refers to an individual experience. Have you cited a record of it?'};
+  if(r.id==='controlled_pilot-basis'||r.id==='compare-like-groups')return missing.includes('ev_tutoring_schedule')?{zh:'你想让两组条件相同。哪项条件实际上不同？成绩只能告诉你涨了多少，不能告诉你谁加了辅导。',en:'You want to match conditions across groups. Which condition actually differed? Scores show gains, not which group added tutoring.'}:missing.includes('ev_score_table')?{zh:'你引用了两班的安排，不过还说两班涨幅不同。哪份记录能比较两个班前后的成绩？',en:'You cited the arrangements, but also say the gains differed. What lets you compare both groups before and after?'}:{zh:'理由还说晚到校和午休一起改变。哪些材料说明了这两项作息安排？',en:'Your reason also says arrival and lunch changed together. What documents those two timetable changes?'};
+ }
+ if(missing.length)return {zh:'理由中的每个事实都需要出处。还有哪句话没有对应材料？',en:'Every factual part of your reason needs a source. Which statement still has no supporting exhibit?'};
  if(p.records.some(x=>!r.needs.includes(x)&&!(r.allows||[]).includes(x)))return {zh:'有一份材料没有用在你的理由里。保留你实际引用的材料。',en:'One cited exhibit does no work in this argument. Keep the records your reason actually uses.'};
  return null;
 }
@@ -5298,7 +5510,8 @@ function renderPolicy(col){
  ui('为什么你的材料能支持你的建议？','Why do your records support your recommendation?')];
  const make=(group,id,txt,on)=>`<button type="button" class="${on?'btn-primary':'btn-secondary'} rv-line" data-policy-${group}="${id}" aria-pressed="${on}">${txt}</button>`;
  if(!p.order)p.order=shuffle(d.reasons.map(r=>r.id));
- const q=p.step;
+ const q=p.step,reason=d.reasons.find(r=>r.id===p.reason);
+ const repair=p.error&&reason&&!reason.error?(reason.stance?.includes(p.stance)?'evidence':'stance'):null;
  const choices=q===0?d.claims.map(x=>make('stance',x.id,t(x.text),x.id===p.stance)):q===1?records.map(x=>make('record',x.id,t(x.title),p.records.includes(x.id))):
  p.order.map(id=>d.reasons.find(x=>x.id===id)).filter(r=>(r.stance||[]).includes(p.stance)||r.id===p.stance+'-leap'||(p.stance==='oppose_now'&&r.id==='silent-rejection')||(p.stance==='controlled_pilot'&&['ask-before-extending','no-effect'].includes(r.id))||r.id===({conditional:'oppose_now-basis',oppose_now:'controlled_pilot-basis',controlled_pilot:'conditional-basis'})[p.stance]).map(x=>make('reason',x.id,t(x.text),x.id===p.reason));
  document.getElementById('stage-pill').textContent=ui('结案','Decision');document.getElementById('stage-topic').textContent=t(state.caseData.title);
@@ -5306,10 +5519,10 @@ function renderPolicy(col){
  col.innerHTML=`<section class="ruling-card check policy"><div class="rv-label">${ui('学生代表发言','Your council recommendation')} · ${q+1}/3</div><h2 tabindex="-1" id="policy-heading">${labels[q]}</h2>
  ${q>0?`<p><b>${ui('我的立场','My position')}:</b> ${t(claim.text)}</p>`:''}
  ${q===2?`<p><b>${labels[1]}:</b> ${records.filter(e=>p.records.includes(e.id)).map(e=>t(e.title)).join(' · ')}</p>`:''}
- <p>${intro[q]}</p>${q>0?`<button class="btn-secondary" id="policy-file" aria-controls="side-col" ${innerWidth<768?'aria-expanded="'+state.mobileDrawerOpen+'"':''}>${ui('重读案卷原文','Reread the exhibits')}</button>`:''}<div role="group" aria-labelledby="policy-heading">${choices.join('')}</div>
- ${p.error?`<div class="rv-error decision-feedback">${shieldResult('free',null)}<p>${t(p.error)}</p></div>`:''}
- <div class="rv-btns">${q>0?`<button class="btn-secondary" id="policy-back">← ${labels[q-1]}</button>`:''}
- <button class="btn-primary" id="${q===2?'policy-submit':'policy-next'}" ${(q===0?!p.stance:q===1?!p.records.length:!p.reason)?'disabled':''}>${q===2?ui('交给委员会','Submit to council'):labels[q+1]+' →'}</button></div></section>`;
+ <p>${intro[q]}</p>${q===0?previousRuling(state.caseData):''}${q>0?`<button class="btn-secondary" id="policy-file" aria-controls="side-col" ${innerWidth<768?'aria-expanded="'+state.mobileDrawerOpen+'"':''}>${ui('重读案卷原文','Reread the exhibits')}</button>`:''}<div role="group" aria-labelledby="policy-heading">${choices.join('')}</div>
+ <div class="policy-actions">${p.error?`<div class="rv-error decision-feedback">${shieldResult('free',null)}<p>${t(p.error)}</p></div>`:''}
+ <div class="rv-btns">${repair==='evidence'?`<button class="btn-primary" id="policy-back">${ui('修改引用材料','Revise my evidence')}</button><button class="btn-secondary" id="policy-rethink">${ui('重新考虑立场','Reconsider my position')}</button>`:repair==='stance'?`<button class="btn-primary" id="policy-new-reason">${ui('换个理由','Rethink my reason')}</button><button class="btn-secondary" id="policy-rethink">${ui('重新考虑立场','Reconsider my position')}</button>`:`${q>0?`<button class="btn-secondary" id="policy-back">← ${labels[q-1]}</button>`:''}
+ <button class="btn-primary" id="${q===2?'policy-submit':'policy-next'}" ${(q===0?!p.stance:q===1?!p.records.length:!p.reason)?'disabled':''}>${q===2?ui('交给委员会','Submit to council'):labels[q+1]+' →'}</button>`}</div></div></section>`;
  const opener=col.querySelector('#policy-file');if(opener)opener.onclick=()=>{
   const small=innerWidth<768;state.sideTab='evidence';state.mobileDrawerOpen=small;renderSide();
   if(small){opener.setAttribute('aria-expanded','true');document.getElementById('btn-close-drawer').focus()}
@@ -5323,11 +5536,18 @@ function renderPolicy(col){
   if(group==='reason')p.reason=id;
   p.error=null;renderPolicy(col);col.querySelector('[data-policy-'+group+'="'+id+'"]').focus({preventScroll:true});
  };
+ const reconsider=col.querySelector('#policy-rethink');if(reconsider)reconsider.onclick=()=>move(0);
+ const rethink=col.querySelector('#policy-new-reason');if(rethink)rethink.onclick=()=>{move(2);col.querySelector('[data-policy-reason][aria-pressed=true]')?.focus()};
  const back=col.querySelector('#policy-back');if(back)back.onclick=()=>move(q-1);
  if(q<2)col.querySelector('#policy-next').onclick=()=>move(q+1);
- else col.querySelector('#policy-submit').onclick=()=>{
+ else if(col.querySelector('#policy-submit'))col.querySelector('#policy-submit').onclick=()=>{
   p.error=assessPolicy(p,d);
-  if(p.error){renderPolicy(col);col.querySelector('#policy-submit').focus({preventScroll:true});announceDecision(col);return}
+  if(p.error){
+   renderPolicy(col);
+   const repair=col.querySelector('.policy-actions'), button=repair.querySelector('#policy-back.btn-primary,#policy-new-reason,#policy-submit');
+   button?.focus({preventScroll:true});repair.style.scrollMarginTop=(document.querySelector('header.topbar').getBoundingClientRect().height+8)+'px';
+   repair.scrollIntoView({block:'start',behavior:'instant'});announceDecision(col);return;
+  }
   p.accepted=true;state.phase=state.check?.history.length?'ending':'policy-result';Audio.gavel();render(true);col.querySelector('.policy-result .rv-label').focus();
  };
 }
@@ -5826,21 +6046,29 @@ function confirmPresentation(evId, opener) {
  }
 
  function finishStage(st, orderedCards) {
+ if(state.caseData.stages[state.stageIdx]!==st || !['cross','forge'].includes(state.phase) || state.recordDiffs.some(row=>row.stageId===st.id))return;
  Audio.gavel();
  Audio.theme(3);saveRuling(st);if(BUILTIN_CASES.includes(state.caseData))earn('wins',state.caseData.id+'/'+st.id);
  flushTypewriter();
- state.phase = "resolved";state.judgeExpr="impressed";
- state.feedback = null;
- state.lastForgeError = false;
- if (!state.recordDiffs.some(r => r.stageId === st.id)) {
- state.recordDiffs.push({ stageId: st.id, topic: st.topic, original: st.recordDiff.original, revised: st.recordDiff.revised });
+ state.feedback=null;state.credit.notice=null;state.lastForgeError=false;
+ state.recordDiffs.push({stageId:st.id,topic:st.topic,original:st.recordDiff.original,revised:st.recordDiff.revised});
+ state.lastResolution={stage:st,idx:state.stageIdx,orderedCards};
+ advanceStage();
+ const col=document.getElementById('stage-col');
+ const dest=col.querySelector('#stage-arrival,#policy-heading,.city-vote h3,.city-vote h2')||col.querySelector('h2');
+ if(dest){dest.tabIndex=-1;dest.style.scrollMarginTop=(document.querySelector('header.topbar').getBoundingClientRect().height+10)+'px';dest.focus({preventScroll:true});dest.scrollIntoView({block:'start',behavior:'instant'})}
+ responseScene(col,state.lastResolution.idx);
  }
- state.lastResolution = { stage: st, orderedCards };
- render(true);
- const next = document.getElementById("btn-next-stage");
- next.focus({preventScroll:true});
- const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
- next.scrollIntoView({block:'center',behavior:reduceMotion?'instant':'smooth'});
+
+ function previousRuling(c){
+ const r=state.lastResolution;if(!r)return '';
+ const {stage:st,idx,orderedCards}=r, source=c.evidence.find(x=>x.id===st.requiredEvidenceId);
+ const txt=v=>escText(t(v));
+ return `<aside class="last-ruling" data-completed-index="${idx}" aria-label="${ui('上轮裁定','Previous ruling')}"><b>${ui('上轮裁定','Previous ruling')}</b> · <span class="ruling-revision">${txt(st.recordDiff.revised)}</span>
+ <details><summary>${ui('查看引文和理由','See evidence and reasoning')}</summary>
+ <div class="ink"><del>${txt(st.recordDiff.original)}</del><p><b>${source?txt(source.title):''}</b> · ${source?txt(source.desc):''}</p>
+ ${orderedCards?orderedCards.map(card=>'<p>'+txt(card.text)+'</p>').join(''):''}<p>⚖️ ${txt(st.closingDelivery)}</p>${rulingNote(c,idx)}</div></details>
+ <small class="ruling-reaction"><i class="previous-face" aria-hidden="true"></i><span class="zhou">${escText(rulingWords(idx).at(-1))}</span></small></aside>`;
  }
 
  function advanceStage() {
@@ -5848,7 +6076,7 @@ function confirmPresentation(evId, opener) {
  if (state.stageIdx + 1 < state.caseData.stages.length) {
  state.stageIdx += 1; state.stmtIdx = 0; state.phase = "cross";
  state.feedback = null; state.forgeSlots = [null, null, null]; state.activeSlotIdx = 0;
- state.lastResolution = null; state.witnessCornered = false; state.judgeExpr = "neutral";
+ state.witnessCornered = false; state.judgeExpr = "neutral";
  applyAutoUnlocks(state.stageIdx);
  const nextSt = state.caseData.stages[state.stageIdx];
  if (nextSt.openingNote) state.feedback = { kind: "unlock", text: nextSt.openingNote };
@@ -5861,7 +6089,7 @@ function confirmPresentation(evId, opener) {
  if(state.phase==="ending")Audio.fanfare();
  window.scrollTo(0,0);
  render(true);
- if(state.phase==='policy')document.getElementById('policy-heading')?.focus();
+
  }
  }
 
@@ -6237,6 +6465,7 @@ function openFour(){
 }
 
 const schoolCase={
+ statementTitles:[['Nightly totals','每晚总数'],['Unfinished work','未完作业'],['Across the week','五晚记录'],['Morning seats','早辅座位']],
  statements:[
  ['Each night 26 of 30 students finished by minute 45.','七（2）班 30 人，每晚有 26 人在 45 分钟内完成。'],
  ['Four students had unfinished work each night.','每晚有四个人没做完。'],
@@ -6359,7 +6588,7 @@ function hearingView(){
  let content='';
  if(h.phase===0){
  content=`<p>${ui('你代表七（3）班争取试行一周。陈睿想借用七（2）班的排座办法。先核对证词，再决定座位留给谁。','Win a one-week homework trial for Class 7C. Chen Rui wants to copy 7B’s seating plan. Check his testimony before promising anyone a seat.')}</p>
- <div class="rv-btns">${c.statements.map((_,i)=>`<button class="btn-secondary" data-q="${i}" aria-pressed="${h.quote===i}">${i+1} ${h.pressed.includes(i)?'✓':''}</button>`).join('')}</div>
+ <div class="stmt-dots hearing-tabs" role="group" aria-label="${ui('证词','Testimony')}">${c.statements.map((_,i)=>`<button class="stmt-dot stmt-topic ${h.quote===i?'active':''}" data-q="${i}" aria-pressed="${h.quote===i}">${i+1}. ${T(c.statementTitles[i])}${h.pressed.includes(i)?' ✓':''}</button>`).join('')}</div>
  <blockquote>${T(c.statements[h.quote])}</blockquote>
  <button class="btn-holdit" id="ask">${ui('等等！追问','Hold it! Ask a question')}</button>
  ${h.pressed.includes(h.quote)?'<p class="club-talk">'+T(c.answers[h.quote])+'</p>':''}`;
@@ -6386,7 +6615,7 @@ function hearingView(){
  ${h.attempts.map((a,i)=>'<details><summary>'+ui('陈词草稿','Draft')+' '+(i+1)+'</summary>'+a.map(card).join('<br>')+'</details>').join('')}</aside></div></div>`;
  const bind=(attr,fn)=>el.querySelectorAll('[data-'+attr+']').forEach(b=>b.onclick=()=>fn(b.dataset[attr]));
  const on=(id,fn)=>{const b=el.querySelector('#'+id);if(b)b.onclick=fn};
- bind('q',n=>{h.quote=+n;h.message=null;render()});
+ el.querySelectorAll('[data-q]').forEach(b=>b.onclick=e=>{h.quote=+b.dataset.q;h.message=null;render();if(e.detail===0)document.querySelector('[data-q="'+h.quote+'"]')?.focus({preventScroll:true})});
  bind('file',k=>{h.file=k;if(k==='key')h.opened=true;h.message=null;render()});
  on('ask',()=>{if(!h.pressed.includes(h.quote))h.pressed.push(h.quote);if(h.quote===2)h.file='register';h.message=null;Audio.flip();render()});
  bind('rule',n=>{
@@ -6494,17 +6723,19 @@ function partner(){
  <p>${ui('查看这段说明不消耗次数。需要线索时，再按“问林溪”。','Reading this note does not use your check. Choose Ask Lin when you want a clue.')}</p>
  </details><div class="assist">${state.tip===state.stageIdx?tips[state.stageIdx]:`<button class="btn-secondary" id="ask-lin" ${state.tip===null?'':'disabled'}>${ui('问林溪 · 使用本场唯一一次数据核对','Ask Lin · Use your one data check')}</button>`}</div>`
 }
-function responseScene(col){
- const slot=col.querySelector('.portrait-slot:nth-child(2)');
- const line=col.querySelector('.zhou');
- const words=state.caseData===BUILTIN_CASES[0]&&!state.stageIdx?[ui('我发的通知，我能记错？','I wrote that notice myself!'),ui('等等……只写了一个班？','Wait… just one class?'),ui('是我说大了。改吧。','I overstated it. Amend the record.')]:reactions();
- const show=i=>{
+function rulingWords(idx){
+ return state.caseData===BUILTIN_CASES[0]&&idx===0?[ui('我发的通知，我能记错？','I wrote that notice myself!'),ui('等等……只写了一个班？','Wait… just one class?'),ui('是我说大了。改吧。','I overstated it. Amend the record.')]:reactions();
+}
+function responseScene(col,idx){
+ const line=col.querySelector('.last-ruling .zhou'),slot=col.querySelector('.previous-face');
+ if(!line || !slot)return;
+ const words=rulingWords(idx),show=i=>{
   if(!line.isConnected)return;
-  slot.querySelector('.cast').outerHTML=rivalPortrait(state.caseData.rivalId,i===1,i===2);
-  line.textContent=words[i];line.dataset.beat=i
+  slot.innerHTML=rivalPortrait(state.caseData.rivalId,i===1,i===2);
+  line.textContent=words[i];line.dataset.beat=i;
  };
- if(window.matchMedia?.('(prefers-reduced-motion: reduce)').matches){line.textContent=words.join(' ');return}
- show(0);setTimeout(()=>show(1),780);setTimeout(()=>show(2),1560)
+ if(window.matchMedia?.('(prefers-reduced-motion: reduce)').matches){show(2);return}
+ show(0);setTimeout(()=>show(1),780);setTimeout(()=>show(2),1560);
 }
 
 // Bilingual activities. Persist only earned results, never in-progress answer keys.
@@ -6950,7 +7181,7 @@ document.addEventListener('click',e=>{
  const b=e.target.closest('button');
  if(!b||e.detail||!b.closest('#arena-view,#hub-view,#stage-col'))return;
  // These controls restore their own focus after a rerender.
- if(b.matches('[data-inquiry],[data-minute],#city-again,.stmt-topic,.stage-four-hold,[data-policy-stance],[data-policy-reason],[data-policy-record],#policy-next,#policy-back,#policy-again,#policy-practice'))return;
+ if(b.matches('[data-inquiry],[data-minute],#city-again,.stmt-topic,.stage-four-hold,[data-policy-stance],[data-policy-reason],[data-policy-record],#policy-next,#policy-back,#policy-new-reason,#policy-rethink,#policy-again,#policy-practice'))return;
  const kind=b.dataset.kind;
  setTimeout(()=>{
   if(b.isConnected||$one('dialog[open]')||!$one('#modal-backdrop').classList.contains('hidden'))return;
@@ -6961,7 +7192,7 @@ document.addEventListener('click',e=>{
   const active=$one('#arena-view:not(.hidden)')||$one('#trial-view:not(.hidden)')||$one('#hub-view:not(.hidden)');
   if(!active)return;
   const selectors=kind?[club.e&&club.r?'#club-submit':kind==='e'?'[data-kind=r]':'[data-kind=e]']:
-   ['#draft-replay','[data-pick]','#draft-submit:not(:disabled)','[data-edit]','.club-retry','#club-next:not(:disabled)','[data-floor]','[data-kind=e]','[data-afal]','#a-back-hub','#a-submit:not(:disabled)','[data-acid]','#btn-next-stage','#btn-replay','[data-sidx]','[data-act]','[data-motion]'];
+   ['#draft-replay','[data-pick]','#draft-submit:not(:disabled)','[data-edit]','.club-retry','#club-next:not(:disabled)','[data-floor]','[data-kind=e]','[data-afal]','#a-back-hub','#a-submit:not(:disabled)','[data-acid]','#btn-replay','[data-sidx]','[data-act]','[data-motion]'];
   if(b.dataset.acid&&!active.querySelector('#a-submit:not(:disabled)'))selectors.unshift('[data-acid]:not([aria-pressed=true])');
   for(const q of selectors){const n=active.querySelector(q);if(n&&!n.disabled){n.focus({preventScroll:!!active.querySelector('.decision-feedback')});break}}
  })
@@ -6978,7 +7209,7 @@ const voices=[
 function reactions(){
  const i=BUILTIN_CASES.indexOf(state.caseData);
  const lines=(voices[i]||['我坚持原话。|I stand by it.','让我再读一遍。|Let me reread that.','我改口。|I withdraw that.']).map(L);
- lines[1]=ui('“','“')+t(state.caseData.stages[state.stageIdx].recordDiff.original)+'” '+lines[1];
+ // Keep the interjection short; both versions of the testimony remain in the citation details.
  return lines
 }
 function campus(c){
@@ -7480,13 +7711,12 @@ function renderHub() {
   const again=host.querySelector('#city-again');
   if(again)again.onclick=()=>choose(1-d.route)
  }
-function stageFourTestimonyButtons(){
-  const topics=[ui("问卷范围", "Survey scope"), ui("试点体验", "Pilot experiences")];
-  return topics.map((topic,i)=>{
-   const current=i===state.stmtIdx;
-   return `<button class="stmt-dot stmt-topic ${current ? "active" : ""}" data-sidx="${i}" aria-pressed="${current}">${i + 1}. ${topic}</button>`;
-  }).join("");
- }
+function testimonyTabs(st){
+ return st.statements.map((sm,i)=>{
+  const current=i===state.stmtIdx, label=escText(sm.tabTitle?t(sm.tabTitle):ui('证词','Statement'));
+  return `<button class="stmt-dot stmt-topic ${current?'active':''}" data-sidx="${i}" aria-pressed="${current}">${i+1}. ${label}</button>`;
+ }).join('');
+}
 function renderTrial(preserveText) {
  const school=state.caseData.track==="school";
  const c = state.caseData;
@@ -7511,6 +7741,7 @@ function renderTrial(preserveText) {
  col.innerHTML = `
  <div class="ruling-card" style="border-color:var(--gold);">
  <h2 style="color:var(--gold); font-size:1.3rem;">${school?ui("听证结束 · 修正记录","Hearing complete · Revision record"):ui("庭审结束 · 修正记录","Trial complete · Revision record")}</h2>
+ ${previousRuling(c)}
  ${state.recordDiffs.map((d, i) => `
  <div style="display:flex; flex-direction:column; gap:0.35rem;">
  <div style="font-size:0.84rem; font-weight:800; color:#93c5fd;">${i + 1}. ${t(d.topic)}</div>
@@ -7575,7 +7806,6 @@ function renderTrial(preserveText) {
  </div>
  ` : "";
 
- const dotsHtml = st.statements.map((_, i) => `<button class="stmt-dot ${i === state.stmtIdx ? "active" : ""}" data-sidx="${i}">${i + 1}</button>`).join("");
  const showDecision=state.feedback?.kind==="error"||state.feedback?.freeProbe;
  const fbHtml = state.feedback ? `
  <div class="feedback-panel ${state.feedback.kind}${showDecision?' decision-feedback':''}">
@@ -7588,11 +7818,11 @@ function renderTrial(preserveText) {
  </div>
  ` : "";
 
- let lowerHtml = "", nextHtml = "";
+ let lowerHtml = "";
  if (state.phase === "cross") {
  lowerHtml = `
- <div class="stmt-nav-row${stageFour ? " named-statements" : ""}">
- <div class="stmt-dots" ${stageFour ? `role="group" aria-label="${ui("证词", "Testimony")}"` : ""}>${stageFour ? stageFourTestimonyButtons() : dotsHtml}</div>
+ <div class="stmt-nav-row named-statements">
+ <div class="stmt-dots" role="group" aria-label="${ui("证词","Testimony")}">${testimonyTabs(st)}</div>
  <div style="display:flex; gap:0.4rem;">
  <button class="btn-secondary" id="btn-prev" ${state.stmtIdx === 0 ? "disabled" : ""}>←</button>
  <button class="btn-secondary" id="btn-next" ${state.stmtIdx >= st.statements.length - 1 ? "disabled" : ""}>→</button>
@@ -7647,44 +7877,14 @@ function renderTrial(preserveText) {
  </div>
  </div>
  `;
- } else if (state.phase === "resolved") {
- const res = state.lastResolution;
- const prompts = lang === "zh" ? ["我主张……", "案卷显示……", "这足以说明……"] : ["I claim...", "The record shows...", "This establishes..."];
- const isLast = state.stageIdx + 1 >= c.stages.length;
- const nextLabel = isLast && c===BUILTIN_CASES[0] ? ui("向校委会提建议 →","Advise the council →") :
-  isLast ? ui("查看结案修正单 →", "Final Record →") : ui("下一阶段 →", "Next Stage →");
- nextHtml = `<div class="stage-continue">
- <strong id="stage-clear">${ui("本阶段已完成","Stage complete")}</strong>
- <button class="btn-primary" id="btn-next-stage" aria-describedby="stage-clear">${nextLabel}</button>
- </div>`;
- lowerHtml = `
- <div class="ruling-card">
- ${res.orderedCards ? `
- <div style="background:rgba(11,15,25,0.65); padding:0.75rem 0.9rem; border-radius:10px; font-size:0.86rem;">
- <div style="color:#93c5fd; font-weight:800; margin-bottom:0.35rem;">${signature(true)} · ${school?ui("学生代表陈词","Student statement"):ui("辩方陈词","Defence statement")}</div>
- ${res.orderedCards.map((card, idx) => `<div><strong>${prompts[idx]}</strong> ${t(card.text)}</div>`).join("")}
- </div>
- ` : ""}
- <div style="background:rgba(11,15,25,0.8); border-left:4px solid var(--gold); padding:0.75rem 0.9rem; border-radius:8px; font-weight:700;">⚖️ ${t(res.stage.closingDelivery)}</div>
- <div class="diff-grid ink">
- <div class="diff-col orig"><div style="font-size:0.72rem; color:var(--text-muted); font-weight:800;">${ui("原证词", "Original")}</div><div>${t(res.stage.recordDiff.original)}</div></div>
- <div class="diff-col rev"><div style="font-size:0.72rem; color:var(--text-muted); font-weight:800;">${ui("修正后", "Revised")}</div><div>${t(res.stage.recordDiff.revised)}</div></div>
- </div>
- ${rulingNote(c,state.stageIdx)}
- </div>
- `;
  }
 
  const fullQuote = `“${t(sm.text)}”`;
  const zhou=c===BUILTIN_CASES[0];
- const scene=state.phase==='resolved';
- const resolved=state.phase==="resolved";
- const shownQuote=resolved ? '“'+t(st.recordDiff.revised)+'”' : preserveText && typeTarget===fullQuote ? (typeShown||fullQuote) : fullQuote;
-
+ const shownQuote=preserveText && typeTarget===fullQuote ? (typeShown||fullQuote) : fullQuote;
  col.innerHTML = `
  ${meterHtml()}
  ${clerkHtml}
- ${nextHtml}
  ${showDecision?fbHtml:''}
  <div class="stage-box">
  <div class="portraits-row">
@@ -7694,23 +7894,23 @@ function renderTrial(preserveText) {
  </div>
  <div class="portrait-slot">
  <div class="portrait-label" aria-hidden="true">🎙️ ${t(c.rivalName)}</div>
- ${rivalPortrait(c.rivalId || "vance", state.witnessCornered && !resolved, resolved)}
+ ${rivalPortrait(c.rivalId || "vance", state.witnessCornered, false)}
  </div>
  </div>
- ${scene?'<div class="zhou" aria-live="polite"></div><div class="margin-note">'+signature(true)+' · '+ui('我把原话圈了起来，在旁边写下修正。','I circled the original and wrote the correction in the margin.')+'</div>':''}
  <div class="dialogue-box" id="dialogue-box">
- <span class="speaker-tag">🎙️ ${t(c.rivalName)}${resolved?ui(" · 修正证词"," · Revised testimony"):""}</span>
- ${!resolved&&branchLine()?'<p class="room">'+branchLine()+'</p>':''}<div class="dialogue-text" id="dialogue-text">${shownQuote}</div>
+ ${state.lastResolution?`<h2 class="stage-arrival" id="stage-arrival" tabindex="-1">${ui('本轮证词','Current testimony')} · ${escText(t(st.topic))}</h2>`:''}
+ <span class="speaker-tag">🎙️ ${t(c.rivalName)}</span>
+ ${branchLine()?'<p class="room">'+branchLine()+'</p>':''}<div class="dialogue-text" id="dialogue-text">${shownQuote}</div>
  </div>
  </div>
+ ${previousRuling(c)}
  ${state.phase==='cross'?campus(c)+(zhou?partner():''):''}
  <div class="room" id="audience">${state.room==='present'?ui('书记员记下材料编号。','The clerk logs the exhibit number.'):state.room==='press'?ui('后排传来翻纸声。','Papers rustle in the back row.'):ui('书记员把铅笔搁在本子上。','The clerk rests a pencil on the notebook.')}</div>
- ${scene?'<p class="room">'+(school?ui('主持人：“铅笔比橡皮耐用。原话也留下。”','Chair · “Pencils outlast erasers. Keep the original statement too.”'):ui('审判长：“两版都记下。下次我带两支笔。”','Judge · “Keep both versions. Next time I’ll bring two pens.”'))+'</p>':''}
  ${lowerHtml}
  `;
 
  bindTrialHandlers(st);
- if(scene)responseScene(col);
+
  bindCampus(col);
  const ask=col.querySelector('#ask-lin');
  if(ask)ask.onclick=()=>{if(state.tip===null){state.tip=state.stageIdx;render(true)}};
@@ -7854,8 +8054,7 @@ function renderTrial(preserveText) {
  if (clr) clr.onclick = () => { Audio.click(); state.forgeSlots = [null, null, null]; state.activeSlotIdx = 0; render(true); };
  const sub = document.getElementById("btn-submit-forge");
  if (sub) sub.onclick = beforeRuling;
- const nxt = document.getElementById("btn-next-stage");
- if (nxt) nxt.onclick = advanceStage;
+
  }
 
  const plainFlaws={

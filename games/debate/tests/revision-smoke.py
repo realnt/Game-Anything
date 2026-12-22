@@ -90,7 +90,7 @@ def counterfactual(page,folder,en):
                 page.locator(f'[data-field="{int(scope)}"]').click()
                 page.locator('#quote-field').click()
         present('ev_schedule_notice')
-        page.locator('#btn-next-stage').click()
+        assert page.locator('#stage-pill').inner_text()=='2 / 4'
         page.locator('[data-sidx="2"]').click()
         if variant=='unseen':
             assert page.locator('[data-pres-ev="ev_tutoring_schedule"]').count()==0
@@ -106,19 +106,20 @@ def counterfactual(page,folder,en):
                 page.locator(f'[data-cid="{correct}"]').click()
                 page.locator(f'[data-cid="{wrong}"]').click()
                 page.locator('#btn-submit-forge').click()
-                assert page.locator('#btn-next-stage').count()==0
+                assert page.locator('#stage-pill').inner_text()=='2 / 4' and not page.locator('.last-ruling[data-completed-index="1"]').count()
                 page.locator('[data-observed="unclear"]').click()
-                assert page.locator('#btn-next-stage').count()==0
+                assert page.locator('#stage-pill').inner_text()=='2 / 4' and not page.locator('.last-ruling[data-completed-index="1"]').count()
                 page.locator(f'[data-cid="{wrong}"]').click()
                 page.locator(f'[data-cid="{correct}"]').click()
         page.locator('#btn-submit-forge').click()
         if variant=='original':
-            assert page.locator('#btn-next-stage').count()==0
+            assert page.locator('#stage-pill').inner_text()=='2 / 4' and not page.locator('.last-ruling[data-completed-index="1"]').count()
             page.locator('[data-observed="explained"]').click()
-        assert bool(page.locator('#btn-next-stage').count())==(variant=='original'),variant
+        assert (page.locator('#stage-pill').inner_text()=='3 / 4')==(variant=='original'),variant
 
 with sync_playwright() as p, TemporaryDirectory() as folder:
-    b=p.chromium.launch(channel='chrome')
+    from os import environ
+    b=p.chromium.launch(**({'executable_path':environ['CHROME_BIN']} if environ.get('CHROME_BIN') else {'channel':'chrome'}))
     for w,en in [(390,False),(1280,True),(390,True),(1280,False)]:
         page=b.new_page(viewport=dict(width=w,height=844))
         page.set_default_timeout(4500)

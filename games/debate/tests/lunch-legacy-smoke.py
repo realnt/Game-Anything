@@ -46,10 +46,10 @@ def run(browser, width, en, snapshot):
         loc('[data-pres-ev="ev_'+id+'"]').click()
         if field is None:loc('#present-submit').click()
         else:loc('[data-field="'+str(field)+'"]').click();loc('#quote-field').click()
-    submit('schedule_notice',1);loc('#btn-next-stage').click();loc('[data-sidx="2"]').click();loc('#btn-hold').click()
+    submit('schedule_notice',1);assert loc('#stage-pill').inner_text()=='2 / 4';loc('[data-sidx="2"]').click();loc('#btn-hold').click()
     submit('tutoring_schedule',0)
     for k in ['c','e','r']:loc('[data-cid="s2_'+k+'_ok"]').click()
-    loc('#btn-submit-forge').click();loc('#btn-next-stage').click()
+    loc('#btn-submit-forge').click();assert loc('#stage-pill').inner_text()=='3 / 4'
     assert VKEY not in g.evaluate('JSON.parse(localStorage.debate293_journal).cases')
     loc('[data-sidx="1"]').click();submit('lunch_arrival_survey');g.reload()
     current=g.evaluate('JSON.parse(localStorage.debate293_journal).cases')

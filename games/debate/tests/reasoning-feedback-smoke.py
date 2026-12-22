@@ -72,7 +72,7 @@ def exercise(browser, width, en):
     expect('比较了两次平均分','compares two averages','spent')
     hit('[data-sidx="0"]')
     ev('schedule_notice',1)
-    hit('#btn-next-stage')
+    assert loc('#stage-pill').inner_text() == '2 / 4'
     hit('[data-sidx="2"]')
     # Insufficient: the observations stand; an alternative explanation remains open.
     ev('score_table')
@@ -92,13 +92,13 @@ def exercise(browser, width, en):
     hit('#btn-submit-forge')
     expect('起点相同','starting scores','repeat','chair')
     forge('s2','c_ok','e_ok','r_ok')
-    hit('#btn-next-stage')
+    assert loc('#stage-pill').inner_text() == '3 / 4'
     hit('[data-sidx="1"]')
     # Irrelevant: a timetable describes sessions, not the trade-off omitted by the survey.
     ev('tutoring_schedule')
     expect('实际回答','actually answered','spent')
     ev('lunch_arrival_survey')
-    hit('#btn-next-stage')
+    assert loc('#stage-pill').inner_text() == '4 / 4'
     hit('[data-sidx="1"]')
     hit('#btn-hold')
     ev('lunch_student_account')
@@ -109,7 +109,7 @@ def exercise(browser, width, en):
     forge('s4','c_ok','e_ok','r_under')
     expect('隔离其他变化','isolate other changes','spent','chair')
     forge('s4','r_ok','c_ok','e_ok')
-    assert loc('#btn-next-stage').is_visible()
+    assert loc('#policy-heading').is_visible() and not loc('#to-four').count()
     # A Case 02 speaker is attached to the message, not inferred from phase.
     page.reload()
     hit('#open-hub-btn')

@@ -8,8 +8,9 @@ url = environ.get('DEBATE_URL', source_url)
 offline = url.startswith('file:')
 with sync_playwright() as p:
     b = p.chromium.launch(executable_path=environ.get('CHROME_BIN')) if environ.get('CHROME_BIN') else p.chromium.launch(channel='chrome')
-    for (w, en) in [(390, True), (390, False), (1280, True), (1280, False)]:
-        g = b.new_page(viewport=dict(width=w, height=844 if w==390 else 720), has_touch=w == 390)
+    sizes=[320] if environ.get('DEBATE_NARROW')=='1' else [390,1280]
+    for w,en in ((w,en) for w in sizes for en in [True,False]):
+        g = b.new_page(viewport=dict(width=w, height=568 if w==320 else 844 if w==390 else 720), has_touch=w < 768)
         g.set_default_timeout(7000)
         errors = []
         g.on('pageerror', lambda e: errors.append(e))
@@ -35,8 +36,12 @@ with sync_playwright() as p:
                     g.locator(f'[data-field="{int(scope)}"]').click()
                 g.locator('#quote-field').click()
 
+        completed=iter([0,1,2,3]*2)
         def stage():
-            hit('#btn-next-stage')
+            stage_no=next(completed)
+            assert not g.locator('#btn-next-stage').count()
+            assert g.locator(f'.last-ruling[data-completed-index="{stage_no}"] .ruling-revision').is_visible()
+            if stage_no<3: assert g.locator('#stage-pill').inner_text()==f'{stage_no+2} / 4'
 
         def card(x):
             hit('[data-cid=' + x + ']')
@@ -72,7 +77,7 @@ with sync_playwright() as p:
         assert g.locator('#policy-heading').evaluate('e=>e===document.activeElement')
         def pick(group, value):
             item = g.locator(f'[data-policy-{group}="{value}"]')
-            if w == 390: item.tap()
+            if w < 768: item.tap()
             else: item.press('Enter')
         paths = [
             ('conditional', ['schedule_notice','lunch_student_account'], 'conditional-basis'),
@@ -89,24 +94,45 @@ with sync_playwright() as p:
                 def reread(keyboard_close=False):
                     chosen=lambda: g.locator('[data-policy-record][aria-pressed=true],[data-policy-reason][aria-pressed=true]').evaluate_all('els=>els.map(e=>e.getAttribute("data-policy-record")||e.getAttribute("data-policy-reason"))')
                     saved=chosen();op=g.locator('#policy-file')
-                    if w==390: op.tap()
+                    if w<768: op.tap()
                     else: op.press('Enter')
                     file=g.locator('#side-col')
                     assert file.is_visible() and '07:30' in file.inner_text() and '16:30' in file.inner_text()
                     assert ('Only question' if en else '唯一问题') in file.inner_text() and '72 → 80' in file.inner_text()
-                    if w==390:
+                    if w<768:
                         assert op.get_attribute('aria-expanded')=='true'
                         if keyboard_close: g.keyboard.press('Escape')
                         else: g.locator('#btn-close-drawer').tap()
                         assert op.evaluate('e=>e===document.activeElement') and not file.is_visible()
                     assert chosen()==saved
                 reread()
+                # Reported playtest: good score and tutoring records, wrong evidence for a lunch safeguard.
+                for x in ('score_table','tutoring_schedule'):pick('record','ev_'+x)
+                hit('#policy-next');pick('reason',reason_id);hit('#policy-submit')
+                gap=g.locator('.decision-feedback').inner_text()
+                assert all(x in gap for x in (['scores','tutoring','rest'] if en else ['成绩','辅导','休息']))
+                assert not g.locator('.policy-result,#to-four').count()
+                assert g.locator('#policy-back').inner_text()==('Revise my evidence' if en else '修改引用材料')
+                assert g.locator('#policy-back').evaluate('''b=>{
+                    const r=b.getBoundingClientRect(), f=document.querySelector('.decision-feedback').getBoundingClientRect();
+                    const top=document.querySelector('header.topbar').getBoundingClientRect().bottom;
+                    return document.activeElement===b && f.top>=top-1 && r.bottom<=innerHeight+1 &&
+                      b.contains(document.elementFromPoint(r.left+r.width/2,r.top+r.height/2))
+                }'''), 'learner must see both the diagnosis and the actual repair target without scrolling'
+                hit('#policy-back')
+                assert sorted(g.locator('[data-policy-record][aria-pressed=true]').evaluate_all('els=>els.map(e=>e.dataset.policyRecord)'))==['ev_score_table','ev_tutoring_schedule']
+                hit('#policy-next')
+                assert g.locator('[data-policy-reason][aria-pressed=true]').get_attribute('data-policy-reason')==reason_id
+                hit('#policy-submit');hit('#policy-rethink')
+                assert g.locator('[data-policy-stance][aria-pressed=true]').get_attribute('data-policy-stance')==stance
+                hit('#policy-next')
+                for x in ('score_table','tutoring_schedule'):pick('record','ev_'+x)
             if n==2:
                 pick('record','ev_lunch_arrival_survey');hit('#policy-next')
                 pick('reason','ask-before-extending');hit('#policy-submit')
                 assert not g.locator('.policy-result').count(), 'a survey is not a controlled comparison'
                 assert g.locator('.decision-feedback').is_visible()
-                hit('#policy-back');pick('record','ev_lunch_arrival_survey')
+                hit('#policy-new-reason');hit('#policy-back');pick('record','ev_lunch_arrival_survey')
             if n<3:
                 unrelated=['ev_score_table','ev_score_table','ev_lunch_arrival_survey'][n]
                 pick('record',unrelated); hit('#policy-next');pick('reason',reason_id);hit('#policy-submit')
@@ -147,7 +173,7 @@ with sync_playwright() as p:
             if j == 0:
                 hit('[data-verdict="' + str((a + 1) % 3) + '"]')
                 wrong_reason = g.locator(f'[data-reason="{a}"]')
-                if w == 390:
+                if w < 768:
                     wrong_reason.tap()
                 else:
                     wrong_reason.press('Enter')
@@ -159,7 +185,7 @@ with sync_playwright() as p:
             hit('#btn-lang')
             assert g.evaluate('document.body.scrollWidth<=innerWidth')
             reason = g.locator(f'[data-reason="{a}"]')
-            if w == 390:
+            if w < 768:
                 reason.tap()
             else:
                 reason.press('Enter')
@@ -202,7 +228,10 @@ with sync_playwright() as p:
         assert len(set(seen)) == 3 and (not errors)
         # Stay in the same tab and follow the actual story buttons.
         hit('#to-four')
+        mobile_topics=['Nightly totals','Unfinished work','Across the week','Morning seats'] if en else ['每晚总数','未完作业','五晚记录','早辅座位']
+        assert g.locator('[data-q]').all_inner_texts()==[f'{i+1}. {title}' for i,title in enumerate(mobile_topics)]
         hit('[data-q="2"]')
+        assert g.locator('[data-q="2"]').get_attribute('aria-pressed')=='true'
         hit('#ask')
         hit('[data-file="key"]')
         hit('[data-file="register"]')
@@ -238,7 +267,7 @@ with sync_playwright() as p:
                 hit('#btn-submit-forge')
             stage()
         def activate(item):
-            if w == 390:
+            if w < 768:
                 item.tap()
             else:
                 item.focus()
@@ -347,7 +376,7 @@ with sync_playwright() as p:
         hub_after_reload('2/2')
 
         # Resume older one-ending and two-ending records written with the same flags.
-        if w == 390:
+        if w < 768:
             g.evaluate("localStorage.removeItem('debate28_city_0')")
             hub_after_reload('1/2')
             activate(g.locator('#resume-vote'))

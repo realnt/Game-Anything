@@ -46,3 +46,5 @@ The four stages of the hearing test, in order: who the pilot represents; what th
 
 - [#91](https://github.com/realnt/Game-Anything/issues/91) and dependent [#95](https://github.com/realnt/Game-Anything/issues/95): resume only a validated local checkpoint, preserving shields, evidence, help and phase. Recovery is not restart. Recommend the same next action on the cover, hub and verdict.
 - [#93](https://github.com/realnt/Game-Anything/issues/93): prioritise testimony, characters and reachable courtroom actions. Retain the desktop file, mobile drawer, first-use cost cue, keyboard access and reduced motion.
+
+A correct evidence ruling advances immediately to the next testimony, not through a separate ‘Next Stage’ button. Keep its corrected line visible, with the source, correction and reasoning available for rereading. The final recommendation, independent Class B check, and City vote still require the learner’s input. Testimony selectors use a number plus a short neutral topic in the active language, never a clue to which statement is wrong.

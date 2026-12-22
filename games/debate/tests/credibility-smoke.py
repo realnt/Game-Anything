@@ -84,10 +84,10 @@ with sync_playwright() as p:
             assert page.locator('#decision-announcement').text_content() == ''
             hit('#btn-lang')
             present('ev_schedule_notice', bad_citation=True)
-            assert page.locator('#btn-next-stage').is_visible()
+            assert page.locator('.last-ruling[data-completed-index="0"] .ruling-revision').is_visible()
             assert not page.locator('#stage-col .decision-feedback').count()
             assert page.locator('#decision-announcement').text_content() == ''
-            hit('#btn-next-stage')
+            assert page.locator('#stage-pill').inner_text() == '2 / 4'
             hit('[data-sidx="2"]')
             # #53 The same table probes causation here. Stage 1 above is still penalised.
             present('ev_score_table')
@@ -142,7 +142,7 @@ with sync_playwright() as p:
                 pick(card)
             hit('#btn-submit-forge')
             assert page.locator('#decision-announcement').text_content() == ''
-            hit('#btn-next-stage')
+            assert page.locator('#stage-pill').inner_text() == '3 / 4'
             shields(3)
             hit('#btn-back-hub')
             assert page.locator('#decision-announcement').text_content() == ''
