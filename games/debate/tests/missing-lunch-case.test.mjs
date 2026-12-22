@@ -1,0 +1,72 @@
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { test } from 'node:test';
+
+const p = JSON.parse(readFileSync(new URL('./fixtures/missing-lunch-case.json', import.meta.url)));
+const byId = new Map(p.records.map(r => [r.id, r]));
+const unique = ids => assert.equal(new Set(ids).size, ids.length);
+const pair = obj => {
+  assert.deepEqual(Object.keys(obj).sort(), ['en', 'zh']);
+  assert.match(obj.zh, /[\u4e00-\u9fff]/);
+  assert.match(obj.en, /[a-z]/i);
+};
+const refs = ids => {
+  assert.ok(ids.length);
+  unique(ids);
+  for (const id of ids) assert.ok(byId.has(id), 'unknown exhibit: ' + id);
+};
+test('AP-01 bilingual record identity: shared case; no attendance-to-survey alias', () => {
+  assert.equal(p.caseId, 'case_half_hour_morning');
+  unique(p.records.map(r => r.id));
+  assert.deepEqual(p.compatibility.newEvidenceIds, ['ev_lunch_arrival_survey', 'ev_lunch_student_account']);
+  refs(p.compatibility.newEvidenceIds);
+  assert.deepEqual(p.compatibility.retiredEvidenceIds, ['ev_signup_sheet', 'ev_week1_notice']);
+  for (const retired of p.compatibility.retiredEvidenceIds) assert.ok(!byId.has(retired));
+  for (const r of p.records) { pair(r.source); pair(r.text); }
+  pair(p.title); pair(p.role);
+  assert.deepEqual(p.opening.map(s => s.speaker), ['lin', 'chen']);
+  p.opening.forEach(s => pair(s.text));
+  for (const lang of ['zh','en']) {
+    const schedule = byId.get('ev_schedule_notice').text[lang];
+    for (const time of ['07:30','08:00','16:30']) assert.ok(schedule.includes(time));
+    assert.match(schedule, /60\s*→\s*30/);
+    assert.match(byId.get('ev_score_table').text[lang], /72\s*→\s*80.*72\s*→\s*74/);
+  }
+});
+test('each hearing has positive and negative probes from exhibits available at that stage', () => {
+  assert.deepEqual(p.hearings.map(h => h.stage), [1,2,3,4]);
+  const when = {on_file: 1, press_in_stage_2: 2, filed_in_stage_3: 3, press_in_stage_4: 4};
+  for (const h of p.hearings) {
+    pair(h.action); pair(h.revision);
+    assert.deepEqual(new Set(h.probes.map(t => t.result)), new Set(['supported','unsupported']));
+    for (const t of h.probes) {
+      refs(t.records); pair(t.statement);
+      for (const id of t.records) assert.ok(when[byId.get(id).access] <= h.stage);
+      if (t.result === 'supported') assert.equal(t.feedback, null);
+      else pair(t.feedback);
+    }
+  }
+  assert.equal(p.hearings[1].probes.filter(t => t.result === 'unsupported').length, 3);
+  assert.equal(p.hearings[2].probes.filter(t => t.result === 'unsupported').length, 2);
+});
+test('every policy choice needs a CER, with isolated wrong-evidence and overclaim contrasts', () => {
+  assert.equal(p.verdictRule.defaultStance, null);
+  assert.deepEqual(p.verdictRule.required, ['claim','evidence','reason']);
+  assert.equal(p.verdictRule.stanceOnly.outcome, 'incomplete');
+  assert.equal(p.verdictRule.stanceOnly.awardsCompletion, false);
+  pair(p.verdictRule.stanceOnly.feedback); pair(p.verdictRule.retry);
+  assert.deepEqual(p.verdicts.map(v => v.stance).sort(), ['conditional','controlled_pilot','oppose_now']);
+  for (const v of p.verdicts) {
+    pair(v.claim);
+    assert.deepEqual(v.samples.map(x => x.result), ['supported','irrelevant','overreach']);
+    const [yes, unrelated, excessive] = v.samples;
+    for (const x of v.samples) { refs(x.records); pair(x.reason); pair(x.reply); }
+    // Same claim and reasoning; change only the cited evidence.
+    assert.deepEqual(unrelated.reason, yes.reason);
+    assert.ok(unrelated.records.every(id => !yes.records.includes(id)));
+    // Same claim and evidence; change only the inference.
+    assert.deepEqual(excessive.records, yes.records);
+    for (const lang of ['zh','en']) assert.notEqual(excessive.reason[lang], yes.reason[lang]);
+  }
+  for (const lang of ['zh','en']) unique(p.verdicts.map(v => v.samples[0].reply[lang]));
+});

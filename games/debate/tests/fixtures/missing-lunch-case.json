@@ -1,0 +1,241 @@
+{
+  "version": "lunch-v1",
+  "caseId": "case_half_hour_morning",
+  "title": {"zh":"消失的午休","en":"The Missing Lunch Break"},
+  "role": {"zh":"下周校委会要决定：其他班也照这张作息表走吗？你代表学生发言。","en":"Next week the school council decides whether other classes should follow this timetable. You speak for the students."},
+  "opening": [
+    {
+      "speaker": "lin",
+      "text": {"zh":"要是能晚点起床就好了。不过晚到校，就一定能多睡吗？","en":"I'd like to get up later. But would a later arrival actually mean more sleep?"}
+    },
+    {
+      "speaker": "chen",
+      "text": {"zh":"我在意的是午饭后那半小时。我们要不要把它换掉？","en":"What matters to me is that half hour after lunch. Do we want to give it up?"}
+    }
+  ],
+  "records": [
+    {
+      "id": "ev_schedule_notice",
+      "source": {"zh":"试点通知","en":"Pilot notice"},
+      "access": "on_file",
+      "text": {"zh":"试点班：到校 07:30 → 08:00，午休 60 → 30 分钟；仍在 16:30 放学，正常课时不变。只有这一个班改作息，其他班照旧。","en":"Pilot class: arrival 07:30 → 08:00; lunch break 60 → 30 minutes. Dismissal remains 16:30 and regular lesson time is unchanged. Only this class changed its timetable."}
+    },
+    {
+      "id": "ev_score_table",
+      "source": {"zh":"两次统测","en":"Two exams"},
+      "access": "on_file",
+      "text": {"zh":"试点班均分：72 → 80。对照班均分：72 → 74。","en":"Pilot class average: 72 → 80. Comparison class average: 72 → 74."}
+    },
+    {
+      "id": "ev_tutoring_schedule",
+      "source": {"zh":"补充课表","en":"Supplemental timetable"},
+      "access": "press_in_stage_2",
+      "text": {"zh":"试点期间，试点班每周比原来多两次课后辅导，对照班的辅导安排未变。辅导是同期变化，不是拟推广作息的一部分。","en":"During the pilot, the pilot class added two after-school tutoring sessions per week. The comparison class kept its tutoring schedule. Extra tutoring is not part of the proposed timetable."}
+    },
+    {
+      "id": "ev_lunch_arrival_survey",
+      "source": {"zh":"问卷原件","en":"Original survey"},
+      "access": "filed_in_stage_3",
+      "text": {"zh":"唯一问题：「你希望晚半小时到校吗？」多数答卷选了「希望」。没有问是否接受午休缩短。","en":"Only question: “Would you like to arrive half an hour later?” Most respondents said yes. They were not asked whether they accepted a shorter lunch break."}
+    },
+    {
+      "id": "ev_lunch_student_account",
+      "source": {"zh":"学生陈述","en":"Student account"},
+      "access": "press_in_stage_4",
+      "text": {"zh":"试点班学生：「这段时间午休不够，下午我更难集中。总的来说，这次调整对我没有好处。」","en":"Pilot student: “During the pilot I didn't get enough rest at lunch, and I found it harder to concentrate in the afternoon. Overall, this change didn't benefit me.”"}
+    }
+  ],
+  "hearings": [
+    {
+      "stage": 1,
+      "action": {"zh":"出示试点通知：哪些班真的换了作息？","en":"Present the pilot notice: which classes actually changed timetable?"},
+      "revision": {"zh":"原话：全年级都试过了。改口：只有一个班试过；能不能代表其他班，要另看证据。","en":"Original: The whole grade tried it. Revised: One class tried it; whether it represents others is a separate question."},
+      "probes": [
+        {
+          "result": "supported",
+          "records": ["ev_schedule_notice"],
+          "statement": {"zh":"一班试过，不等于全年级都试过。","en":"One class tried it, not the whole grade."},
+          "feedback": null
+        },
+        {
+          "result": "unsupported",
+          "records": ["ev_schedule_notice"],
+          "statement": {"zh":"既然只有一个班试过，它就一定不具代表性。","en":"Because only one class tried it, it definitely isn't representative."},
+          "feedback": {"zh":"通知给的是参与范围，不是代表性的检验。","en":"The notice lists participants; it doesn't test representativeness."}
+        }
+      ]
+    },
+    {
+      "stage": 2,
+      "action": {"zh":"追问「这期间还有什么变了？」再把课表和成绩对照。","en":"Ask “What else changed?” Then compare the timetable and exam record."},
+      "revision": {"zh":"原话：晚到校让成绩多涨了六分。改口：涨幅不同属实，哪种变化起了多少作用还不清楚。","en":"Original: Later arrival caused the six extra points. Revised: The gains differed, but we can't separate the contributions."},
+      "probes": [
+        {
+          "result": "supported",
+          "records": ["ev_score_table"],
+          "statement": {"zh":"试点涨 8 分，对照涨 2 分，两班涨幅相差 6 分。","en":"The pilot gained 8 points and the comparison class gained 2: a 6-point difference in gains."},
+          "feedback": null
+        },
+        {
+          "result": "supported",
+          "records": ["ev_score_table","ev_schedule_notice","ev_tutoring_schedule"],
+          "statement": {"zh":"到校、午休和辅导都变了，不能从这两组成绩拆出各自的作用。","en":"Arrival, lunch duration and tutoring all changed; these scores can't isolate their individual effects."},
+          "feedback": null
+        },
+        {
+          "result": "unsupported",
+          "records": ["ev_score_table","ev_schedule_notice"],
+          "statement": {"zh":"多出的六分全是晚到校带来的。","en":"Later arrival caused all six extra points."},
+          "feedback": {"zh":"这是两班涨幅之差，不是单独改变到校时间后的结果。","en":"That is a difference in gains, not the result of varying arrival time alone."}
+        },
+        {
+          "result": "unsupported",
+          "records": ["ev_score_table","ev_tutoring_schedule"],
+          "statement": {"zh":"新辅导造成了涨分。","en":"The new tutoring caused the rise."},
+          "feedback": {"zh":"课表证明辅导变了；还有作息变化，没有单独比较辅导。","en":"The timetable shows tutoring changed, but so did the daily schedule. Tutoring was not isolated."}
+        },
+        {
+          "result": "unsupported",
+          "records": ["ev_score_table","ev_tutoring_schedule"],
+          "statement": {"zh":"有新辅导，晚到校肯定无效。","en":"Because there was extra tutoring, later arrival definitely had no effect."},
+          "feedback": {"zh":"分不开作用，不等于其中一种作用为零。","en":"An effect you can't separate isn't necessarily zero."}
+        }
+      ]
+    },
+    {
+      "stage": 3,
+      "action": {"zh":"翻问卷原件：学生到底同意了什么？","en":"Open the original survey: what did students actually agree to?"},
+      "revision": {"zh":"原话：多数人愿意把午休换成晚到校。改口：多数答卷只说希望晚到校。","en":"Original: Most would trade lunch time for later arrival. Revised: Most respondents only said they wanted later arrival."},
+      "probes": [
+        {
+          "result": "supported",
+          "records": ["ev_lunch_arrival_survey"],
+          "statement": {"zh":"多数答卷支持晚到校，整套作息没有问。","en":"Most respondents wanted later arrival; the full timetable wasn't put to them."},
+          "feedback": null
+        },
+        {
+          "result": "unsupported",
+          "records": ["ev_lunch_arrival_survey"],
+          "statement": {"zh":"多数学生支持整套作息。","en":"Most students support the full timetable."},
+          "feedback": {"zh":"题目既没问缩短午休，也没记录对整套作息的态度。","en":"The question didn't ask about shortening lunch or record a view on the whole package."}
+        },
+        {
+          "result": "unsupported",
+          "records": ["ev_lunch_arrival_survey"],
+          "statement": {"zh":"多数学生反对整套作息。","en":"Most students reject the full timetable."},
+          "feedback": {"zh":"题目既没问缩短午休，也没记录对整套作息的态度。","en":"The question didn't ask about shortening lunch or record a view on the whole package."}
+        }
+      ]
+    },
+    {
+      "stage": 4,
+      "action": {"zh":"追问「有没有学生觉得自己没受益？」听完再判断。","en":"Ask “Has any student said they didn't benefit?” Hear the account before deciding."},
+      "revision": {"zh":"原话：这次调整人人受益。改口：至少有一名学生亲述自己整体没受益，不能说人人都从中受益。","en":"Original: Everyone benefited from the change. Revised: At least one student reports no overall benefit. I can't claim everybody benefited."},
+      "probes": [
+        {
+          "result": "supported",
+          "records": ["ev_lunch_student_account"],
+          "statement": {"zh":"至少有一名学生说自己整体没受益，不能说人人都觉得调整有益。","en":"At least one student reports no overall benefit. Not everyone experienced the change as a benefit."},
+          "feedback": null
+        },
+        {
+          "result": "unsupported",
+          "records": ["ev_lunch_student_account"],
+          "statement": {"zh":"所以所有人都受损。","en":"So everyone was harmed."},
+          "feedback": {"zh":"一个反例能推翻「人人」，不能代表所有人的感受。","en":"One counterexample defeats “everyone”; it doesn't speak for everyone."}
+        },
+        {
+          "result": "unsupported",
+          "records": ["ev_lunch_student_account"],
+          "statement": {"zh":"所以短午休一定导致了注意力下降。","en":"So shorter lunch definitely caused the loss of focus."},
+          "feedback": {"zh":"这位学生报告了自己的体验；单份陈述没有隔离其他变化。","en":"The student reported an experience. A single account doesn't isolate other changes."}
+        }
+      ]
+    }
+  ],
+  "verdictRule": {
+    "defaultStance": null,
+    "required": ["claim","evidence","reason"],
+    "stanceOnly": {"outcome":"incomplete","awardsCompletion":false,"feedback":{"zh":"这是你的立场。你准备引用哪份记录？它和你的建议有什么关系？","en":"That's your position. Which record will you cite, and how does it support your recommendation?"}},
+    "retry": {"zh":"保留同一立场，换证据或缩小推断，再陈述。","en":"Keep your position. Try another record or narrow your inference, then argue it again."}
+  },
+  "verdicts": [
+    {
+      "stance": "conditional",
+      "claim": {"zh":"可以扩大，但先落实午休保障并跟踪结果。","en":"Expand only with lunch safeguards and follow-up."},
+      "samples": [
+        {
+          "result": "supported",
+          "records": ["ev_schedule_notice","ev_lunch_student_account"],
+          "reason": {"zh":"有人报告午休不足。先保证午间休息，跟踪午休和下午状态；无法保障就不推。","en":"One student reported insufficient rest. Protect a lunch rest period and track rest and afternoon focus. Don't expand if the safeguard can't be met."},
+          "reply": {"zh":"委员会先拟保障条款和复查安排，落实后才扩大。","en":"The council drafts a safeguard and review plan before any expansion."}
+        },
+        {
+          "result": "irrelevant",
+          "records": ["ev_score_table"],
+          "reason": {"zh":"有人报告午休不足。先保证午间休息，跟踪午休和下午状态；无法保障就不推。","en":"One student reported insufficient rest. Protect a lunch rest period and track rest and afternoon focus. Don't expand if the safeguard can't be met."},
+          "reply": {"zh":"这里引用的是成绩表，哪一栏记录了学生午后休息的体验？","en":"You cited the scores. Which column records a student's experience of afternoon rest?"}
+        },
+        {
+          "result": "overreach",
+          "records": ["ev_schedule_notice","ev_lunch_student_account"],
+          "reason": {"zh":"一旦加上保障，每个人的注意力一定提高。","en":"With a safeguard, everyone's concentration is guaranteed to improve."},
+          "reply": {"zh":"保障是你提出的条件，不是已经观察到的效果。","en":"A proposed safeguard isn't an observed outcome."}
+        }
+      ]
+    },
+    {
+      "stance": "oppose_now",
+      "claim": {"zh":"反对现在就推广到全年级。","en":"Don't roll it out to the whole grade now."},
+      "samples": [
+        {
+          "result": "supported",
+          "records": ["ev_lunch_arrival_survey","ev_lunch_student_account"],
+          "reason": {"zh":"多数人想晚到校，却没被问过愿不愿缩短午休；已有学生说自己没受益。现在不能拿这份问卷当作全年级同意。","en":"Most respondents wanted later arrival but weren't asked about shorter lunch. One student reported no benefit. The survey isn't consent to the whole-grade change."},
+          "reply": {"zh":"委员会暂不推广，改问所有受影响的学生是否接受整套安排。","en":"The council holds off and asks affected students about the entire timetable."}
+        },
+        {
+          "result": "irrelevant",
+          "records": ["ev_score_table"],
+          "reason": {"zh":"多数人想晚到校，却没被问过愿不愿缩短午休；已有学生说自己没受益。现在不能拿这份问卷当作全年级同意。","en":"Most respondents wanted later arrival but weren't asked about shorter lunch. One student reported no benefit. The survey isn't consent to the whole-grade change."},
+          "reply": {"zh":"这份成绩表里，哪里记下了问卷原题或学生的感受？","en":"Where does this exam record give the survey question or a student's experience?"}
+        },
+        {
+          "result": "overreach",
+          "records": ["ev_lunch_arrival_survey","ev_lunch_student_account"],
+          "reason": {"zh":"既然有人没受益，谁都不会受益。","en":"Since one student didn't benefit, nobody can benefit."},
+          "reply": {"zh":"一个人的叙述与「谁都不会」之间，还缺谁的证据？","en":"Whose experiences are missing from a claim about nobody benefiting?"}
+        }
+      ]
+    },
+    {
+      "stance": "controlled_pilot",
+      "claim": {"zh":"先继续有对照的试点，再决定。","en":"Continue with a controlled pilot before deciding."},
+      "samples": [
+        {
+          "result": "supported",
+          "records": ["ev_score_table","ev_schedule_notice","ev_tutoring_schedule"],
+          "reason": {"zh":"试点还多了辅导。下一轮先让两组辅导条件一致，再比较整套作息；这样也不能拆开晚到校和短午休各自的作用。","en":"The pilot also added tutoring. Hold tutoring constant across groups next time and compare the timetable packages. That still won't separate later arrival from shorter lunch."},
+          "reply": {"zh":"委员会请双方先交出可比较的课表，再决定如何继续试点。","en":"The council asks for comparable timetables before deciding how the next pilot will run."}
+        },
+        {
+          "result": "irrelevant",
+          "records": ["ev_lunch_arrival_survey"],
+          "reason": {"zh":"试点还多了辅导。下一轮先让两组辅导条件一致，再比较整套作息；这样也不能拆开晚到校和短午休各自的作用。","en":"The pilot also added tutoring. Hold tutoring constant across groups next time and compare the timetable packages. That still won't separate later arrival from shorter lunch."},
+          "reply": {"zh":"这份问卷问的是偏好。它记下了哪组加了辅导吗？","en":"This survey asks about a preference. Does it record which group added tutoring?"}
+        },
+        {
+          "result": "overreach",
+          "records": ["ev_score_table","ev_schedule_notice","ev_tutoring_schedule"],
+          "reason": {"zh":"先认定多出的六分都来自辅导，再试一次就行。","en":"We can assume tutoring caused the six extra points and try again."},
+          "reply": {"zh":"补充课表写的是安排，不是把其他变化排除后的效果。","en":"The supplemental timetable records the schedule, not an effect after isolating the other changes."}
+        }
+      ]
+    }
+  ],
+  "compatibility": {
+    "retiredEvidenceIds": ["ev_signup_sheet","ev_week1_notice"],
+    "newEvidenceIds": ["ev_lunch_arrival_survey","ev_lunch_student_account"],
+    "note": "Case ID/earned progress remain stable. Never alias an earlier attendance exhibit to either new record. This review fixture does not read, write or migrate saves."
+  }
+}
