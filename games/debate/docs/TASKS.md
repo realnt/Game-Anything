@@ -1,14 +1,22 @@
-# Debate Arena milestone checklist
+# Debate Arena milestones
 
-Use [GitHub Issues](https://github.com/realnt/Game-Anything/issues) for the latest assignees, status and evidence. These boxes describe a short milestone, not a second issue tracker.
+Use [GitHub Issues](https://github.com/realnt/Game-Anything/issues) for live ownership and status. These are the next verifiable steps, not a second backlog.
 
-## 18 December 2026 · Current milestone
+## Next milestone
 
-- [ ] **P1 · [#64](https://github.com/realnt/Game-Anything/issues/64) · Physical QA.** Match the live build, then use touch in Chinese and English through all three cases. Check the file drawer, cancel, one confirmed mismatch, correction, council vote, reload and resume. Record device, browser, build and results per case. Keep failures open. Browser automation and release evidence are separate.
-- [ ] **P2 · [#77](https://github.com/realnt/Game-Anything/issues/77) · Council recommendations.** Review both languages first. On the same weekly audit, let the learner investigate the two waits individually or compare them with the other six. Show the resulting action. Keep two inquiry endings. Regression on both builds precedes separate live checks. Work can proceed alongside [#64](https://github.com/realnt/Game-Anything/issues/64) with each run tied to its build.
-- [ ] **Optional observation.** Ask what the record supports, what remains uncertain and whether the learner wanted to finish. Keep anonymous observations separate from software checks.
+- [ ] [#102](https://github.com/realnt/Game-Anything/issues/102) · Review the bilingual four-stage evidence chain and a supported/rejected argument for each of the three policy choices before changing Case 01.
+- [ ] [#102](https://github.com/realnt/Game-Anything/issues/102) · Implement and verify the approved lunch-break case on web and disconnected offline builds. Preserve saved IDs and progress; reject confounded causal claims in both languages.
+- [ ] [#91](https://github.com/realnt/Game-Anything/issues/91) · Restore an interrupted hearing without refilling shields or spending help twice.
+- [ ] [#95](https://github.com/realnt/Game-Anything/issues/95) · After #91 has a verified checkpoint, align the recommended action on the cover, hub and verdict.
+- [ ] [#93](https://github.com/realnt/Game-Anything/issues/93) · Make testimony and actions reachable on both screen sizes without losing courtroom character or keyboard access.
+- [ ] [#64](https://github.com/realnt/Game-Anything/issues/64) · Verify the identified live build on physical phones in both languages. Simulated touch does not close this gate.
+- [ ] [#97](https://github.com/realnt/Game-Anything/issues/97) · After the revised case and prerequisite checks pass, observe whether learners can state the goal, explain a limit of the evidence and choose to continue. Do not infer this from automation.
 
-## Completed baseline
+## Evidence to preserve
 
-- [x] [#71](https://github.com/realnt/Game-Anything/issues/71) established the contributor documents. [#68](https://github.com/realnt/Game-Anything/issues/68) covered selection, sound, confirmation and optional hub groups.
-- [x] [#61](https://github.com/realnt/Game-Anything/issues/61) added vote resume. [#74](https://github.com/realnt/Game-Anything/issues/74) exposed costs before choosing an inquiry. Keep these as regression checks.
+- [x] [#77](https://github.com/realnt/Game-Anything/issues/77) / [#79](https://github.com/realnt/Game-Anything/pull/79) · Two defensible audit responses earn the same council ending.
+- [x] [#94](https://github.com/realnt/Game-Anything/issues/94) / [#101](https://github.com/realnt/Game-Anything/pull/101) · Bilingual feedback identifies a reasoning gap without revealing the answer. Released and checked on the live build.
+- [x] [#96](https://github.com/realnt/Game-Anything/issues/96) / [#100](https://github.com/realnt/Game-Anything/pull/100) · The Guide distinguishes exposure from actual practice. Released and checked on the live build.
+- [x] [#92](https://github.com/realnt/Game-Anything/issues/92) / [#103](https://github.com/realnt/Game-Anything/pull/103) · Both evidence entry points share one cancellable commitment. [Production verification at `eb4785b`](https://github.com/realnt/Game-Anything/issues/92#issuecomment-7943925614) matched the deployed assets and replayed the affected paths. #92 is closed.
+
+[#80](https://github.com/realnt/Game-Anything/issues/80) remains the umbrella for first-use rules and presentation. #87–#90 are input reports, not independent approval to ship every suggestion.

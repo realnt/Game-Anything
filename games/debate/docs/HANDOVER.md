@@ -1,6 +1,6 @@
 # Debate Arena handover
 
-Baseline reviewed on 2026-12-18. For current state, check the active branch, open issues, and the actual production build separately.
+Baseline reviewed on 2026-12-22. For current state, check the active branch, open issues, and the actual production build separately.
 
 ## Decisions that matter
 
@@ -9,10 +9,10 @@ Baseline reviewed on 2026-12-18. For current state, check the active branch, ope
 - **Keep two delivery formats from one source.** The active source is [the editable campaign](../standalone/Debate-Arena-v2.8.html) on `debate/unified-v2.8`; `main` and [older entries](../RUN.md#earlier-homework-level-prototype) are different. The older content-book exporter does not export the campaign.
 - **Do not overstate verification.** A regression can show a route works. Learner interest or learning transfer requires actual observation. Phone-sized Chromium is not a physical-phone run.
 
-## Resume from here · 2026-12-18
+## Resume here · 2026-12-22
 
-1. Campaign head reviewed at `1c75fa4`. [#68](https://github.com/realnt/Game-Anything/issues/68) and [#74](https://github.com/realnt/Game-Anything/issues/74) record previous production browser checks. The audit and morning observation each currently accept one minute. This planning review inspected source and evidence only.
-2. [#64](https://github.com/realnt/Game-Anything/issues/64) remains open for physical phones. Check the [live game](https://debate-arena-53t.pages.dev/) against its deployment before testing. Use a clean profile without removing existing saves.
-3. [#77](https://github.com/realnt/Game-Anything/issues/77) defines the next audit choice. A second supported recommendation is planned. Preserve the other inquiry and the two stored endings. No human learning outcome has been established.
+Campaign branch `debate/unified-v2.8`, checked at `eb4785b`. [#94](https://github.com/realnt/Game-Anything/issues/94), [#96](https://github.com/realnt/Game-Anything/issues/96) and [#92](https://github.com/realnt/Game-Anything/issues/92) are closed with live evidence. For the two-entry confirmation from [#103](https://github.com/realnt/Game-Anything/pull/103), see the [matched production assets and 12 replay checks](https://github.com/realnt/Game-Anything/issues/92#issuecomment-7943925614). None of these releases delivers the new Case 01.
 
-Use the [milestone checklist](TASKS.md) and [contributor guide](../AGENTS.md).
+The Case 01 decision is **made**: [#102](https://github.com/realnt/Game-Anything/issues/102) defines 《消失的午休》, its four evidence checks and three defensible policy choices. Start with bilingual evidence and positive/negative verdict examples. The existing case still plays until that change is independently verified and released. Coordinate shared-source edits with #91–#93; keep [#95](https://github.com/realnt/Game-Anything/issues/95) behind #91’s checkpoint.
+
+Keep formal deployment, [physical phones (#64)](https://github.com/realnt/Game-Anything/issues/64) and [learner observation (#97)](https://github.com/realnt/Game-Anything/issues/97) separate. See the [checklist](TASKS.md) and [contributor guide](../AGENTS.md).
