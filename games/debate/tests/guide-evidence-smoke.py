@@ -66,7 +66,6 @@ def exercise(browser, width, en):
     if width == 390:
         hit('#btn-mob-ev')
     hit('[data-pres-ev="ev_schedule_notice"]')
-    hit('#present-submit')
     hit('[data-field="1"]')
     hit('#quote-field')
     p.reload()

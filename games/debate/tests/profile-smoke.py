@@ -48,7 +48,6 @@ def exercise(page, width, lang, path):
     if width==390:
         hit('#btn-mob-ev')
     hit('[data-pres-ev=ev_schedule_notice]')
-    hit('#present-submit')
     hit('[data-field="1"]')
     hit('#quote-field')
     earned=scores()
@@ -102,7 +101,6 @@ def exercise(page, width, lang, path):
     if width==390:
         hit('#btn-mob-ev')
     hit('[data-pres-ev=ev_schedule_notice]')
-    hit('#present-submit')
     hit('[data-field="1"]')
     hit('#quote-field')
     assert loc('.margin-note bdi').inner_text()==custom

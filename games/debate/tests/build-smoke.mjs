@@ -122,18 +122,41 @@ try {
     await page.locator('#present-confirm').waitFor({ state: 'detached' });
     await unchanged();
     if (width === 1280) assert(await page.locator(present).evaluate(e => document.activeElement === e));
-    await hit(present);
-    await hit('#present-submit');
+    // #92: identical testimony and exhibit through Objection must present the
+    // same pre-commit UI; the wrong choice may not reveal itself by routing.
+    if (width === 390) await hit('#btn-close-drawer');
+    await hit('#btn-obj');
+    assert(await dialog.isVisible());
+    assert.equal(await page.locator('#present-statement').textContent(), `“${testimony}”`);
+    assert.equal(await page.locator('#present-record').textContent(), exhibit);
+    assert.equal(await dialog.locator('[data-field]').count(), 2);
+    assert.equal(await dialog.locator('#present-submit').count(), 0);
+    await hit('[data-field="0"]');
+    assert.equal(await label('#shield-count'),'3/3');
+    if (width === 390) {
+      const oldURL=page.url();
+      await page.goBack();
+      await dialog.waitFor({state:'detached'});
+      assert.equal(page.url(),oldURL);
+      assert.equal(await label('#shield-count'),'3/3');
+      assert.equal(await progress(),beforeProgress);
+      assert.equal(await page.locator(score).getAttribute('aria-pressed'),'true');
+      assert(await page.locator('#btn-obj').evaluate(el=>el===document.activeElement));
+      await hit('#btn-obj');
+      await hit('[data-field="0"]');
+    }
+    await hit('#quote-field');
     assert.equal(await label('#shield-count'), '2/3');
     assert.equal(await page.locator('#btn-next-stage').count(), 0);
     assert.notEqual(await page.locator('#audience').innerText(), before);
-    // Explicitly confirming a valid record still leads to its citation puzzle and persists the ruling.
+    // A valid record has the same two-field picker; citing once persists the ruling.
     await hit(`[data-sidx="${target}"]`);
     if (width === 390) await hit('#btn-mob-ev');
     await hit('[data-pres-ev="ev_schedule_notice"]');
     assert.equal(await page.locator('#present-statement').textContent(), `“${stage.statements[target].text[lang]}”`);
-    await hit('#present-submit');
     assert(await page.locator('#paper-title').isVisible());
+    assert.equal(await dialog.locator('[data-field]').count(), 2);
+    assert.equal(await dialog.locator('#present-submit').count(), 0);
     // #80: an incorrect citation must not unlock Continue or spend another shield.
     await hit('[data-field="0"]');
     await hit('#quote-field');
@@ -174,7 +197,6 @@ try {
     await hit('#btn-hold');
     if (width === 390) await hit('#btn-mob-ev');
     await hit('[data-pres-ev="ev_tutoring_schedule"]');
-    await hit('#present-submit');
     await hit('[data-field="0"]');
     await hit('#quote-field');
     for (const id of ['s2_c_ok', 's2_e_ok', 's2_r_bad']) await hit('[data-cid="' + id + '"]');

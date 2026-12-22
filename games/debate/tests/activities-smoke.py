@@ -46,7 +46,6 @@ def exercise(page, width, lang):
     if width < 768:
         click('#btn-mob-ev')
     click('[data-pres-ev="ev_schedule_notice"]')
-    click('#present-submit')
     click('#quote-field')
     assert loc('.paper [role=status]').inner_text()
     click('[data-field="0"]')

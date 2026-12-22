@@ -27,9 +27,10 @@ def exercise(browser, width, en):
         if width==390:
             hit('#btn-mob-ev')
         hit('[data-pres-ev="ev_'+key+'"]')
-        hit('#present-submit')
-        if field is not None:
-            hit('[data-field="'+str(field)+'"]')
+        if loc('#present-submit').count():
+            hit('#present-submit')
+        else:
+            hit('[data-field="'+str(0 if field is None else field)+'"]')
             hit('#quote-field')
 
     def expect(zh, english, cost, speaker='witness'):

@@ -5337,55 +5337,127 @@ function startTrialCase(cData,lead=null) {
  }
 
  // Confirm direct Case File submissions before any scoring, telemetry or exhibit puzzle.
- function confirmPresentation(evId) {
- const c = state.caseData;
- const st = c.stages[state.stageIdx];
- const sm = st.statements[state.stmtIdx];
- const ev = c.evidence.find(e => e.id === evId);
- if (!ev || !state.unlockedEv.has(evId) || state.phase !== "cross" || !state.credit.remaining ||
-     document.getElementById("present-confirm")) return;
 
- const d = document.createElement("dialog");
- d.id = "present-confirm";
- d.className = "paper";
- d.setAttribute("aria-labelledby", "present-confirm-title");
- d.setAttribute("aria-describedby", "present-confirm-context");
- d.innerHTML = `
- <h3 id="present-confirm-title">${ui("出示这份材料？", "Present this record?")}</h3>
- <div class="present-context" id="present-confirm-context">
- <p><strong>${ui("针对的证词：", "Statement challenged: ")}</strong><span id="present-statement"></span></p>
- <p><strong>${ui("出示的材料：", "Record to present: ")}</strong><span id="present-record"></span></p>
- <p>${ui("如果这份材料不能反驳这条证词，可能会扣 1 枚信誉盾。", "If this record does not challenge this statement, you may lose 1 credibility shield.")}</p>
- </div>
- <div class="present-actions">
- <button class="btn-secondary" id="present-cancel" autofocus>${ui("取消", "Cancel")}</button>
- <button class="btn-primary" id="present-submit">${ui("确认出示", "Confirm Present")}</button>
- </div>`;
- d.querySelector("#present-statement").textContent = `“${t(sm.text)}”`;
- d.querySelector("#present-record").textContent = t(ev.title);
- const close = () => {
- if (d.open && typeof d.close === "function") d.close();
- d.remove();
+function presentationSize(c, st) {
+ if (c.id === 'case_half_hour_morning' && ['stage_1_scope','stage_2_scores'].includes(st.id)) return 1;
+ if ((c.id === 'case_phantom_surge' && st.id === 'ps_s4') ||
+     (c.id === 'case_four_day' && st.id === 'fd_s3')) return 2;
+ return 0;
+}
+// The stage sets the interaction, not the correct answer. All unlocked records
+// in a citation stage offer the same number of fields, drawn from that record.
+function presentationFields(id) {
+ const fields = {
+  ev_score_table:[['试点班均分 · 72 → 80','Pilot average · 72 → 80'],['对照班均分 · 72 → 74','Control average · 72 → 74']],
+  ev_schedule_notice:[['调整幅度 · 晚半小时到校','Change · Arrive 30 minutes later'],['适用范围 · 仅试点班，其他班照旧','Scope · Pilot class only. All other classes unchanged.']],
+  ev_tutoring_schedule:[['新增课程 · 仅试点班每周多两次课后辅导','Added sessions · Only the pilot class had two extra tutoring sessions each week.'],['日期节选 · 第一周周三、第二周周五','Dates include · Week 1 Wednesday and Week 2 Friday']],
+  ev_ban_notice:[['地点 · 核心区两条主干道','Where · Two core avenues'],['时间 · 工作日 07:00–19:00','When · Weekdays 07:00–19:00'],['例外 · 物流货车凭证在午间补货','Exception · Permitted delivery vans may restock at midday']],
+  ev_sensors:[['计数 · 线圈统计四轮车辆','Count · Loop sensors count four-wheeled vehicles'],['已核对 · 午间车辆中 74% 是获准配送的货车','Verified · 74% of midday vehicles were permitted delivery vans'],['未核实 · 其余午间车辆的通行资格','Unchecked · Permits for the remaining midday vehicles']],
+  ev_subway:[['客流 · 运力达 118%','Load · 118% of capacity'],['班次 · 三周信号升级期间削减 30%','Service · 30% fewer trains during the three-week signal upgrade'],['转移客流 · 禁车令带来的新增客流占 4%','Rider shift · The ban accounted for a 4% increase']],
+  ev_retail:[['日间 · 同一批商户营收增加 14%','Daytime · The same shops earned 14% more'],['全月 · 总营收下降 9%','Whole month · Overall revenue fell 9%'],['范围 · 未记录顾客人数','Scope · Customer counts were not recorded']],
+  ev_emergency:[['调度单 · 周二 09:10，救护车 A17 出发。','Dispatch · Tuesday 09:10, ambulance A17 departed.'],['核心区入口 · 周二 09:12，A17 已通过。','Core gate · Tuesday 09:12, A17 passed.'],['豁免条例 · 急救车辆获准通行。','Charter · Emergency vehicles are permitted.']],
+  ev_chamber_memo:[['假设 · 单位小时产出恒定','Assumption · Hourly output stays constant'],['工时 · 减少 20%','Hours · A 20% reduction'],['推算 · 总产出与营收同步下降 20%','Projection · Output and revenue both fall 20%']],
+  ev_ukpilot:[['样本 · 61 家企业试行六个月','Sample · 61 firms over six months'],['营收 · 平均增长 1.4%','Revenue · Up 1.4% on average'],['后续 · 92% 企业选择保留四天制','Afterwards · 92% chose to keep the four-day week']],
+  ev_meetings:[['工时 · 每周 32 小时','Hours · 32 hours per week'],['会议 · 削减 4.5 小时冗余例会','Meetings · 4.5 fewer hours of redundant meetings'],['安排 · 设立深度专注时段','Schedule · Quiet focus blocks']],
+  ev_stagger:[['甲组班表 · 周一至周四，每天覆盖三个八小时班次。','Team A rota · Mon–Thu, all three eight-hour shifts daily.'],['乙组班表 · 周四至周日，每天覆盖三个八小时班次。','Team B rota · Thu–Sun, all three eight-hour shifts daily.'],['通知 · 医院要求全天开放。','Memo · The hospital requires continuous coverage.']],
+  ev_ford1926:[['年份 · 1926 年','Year · 1926'],['工时 · 每周六天 48 小时缩到五天','Hours · Six days and 48 hours reduced to five days'],['结果 · 工业产出与消费支出上升','Outcome · Industrial output and spending rose']]
  };
- d.addEventListener("close", () => d.remove(), { once: true });
- d.querySelector("#present-cancel").onclick = close;
- d.querySelector("#present-submit").onclick = () => {
- close();
- if (state.caseData !== c || c.stages[state.stageIdx] !== st || st.statements[state.stmtIdx] !== sm) return;
- presentEvidence(evId);
+ return (fields[id] || []).map(([zh,en]) => ui(zh,en));
+}
+let presentationBackClose = null, pendingPresentationBack = false;
+function armPresentationBack() {
+ if(!presentationBackClose || pendingPresentationBack || typeof history.pushState!=='function') return;
+ try{if(!history.state?.debatePresentation)history.pushState({debatePresentation:true},'')}
+ catch{/* Local files without the History API retain Cancel and Escape. */}
+}
+window.addEventListener('popstate',()=>{
+ if(pendingPresentationBack){pendingPresentationBack=false;armPresentationBack();return}
+ presentationBackClose?.();
+});
+function confirmPresentation(evId, opener) {
+ const c = state.caseData, st = c.stages[state.stageIdx], sm = st.statements[state.stmtIdx];
+ const ev = c.evidence.find(e => e.id === evId);
+ if (!ev || !state.unlockedEv.has(evId) || state.phase !== 'cross' || !state.credit.remaining ||
+     document.getElementById('present-confirm')) return;
+ const size = presentationSize(c,st), fields = size ? presentationFields(evId) : [];
+ // Unknown/custom records can quote their own displayed text, never another record's facts.
+ if (size && !fields.length) fields.push(t(ev.title),t(ev.desc));
+ const d = document.createElement('dialog');
+ d.id='present-confirm'; d.className='paper';
+ d.setAttribute('aria-labelledby','present-confirm-title');
+ d.setAttribute('aria-describedby','present-confirm-context');
+ d.innerHTML=`<h3 id="present-confirm-title">${ui('出示这份材料？','Present this record?')}</h3>
+ <div class="present-context" id="present-confirm-context">
+ <p><strong>${ui('针对的证词：','Statement challenged: ')}</strong><span id="present-statement"></span></p>
+ <p><strong>${ui('出示的材料：','Record to present: ')}</strong><span id="present-record"></span></p>
+ <p>${ui('如果这份材料不能反驳这条证词，可能会扣 1 枚信誉盾。','If this record does not challenge this statement, you may lose 1 credibility shield.')}</p></div>
+ ${size?`<p id="${size===2?'joint-title':'paper-title'}">${size===2?ui('标记两份能相互印证的记录。','Pin two records that work together.'):ui('标出你要引用的一栏。','Mark the field you want to quote.')}</p>
+ <div class="citation-fields"></div><p role="status"></p>`:''}
+ <div class="present-actions"><button class="btn-secondary" id="present-cancel" autofocus>${ui('取消','Cancel')}</button>
+ <button class="btn-primary" id="${size?'quote-field':'present-submit'}">${size===2?ui('联合出示','Present pair'):size===1?ui('引用','Cite field'):ui('确认出示','Confirm Present')}</button></div>`;
+ d.querySelector('#present-statement').textContent=`“${t(sm.text)}”`;
+ d.querySelector('#present-record').textContent=t(ev.title);
+ const selected = new Set(), status = d.querySelector('[role=status]');
+ for (const i of size===2?shuffle(indices(fields.length)):indices(fields.length)) {
+  const b=document.createElement('button');
+  b.dataset.field=i; b.textContent=fields[i]; b.setAttribute('aria-pressed','false');
+  b.onclick=()=>{
+   if(selected.has(i)) selected.delete(i);
+   else {if(selected.size===size) selected.delete(selected.values().next().value); selected.add(i)}
+   for(const f of d.querySelectorAll('[data-field]'))f.setAttribute('aria-pressed',String(selected.has(Number(f.dataset.field))));
+   status.textContent=size===2?selected.size+'/2':'';
+  };
+  d.querySelector('.citation-fields').append(b);
+ }
+ let closed=false;
+ const onBack=()=>finish(false,true);
+ const finish=(commit,fromBack=false)=>{
+  if(closed)return;
+  closed=true;
+  if(presentationBackClose===onBack)presentationBackClose=null;
+  if(d.open && typeof d.close==='function')d.close();
+  d.remove();
+  if(!fromBack && !pendingPresentationBack && history.state?.debatePresentation===true){
+   pendingPresentationBack=true;
+   try{history.back()}catch{pendingPresentationBack=false}
+  }
+  if(commit && state.caseData===c && c.stages[state.stageIdx]===st && st.statements[state.stmtIdx]===sm) presentEvidence(evId);
+  else if(opener?.isConnected)opener.focus({preventScroll:true});
+ };
+ d.addEventListener('cancel',e=>{e.preventDefault();finish(false)});
+ d.addEventListener('close',()=>finish(false),{once:true});
+ d.querySelector('#present-cancel').onclick=()=>finish(false);
+ d.querySelector(size?'#quote-field':'#present-submit').onclick=()=>{
+  if(selected.size!==size){
+   status.textContent=shieldStatus('free',state.credit.remaining)+' · '+(size===2?ui('请标记两份记录。','Mark two entries first.'):ui('哪一栏能核对这句话？','Which field checks the claim?'));
+   return;
+  }
+  // Grade the field only after commitment, retaining free retries for a
+  // mismatched quote. A wrong record still follows the existing shield rules.
+  if(size && evId===st.requiredEvidenceId){
+   const valid=size===2?(selected.has(0)&&selected.has(1)):selected.has(evId==='ev_schedule_notice'?1:0);
+   if(!valid){
+    const hint=size===2?(evId==='ev_emergency'?ui('通行许可不等于实际通过。核对车号。','Permission is not passage. Match the vehicle IDs.'):ui('要求不等于排班。哪几天还缺人？','A requirement is not a rota. Which days are missing?')):evId==='ev_schedule_notice'?ui('分钟数告诉你推迟了多久。谁改了时间？','Minutes tell us how long. Who changed schedules?'):ui('日期说明何时辅导。两班还差在哪？','Dates tell us when. What else differed between classes?');
+    status.textContent=shieldStatus('free',state.credit.remaining)+' · '+hint;
+    return;
+   }
+  }
+  finish(true);
  };
  document.body.append(d);
- if (typeof d.showModal === "function") d.showModal();
- else { d.open = true; d.querySelector("#present-cancel").focus(); }
- }
+ if(typeof d.showModal==='function')d.showModal(); else d.open=true;
+ d.querySelector('#present-cancel').focus({preventScroll:true});
+ // In narrow browsers Back dismisses the picker without leaving the hearing.
+ if(window.innerWidth<768){presentationBackClose=onBack;armPresentationBack()}
+}
 
- function presentEvidence(evId,cited=false) {
+ function presentEvidence(evId) {
  if(!state.credit.remaining)return;
  const st = state.caseData.stages[state.stageIdx];
  const sm = st.statements[state.stmtIdx];
  if (!evId || !state.unlockedEv.has(evId) || state.phase!=="cross") return;
- if(!cited && ['ev_emergency','ev_stagger'].includes(evId) && st.requiredEvidenceId===evId)return jointExhibit(evId);
- if(!cited && state.caseData.id===BUILTIN_CASES[0].id && state.stageIdx<2 && evId===st.requiredEvidenceId)return examine(evId);
+
+
  state.room="present";Audio.theme(2);
  const slog = ensureLog(st.id);
  if (!slog.firstPresentedEvidenceId) slog.firstPresentedEvidenceId = evId;
@@ -6149,43 +6221,6 @@ function stamps(c,i){
  if((i===1&&hearingEndings().length===4)||(i===2&&[0,1].every(k=>localStorage.getItem('debate28_city_'+k)==='1')))names.push(ui('全结局','All Endings Found'));
  return names.map(n=>`<span class="seal">✓ ${n} · ${byline()}</span>`).join('')
 }
-function examine(id){
- const first=id==='ev_schedule_notice';
- const fields=first?[
-  ui('调整幅度 · 晚半小时到校','Change · Arrive 30 minutes later'),
-  ui('适用范围 · 仅试点班，其他班照旧','Scope · Pilot class only. All other classes unchanged.')
- ]:[
-  ui('新增课程 · 仅试点班每周多两次课后辅导','Added sessions · Only the pilot class had two extra tutoring sessions each week.'),
-  ui('日期节选 · 第一周周三、第二周周五','Dates include · Week 1 Wednesday and Week 2 Friday')
- ];
- const key=first?1:0;
- const d=document.createElement('dialog');
- d.className='paper';d.setAttribute('aria-labelledby','paper-title');
- d.innerHTML=`<h3 id="paper-title">${t(state.caseData.evidence.find(e=>e.id===id).title)}</h3>
- <p>${ui('标出你要引用的一栏。','Mark the field you want to quote.')}</p>
- ${fields.map((f,i)=>`<button data-field="${i}" aria-pressed="false">${f}</button>`).join('')}
- <p role="status"></p><button class="btn-primary" id="quote-field">${ui('引用','Cite field')}</button>
- <button class="btn-secondary" id="cancel-field">${ui('返回','Back')}</button>`;
- document.body.append(d);
- d.onclose=()=>d.remove();
- let choice=-1;
- d.querySelectorAll('[data-field]').forEach(b=>b.onclick=()=>{
-  choice=+b.dataset.field;
-  for(const f of d.querySelectorAll('[data-field]'))f.setAttribute('aria-pressed',String(f===b));
-  d.querySelector('p[role]').textContent=''
- });
- d.querySelector('#cancel-field').onclick=()=>d.close();
- d.querySelector('#quote-field').onclick=()=>{
-  if(choice!==key){
-   const hint=choice<0?ui('哪一栏能核对这句话？','Which field checks the claim?'):
-    first?ui('分钟数告诉你推迟了多久。谁改了时间？','Minutes tell us how long. Who changed schedules?'):ui('日期说明何时辅导。两班还差在哪？','Dates tell us when. What else differed between classes?');
-   d.querySelector('p[role]').textContent=shieldStatus('free',state.credit.remaining)+' · '+hint;
-   return
-  }
-  d.close();d.remove();presentEvidence(id,true)
- };
- if(d.showModal)d.showModal();else{d.open=true;d.close=()=>d.remove()}
-}
 function partner(){
  const tips=[
  ui('先数班级。时间变了多久和谁改了时间，是两件事。','Count classes first. How late and who started late are different questions.'),
@@ -6209,45 +6244,6 @@ function responseScene(col){
  show(0);setTimeout(()=>show(1),780);setTimeout(()=>show(2),1560)
 }
 
-function jointExhibit(id){
- const city=id==='ev_emergency';
- const records=city?[
-  ui('调度单 · 周二 09:10，救护车 A17 出发。','Dispatch · Tuesday 09:10, ambulance A17 departed.'),
-  ui('核心区入口 · 周二 09:12，A17 已通过。','Core gate · Tuesday 09:12, A17 passed.'),
-  ui('豁免条例 · 急救车辆获准通行。','Charter · Emergency vehicles are permitted.')
- ]:[
-  ui('甲组班表 · 周一至周四，每天覆盖三个八小时班次。','Team A rota · Mon–Thu, all three eight-hour shifts daily.'),
-  ui('乙组班表 · 周四至周日，每天覆盖三个八小时班次。','Team B rota · Thu–Sun, all three eight-hour shifts daily.'),
-  ui('通知 · 医院要求全天开放。','Memo · The hospital requires continuous coverage.')
- ];
- const d=document.createElement('dialog');
- d.className='paper';d.setAttribute('aria-labelledby','joint-title');
- const selected=new Set();
- d.innerHTML=`<h3 id="joint-title">${city?ui('哪辆急救车通过了？','Which emergency vehicle got through?'):ui('如何覆盖一整周？','How is the entire week covered?')}</h3>
- <p>${ui('标记两份能相互印证的记录。','Pin two records that work together.')}</p>
- ${shuffle(indices(3)).map(i=>`<button data-field="${i}" aria-pressed="false">${records[i]}</button>`).join('')}
- <p role="status"></p><button class="btn-primary" id="quote-field">${ui('联合出示','Present pair')}</button>
- <button class="btn-secondary" id="cancel-field">${ui('返回','Back')}</button>`;
- document.body.append(d);
- d.onclose=()=>d.remove();
- const status=d.querySelector('[role=status]');
- d.querySelectorAll('[data-field]').forEach(b=>b.onclick=()=>{
-  const k=+b.dataset.field;
-  if(selected.has(k))selected.delete(k);
-  else{if(selected.size===2)selected.delete(selected.values().next().value);selected.add(k)}
-  for(const f of d.querySelectorAll('[data-field]'))f.setAttribute('aria-pressed',String(selected.has(+f.dataset.field)));
-  status.textContent=selected.size+'/2'
- });
- d.querySelector('#cancel-field').onclick=()=>d.close();
- d.querySelector('#quote-field').onclick=()=>{
-  if(!selected.has(0)||!selected.has(1)){
-   const hint=city?ui('通行许可不等于实际通过。核对车号。','Permission is not passage. Match the vehicle IDs.'):ui('要求不等于排班。哪几天还缺人？','A requirement is not a rota. Which days are missing?');
-   status.textContent=shieldStatus('free',state.credit.remaining)+' · '+hint;return
-  }
-  d.close();d.remove();presentEvidence(id,true)
- };
- if(d.showModal)d.showModal();else{d.open=true;d.close=()=>d.remove()}
-}
 // Bilingual activities. Persist only earned results, never in-progress answer keys.
 const labNames=['错在哪？搭建谬误|Build a Fallacy','餐桌协商|Dinner at home','太阳上的斑点|Galileo’s sunspots','换位答辩|Flip the Bench','五场连审|Five hearings','限时辨析|Fallacy Rush','每日一辩|Daily Debate','八项辨析|Guided practice','推理链 · 进阶搭建|Argument lab · Advanced','苏格拉底的申辩|Socrates’ defence','变更案情|Changed facts','下一次晚餐|Next dinner','听证前 · 校园走访|Before the hearing · Campus visit','找出跳步|Find the missing link'];
 const L=s=>s.split('|')[lang==='zh'?0:1];
@@ -7488,7 +7484,7 @@ function renderTrial(preserveText) {
  renderSide();
  body.querySelector(`[data-sel-ev="${CSS.escape(b.dataset.selEv)}"]`)?.focus({preventScroll:true});
  });
- body.querySelectorAll("[data-pres-ev]").forEach(b => b.onclick = () => confirmPresentation(b.dataset.presEv));
+ body.querySelectorAll("[data-pres-ev]").forEach(b => b.onclick = () => confirmPresentation(b.dataset.presEv,b));
  } else {
  body.innerHTML = state.recordDiffs.length
  ? state.recordDiffs.map((d, i) => `
@@ -7555,7 +7551,7 @@ function renderTrial(preserveText) {
  if (obj) obj.onclick = () => {
  if (window.innerWidth < 768 && !state.selectedEvId) { state.mobileDrawerOpen = true; renderSide(); return; }
  if (!state.selectedEvId) { state.credit.notice=null; state.feedback = { kind: "error", text: { zh: "请先在案卷中选中一份材料，再点击“异议！”。", en: "Select a record in the Case File first." } }; render(true); announceDecision(document.getElementById('stage-col')); return; }
- presentEvidence(state.selectedEvId);
+ confirmPresentation(state.selectedEvId,obj);
  };
 
  const mode = getStageMode(state.stageIdx);
