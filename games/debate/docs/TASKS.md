@@ -2,13 +2,17 @@
 
 Use [GitHub Issues](https://github.com/realnt/Game-Anything/issues) for the latest assignees, status and evidence. These boxes describe a short milestone, not a second issue tracker.
 
-## 18 December 2026 · Current milestone
+## 22 December 2026 · Current milestone
 
-- [ ] **P1 · [#64](https://github.com/realnt/Game-Anything/issues/64) · Physical QA.** Match the live build, then use touch in Chinese and English through all three cases. Check the file drawer, cancel, one confirmed mismatch, correction, council vote, reload and resume. Record device, browser, build and results per case. Keep failures open. Browser automation and release evidence are separate.
-- [ ] **P2 · [#77](https://github.com/realnt/Game-Anything/issues/77) · Council recommendations.** Review both languages first. On the same weekly audit, let the learner investigate the two waits individually or compare them with the other six. Show the resulting action. Keep two inquiry endings. Regression on both builds precedes separate live checks. Work can proceed alongside [#64](https://github.com/realnt/Game-Anything/issues/64) with each run tied to its build.
-- [ ] **Optional observation.** Ask what the record supports, what remains uncertain and whether the learner wanted to finish. Keep anonymous observations separate from software checks.
+- [ ] P1 #64 · Verify the identified live build on physical phones in both languages. Keep separate from release and simulation.
+- [ ] P1 #91 · Restore interrupted play safely. P1 #95 follows its checkpoint contract and unifies the recommended action.
+- [ ] P1 #92 · Align presentation and citation. P1 #93 · Keep courtroom actions reachable. Coordinate edits to the shared campaign source.
+- [ ] P1 #94 · Explain mistakes without revealing answers. P2 #96 · Trace practice evidence before updating the Guide.
+- [ ] #97 · Observe the approved first case after the scenario decision and prerequisite checks. Do not infer learner results from automation.
 
-## Completed baseline
+## Existing evidence
 
-- [x] [#71](https://github.com/realnt/Game-Anything/issues/71) established the contributor documents. [#68](https://github.com/realnt/Game-Anything/issues/68) covered selection, sound, confirmation and optional hub groups.
-- [x] [#61](https://github.com/realnt/Game-Anything/issues/61) added vote resume. [#74](https://github.com/realnt/Game-Anything/issues/74) exposed costs before choosing an inquiry. Keep these as regression checks.
+- [x] #77 shipped via #79. Both audit responses earn the same ending.
+- [x] #68 covered hub grouping and direct presentation. #80 has delivered continuation, cost guidance and verdict improvements. Its remaining work is tracked separately.
+
+Keep #87–#90 as sources of findings. Check child scope and writer claims before starting. The new Case 01 premise is still open.
