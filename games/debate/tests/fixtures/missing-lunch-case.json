@@ -130,19 +130,19 @@
     {
       "stage": 4,
       "action": {"zh":"追问「有没有学生觉得自己没受益？」听完再判断。","en":"Ask “Has any student said they didn't benefit?” Hear the account before deciding."},
-      "revision": {"zh":"原话：这次调整人人受益。改口：至少有一名学生亲述自己整体没受益，不能说人人都从中受益。","en":"Original: Everyone benefited from the change. Revised: At least one student reports no overall benefit. I can't claim everybody benefited."},
+      "revision": {"zh":"原话：人人都觉得这次调整对自己有好处。改口：至少有一名学生说自己整体没受益，不能说人人都这么觉得。","en":"Original: Everyone felt the change benefited them. Revised: At least one student reports no overall benefit. I can't say everyone felt that way."},
       "probes": [
         {
           "result": "supported",
           "records": ["ev_lunch_student_account"],
-          "statement": {"zh":"至少有一名学生说自己整体没受益，不能说人人都觉得调整有益。","en":"At least one student reports no overall benefit. Not everyone experienced the change as a benefit."},
+          "statement": {"zh":"至少有一名学生说自己整体没受益，不能说人人都觉得调整有益。","en":"At least one student reports no overall benefit. We can't say everyone felt they benefited."},
           "feedback": null
         },
         {
           "result": "unsupported",
           "records": ["ev_lunch_student_account"],
           "statement": {"zh":"所以所有人都受损。","en":"So everyone was harmed."},
-          "feedback": {"zh":"一个反例能推翻「人人」，不能代表所有人的感受。","en":"One counterexample defeats “everyone”; it doesn't speak for everyone."}
+          "feedback": {"zh":"这份亲述反驳了「人人都觉得受益」，不能说明其他人怎么想，也不能证明所有人受损。","en":"One account refutes “everyone felt they benefited.” It doesn't tell us what others felt or prove everyone was harmed."}
         },
         {
           "result": "unsupported",
@@ -174,7 +174,7 @@
           "result": "irrelevant",
           "records": ["ev_score_table"],
           "reason": {"zh":"有人报告午休不足。先保证午间休息，跟踪午休和下午状态；无法保障就不推。","en":"One student reported insufficient rest. Protect a lunch rest period and track rest and afternoon focus. Don't expand if the safeguard can't be met."},
-          "reply": {"zh":"这里引用的是成绩表，哪一栏记录了学生午后休息的体验？","en":"You cited the scores. Which column records a student's experience of afternoon rest?"}
+          "reply": {"zh":"这里引用的是成绩表，哪一栏记录了学生午休时的体验？","en":"You cited the scores. Which column records a student's experience of rest during lunch?"}
         },
         {
           "result": "overreach",
@@ -191,13 +191,13 @@
         {
           "result": "supported",
           "records": ["ev_lunch_arrival_survey","ev_lunch_student_account"],
-          "reason": {"zh":"多数人想晚到校，却没被问过愿不愿缩短午休；已有学生说自己没受益。现在不能拿这份问卷当作全年级同意。","en":"Most respondents wanted later arrival but weren't asked about shorter lunch. One student reported no benefit. The survey isn't consent to the whole-grade change."},
+          "reason": {"zh":"多数答卷者想晚到校，却没被问过愿不愿缩短午休；已有学生说自己没受益。现在不能拿这份问卷当作全年级同意。","en":"Most respondents wanted later arrival but weren't asked about shorter lunch. One student reported no benefit. The survey isn't consent to the whole-grade change."},
           "reply": {"zh":"委员会暂不推广，改问所有受影响的学生是否接受整套安排。","en":"The council holds off and asks affected students about the entire timetable."}
         },
         {
           "result": "irrelevant",
           "records": ["ev_score_table"],
-          "reason": {"zh":"多数人想晚到校，却没被问过愿不愿缩短午休；已有学生说自己没受益。现在不能拿这份问卷当作全年级同意。","en":"Most respondents wanted later arrival but weren't asked about shorter lunch. One student reported no benefit. The survey isn't consent to the whole-grade change."},
+          "reason": {"zh":"多数答卷者想晚到校，却没被问过愿不愿缩短午休；已有学生说自己没受益。现在不能拿这份问卷当作全年级同意。","en":"Most respondents wanted later arrival but weren't asked about shorter lunch. One student reported no benefit. The survey isn't consent to the whole-grade change."},
           "reply": {"zh":"这份成绩表里，哪里记下了问卷原题或学生的感受？","en":"Where does this exam record give the survey question or a student's experience?"}
         },
         {
@@ -236,6 +236,13 @@
   "compatibility": {
     "retiredEvidenceIds": ["ev_signup_sheet","ev_week1_notice"],
     "newEvidenceIds": ["ev_lunch_arrival_survey","ev_lunch_student_account"],
+    "runtimeGateA7": {
+      "state": "requires_runtime_test",
+      "legacyWin": "case_half_hour_morning/stage_3_signup",
+      "existingSnapshot": "Seed an original sign-up-sheet journal entry and earned win. After upgrade, reload and switch language: its archived exhibit remains the original and the win stays earned.",
+      "bookOnly": "Seed the old book.wins entry without a journal.cases snapshot. After upgrade and reload twice, retain completion and unlocks. Use an explicitly historical snapshot only if recoverable, otherwise a neutral legacy entry. Never backfill the revised survey or student account as previously encountered, presented or earned evidence.",
+      "newRun": "A fresh revised hearing may record the new exhibits only upon actual encounter. Run both older-save checks in both locales before accepting the playable case."
+    },
     "note": "Case ID/earned progress remain stable. Never alias an earlier attendance exhibit to either new record. This review fixture does not read, write or migrate saves."
   }
 }

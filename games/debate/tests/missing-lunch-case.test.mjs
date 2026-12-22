@@ -33,6 +33,14 @@ test('AP-01 bilingual record identity: shared case; no attendance-to-survey alia
     assert.match(byId.get('ev_score_table').text[lang], /72\s*→\s*80.*72\s*→\s*74/);
   }
 });
+// Contract only: exercising a migrated browser save belongs to the playable #102 change.
+test('legacy book-only wins need a separate runtime test before the new case ships', () => {
+  const gate = p.compatibility.runtimeGateA7;
+  assert.equal(gate.state, 'requires_runtime_test');
+  assert.equal(gate.legacyWin, p.caseId + '/stage_3_signup');
+  for (const scenario of ['existingSnapshot','bookOnly','newRun']) assert.ok(gate[scenario]);
+});
+
 test('each hearing has positive and negative probes from exhibits available at that stage', () => {
   assert.deepEqual(p.hearings.map(h => h.stage), [1,2,3,4]);
   const when = {on_file: 1, press_in_stage_2: 2, filed_in_stage_3: 3, press_in_stage_4: 4};
