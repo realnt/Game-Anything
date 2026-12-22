@@ -1,10 +1,10 @@
 """Run offline with Python Playwright and Chrome, optionally pass width and en/zh."""
 from pathlib import Path
 from playwright.sync_api import sync_playwright
-import json, sys
+import json, sys, os
 url=(Path(__file__).resolve().parents[1]/'standalone/Debate-Arena-v2.8.html').as_uri()
 with sync_playwright() as p:
-    browser=p.chromium.launch(channel='chrome')
+    browser=p.chromium.launch(**({'executable_path':os.environ['CHROME_BIN']} if os.environ.get('CHROME_BIN') else {'channel':'chrome'}))
     for width,language in ([(int(sys.argv[1]),sys.argv[2])] if len(sys.argv)>2 else [(w,l) for w in [390,1280] for l in ['zh','en']]):
         page=browser.new_page(viewport=dict(width=width,height=844))
         page.context.set_offline(True)
@@ -42,6 +42,12 @@ with sync_playwright() as p:
             else:
                 assert not page.locator('#btn-dismiss-clerk').count()
             for i,s in enumerate(c['stages']):
+                tabs=page.locator('[data-sidx]')
+                assert tabs.all_inner_texts()==[f"{j+1}. {stmt['tabTitle'][language]}" for j,stmt in enumerate(s['statements'])]
+                assert tabs.first.get_attribute('aria-pressed')=='true'
+                assert tabs.evaluate_all('els=>els.every(e=>e.getBoundingClientRect().height>=44)')
+                assert page.locator('#stage-pill').inner_text()==f'{i+1} / 4'
+                assert page.locator('#shield-count').get_attribute('aria-label')=='3/3'
                 if s['id']=='ps_s3':
                     words='日间销售额肯定也下降' if language=='zh' else 'Daytime sales must have fallen'
                     matches=[j for j,x in enumerate(s['statements']) if words in x['text'][language]]
@@ -50,6 +56,7 @@ with sync_playwright() as p:
                 else:
                     target=next(j for j,x in enumerate(s['statements']) if x['id']==s['targetStatementId'])
                 hit(f'[data-sidx="{target}"]')
+                assert tabs.nth(target).get_attribute('aria-pressed')=='true' and page.locator('[data-sidx][aria-pressed=true]').count()==1
                 if s.get('counterForge'):
                     hit('#btn-hold')
                 if width<768:hit('#btn-mob-ev')
@@ -63,7 +70,7 @@ with sync_playwright() as p:
                         assert page.locator('.paper [role=status]').inner_text() != '2/2'
                         page.locator('[data-field="1"]').click()
                     else:
-                        scope = page.locator('[data-field="1"]').inner_text().startswith(('Scope', '适用范围'))
+                        scope = s['requiredEvidenceId'] == 'ev_schedule_notice'
                         page.locator(f'[data-field="{int(scope)}"]').click()
                     page.locator('#quote-field').click()
                 if s.get('counterForge'):
@@ -72,23 +79,31 @@ with sync_playwright() as p:
                         hit('[data-cid="'+combo[role]+'"]')
                     hit('#btn-submit-forge')
                 assert page.evaluate('document.body.scrollWidth<=innerWidth'),(c['id'],i)
-                assert page.locator('#dialogue-text').inner_text()=='“'+s['recordDiff']['revised'][language]+'”'
-                assert not page.locator('.shout-overlay').count()
-                assert page.locator('#topbar-brand').evaluate("""el=>{
-                    const a=el.getBoundingClientRect(), b=document.querySelector('#dialogue-text').getBoundingClientRect();
-                    return a.bottom<=b.top || b.bottom<=a.top || a.right<=b.left || b.right<=a.left
-                }""")
-                page.locator(".ruling-note p").wait_for(state="visible")
-                assert page.locator('.ruling-note p').inner_text().strip()
-                assert page.locator('#shield-count').get_attribute('aria-label')=='3/3'
-                hit('#btn-next-stage')
+                recap=page.locator(f'.last-ruling[data-completed-index="{i}"]')
+                assert recap.locator('.ruling-revision').inner_text()==s['recordDiff']['revised'][language]
+                assert not page.locator('#btn-next-stage,.shout-overlay').count()
+                assert page.evaluate("""()=>{let e=document.activeElement,b=e.getBoundingClientRect(), h=document.querySelector('header.topbar').getBoundingClientRect();return b.top>=h.bottom-1 && b.top<innerHeight}""")
+                if i<3: assert page.locator('#stage-arrival').evaluate('e=>document.activeElement===e')
+                recap.locator('summary').click()
+                ev=next(x for x in c['evidence'] if x['id']==s['requiredEvidenceId'])
+                assert ev['title'][language] in recap.inner_text() and s['recordDiff']['original'][language] in recap.inner_text()
+                assert recap.locator('.ruling-note p').inner_text().strip()
+                recap.locator('summary').click()
+                if i<3: assert page.locator('#shield-count').get_attribute('aria-label')=='3/3'
             if c==cases[0]:
+                # Finish the new hearing and still play the distinct workshop exercise.
+                assert not page.locator('#btn-to-hub-end').count()
+                hit('[data-policy-stance="oppose_now"]');hit('#policy-next')
+                hit('[data-policy-record="ev_lunch_arrival_survey"]');hit('#policy-next')
+                hit('[data-policy-reason="ask-before-extending"]');hit('#policy-submit')
+                assert page.locator('.policy-result').is_visible()
+                hit('#policy-practice')
                 txt=page.locator('.rv-pair').inner_text()
                 a=2 if '缺页' in txt or 'missing' in txt else 1 if '统一' in txt or 'Required' in txt else 0
                 hit(f'[data-verdict="{a}"]')
                 hit(f'[data-reason="{a}"]')
             assert page.locator('.diff-grid').count()>=4
-            assert page.locator('.ruling-note').count()==4
+            assert page.locator('.diff-grid + .ruling-note').count()==4
             if c['id']=='case_phantom_surge':
                 # #61. Leave before voting and resume after a cold start.
                 assert page.locator('[data-inquiry="0"]').is_visible()

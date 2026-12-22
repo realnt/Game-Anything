@@ -110,7 +110,7 @@ def check(p, w, lang):
     loc('[data-field="1"]').press('Enter')
     loc('#quote-field').press('Enter')
     assert presented == loc('#audience').inner_text()
-    click('#btn-next-stage')
+    assert loc('#stage-pill').inner_text() == '2 / 4'
     assert ('monitor' if lang == 'en' else '值日生') in loc('#dialogue-box').inner_text()
     first = memory()['first']['hasty_generalization']
     lab(1)

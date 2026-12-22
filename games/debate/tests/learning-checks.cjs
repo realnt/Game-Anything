@@ -58,20 +58,20 @@ for(const width of [390,1280])for(const lang of ['zh','en']){
  hit('#btn-settings');hit('#restore-guide');hit('#btn-close-modal');
  hit('[data-story="0"]');assert(q('.clerk-guide'));
  ev('schedule_notice');assert(!q('.clerk-guide')&&!q('.shout-overlay'));
- assert(q('#topbar-brand[data-call="objection"]') && q('#btn-next-stage'));
+ assert(q('#topbar-brand[data-call="objection"]') && q('.last-ruling[data-completed-index="0"]'));
  hit('#btn-back-hub');
  hit('[data-story="2"]');
- ev('sensors');hit('#btn-next-stage');hit('[data-sidx="2"]');hit('#btn-hold');ev('subway');
+ ev('sensors');assert.equal(q('#stage-pill').textContent,'2 / 4');hit('[data-sidx="2"]');hit('#btn-hold');ev('subway');
  for(const k of 'cer')hit('[data-cid="ps2_'+k+'_ok"]');
- hit('#btn-submit-forge');hit('#btn-next-stage');
+ hit('#btn-submit-forge');assert.equal(q('#stage-pill').textContent,'3 / 4');
  // #38 Identify the disputed sentence by meaning, independent of targetStatementId.
  const disputed=lang==='zh'?'日间销售额肯定也下降':'Daytime sales must have fallen';
  const quotes=all('.stmt-dot').map(b=>{b.click();return q('#dialogue-text').textContent});
  assert.equal(quotes.filter(x=>x.includes(disputed)).length,1);
  hit('[data-sidx="'+quotes.findIndex(x=>x.includes(disputed))+'"]');ev('retail');
  assert.equal(q('#shield-count').getAttribute('aria-label'),'3/3');
- assert(q('.diff-col.orig').textContent.includes(disputed));
- assert(q('.diff-col.rev').textContent.includes('14%'));
+ assert(q('.last-ruling del').textContent.includes(disputed));
+ assert(q('.last-ruling .ruling-revision').textContent.includes('14%'));
  hit('#btn-back-hub');
  // #33–34 independently check which combinations can pass, in every topic.
  const topics=JSON.parse(q('#club-data').textContent);
@@ -114,11 +114,17 @@ for(const width of [390,1280])for(const lang of ['zh','en']){
     for(const role of ['claim','evidence','reasoning'])hit('[data-cid="'+match[role]+'"]');
     hit('#btn-submit-forge')
    }
-   assert.equal(q('#dialogue-text').textContent,'“'+stage.recordDiff.revised[lang]+'”');
-   assert.equal(q('#shield-count').getAttribute('aria-label'),'3/3');
-   hit('#btn-next-stage');
+   assert.equal(q('.last-ruling .ruling-revision').textContent,stage.recordDiff.revised[lang]);
+   if(q('#shield-count'))assert.equal(q('#shield-count').getAttribute('aria-label'),'3/3');
+   assert(!q('#btn-next-stage'));
   }
-  if(q('.rv-pair')){
+  if(c.policyHearing){
+   assert(!q('#btn-to-hub-end'));
+   hit('[data-policy-stance="oppose_now"]');hit('#policy-next');
+   hit('[data-policy-record="ev_lunch_arrival_survey"]');hit('#policy-next');
+   hit('[data-policy-reason="ask-before-extending"]');hit('#policy-submit');
+   assert(q('.policy-result'));hit('#policy-practice');
+   assert(q('.rv-pair'));
    const days=q('.rv-pair').textContent;
    const choice=/缺页|missing/.test(days)?2:/统一|Required/.test(days)?1:0;
    hit('[data-verdict="'+choice+'"]');hit('[data-reason="'+choice+'"]');

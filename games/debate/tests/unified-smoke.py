@@ -8,8 +8,9 @@ url = environ.get('DEBATE_URL', source_url)
 offline = url.startswith('file:')
 with sync_playwright() as p:
     b = p.chromium.launch(executable_path=environ.get('CHROME_BIN')) if environ.get('CHROME_BIN') else p.chromium.launch(channel='chrome')
-    for (w, en) in [(390, True), (390, False), (1280, True), (1280, False)]:
-        g = b.new_page(viewport=dict(width=w, height=844), has_touch=w == 390)
+    sizes=[320] if environ.get('DEBATE_NARROW')=='1' else [390,1280]
+    for w,en in ((w,en) for w in sizes for en in [True,False]):
+        g = b.new_page(viewport=dict(width=w, height=568 if w==320 else 844 if w==390 else 720), has_touch=w < 768)
         g.set_default_timeout(7000)
         errors = []
         g.on('pageerror', lambda e: errors.append(e))
@@ -31,12 +32,16 @@ with sync_playwright() as p:
                     g.locator('[data-field="0"]').click()
                     g.locator('[data-field="1"]').click()
                 else:
-                    scope = g.locator('[data-field="1"]').inner_text().startswith(('Scope', '适用范围'))
+                    scope = x == 'schedule_notice'
                     g.locator(f'[data-field="{int(scope)}"]').click()
                 g.locator('#quote-field').click()
 
+        completed=iter([0,1,2,3]*2)
         def stage():
-            hit('#btn-next-stage')
+            stage_no=next(completed)
+            assert not g.locator('#btn-next-stage').count()
+            assert g.locator(f'.last-ruling[data-completed-index="{stage_no}"] .ruling-revision').is_visible()
+            if stage_no<3: assert g.locator('#stage-pill').inner_text()==f'{stage_no+2} / 4'
 
         def card(x):
             hit('[data-cid=' + x + ']')
@@ -60,15 +65,106 @@ with sync_playwright() as p:
         hit('#btn-submit-forge')
         stage()
         hit('[data-sidx="1"]')
-        ev('signup_sheet')
+        ev('lunch_arrival_survey')
         stage()
         hit('[data-sidx="1"]')
         hit('#btn-hold')
-        ev('week1_notice')
+        ev('lunch_student_account')
         for x in ['r_ok', 'e_ok', 'c_ok']:
             card('s4_' + x)
         hit('#btn-submit-forge')
         stage()
+        assert g.locator('#policy-heading').evaluate('e=>e===document.activeElement')
+        def pick(group, value):
+            item = g.locator(f'[data-policy-{group}="{value}"]')
+            if w < 768: item.tap()
+            else: item.press('Enter')
+        paths = [
+            ('conditional', ['schedule_notice','lunch_student_account'], 'conditional-basis'),
+            ('oppose_now', ['lunch_arrival_survey','lunch_student_account'], 'oppose_now-basis'),
+            ('controlled_pilot', ['score_table','schedule_notice','tutoring_schedule'], 'controlled_pilot-basis'),
+            ('controlled_pilot', ['score_table','tutoring_schedule'], 'compare-like-groups'),
+            ('oppose_now', ['tutoring_schedule','score_table','schedule_notice'], 'compare-like-groups'),
+            ('oppose_now', ['schedule_notice','lunch_arrival_survey'], 'ask-before-extending'),
+        ]
+        for n,(stance,records,reason_id) in enumerate(paths):
+            assert g.locator('#policy-next').is_disabled()
+            pick('stance',stance); hit('#policy-next')
+            if n==0:
+                def reread(keyboard_close=False):
+                    chosen=lambda: g.locator('[data-policy-record][aria-pressed=true],[data-policy-reason][aria-pressed=true]').evaluate_all('els=>els.map(e=>e.getAttribute("data-policy-record")||e.getAttribute("data-policy-reason"))')
+                    saved=chosen();op=g.locator('#policy-file')
+                    if w<768: op.tap()
+                    else: op.press('Enter')
+                    file=g.locator('#side-col')
+                    assert file.is_visible() and '07:30' in file.inner_text() and '16:30' in file.inner_text()
+                    assert ('Only question' if en else '唯一问题') in file.inner_text() and '72 → 80' in file.inner_text()
+                    if w<768:
+                        assert op.get_attribute('aria-expanded')=='true'
+                        if keyboard_close: g.keyboard.press('Escape')
+                        else: g.locator('#btn-close-drawer').tap()
+                        assert op.evaluate('e=>e===document.activeElement') and not file.is_visible()
+                    assert chosen()==saved
+                reread()
+                # Reported playtest: good score and tutoring records, wrong evidence for a lunch safeguard.
+                for x in ('score_table','tutoring_schedule'):pick('record','ev_'+x)
+                hit('#policy-next');pick('reason',reason_id);hit('#policy-submit')
+                gap=g.locator('.decision-feedback').inner_text()
+                assert all(x in gap for x in (['scores','tutoring','rest'] if en else ['成绩','辅导','休息']))
+                assert not g.locator('.policy-result,#to-four').count()
+                assert g.locator('#policy-back').inner_text()==('Revise my evidence' if en else '修改引用材料')
+                assert g.locator('#policy-back').evaluate('''b=>{
+                    const r=b.getBoundingClientRect(), f=document.querySelector('.decision-feedback').getBoundingClientRect();
+                    const top=document.querySelector('header.topbar').getBoundingClientRect().bottom;
+                    return document.activeElement===b && f.top>=top-1 && r.bottom<=innerHeight+1 &&
+                      b.contains(document.elementFromPoint(r.left+r.width/2,r.top+r.height/2))
+                }'''), 'learner must see both the diagnosis and the actual repair target without scrolling'
+                hit('#policy-back')
+                assert sorted(g.locator('[data-policy-record][aria-pressed=true]').evaluate_all('els=>els.map(e=>e.dataset.policyRecord)'))==['ev_score_table','ev_tutoring_schedule']
+                hit('#policy-next')
+                assert g.locator('[data-policy-reason][aria-pressed=true]').get_attribute('data-policy-reason')==reason_id
+                hit('#policy-submit');hit('#policy-rethink')
+                assert g.locator('[data-policy-stance][aria-pressed=true]').get_attribute('data-policy-stance')==stance
+                hit('#policy-next')
+                for x in ('score_table','tutoring_schedule'):pick('record','ev_'+x)
+            if n==2:
+                pick('record','ev_lunch_arrival_survey');hit('#policy-next')
+                pick('reason','ask-before-extending');hit('#policy-submit')
+                assert not g.locator('.policy-result').count(), 'a survey is not a controlled comparison'
+                assert g.locator('.decision-feedback').is_visible()
+                hit('#policy-new-reason');hit('#policy-back');pick('record','ev_lunch_arrival_survey')
+            if n<3:
+                unrelated=['ev_score_table','ev_score_table','ev_lunch_arrival_survey'][n]
+                pick('record',unrelated); hit('#policy-next');pick('reason',reason_id);hit('#policy-submit')
+                assert g.locator('.decision-feedback').is_visible() and not g.locator('#to-four').count()
+                hit('#policy-back');pick('record',unrelated)
+            for x in records: pick('record','ev_'+x)
+            if n==0: pick('record','ev_score_table')
+            hit('#policy-next')
+            pick('reason',stance+'-leap'); hit('#policy-submit')
+            assert g.locator('.decision-feedback .shield-result.free').is_visible()
+            assert not g.locator('#to-four').count()
+            if n==0: assert g.evaluate("localStorage.getItem('debate28_path_1')!=='1'")
+            if n==1:
+                pick('reason','silent-rejection'); hit('#policy-submit')
+                assert g.locator('.decision-feedback').is_visible()
+            if n==2:
+                pick('reason','no-effect'); hit('#policy-submit')
+                assert g.locator('.decision-feedback').is_visible()
+            if n==0:
+                pick('reason',reason_id);reread(keyboard_close=True); hit('#policy-submit')
+                assert g.locator('.decision-feedback').is_visible()
+                hit('#policy-back');pick('record','ev_score_table');hit('#policy-next')
+            pick('reason',reason_id);hit('#btn-lang');hit('#btn-lang')
+            assert g.locator('[data-policy-reason][aria-pressed=true]').count()==1
+            hit('#policy-submit')
+            assert g.locator('.policy-result').is_visible()
+            assert not g.locator('#to-four').count(), 'Class B independent review must precede the case unlock'
+            assert g.evaluate("localStorage.getItem('debate28_path_1')!=='1' && !(JSON.parse(localStorage.debate293_journal||'{}').flags||{}).case_half_hour_morning")
+            assert g.locator('details',has_text='My submitted argument' if en else '我提交的论证').count()>=1
+            assert g.evaluate('document.documentElement.scrollWidth<=innerWidth')
+            if n+1<len(paths): hit('#policy-again')
+        hit('#policy-practice')
         seen = []
         for j in range(3):
             q = g.locator('.rv-pair').inner_text()
@@ -77,29 +173,31 @@ with sync_playwright() as p:
             if j == 0:
                 hit('[data-verdict="' + str((a + 1) % 3) + '"]')
                 wrong_reason = g.locator(f'[data-reason="{a}"]')
-                if w == 390:
+                if w < 768:
                     wrong_reason.tap()
                 else:
                     wrong_reason.press('Enter')
                 assert g.locator('.rv-error').count()
+                assert not g.locator('#to-four').count() and g.evaluate("localStorage.getItem('debate28_path_1')!=='1'")
             hit('[data-verdict="' + str(a) + '"]')
             hit('#btn-lang')
             assert g.locator('[aria-pressed=true][data-verdict]').count() == 1
             hit('#btn-lang')
             assert g.evaluate('document.body.scrollWidth<=innerWidth')
             reason = g.locator(f'[data-reason="{a}"]')
-            if w == 390:
+            if w < 768:
                 reason.tap()
             else:
                 reason.press('Enter')
             # Wait for the deferred document-level keyboard focus fallback.
             g.evaluate("new Promise(done => requestAnimationFrame(() => requestAnimationFrame(done)))")
             # The concluded verdict comes before any optional exercise, including for keyboard users.
-            result = g.locator('.review-result')
+            result = g.locator('.policy-result')
             assert result.locator('p').first.inner_text().strip()
             assert g.locator('.ruling-card > :first-child').evaluate("e => e.matches('.review-result')")
             assert result.locator('[role=heading]').evaluate("e => e === document.activeElement")
             next_case = g.locator('#to-four')
+            assert g.evaluate("localStorage.debate28_path_1==='1' && JSON.parse(localStorage.debate293_journal).flags.case_half_hour_morning===true")
             assert next_case.evaluate("e => { const r = e.getBoundingClientRect(); return r.top >= 0 && r.bottom <= innerHeight; }")
             g.keyboard.press('Tab')
             assert next_case.evaluate("e => e === document.activeElement")
@@ -107,7 +205,7 @@ with sync_playwright() as p:
             assert ('Optional' if en else '选做') in g.locator('#after-school').inner_text()
             if j != 2:
                 hit('#swap-file')
-        assert g.locator('.review-result p').count() == 3
+        assert g.locator('.review-result:not(.policy-result) p').count() == 3
         print(w, 'English' if en else 'Chinese', seen, errors)
         assert g.locator('#flip-now').count()
         for attempt in range(2):
@@ -130,7 +228,10 @@ with sync_playwright() as p:
         assert len(set(seen)) == 3 and (not errors)
         # Stay in the same tab and follow the actual story buttons.
         hit('#to-four')
+        mobile_topics=['Nightly totals','Unfinished work','Across the week','Morning seats'] if en else ['每晚总数','未完作业','五晚记录','早辅座位']
+        assert g.locator('[data-q]').all_inner_texts()==[f'{i+1}. {title}' for i,title in enumerate(mobile_topics)]
         hit('[data-q="2"]')
+        assert g.locator('[data-q="2"]').get_attribute('aria-pressed')=='true'
         hit('#ask')
         hit('[data-file="key"]')
         hit('[data-file="register"]')
@@ -166,7 +267,7 @@ with sync_playwright() as p:
                 hit('#btn-submit-forge')
             stage()
         def activate(item):
-            if w == 390:
+            if w < 768:
                 item.tap()
             else:
                 item.focus()
@@ -275,7 +376,7 @@ with sync_playwright() as p:
         hub_after_reload('2/2')
 
         # Resume older one-ending and two-ending records written with the same flags.
-        if w == 390:
+        if w < 768:
             g.evaluate("localStorage.removeItem('debate28_city_0')")
             hub_after_reload('1/2')
             activate(g.locator('#resume-vote'))

@@ -4,7 +4,7 @@ Use [GitHub Issues](https://github.com/realnt/Game-Anything/issues) for live own
 
 ## Next milestone
 
-- [ ] [#102](https://github.com/realnt/Game-Anything/issues/102) · Review the bilingual four-stage evidence chain and a supported/rejected argument for each of the three policy choices before changing Case 01.
+- [x] [#102](https://github.com/realnt/Game-Anything/issues/102) · Review the bilingual four-stage evidence chain and a supported/rejected argument for each of the three policy choices before changing Case 01. [Review fixture](../tests/fixtures/missing-lunch-case.json): four hearings and three matched CER contrasts per policy (supported, evidence-only swap, inference-only swap). These are examples for reviewers, not a list of the only valid arguments or player-visible hints. Fixture reviewed at `29fe0c88`; #104 now carries the runtime candidate.
 - [ ] [#102](https://github.com/realnt/Game-Anything/issues/102) · Implement and verify the approved lunch-break case on web and disconnected offline builds. Preserve saved IDs and progress; reject confounded causal claims in both languages.
 - [ ] [#91](https://github.com/realnt/Game-Anything/issues/91) · Restore an interrupted hearing without refilling shields or spending help twice.
 - [ ] [#95](https://github.com/realnt/Game-Anything/issues/95) · After #91 has a verified checkpoint, align the recommended action on the cover, hub and verdict.

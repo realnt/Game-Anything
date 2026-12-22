@@ -62,7 +62,7 @@ def check(page, width, lang):
     loc(f'[data-pres-ev="{stage["requiredEvidenceId"]}"]').click()
     if page.locator('#present-submit').count(): loc('#present-submit').click()
     if page.locator('dialog.paper').count():
-        scope = page.locator('[data-field="1"]').inner_text().startswith(('Scope', '适用范围'))
+        scope = stage['requiredEvidenceId'] == 'ev_schedule_notice'
         page.locator(f'[data-field="{int(scope)}"]').click()
         page.locator('#quote-field').click()
     assert loc('#topbar-brand[data-call]').is_visible()

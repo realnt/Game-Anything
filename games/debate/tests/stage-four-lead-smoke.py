@@ -10,28 +10,28 @@ url = environ.get(
     (Path(__file__).resolve().parents[1] / "standalone/Debate-Arena-v2.8.html").as_uri(),
 )
 english = {
-    "labels": ("1. Sign-up sheet coverage", "2. Attendance rules"),
-    "other": ("1. 报名表范围", "2. 出席规则"),
+    "labels": ("1. Survey scope", "2. Pilot experiences"),
+    "other": ("1. 问卷范围", "2. 试点体验"),
     "ask": "Ask Lin · Use your one data check",
-    "lead": "ask about a specific date",
+    "lead": "ask about a student’s experience",
     "no_record": "No new record yet",
-    "instruction": "ask about a specific date",
-    "notice": "Pilot Class Week 1 Activity Notice",
-    "required": "compulsory",
-    "testimony": "Every",
-    "review": "Review",
+    "instruction": "ask about a student’s experience",
+    "notice": "Student account",
+    "required": "harder to concentrate",
+    "testimony": "every student",
+    "review": "Decision",
 }
 chinese = {
     "labels": english["other"],
     "other": english["labels"],
     "ask": "问林溪 · 使用本场唯一一次数据核对",
-    "lead": "追问一个具体日期",
+    "lead": "追问一位学生的体验",
     "no_record": "本次未新增材料",
-    "instruction": "针对一个具体日期追问",
-    "notice": "试点班首周活动通知",
-    "required": "必须参加",
-    "testimony": "每一次",
-    "review": "复核",
+    "instruction": "追问一位学生的体验",
+    "notice": "学生陈述",
+    "required": "更难集中",
+    "testimony": "人人",
+    "review": "结案",
 }
 
 with sync_playwright() as p:
@@ -116,20 +116,20 @@ with sync_playwright() as p:
                 hit("#cover-lang-btn")
             hit("#start-case1-btn")
             hit("#btn-dismiss-clerk")
-            assert not page.locator(".stmt-topic").count()
+            assert page.locator('[data-sidx]').all_inner_texts()==(['1. Pilot classes','2. Score report'] if en else ['1. 试点班级','2. 成绩报告'])
             check_label(words, enabled=True)
             if spent_earlier:
                 spend_data_check()
             evidence("ev_schedule_notice", 1)
-            hit("#btn-next-stage")
+            assert page.locator('#stage-pill').inner_text() == '2 / 4'
             hit('[data-sidx="2"]')
             hit("#btn-hold")
             evidence("ev_tutoring_schedule", 0)
             forge("s2")
-            hit("#btn-next-stage")
+            assert page.locator('#stage-pill').inner_text() == '3 / 4'
             hit('[data-sidx="1"]')
-            evidence("ev_signup_sheet")
-            hit("#btn-next-stage")
+            evidence("ev_lunch_arrival_survey")
+            assert page.locator('#stage-pill').inner_text() == '4 / 4'
             assert "4 / 4" in page.locator("#stage-pill").inner_text()
 
             controls = page.locator(".stmt-topic")
@@ -191,7 +191,7 @@ with sync_playwright() as p:
                     assert abs(first_position - position) <= 1
                 shields(3)
             drawer()
-            assert not page.locator('[data-pres-ev="ev_week1_notice"]').count()
+            assert not page.locator('[data-pres-ev="ev_lunch_student_account"]').count()
             close_drawer()
 
             hit("#btn-lang")
@@ -202,36 +202,36 @@ with sync_playwright() as p:
             choose(1)
             assert not page.locator(".stage-four-followup").count()
             drawer()
-            assert not page.locator('[data-pres-ev="ev_week1_notice"]').count()
+            assert not page.locator('[data-pres-ev="ev_lunch_student_account"]').count()
             close_drawer()
             hit("#btn-hold")
             shields(3)
             assert words["notice"] in page.locator(".feedback-panel.unlock").inner_text()
             assert not page.locator(".stage-four-followup").count()
             drawer()
-            button = page.locator('[data-pres-ev="ev_week1_notice"]')
+            button = page.locator('[data-pres-ev="ev_lunch_student_account"]')
             assert button.count() == 1
             assert words["required"] in button.evaluate("e => e.closest('.ev-item').innerText")
             close_drawer()
 
             # Correct document alone is not enough; the selected testimony is still checked.
             choose(0)
-            evidence("ev_week1_notice")
+            evidence("ev_lunch_student_account")
             shields(2)
             assert not page.locator("#btn-submit-forge").count()
-            evidence("ev_week1_notice")
+            evidence("ev_lunch_student_account")
             shields(2)
             choose(1)
             drawer()
             if touch:
-                hit('[data-pres-ev="ev_week1_notice"]')
+                hit('[data-pres-ev="ev_lunch_student_account"]')
                 assert words["testimony"] in page.locator("#present-statement").inner_text()
                 hit("#present-cancel")
                 shields(2)
-                hit('[data-pres-ev="ev_week1_notice"]')
+                hit('[data-pres-ev="ev_lunch_student_account"]')
                 hit("#present-submit")
             else:
-                hit('[data-sel-ev="ev_week1_notice"]')
+                hit('[data-sel-ev="ev_lunch_student_account"]')
                 hit("#btn-obj")
                 assert page.locator("#present-confirm").is_visible()
                 assert words["testimony"] in page.locator("#present-statement").inner_text()
@@ -239,9 +239,7 @@ with sync_playwright() as p:
             assert page.locator("#btn-submit-forge").is_visible()
             shields(2)
             forge("s4")
-            shields(2)
-            assert page.locator("#btn-next-stage").is_visible()
-            hit("#btn-next-stage")
+            assert page.locator('.last-ruling[data-completed-index="3"]').count()
             assert words["review"] in page.locator("#stage-pill").inner_text()
             stored = page.evaluate("JSON.parse(localStorage.getItem('debate29_book')).wins")
             assert stored.count("case_half_hour_morning/stage_4_every") == 1

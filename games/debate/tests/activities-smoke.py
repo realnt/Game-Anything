@@ -63,7 +63,8 @@ def exercise(page, width, lang):
     else:
         assert loc('.zhou').inner_text()
         assert not loc('.ink').evaluate('e=>e.getAnimations({subtree:true}).length')
-    click('#btn-next-stage')
+    assert loc('#stage-pill').inner_text() == '2 / 4'
+    assert loc('.last-ruling .ruling-revision').is_visible()
     assert loc('#ask-lin').is_disabled()
     page.reload()
     assert page.evaluate("localStorage.debate28_muted") == muted
@@ -110,11 +111,12 @@ def exercise(page, width, lang):
     act('exit')
     launch(3)
     arrival = 'arrived' if lang == 'en' else '到校'
-    assert arrival in loc('.studio .folio').inner_text()
+    assert all(v in loc('.studio .folio').inner_text() for v in ('07:30','08:00','16:30'))
     assert arrival in loc('[data-act="0"]').inner_text()
     act(0, 'defend', 'next', 1, 0, 'next')
     for key in range(3):
-        assert ('arriving later' if lang == 'en' else '晚到校') in loc(f'[data-act="{key}"]').inner_text()
+        text=loc(f'[data-act="{key}"]').inner_text()
+        assert any(word in text for word in (('arriving later','later arrival') if lang=='en' else ('晚到校',)))
     act(2, 'defend', 'next')
     assert '5/9' in loc('.studio').inner_text()
     act('exit')
@@ -129,8 +131,8 @@ def exercise(page, width, lang):
         act('p1')
         # Judge from the authored record, independent of the order of the buttons.
         text = loc('[data-act="p1"]').inner_text()
-        unknown = ['missing','pending','unreported','unknown','缺失','遗失','待复核','未报','未知']
-        false = ['Required','17 users','original','Prompt only','→ 28','night 20','必到','17 人','原创','只输入','夜间 20']
+        unknown = ['has not replied','尚未回应','missing','pending','unreported','unknown','缺失','遗失','待复核','未报','未知']
+        false = ['reports no benefit','说没受益','Required','17 users','original','Prompt only','→ 28','night 20','必到','17 人','原创','只输入','夜间 20']
         answer = 2 if any(x in text for x in unknown) else 1 if any(x in text for x in false) else 0
         act(answer)
         assert '✓' in loc('.studio').inner_text(), text
