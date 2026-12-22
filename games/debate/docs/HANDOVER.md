@@ -11,6 +11,8 @@ Baseline reviewed on 2026-12-22. For current state, check the active branch, ope
 
 ## Resume here · 2026-12-22
 
-Campaign source checked at `121ac46`. #77 is delivered. #80 remains open. The redesign approval covers #91–#96, with #95 dependent on #91. Keep the opening story unchanged until the owner decides the conditions of the proposal. #97 records the later learner check.
+Campaign branch `debate/unified-v2.8`, checked at `eb4785b`. [#94](https://github.com/realnt/Game-Anything/issues/94) and [#96](https://github.com/realnt/Game-Anything/issues/96) are closed with live evidence. [#103](https://github.com/realnt/Game-Anything/pull/103) merged the two-entry confirmation change; use [#92](https://github.com/realnt/Game-Anything/issues/92) for its release evidence. Neither that merge nor this documentation delivers the new Case 01.
 
-This planning pass checked issue dependencies and documentation against source. It adds no gameplay, deployment, phone or learner evidence. Keep #64 open for real devices. Check the [milestone checklist](TASKS.md) and [contributor guide](../AGENTS.md).
+The Case 01 decision is **made**: [#102](https://github.com/realnt/Game-Anything/issues/102) defines 《消失的午休》, its four evidence checks and three defensible policy choices. Start with bilingual evidence and positive/negative verdict examples. The existing case still plays until that change is independently verified and released. Coordinate shared-source edits with #91–#93; keep [#95](https://github.com/realnt/Game-Anything/issues/95) behind #91’s checkpoint.
+
+Keep formal deployment, [physical phones (#64)](https://github.com/realnt/Game-Anything/issues/64) and [learner observation (#97)](https://github.com/realnt/Game-Anything/issues/97) separate. See the [checklist](TASKS.md) and [contributor guide](../AGENTS.md).
