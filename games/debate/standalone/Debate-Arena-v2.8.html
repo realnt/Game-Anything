@@ -5208,6 +5208,13 @@ function shieldStatus(cost,remaining){
   ui('不扣信誉盾','No credibility shield lost');
  return remaining==null?message:`${message} · ${remaining}/3`
 }
+// Missing or unknown attribution is system feedback, not a witness quotation.
+function decisionByline(speaker){
+ if(speaker==='chair')return ui('主持人：','Chair: ');
+ if(speaker==='chen')return ui('陈睿：','Chen Rui: ');
+ if(speaker==='witness')return ui('证人回应：','Witness: ');
+ return ui('法庭提示：','Court feedback: ')
+}
 function shieldResult(cost,remaining){
  return `<strong class="shield-result ${cost}">${shieldStatus(cost,remaining)}</strong>`
 }
@@ -5236,7 +5243,7 @@ function recess(col){
  flushTypewriter();
  col.innerHTML=`<section class="ruling-card" id="recess">${meterHtml()}
  <h2>${ui('休庭 · 重新核对','Recess · Check the record')}</h2>
- <div class="decision-feedback">${shieldResult(state.credit.notice,state.credit.remaining)}<p><strong>${ui('证人回应：','Witness: ')}</strong>${t(state.feedback.text)}</p></div>
+ <div class="decision-feedback">${shieldResult(state.credit.notice,state.credit.remaining)}<p><strong>${decisionByline(state.feedback.speaker)}</strong>${t(state.feedback.text)}</p></div>
  <p>${ui('已完成的裁定、查到的材料和草稿都保留。继续后补满 3 枚信誉盾。','Your rulings, evidence and draft are safe. Continue with three fresh credibility shields.')}</p>
  <button id="resume-stage" class="btn-primary">${ui('继续本阶段','Resume this stage')}</button></section>`;
  col.querySelector('#resume-stage').onclick=()=>{
@@ -5430,7 +5437,7 @@ function startTrialCase(cData,lead=null) {
  if (col) { col.classList.remove("shake"); void col.offsetWidth; col.classList.add("shake"); }
  debit(["objection",sm.id,evId]);
  const map = sm.wrongEvidenceFeedback || {};
- state.feedback = { kind: "error", text: map[evId] || map.default || { zh: "这份材料并没有反驳我刚才这句话，请再核对案卷。", en: "That record does not overturn what I just said—please check the Case File." } };
+ state.feedback = { kind: "error", speaker: "witness", text: map[evId] || map.default || { zh: "这份材料并没有反驳我刚才这句话，请再核对案卷。", en: "That record does not overturn what I just said—please check the Case File." } };
  render(true);
  announceDecision(col);
  }
@@ -5446,12 +5453,12 @@ function startTrialCase(cData,lead=null) {
  return { ok: false, priority: 1, msg: { zh: "陈词还缺少支撑或推理环节：请同时包含“你要主张什么”“案卷里写了什么”以及“为什么能这样推”。", en: "Include what you claim, what the record shows, and why that reasoning connects them." } };
  }
  const claimCard = byRole.claim[0], evCard = byRole.evidence[0], reasonCard = byRole.reasoning[0];
- if (evCard.errorPriority === 2 && evCard.rebuttal) return { ok: false, priority: 2, msg: evCard.rebuttal };
+ if (evCard.errorPriority === 2 && evCard.rebuttal) return { ok: false, priority: 2, msg: evCard.rebuttal, speaker: evCard.speaker };
  if (evCard.requiresFactId && !factsSet.has(evCard.requiresFactId)) {
  return { ok: false, priority: 2, msg: evCard.missingFactRebuttal || { zh: "案卷里并没有坐实你引用的这条事实，无法据此立论。", en: "The case file does not establish the fact you cited." } };
  }
- if (reasonCard.errorPriority === 3 && reasonCard.rebuttal) return { ok: false, priority: 3, msg: reasonCard.rebuttal };
- if (claimCard.errorPriority === 4 && claimCard.rebuttal) return { ok: false, priority: 4, msg: claimCard.rebuttal };
+ if (reasonCard.errorPriority === 3 && reasonCard.rebuttal) return { ok: false, priority: 3, msg: reasonCard.rebuttal, speaker: reasonCard.speaker };
+ if (claimCard.errorPriority === 4 && claimCard.rebuttal) return { ok: false, priority: 4, msg: claimCard.rebuttal, speaker: claimCard.speaker };
  const matched = (cf.validCombos || []).find(vc =>
  vc.claim === claimCard.id && vc.evidence === evCard.id && vc.reasoning === reasonCard.id &&
  (vc.requiredFacts || []).every(fid => factsSet.has(fid))
@@ -5477,7 +5484,7 @@ function startTrialCase(cData,lead=null) {
  if (res.misplaced) slog.misplacedSlotCount += 1;
  if(!res.misplaced && res.priority>=2)debit(['argument',...state.forgeSlots.slice().sort()]);
  else state.credit.notice='arrange';
- state.feedback = { kind: "error", text: res.msg };
+ state.feedback = { kind: "error", speaker: res.speaker, text: res.msg };
  render(true);
  announceDecision(document.getElementById('stage-col'));
  return;
@@ -6001,7 +6008,7 @@ function hearingView(){
  function reject(key,feedback){
   const fresh=!h.debited.has(key);
   if(fresh){h.debited.add(key);h.health--;Audio.penalty()}
-  h.message=feedback;h.messageCost=fresh?'spent':'repeat';
+  h.message=feedback;h.messageSpeaker=undefined;h.messageCost=fresh?'spent':'repeat';
   if(h.health===0)h.phase=4;
   render();announceDecision(el)
  }
@@ -6014,7 +6021,7 @@ function hearingView(){
  const actions=([
   ['summary',ui('班级周报','Class log')],['key',ui('编号说明','ID key')],...(register?[['register',ui('纸条登记簿','Slip register')]]:[])
  ]).map(([key,label])=>`<button class="btn-secondary" data-file="${key}" aria-pressed="${key===h.file}">${label}</button>`).join('');
- const warning=h.message?`<div class="decision-feedback club-error">${shieldResult(h.messageCost||'free',h.health)}<p><strong>${h.phase===0?ui('陈睿：','Chen Rui: '):ui('主持人：','Chair: ')}</strong>${T(h.message)}</p></div>`:'';
+ const warning=h.message?`<div class="decision-feedback club-error">${shieldResult(h.messageCost||'free',h.health)}<p><strong>${decisionByline(h.messageSpeaker)}</strong>${T(h.message)}</p></div>`:'';
  let content='';
  if(h.phase===0){
  content=`<p>${ui('你代表七（3）班争取试行一周。陈睿想借用七（2）班的排座办法。先核对证词，再决定座位留给谁。','Win a one-week homework trial for Class 7C. Chen Rui wants to copy 7B’s seating plan. Check his testimony before promising anyone a seat.')}</p>
@@ -6050,11 +6057,14 @@ function hearingView(){
  on('ask',()=>{if(!h.pressed.includes(h.quote))h.pressed.push(h.quote);if(h.quote===2)h.file='register';h.message=null;Audio.flip();render()});
  bind('rule',n=>{
   if(h.quote!==2||h.file!=='register'||!register||!h.opened){
-   h.message=h.quote!==2
-    ? (h.quote===3
-      ? ['This is a seating proposal. First select the claim it relies on.','这是座位安排建议。请先选出这条建议所依据的主张。']
-      : ['We agree on the count. Are you questioning how many students there were, or what I inferred about them?','人数这点我们没有争议。你质疑的是有多少人，还是我据此对这些人做的推断？'])
-    : !register?['Ask whether each slip carries a mark that stays with one student all week.','追问纸条上有没有一整周都属于同一人的标记。']:!h.opened?['Check how the teacher identifies students across days.','先查老师如何跨日识别同一人。']:['Those totals tell me how many, not who. What could let us compare people across days?','人数说明的是有多少人，不是谁。怎样才能比较不同日期是不是同一批人？'];h.messageCost='free';render();announceDecision(el);return
+   // First-person testimony names Chen. Navigation and missing-file prompts
+   // come from the interface, even when they follow a line spoken by Chen.
+   const prompt=(text,speaker)=>{h.message=text;h.messageSpeaker=speaker;h.messageCost='free';render();announceDecision(el)};
+   if(h.quote===3)return prompt(['This is a seating proposal. First select the claim it relies on.','这是座位安排建议。请先选出这条建议所依据的主张。']);
+   if(h.quote!==2)return prompt(['We agree on the count. Are you questioning how many students there were, or what I inferred about them?','人数这点我们没有争议。你质疑的是有多少人，还是我据此对这些人做的推断？'],'chen');
+   if(!register)return prompt(['Ask whether each slip carries a mark that stays with one student all week.','追问纸条上有没有一整周都属于同一人的标记。']);
+   if(!h.opened)return prompt(['Check how the teacher identifies students across days.','先查老师如何跨日识别同一人。']);
+   return prompt(['Those totals tell me how many, not who. What could let us compare people across days?','人数说明的是有多少人，不是谁。怎样才能比较不同日期是不是同一批人？'],'chen')
   }
   h.verdict=+n;go(1)
  });
@@ -7299,7 +7309,7 @@ function renderTrial(preserveText) {
  ${showDecision?shieldResult(state.feedback.freeProbe?'free':state.credit.notice||'free',state.credit.remaining):''}
  ${state.feedback.question ? `<div style="color:#93c5fd; font-weight:800; margin-bottom:0.25rem;">❓ ${t(state.feedback.question)}</div>` : ""}
  ${state.feedback.witnessLine ? `<div style="color:#fca5a5; margin-bottom:0.35rem;"><strong>${t(c.rivalName)}:</strong> ${t(state.feedback.witnessLine)}</div>` : ""}
- <div>${showDecision?'<strong>'+ui('证人回应：','Witness: ')+'</strong>':''}${t(state.feedback.text)}</div>
+ <div>${showDecision?'<strong>'+decisionByline(state.feedback.speaker)+'</strong>':''}${t(state.feedback.text)}</div>
  ${(state.feedback.unlockedIds || []).length ? `<div style="margin-top:0.45rem; color:var(--gold); font-weight:800; font-size:0.82rem;">📥 ${ui("新材料已入卷：", "Added to File: ")}${state.feedback.unlockedIds.map(id => t(c.evidence.find(e => e.id === id)?.title)).join(" / ")}</div>` : ""}
  ${state.feedback.alreadyInFile ? `<div style="margin-top:0.35rem; color:var(--text-muted); font-size:0.8rem;">${ui("该记录已在案卷中，可随时复查。", "Already in Case File.")}</div>` : ""}
  </div>

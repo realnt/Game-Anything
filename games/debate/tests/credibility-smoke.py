@@ -112,6 +112,8 @@ with sync_playwright() as p:
             hit('#btn-submit-forge')
             shields(2)
             feedback('arrange', 2)
+            label = page.locator('#stage-col .decision-feedback strong').last
+            assert label.inner_text().strip() == ('Court feedback:' if language=='en' else '法庭提示：')
             for card in ['c_ok','e_ok','c_over','e_ok']:
                 pick(card)
             hit('#btn-submit-forge')
@@ -129,6 +131,7 @@ with sync_playwright() as p:
             shields(0)
             feedback('spent', 0)
             assert page.locator('#recess').is_visible()
+            assert label.inner_text().strip() == ('Chair:' if language=='en' else '主持人：')
             assert not page.locator('#btn-submit-forge').count()
             assert page.evaluate('document.body.scrollWidth<=innerWidth')
             hit('#resume-stage')

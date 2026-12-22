@@ -32,11 +32,12 @@ def exercise(browser, width, en):
             hit('[data-field="'+str(field)+'"]')
             hit('#quote-field')
 
-    def expect(zh, english, cost):
+    def expect(zh, english, cost, speaker='witness'):
         box = loc('#stage-col .decision-feedback')
         shown = box.inner_text()
         assert (english if en else zh) in shown, shown
-        assert ('Witness:' if en else '证人回应：') in shown
+        names={'witness':('证人回应：','Witness:'),'chair':('主持人：','Chair:'),'system':('法庭提示：','Court feedback:')}
+        assert box.locator('strong').last.inner_text().strip()==names[speaker][en], shown
         assert ('?' if en else '？') in shown
         assert box.locator('.shield-result.'+cost).count()==1
         assert loc('#decision-announcement').text_content()==shown.strip()
@@ -74,17 +75,21 @@ def exercise(browser, width, en):
     hit('[data-sidx="2"]')
     # Insufficient: the observations stand; an alternative explanation remains open.
     ev('score_table')
-    expect('除了到校时间','Besides arrival time','free')
+    expect('除了到校时间','Besides arrival time','free','system')
     assert not loc('[data-pres-ev="ev_tutoring_schedule"]').count()
     hit('#btn-hold')
     ev('tutoring_schedule',0)
     assert loc('.blind-card').count()==6 and not loc('.blind-card.selected').count()
     # Causal leap: same baseline does not isolate the effect.
     forge('s2','c_ok','e_ok','r_bad')
-    expect('起点相同','starting scores','spent')
+    expect('起点相同','starting scores','spent','chair')
+    hit('#btn-lang')
+    assert loc('.decision-feedback strong').last.inner_text().strip()==('主持人：' if en else 'Chair:')
+    assert loc('#decision-announcement[role=status]').count()==1
+    hit('#btn-lang')
     # Another plausible but unsupported trio; repeated submission does not cost again.
     hit('#btn-submit-forge')
-    expect('起点相同','starting scores','repeat')
+    expect('起点相同','starting scores','repeat','chair')
     forge('s2','c_ok','e_ok','r_ok')
     hit('#btn-next-stage')
     hit('[data-sidx="1"]')
@@ -101,9 +106,21 @@ def exercise(browser, width, en):
     expect('其中一次','one session','spent')
     # Missing counterexample: do we need to check every session to challenge a universal?
     forge('s4','c_ok','e_ok','r_under')
-    expect('所有场次','every time','spent')
+    expect('所有场次','every time','spent','chair')
     forge('s4','r_ok','c_ok','e_ok')
     assert loc('#btn-next-stage').is_visible()
+    # A Case 02 speaker is attached to the message, not inferred from phase.
+    page.reload()
+    hit('#open-hub-btn')
+    hit('[data-story="1"]')
+    for quote,speaker in [(0,'chen'),(3,'system'),(2,'system')]:
+        hit(f'[data-q="{quote}"]')
+        hit('[data-rule="0"]')
+        box=loc('.decision-feedback')
+        expected={'chen':('陈睿：','Chen Rui:'),'system':('法庭提示：','Court feedback:')}[speaker][en]
+        assert box.locator('strong').last.inner_text().strip()==expected
+        assert loc('#decision-announcement').text_content()==box.inner_text().strip()
+        assert not box.locator('[role=status],[role=alert]').count()
     assert not errors, errors
     print(width, 'en' if en else 'zh', 'six diagnoses, wrong/repeated and corrected CER passed', flush=True)
     page.close()
