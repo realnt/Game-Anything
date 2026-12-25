@@ -105,9 +105,10 @@ def run(browser, path, web, is_old):
             assert wins.count('case_phantom_surge/ps_s1')==1,wins
             p.locator('#btn-next-stage').click();expect(p.locator('#stage-pill')).to_have_text('2 / 4')
             p.reload();enter(p);expect(p.locator('#city91-panel')).to_be_visible()
-            expect(p.locator('#city91-resume')).to_have_count(0)
+            expect(p.locator('#city91-resume')).to_be_visible()
+            stage2_raw=raw(p);assert snap(p)['stage']=='ps_s2' and snap(p)['attempt']==json.loads(gate)['attempt']
             p.locator('#city91-restart').click();p.locator('#city91-cancel').click()
-            assert raw(p)==gate
+            assert raw(p)==stage2_raw
             p.locator('#city91-restart').click();p.locator('#city91-confirm').click();shield(p,3)
             assert snap(p)['attempt']!=json.loads(gate)['attempt']
             q=ctx.new_page();q.goto(url);enter(q);q.locator('#city91-resume').click();shield(q,3)
