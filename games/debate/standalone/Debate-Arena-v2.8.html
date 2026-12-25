@@ -5253,7 +5253,184 @@ function recess(col){
  };
  renderSide();
 }
-function startTrialCase(cData,lead=null) {
+// #91: original Case 03 / first cross-examination only. Store decisions as IDs,
+// never translated HTML, an open confirmation, or a command to replay.
+const city91 = (() => {
+ const KEY='debate91_city_cross_v1', CASE='case_phantom_surge', STAGE='ps_s1';
+ const wrapped=new WeakSet();
+ const c=()=>BUILTIN_CASES.find(x=>x.id===CASE), st=()=>c().stages[0];
+ const sm=()=>st().statements.map(x=>x.id), ev=()=>c().evidence.filter(x=>x.initial).map(x=>x.id);
+ const scope=()=>state.screen==='trial'&&state.caseData===c()&&state.stageIdx===0&&state.phase==='cross';
+ const id=()=>crypto.randomUUID(), wrong=(a,b)=>a+'/'+b, win=(a,b)=>a===st().targetStatementId&&b===st().requiredEvidenceId;
+ let raw, session=null, busy=false,epoch=0;
+ function make(){
+  return {v:1,caseId:CASE,stage:STAGE,phase:'cross',attempt:id(),rev:0,
+   stmt:sm()[0],selected:null,ally:null,seen:[],spent:0,presses:0,fb:null,notice:null,
+   room:'idle',side:'evidence',drawer:false,guide:localStorage.getItem('debate28_guide_seen')==='1',lastError:false};
+ }
+ function decode(s){
+  if(typeof s!=='string'||s.length>4096)return null;
+  let x;try{x=JSON.parse(s)}catch{return null}
+  const nat=n=>Number.isSafeInteger(n)&&n>=0&&n<Number.MAX_SAFE_INTEGER;
+  if(!x||x.v!==1||x.caseId!==CASE||x.stage!==STAGE||st().id!==STAGE||
+    typeof x.attempt!=='string'||!/^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(x.attempt)||!nat(x.rev))return null;
+  if(x.phase==='boundary')return x.rev>0&&Object.keys(x).length===6?x:null;
+  const sentences=sm(), exhibits=ev(), whiffs=sentences.flatMap(a=>exhibits.filter(b=>!win(a,b)).map(b=>wrong(a,b)));
+  if(x.phase!=='cross'||Object.keys(x).length!==19||!sentences.includes(x.stmt)||
+   !(x.selected===null||exhibits.includes(x.selected))||![null,'lin','chen'].includes(x.ally)||
+   !Array.isArray(x.seen)||new Set(x.seen).size!==x.seen.length||x.seen.length>3||!x.seen.every(k=>whiffs.includes(k))||
+   !nat(x.spent)||!nat(x.presses)||x.spent<x.seen.length||(x.spent-x.seen.length)%3||x.spent+x.presses>x.rev||
+   ![null,'spent','repeat'].includes(x.notice)||!['idle','press','present'].includes(x.room)||
+   !['evidence','records'].includes(x.side)||['drawer','guide','lastError'].some(k=>typeof x[k]!=='boolean'))return null;
+  const error=exhibits.includes(x.fb)&&!win(x.stmt,x.fb);
+  if(!(x.fb===null||x.fb==='empty'||(x.fb==='press'&&x.presses>0)||error))return null;
+  if(x.notice!==null&&(!x.seen.length||(error&&!x.seen.includes(wrong(x.stmt,x.fb)))))return null;
+  if(x.seen.length===3&&(!error||!x.notice))return null;
+  return x;
+ }
+ function next(x,a){
+  if(x.phase!=='cross')return null;
+  const n={...x,seen:x.seen.slice(),rev:x.rev+1};
+  const count=x.seen.length;
+  if(a.kind==='tab'){n.side=a.id}
+  else if(a.kind==='drawer'){n.drawer=a.id}
+  else if(a.kind==='guide'){n.guide=true}
+  else if(a.kind==='resume'){
+   if(count!==3)return null;
+   n.seen=[];n.notice=null;
+  }else{
+   if(count===3)return null;
+   switch(a.kind){
+   case 'stmt': if(!sm().includes(a.id))return null;n.stmt=a.id;n.fb=null;break;
+   case 'select': if(!ev().includes(a.id))return null;n.selected=x.selected===a.id?null:a.id;n.lastError=false;break;
+   case 'ally': if(x.ally!==null||!['lin','chen'].includes(a.id))return null;n.ally=a.id;break;
+   case 'hold': n.guide=true;n.presses++;n.fb='press';n.room='press';break;
+   case 'empty': n.fb='empty';n.notice=null;break;
+   case 'present': {
+    if(!ev().includes(a.id))return null;
+    // Fence durably BEFORE the original handler can save a ruling or win.
+    if(win(x.stmt,a.id))return {v:1,caseId:CASE,stage:STAGE,phase:'boundary',attempt:x.attempt,rev:n.rev};
+    const w=wrong(x.stmt,a.id),fresh=!n.seen.includes(w);
+    if(fresh){n.seen.push(w);n.spent++}
+    n.guide=true;n.notice=fresh?'spent':'repeat';n.fb=a.id;n.room='present';n.drawer=false;n.lastError=true;break;
+   }
+   default:return null;
+   }
+  }
+  return n;
+ }
+ function restore(x){
+  const s=st().statements.find(v=>v.id===x.stmt);
+  state.stmtIdx=sm().indexOf(x.stmt);state.selectedEvId=x.selected;
+  state.ally=x.ally;state.tip=x.ally===null?null:0;state.spent=x.spent;state.presses=x.presses;
+  state.sideTab=x.side;state.mobileDrawerOpen=x.drawer;state.clerkDismissed=x.guide;
+  state.room=x.room;state.lastForgeError=x.lastError;
+  state.credit={remaining:3-x.seen.length,notice:x.notice,seen:new Set(x.seen.map(k=>JSON.stringify([0,'objection',...k.split('/')])) )};
+  state.feedback=null;state.judgeExpr='neutral';
+  if(x.fb==='press'){state.feedback={kind:'press',question:s.pressQuestion,text:s.pressReply,unlockedIds:[],alreadyInFile:false}}
+  else if(x.fb==='empty'){state.feedback={kind:'error',text:{zh:'请先在案卷中选中一份材料，再点击“异议！”。',en:'Select a record in the Case File first.'}}}
+  else if(x.fb){state.feedback={kind:'error',speaker:'witness',text:s.wrongEvidenceFeedback[x.fb]||s.wrongEvidenceFeedback.default};state.judgeExpr=x.notice?'stern':'neutral'}
+ }
+ function save(x){
+  const value=JSON.stringify(x);
+  if(!decode(value))throw Error('invalid checkpoint');
+  localStorage.setItem(KEY,value);
+  if(localStorage.getItem(KEY)!==value)throw Error('unconfirmed write');
+  raw=value;session=x;
+ }
+ function locked(fn,onError){
+  if(busy)return;busy=true;
+  Promise.resolve().then(()=>{
+   if(!navigator.locks?.request)throw Error('no lock');
+   return navigator.locks.request(KEY,fn);
+  }).catch(onError).finally(()=>{busy=false});
+ }
+ function panel(mode,expected){
+  epoch++;
+  document.querySelector('#city91-panel')?.remove();
+  const dialog=document.createElement('dialog');dialog.id='city91-panel';dialog.className='paper';
+  const msg={resume:ui('找到第三案第一轮的庭审记录。','Your first cross-examination in Case 03 is saved.'),
+   boundary:ui('上次已开始裁定；此处不保存后续阶段，也不会重新提交。','The last attempt reached a ruling submission. Later stages are not saved here; nothing will be resubmitted.'),
+   invalid:ui('无法读取这份庭审记录，原记录未被替换。','This checkpoint cannot be used. It has not been replaced.'),
+   blocked:ui('无法确认当前记录。停止本次操作；回大厅重新打开以核对最新进度。','The current checkpoint could not be confirmed. Stop here and reopen from the hub to check the latest progress.'),
+   confirm:ui('只替换第三案第一轮的续审记录？已获裁定和结局不变。','Replace only this first-round checkpoint? Earned rulings and endings stay intact.')};
+  dialog.setAttribute('aria-label',ui('第三案续审','Case 03 checkpoint'));
+  const p=document.createElement('p');p.textContent=msg[mode];dialog.append(p);
+  const close=()=>{dialog.close();dialog.remove()};
+  const back=()=>{epoch++;close();session=null;state.screen='hub';render()};
+  const button=(i,label,fn)=>{const b=document.createElement('button');b.id='city91-'+i;b.className='btn-secondary';b.textContent=label;b.onclick=fn;dialog.append(b)};
+  if(mode==='resume')button('resume',ui('接着审理','Continue cross-examination'),()=>begin(expected,false,close));
+  if(mode==='confirm'){
+   button('confirm',ui('确认重新开始','Confirm restart'),()=>begin(expected,true,close));
+   button('cancel',ui('取消','Cancel'),()=>{close();offer(expected)});
+  }else if(mode!=='blocked'){
+   button('restart',ui('重新开始第一轮','Restart first round'),()=>{close();panel('confirm',expected)});
+  }
+  button('back',ui('返回大厅','Back to hub'),back);
+  dialog.addEventListener('cancel',e=>{e.preventDefault();if(mode==='confirm'){close();offer(expected)}else back()});
+  document.body.append(dialog);dialog.showModal();dialog.querySelector('button').focus();
+ }
+ function offer(s){const x=decode(s);panel(!x?'invalid':x.phase==='boundary'?'boundary':'resume',s)}
+ function fail(){session=null;document.getElementById('present-cancel')?.click();panel('blocked')}
+ function begin(expected,fresh,close){
+  const seq=epoch,screen=state.screen;
+  locked(()=>{
+   if(seq!==epoch||screen!==state.screen)return;
+   if(localStorage.getItem(KEY)!==expected)throw Error('stale entry');
+   const x=fresh?make():decode(expected);
+   if(!x||x.phase!=='cross')throw Error('not resumable');
+   if(fresh)save(x);else{raw=expected;session=x}
+   close?.();startTrialCase(c(),null,x);
+  },fail)
+ }
+ function enter(){
+  epoch++;session=null;
+  try{const s=localStorage.getItem(KEY);if(s===null)begin(null,true);else offer(s)}catch{fail()}
+ }
+ function bind(b,action){
+  if(!b||!scope()||typeof b.onclick!=='function')return;
+  const original=b.onclick;if(original.city91)return;
+  wrapped.add(b);const wrap=function(e){
+   if(!scope())return original.call(this,e);
+   const a=action();if(!a){return original.call(this,e)}
+   const expected=raw,attempt=session?.attempt,keyboard=e.detail===0;
+   if(!attempt){fail();return}
+   locked(()=>{
+    if(!b.isConnected||!scope()||!session||session.attempt!==attempt)return;
+    if(expected!==raw||localStorage.getItem(KEY)!==expected)throw Error('stale action');
+    const n=next(session,a);if(!n)return;
+    save(n);
+    original.call(b,e);
+    if(keyboard&&scope()&&document.activeElement===document.body&&!document.querySelector('dialog[open]')){
+     const focus=b.isConnected?b:(document.querySelector('#resume-stage')||document.querySelector('[data-sidx].active'));
+     focus?.focus({preventScroll:true});
+    }
+   },fail)
+  };
+  wrap.city91=true;b.onclick=wrap;
+ }
+ function trial(){
+  if(!scope())return;
+  const by=(i,f)=>bind(document.getElementById(i),f);
+  document.querySelectorAll('[data-sidx]').forEach(b=>bind(b,()=>({kind:'stmt',id:sm()[+b.dataset.sidx]})));
+  document.querySelectorAll('[data-ally]').forEach(b=>bind(b,()=>({kind:'ally',id:b.dataset.ally})));
+  by('btn-prev',()=>({kind:'stmt',id:sm()[state.stmtIdx-1]}));by('btn-next',()=>({kind:'stmt',id:sm()[state.stmtIdx+1]}));
+  by('btn-hold',()=>({kind:'hold'}));by('resume-stage',()=>({kind:'resume'}));by('btn-dismiss-clerk',()=>({kind:'guide'}));
+  by('btn-obj',()=>state.selectedEvId?null:innerWidth<768?{kind:'drawer',id:true}:{kind:'empty'});
+  by('btn-mob-ev',()=>({kind:'drawer',id:true}));
+ }
+ function side(){
+  if(!scope())return;
+  document.querySelectorAll('[data-sel-ev]').forEach(b=>bind(b,()=>({kind:'select',id:b.dataset.selEv})));
+  const persist=(i,a)=>bind(document.getElementById(i),()=>a);
+  persist('tab-evidence',{kind:'tab',id:'evidence'});persist('tab-records',{kind:'tab',id:'records'});
+  persist('btn-close-drawer',{kind:'drawer',id:false});persist('drawer-backdrop',{kind:'drawer',id:false});
+ }
+ return {isCase:x=>x===c(),enter,restore,trial,side,bind,wrapped};
+})();
+
+function startTrialCase(cData,lead=null,citySnapshot=null) {
+ if(city91.isCase(cData)&&!citySnapshot){city91.enter();return}
  state.notice=null;state.ally=null;state.lead=lead;state.room="idle";state.tip=null;state.spent=0;state.presses=0;
  resetCredibility();state.cityDecision=null;
  state.check=null;
@@ -5280,9 +5457,11 @@ function startTrialCase(cData,lead=null) {
  state.lastForgeError = false;
  state.telemetry = { build:"2.9.7",initialLanguage:lang,caseId: cData.id, startedAt: new Date().toISOString(), abConfig, langSwitches: 0, stages: {} };
  applyAutoUnlocks(0);
+ if(citySnapshot)city91.restore(citySnapshot);
  Audio.gavel();Audio.theme(0);
  render();
- runTypewriter(`“${t(cData.stages[0].statements[0].text)}”`);
+ runTypewriter(`“${t(cData.stages[0].statements[state.stmtIdx].text)}”`);
+ if(citySnapshot?.rev)document.querySelector("#resume-stage,[data-sidx].active")?.focus({preventScroll:true});
  }
 
  function applyAutoUnlocks(idx) {
@@ -5444,6 +5623,7 @@ function confirmPresentation(evId, opener) {
   }
   finish(true);
  };
+ city91.bind(d.querySelector('#present-submit'),()=>({kind:'present',id:evId}));
  document.body.append(d);
  if(typeof d.showModal==='function')d.showModal(); else d.open=true;
  d.querySelector('#present-cancel').focus({preventScroll:true});
@@ -6686,6 +6866,7 @@ document.addEventListener('keydown',e=>{
 document.addEventListener('click',e=>{
  const b=e.target.closest('button');
  if(!b||e.detail||!b.closest('#arena-view,#hub-view,#stage-col'))return;
+ if(city91.wrapped.has(b)&&state.screen==='trial'&&city91.isCase(state.caseData)&&!state.stageIdx&&state.phase==='cross')return;
  // These controls restore their own focus after a rerender.
  if(b.matches('[data-inquiry],[data-minute],#city-again,.stmt-topic,.stage-four-hold'))return;
  const kind=b.dataset.kind;
@@ -7227,7 +7408,7 @@ function renderTrial(preserveText) {
  document.getElementById("stage-topic").textContent = `${t(c.title)} · ${t(st.topic)}`;
 
  const col = document.getElementById("stage-col");
- if(!state.credit.remaining){recess(col);return}
+ if(!state.credit.remaining){recess(col);city91.trial();return}
  if(state.phase==="review"){renderCheck(col);renderSide();return}
  if (state.phase === "ending") {
  if(BUILTIN_CASES.includes(c)){journal.flags[c.id]=true;persist()}
@@ -7283,7 +7464,7 @@ function renderTrial(preserveText) {
  return;
  }
 
- if(state.stageIdx===0&&state.phase==='cross'&&!state.clerkDismissed)localStorage.setItem('debate28_guide_seen','1');
+ if(state.stageIdx===0&&state.phase==='cross'&&!state.clerkDismissed&&(!city91.isCase(c)||localStorage.getItem('debate28_guide_seen')!=='1'))localStorage.setItem('debate28_guide_seen','1');
  const clerkHtml = (state.stageIdx === 0 && state.phase === "cross" && !state.clerkDismissed) ? `
  <div class="clerk-guide">
  <div>
@@ -7437,7 +7618,7 @@ function renderTrial(preserveText) {
  bindCampus(col);
  const ask=col.querySelector('#ask-lin');
  if(ask)ask.onclick=()=>{if(state.tip===null){state.tip=state.stageIdx;render(true)}};
- renderSide();
+ renderSide();city91.trial();
  }
 
  function renderSide() {
@@ -7496,6 +7677,7 @@ function renderTrial(preserveText) {
  `).join("")
  : `<div style="color:var(--text-muted); font-size:0.84rem; padding:0.5rem;">${ui("尚无修正记录。", "No revisions yet.")}</div>`;
  }
+ city91.side();
  }
 
  function pressFirstStageFour(event){
