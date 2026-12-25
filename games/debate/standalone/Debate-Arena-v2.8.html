@@ -5262,7 +5262,24 @@ const city91 = (() => {
  const sm=()=>st().statements.map(x=>x.id), ev=()=>c().evidence.filter(x=>x.initial).map(x=>x.id);
  const scope=()=>state.screen==='trial'&&state.caseData===c()&&state.stageIdx===0&&state.phase==='cross';
  const id=()=>crypto.randomUUID(), wrong=(a,b)=>a+'/'+b, win=(a,b)=>a===st().targetStatementId&&b===st().requiredEvidenceId;
- let raw, session=null, busy=false,epoch=0;
+ // A one-bit, tab-local observation, not a backup or proof that a missing save is gone.
+ const file=location.protocol==='file:', observedKey=KEY+':seen';
+ let observed=false,raw,session=null,busy=false,epoch=0;
+ function noteRecord(){
+  observed=true;
+  try{if(sessionStorage.getItem(observedKey)!=='1')sessionStorage.setItem(observedKey,'1')}catch{}
+ }
+ function absence(){
+  if(observed)return 'missing';
+  // The getter may falsely report null even though this exact storage key is still
+  // listed. Use positive evidence only; neither a missing property nor a tab hint is a backup.
+  let uncertain=file;
+  try{if(Object.hasOwn(localStorage,KEY)){noteRecord();return 'missing'}}catch{uncertain=true}
+  try{
+   if(sessionStorage.getItem(observedKey)==='1'){observed=true;return 'missing'}
+  }catch{uncertain=true}
+  return uncertain?'unverified':'new';
+ }
  function make(){
   return {v:1,caseId:CASE,stage:STAGE,phase:'cross',attempt:id(),rev:0,
    stmt:sm()[0],selected:null,ally:null,seen:[],spent:0,presses:0,fb:null,notice:null,
@@ -5334,6 +5351,7 @@ const city91 = (() => {
  function save(x){
   const value=JSON.stringify(x);
   if(!decode(value))throw Error('invalid checkpoint');
+  noteRecord(); // A write may land even when confirmation fails.
   localStorage.setItem(KEY,value);
   if(localStorage.getItem(KEY)!==value)throw Error('unconfirmed write');
   raw=value;session=x;
@@ -5352,11 +5370,14 @@ const city91 = (() => {
   const msg={resume:ui('找到第三案第一轮的庭审记录。','Your first cross-examination in Case 03 is saved.'),
    boundary:ui('上次已开始裁定；此处不保存后续阶段，也不会重新提交。','The last attempt reached a ruling submission. Later stages are not saved here; nothing will be resubmitted.'),
    rulingBlocked:ui('无法确认裁定和胜诉记录都已保存，因此不进入下一阶段。已保存的记录会保留，不会自动再次提交。','Could not confirm both the ruling and the win were saved. The next stage will not open. Existing records are kept; nothing is resubmitted automatically.'),
+   missing:ui('有迹象表明第三案第一轮有过存档或保存尝试，但现在读不到记录。不会新建或替换记录；你可以重新检查，或返回大厅。','There is evidence of an earlier Case 03 checkpoint or save attempt, but the checkpoint cannot be read now. No new checkpoint will replace it. Check again or return to the hub.'),
+   unverified:ui('没有读到第三案第一轮的记录。可能是第一次玩，也可能是旧记录暂时读不到。如果选择开始并保存新一轮，可能会替换暂时看不到的旧记录。','No Case 03 checkpoint is visible. This may be your first visit, or an older checkpoint may be unreadable. Starting and saving a new round could replace an unseen checkpoint.'),
    invalid:ui('无法读取这份庭审记录，原记录未被替换。','This checkpoint cannot be used. It has not been replaced.'),
    blocked:ui('无法确认当前记录。停止本次操作；回大厅重新打开以核对最新进度。','The current checkpoint could not be confirmed. Stop here and reopen from the hub to check the latest progress.'),
    confirm:ui('只替换第三案第一轮的续审记录？已获裁定和结局不变。','Replace only this first-round checkpoint? Earned rulings and endings stay intact.')};
   dialog.setAttribute('aria-label',ui('第三案续审','Case 03 checkpoint'));
-  const p=document.createElement('p');p.textContent=msg[mode];dialog.append(p);
+  const p=document.createElement('p');p.id='city91-message';p.textContent=msg[mode];dialog.append(p);
+  dialog.setAttribute('aria-describedby',p.id);
   const close=()=>{dialog.close();dialog.remove()};
   const back=()=>{
    if(mode==='rulingBlocked'){
@@ -5365,11 +5386,15 @@ const city91 = (() => {
     try{const {j,b}=readLedgers();journal=j.value;book=b.value}
     catch{p.textContent=ui('仍无法安全读取两份记录。请稍后重试，或关闭本页。不会覆盖原记录。','The two records still cannot be safely read. Try again later or close this tab. Nothing will be overwritten.');return}
    }
-   epoch++;close();session=null;state.screen='hub';render()
+   epoch++;close();session=null;state.screen='hub';render();
+   if(mode==='missing'||mode==='unverified')document.querySelector('[data-story="2"]')?.focus({preventScroll:true})
   };
   const button=(i,label,fn)=>{const b=document.createElement('button');b.id='city91-'+i;b.className='btn-secondary';b.textContent=label;b.onclick=fn;dialog.append(b)};
   if(mode==='resume')button('resume',ui('接着审理','Continue cross-examination'),()=>begin(expected,false,close));
-  if(mode==='confirm'){
+  if(mode==='missing'||mode==='unverified'){
+   button('recheck',ui('重新检查','Check again'),()=>{close();enter()});
+   if(mode==='unverified')button('new',ui('开始并保存新一轮','Start and save a new round'),()=>begin(null,true,close,true));
+  }else if(mode==='confirm'){
    button('confirm',ui('确认重新开始','Confirm restart'),()=>begin(expected,true,close));
    button('cancel',ui('取消','Cancel'),()=>{close();offer(expected)});
   }else if(mode!=='blocked'&&mode!=='rulingBlocked'){
@@ -5379,13 +5404,19 @@ const city91 = (() => {
   dialog.addEventListener('cancel',e=>{e.preventDefault();if(mode==='confirm'){close();offer(expected)}else back()});
   document.body.append(dialog);dialog.showModal();dialog.querySelector('button').focus();
  }
- function offer(s){const x=decode(s);panel(!x?'invalid':x.phase==='boundary'?'boundary':'resume',s)}
+ function offer(s){noteRecord();const x=decode(s);panel(!x?'invalid':x.phase==='boundary'?'boundary':'resume',s)}
  function fail(){const fenced=session?.phase==='boundary';session=null;document.getElementById('present-cancel')?.click();panel(fenced?'rulingBlocked':'blocked')}
- function begin(expected,fresh,close){
+ function begin(expected,fresh,close,allowUnverified=false){
   const seq=epoch,screen=state.screen;
   locked(()=>{
    if(seq!==epoch||screen!==state.screen)return;
-   if(localStorage.getItem(KEY)!==expected)throw Error('stale entry');
+   const current=localStorage.getItem(KEY);
+   if(expected===null){
+    // Re-evaluate the gate inside the same lock that will create the record.
+    if(current!==null){close?.();offer(current);return}
+    const kind=absence();
+    if(kind==='missing'||(kind==='unverified'&&!allowUnverified)){close?.();panel(kind);return}
+   }else if(current!==expected)throw Error('stale entry');
    const x=fresh?make():decode(expected);
    if(!x||x.phase!=='cross')throw Error('not resumable');
    if(fresh)save(x);else{raw=expected;session=x}
@@ -5394,7 +5425,11 @@ const city91 = (() => {
  }
  function enter(){
   epoch++;session=null;
-  try{const s=localStorage.getItem(KEY);if(s===null)begin(null,true);else offer(s)}catch{fail()}
+  try{
+   const s=localStorage.getItem(KEY);
+   if(s!==null){offer(s);return}
+   const kind=absence();if(kind==='new')begin(null,true);else panel(kind);
+  }catch{fail()}
  }
  function bind(b,action){
   if(!b||!scope()||typeof b.onclick!=='function')return;

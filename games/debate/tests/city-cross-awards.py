@@ -44,6 +44,7 @@ def run(browser, url, web, mode, legacy):
         def enter():
             p.locator('#open-hub-btn').click();p.locator('[data-story="2"]').click()
         enter()
+        if mobile and not legacy: p.locator('#city91-new').click()
         if mobile: p.locator('#btn-mob-ev').click()
         p.locator('[data-pres-ev="ev_sensors"]').click()
         state = lambda: p.evaluate("([J,B,K])=>[localStorage.getItem(J),localStorage.getItem(B),localStorage.getItem(K)]", [JOURNAL,BOOK,KEY])

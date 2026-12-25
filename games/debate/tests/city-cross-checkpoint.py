@@ -64,7 +64,9 @@ def run(browser, path, web, is_old):
                 p.wait_for_function("([s,k,v])=>JSON.parse(localStorage.getItem(s)||'null')?.[k]===v",arg=[KEY,key,value])
             def resume(p):
                 p.reload();enter(p);p.locator("#city91-resume").click()
-            p.goto(url);enter(p);shield(p,3)
+            p.goto(url);enter(p)
+            if not web and not is_old: p.locator('#city91-new').click()
+            shield(p,3)
             p.locator('[data-ally="lin"]').click()
             expect(p.locator('.team-check [role=status]')).to_be_visible()
             opt(p,1);p.locator('#btn-hold').click()
