@@ -103,7 +103,13 @@ def run(browser, url, web, mode, legacy):
             p.locator('#city91-back').click();expect(p.locator('#city91-panel')).to_be_visible()
             assert state()==after
         # Entry after a fence can never replay or advertise the next, uncheckpointed phase.
-        p.reload();enter();expect(p.locator('#city91-panel')).to_be_visible()
+        p.reload()
+        if mode=='unknown':
+            # A future ledger version is now protected before opening any case, not just Case 03.
+            expect(p.locator('#ledger-boot-panel')).to_be_visible();p.keyboard.press('Escape')
+            expect(p.locator('#ledger-boot-recheck')).to_be_visible()
+        else:
+            enter();expect(p.locator('#city91-panel')).to_be_visible()
         assert not p.locator('#city91-resume').count() and state()==after and not errors,(mode,errors)
         print('PASS',mode, 'file-ZH390' if mobile else 'Web-EN1280', writes,flush=True)
 

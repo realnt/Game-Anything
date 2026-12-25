@@ -4866,9 +4866,10 @@ function editPlayer(root){
  /* =====================================================================
  2. AUDIO & SHOUT BANNERS
  ===================================================================== */
+ function startupPreference(key){try{return localStorage.getItem(key)}catch{return null}}
  const Audio = (() => {
  let ctx = null;const sounding=new Set();
- let muted = localStorage.getItem("debate28_muted") === "true";
+ let muted = startupPreference("debate28_muted") === "true";
  function ensure() {
  if (muted) return null;
  if (!ctx) {
@@ -4997,9 +4998,9 @@ function editPlayer(root){
  let customCases = [];
  try { customCases = JSON.parse(localStorage.getItem("debate28_custom_cases") || "[]"); } catch (e) {}
 
- let lang = localStorage.getItem("debate28_lang") === "en" ? "en" : "zh";
- let textSpeed = localStorage.getItem("debate28_speed") || "normal";
- let abConfig = localStorage.getItem("debate28_ab") || "AB";
+ let lang = startupPreference("debate28_lang") === "en" ? "en" : "zh";
+ let textSpeed = startupPreference("debate28_speed") || "normal";
+ let abConfig = startupPreference("debate28_ab") || "AB";
 
  const t = (obj) => !obj ? "" : (typeof obj === "string" ? obj : (obj[lang] ?? obj.zh ?? obj.en ?? ""));
  const ui = (zh, en) => (lang === "zh" ? zh : en);
@@ -5557,7 +5558,7 @@ const city91 = (() => {
   journal=j.value;book=b.value;
   return true;
  }
- return {isCase:x=>x===c(),enter,restore,trial,side,bind,wrapped,recordFirstRuling};
+ return {expectsFirstRuling:()=>decode(localStorage.getItem(KEY))?.stage===SECOND,isCase:x=>x===c(),enter,restore,trial,side,bind,wrapped,recordFirstRuling};
 })();
 
 function startTrialCase(cData,lead=null,citySnapshot=null) {
@@ -6493,15 +6494,9 @@ function campaignSummary(){
  <p>${ui('校园辩题','School debates')} · ${clubDone.length}/9　${ui('配对证据与推理，回应质疑。更多案件可自由挑战。','Pair evidence with reasons and answer challenges. More cases are open to everyone.')}</p></section>`;
 }
 // Local progress is keyed by stable case and stage IDs. Read only built-in text.
-function readBook(){
- try{
-  const b=JSON.parse(localStorage.getItem('debate29_book'));
-  if(b?.v===1 && ['wins','stamps','built'].every(k=>Array.isArray(b[k])))return b;
- }catch{}
- return {v:1,wins:[],stamps:[],built:[]}
-}
-let book=readBook();
+let book, ledgerBootReady=false;
 function earn(key,value){
+ if(!ledgerBootReady)return;
  if(!book[key].includes(value)){
   book[key].push(value);
   try{localStorage.setItem('debate29_book',JSON.stringify(book))}catch{}
@@ -7119,15 +7114,8 @@ const lessons=kits.concat(kits.map((k,i)=>[siblings[i],k[1],[k[2][2],[secondLine
 const skillOrder=[0,4,1,5,2,6,3,7];
 const familyFor=id=>flawFamilies.find(f=>f.ids.includes(id));
 const escText=s=>String(s??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;');
-function loadJournal(){
- try{
- const obj=JSON.parse(localStorage.getItem('debate293_journal'));
- if(obj?.v===1&&['stats','first','history','flags','cases'].every(k=>obj[k]&&typeof obj[k]==='object'))return obj
- }catch{}
- return {v:1,stats:{},first:{},history:{},flags:{},cases:{}}
-}
-let journal=loadJournal();
-function persist(){try{localStorage.setItem('debate293_journal',JSON.stringify(journal))}catch{}}
+let journal;
+function persist(){if(ledgerBootReady)try{localStorage.setItem('debate293_journal',JSON.stringify(journal))}catch{}}
 const both=s=>({zh:s.split('|')[0],en:s.split('|')[1]});
 function snapshot(key,title,stage,claim,record,fix){
  if(!key||journal.first[key])return;
@@ -7157,12 +7145,69 @@ function saveRuling(st,c=state.caseData){
  if(pattern)snapshot(pattern,...data);
  persist()
 }
-// Preserve the recorded win order on the first upgrade from 2.9.2.
-for(const key of book.wins){
- if(typeof key!=='string'||journal.cases[key])continue;
- const [cid,sid]=key.split('/'),c=BUILTIN_CASES.find(x=>x.id===cid);
- const j=c?.stages.findIndex(st=>st.id===sid);
- if(j>=0)saveRuling(c.stages[j],c)
+// Stage legacy migration in memory: an unreadable or unsupported ledger is not a new game.
+// Remember observed presence across recovery attempts, without writing another storage key.
+const observedEarnedKeys=new Set();
+let observedSecondRound=false;
+function bootEarnedRecords(){
+ const B='debate29_book',J='debate293_journal',WIN='case_phantom_surge/ps_s1';
+ const read=key=>{
+  const listed=Object.hasOwn(localStorage,key);
+  if(listed)observedEarnedKeys.add(key);
+  const v=localStorage.getItem(key);
+  if(v!==null)observedEarnedKeys.add(key);
+  else if(observedEarnedKeys.has(key)||Object.hasOwn(localStorage,key))throw Error('ledger temporarily unreadable');
+  return v;
+ };
+ // Read both before interpreting either; no empty fallback after an invalid read.
+ for(const key of [B,J])if(Object.hasOwn(localStorage,key))observedEarnedKeys.add(key);
+ const oldB=read(B),oldJ=read(J);
+ const b=oldB===null?{v:1,wins:[],stamps:[],built:[]}:JSON.parse(oldB);
+ const j=oldJ===null?{v:1,stats:{},first:{},history:{},flags:{},cases:{}}:JSON.parse(oldJ);
+ const map=x=>x!==null&&typeof x==='object'&&!Array.isArray(x);
+ if(b?.v!==1||!['wins','stamps','built'].every(k=>Array.isArray(b[k]))||
+    j?.v!==1||!['stats','first','history','flags','cases'].every(k=>map(j[k])))throw Error('unsupported earned record');
+ // A confirmed round-two fence proves these stores and its first ruling already existed.
+ // Do not use the old 2.9.2 upgrade to silently synthesize that missing ruling.
+ const row=j.cases[WIN],firstAward=b.wins.includes(WIN)&&Array.isArray(row)&&row.length===5&&
+  row.every(x=>typeof x?.en==='string'&&typeof x.zh==='string');
+ if(!firstAward&&(observedSecondRound||city91.expectsFirstRuling())){
+  observedSecondRound=true;throw Error('previous ruling unavailable');
+ }
+ let changed=false;
+ for(const key of b.wins){
+  if(typeof key!=='string'||j.cases[key])continue;
+  const [cid,sid]=key.split('/'),c=BUILTIN_CASES.find(x=>x.id===cid),st=c?.stages.find(x=>x.id===sid);
+  if(!st)continue;
+  const data=rulingRecord(st,c),pattern=storyGuideMap[key];
+  j.cases[key]=data;changed=true;
+  if(pattern&&!j.first[pattern]){
+   const [title,stage,claim,record,fix]=data;j.first[pattern]={title,stage,claim,record,fix};
+  }
+ }
+ // Check snapshots before the one optional write; check its readback before allowing play.
+ if(read(B)!==oldB||read(J)!==oldJ)throw Error('earned records changed');
+ if(changed){
+  const encoded=JSON.stringify(j);
+  localStorage.setItem(J,encoded);observedEarnedKeys.add(J);
+  if(read(J)!==encoded||read(B)!==oldB)throw Error('migration not confirmed');
+ }
+ book=b;journal=j;ledgerBootReady=true;
+}
+function openAfterLedgerCheck(){
+ try{bootEarnedRecords()}catch{
+  let d=document.getElementById('ledger-boot-panel');
+  if(d){d.querySelector('[role="status"]').textContent=ui('仍无法核对记录，请稍后重试。','Records still cannot be verified. Try again later.');return}
+  d=document.createElement('dialog');d.id='ledger-boot-panel';d.className='paper';
+  d.setAttribute('aria-labelledby','ledger-boot-title');
+  const title=document.createElement('h2');title.id='ledger-boot-title';title.textContent=ui('暂时无法核对学习记录','Learning records could not be verified');
+  const msg=document.createElement('p');msg.textContent=ui('为避免用空记录覆盖以前的进度，已暂停进入游戏。请重新检查，或关闭本页。','Play is paused to avoid replacing earlier progress with an empty record. Check again, or close this tab.');
+  const status=document.createElement('p');status.setAttribute('role','status');
+  const btn=document.createElement('button');btn.id='ledger-boot-recheck';btn.className='btn-primary';btn.textContent=ui('重新检查','Check again');btn.onclick=openAfterLedgerCheck;
+  d.addEventListener('cancel',e=>e.preventDefault());d.append(title,msg,status,btn);document.body.append(d);d.showModal();btn.focus();return
+ }
+ const d=document.getElementById('ledger-boot-panel');if(d){d.close();d.remove()}
+ render();if(d)document.getElementById('open-hub-btn')?.focus({preventScroll:true});
 }
 function archiveRow(x){
  const read=k=>escText(t(x?.[k]));
@@ -8196,7 +8241,7 @@ function openSettingsModal() {
  document.getElementById("drawer-backdrop").onclick = () => { state.mobileDrawerOpen = false; renderSide(); };
  window.addEventListener("resize", () => { if (state.screen === "trial") renderSide(); });
 
- render();
+ openAfterLedgerCheck();
  })();
  </script>
 </body>

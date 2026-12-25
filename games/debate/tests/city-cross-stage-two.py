@@ -75,12 +75,16 @@ def run(browser,path,web,mode):
    if mode=='late-ledger':
     p.reload();enter();expect(p.locator('#city91-resume')).to_be_visible()
    p.evaluate("k=>{const b=JSON.parse(localStorage.getItem(k));b.wins=[];localStorage.setItem(k,JSON.stringify(b))}",B);stored=raw()
-   if mode=='ledger':p.reload();enter()
-   else:p.locator('#city91-resume').click()
-   expect(p.locator('#city91-recheck')).to_be_visible();expect(p.locator('#city91-resume')).to_have_count(0)
+   if mode=='ledger':
+    p.reload();recheck=p.locator('#ledger-boot-recheck')  # The same missing award is protected before any case is opened.
+   else:
+    p.locator('#city91-resume').click();recheck=p.locator('#city91-recheck')
+   expect(recheck).to_be_visible();expect(p.locator('#city91-resume')).to_have_count(0)
    observed=raw();assert observed==stored and not errors, (mode,web,stored,observed,errors,p.evaluate('qaWrites'))
    # An external repair makes the saved panel resumable again; checking never resubmits the award.
-   p.evaluate('([k,v])=>localStorage.setItem(k,v)',[B,before[2]]);p.locator('#city91-recheck').click();p.locator('#city91-resume').click()
+   p.evaluate('([k,v])=>localStorage.setItem(k,v)',[B,before[2]]);recheck.click()
+   if mode=='ledger':enter()
+   p.locator('#city91-resume').click()
    expect(p.locator('#stage-pill')).to_have_text('2 / 4');assert raw()[1:]==before[1:]
    print('PASS no false Continue or fabricated award',mode,web,flush=True);return
   reload();shield(2);expect(p.locator('#stage-pill')).to_have_text('2 / 4');assert snap()['helpAt']==0;expect(p.locator('[data-pres-ev="ev_subway"]')).to_have_count(0)
