@@ -5254,19 +5254,28 @@ function recess(col){
  };
  renderSide();
 }
-// #91: original Case 03 / first two cross-examinations. Store decisions as IDs,
+// #91: original Case 03 / first three cross-examinations. Store decisions as IDs,
 // never translated HTML, an open confirmation, or a command to replay.
 const city91 = (() => {
- const KEY='debate91_city_cross_v1', CASE='case_phantom_surge', STAGE='ps_s1', SECOND='ps_s2', AUDIT='ev_subway';
+ const KEY='debate91_city_cross_v1', CASE='case_phantom_surge', STAGE='ps_s1', SECOND='ps_s2', THIRD='ps_s3', RETAIL='ev_retail', AUDIT='ev_subway';
  const wrapped=new WeakSet();
  const c=()=>BUILTIN_CASES.find(x=>x.id===CASE), st=(stage=STAGE)=>c().stages.find(s=>s.id===stage);
  const sm=(stage=STAGE)=>st(stage).statements.map(x=>x.id);
- const ev=(audit=0)=>c().evidence.filter(x=>x.initial||(audit&&x.id===AUDIT)).map(x=>x.id);
- const scope=()=>state.screen==='trial'&&state.caseData===c()&&[0,1].includes(state.stageIdx)&&(state.phase==='cross'||(state.stageIdx===1&&state.phase==='forge'));
+ const ev=(audit=0,stage=STAGE)=>c().evidence.filter(x=>x.initial||(audit&&x.id===AUDIT)||(stage===THIRD&&x.id===RETAIL)).map(x=>x.id);
+ const scope=()=>state.screen==='trial'&&state.caseData===c()&&[0,1,2].includes(state.stageIdx)&&(state.phase==='cross'||(state.stageIdx===1&&state.phase==='forge'));
  const id=()=>crypto.randomUUID(), wrong=(a,b)=>a+'/'+b, win=(a,b,stage)=>a===st(stage).targetStatementId&&b===st(stage).requiredEvidenceId;
  // A one-bit, tab-local observation, not a backup or proof that a missing save is gone.
  const file=location.protocol==='file:', observedKey=KEY+':seen';
  let observed=false,raw,session=null,busy=false,epoch=0;
+ // A real third ruling can reach the journal even if saving the win fails.
+ // Retain per-store positive evidence until a safe return; never invent its missing peer.
+ let thirdJournal=null,thirdWin=false;
+ function verifyObservedThird(j,b){
+  const k=CASE+'/'+THIRD,p=storyGuideMap[k];
+  if(thirdWin&&!b.value.wins.includes(k))throw Error('earlier confirmed win missing');
+  if(thirdJournal&&(JSON.stringify(j.value.cases[k])!==thirdJournal.row||
+     (thirdJournal.first&&JSON.stringify(j.value.first[p])!==thirdJournal.first)))throw Error('earlier confirmed ruling missing');
+ }
  function noteRecord(){
   observed=true;
   try{if(sessionStorage.getItem(observedKey)!=='1')sessionStorage.setItem(observedKey,'1')}catch{}
@@ -5291,27 +5300,28 @@ const city91 = (() => {
   if(typeof s!=='string'||s.length>4096)return null;
   let x;try{x=JSON.parse(s)}catch{return null}
   const nat=n=>Number.isSafeInteger(n)&&n>=0&&n<Number.MAX_SAFE_INTEGER;
-  if(!x||x.v!==1||x.caseId!==CASE||![STAGE,SECOND].includes(x.stage)||!st(x.stage)||
+  if(!x||x.v!==1||x.caseId!==CASE||![STAGE,SECOND,THIRD].includes(x.stage)||!st(x.stage)||
     typeof x.attempt!=='string'||!/^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(x.attempt)||!nat(x.rev))return null;
   if(x.phase==='afterForge')return x.stage===SECOND&&x.rev>2&&Object.keys(x).length===6?x:null;
   if(x.phase==='forge')return validForge(x)?x:null;
   if(x.phase==='boundary')return x.rev>0&&Object.keys(x).length===6?x:null;
-  const second=x.stage===SECOND;
+  const second=x.stage===SECOND,third=x.stage===THIRD;
   if(second&&(![0,1,2].includes(x.audit)||![null,0,1].includes(x.helpAt)||(x.helpAt===null)!==(x.ally===null)||x.rev<2))return null;
-  const sentences=sm(x.stage), exhibits=ev(second?x.audit:0);
+  if(third&&(![1,2].includes(x.audit)||typeof x.retailNew!=='boolean'||![null,0,1,2].includes(x.helpAt)||(x.helpAt===null)!==(x.ally===null)||x.rev<5||!x.presses))return null;
+  const sentences=sm(x.stage), exhibits=ev(x.audit,x.stage);
   const errors=(stage,ids)=>sm(stage).flatMap(a=>ids.filter(b=>!win(a,b,stage)).map(b=>wrong(a,b)));
-  const whiffs=[...errors(STAGE,ev()),...(second?errors(SECOND,exhibits):[])];
-  if(x.phase!=='cross'||Object.keys(x).length!==(second?21:19)||!sentences.includes(x.stmt)||
+  const whiffs=[...errors(STAGE,ev()),...(second||third?errors(SECOND,ev(x.audit)):[]),...(third?errors(THIRD,exhibits):[])];
+  if(x.phase!=='cross'||Object.keys(x).length!==(third?22:second?21:19)||!sentences.includes(x.stmt)||
    !(x.selected===null||exhibits.includes(x.selected))||![null,'lin','chen'].includes(x.ally)||
-   !Array.isArray(x.seen)||new Set(x.seen).size!==x.seen.length||x.seen.length>3||!x.seen.every(k=>whiffs.includes(k))||
+   !Array.isArray(x.seen)||new Set(x.seen).size!==x.seen.length||x.seen.length>3||!x.seen.every(k=>whiffs.includes(k)||(third&&isArgumentCharge(k)))||
    !nat(x.spent)||!nat(x.presses)||x.spent<x.seen.length||(x.spent-x.seen.length)%3||x.spent+x.presses>x.rev||
-   ![null,'spent','repeat'].includes(x.notice)||!['idle','press','present'].includes(x.room)||
+   !(third?[null,'spent','repeat','arrange']:[null,'spent','repeat']).includes(x.notice)||!['idle','press','present'].includes(x.room)||
    !['evidence','records'].includes(x.side)||['drawer','guide','lastError'].some(k=>typeof x[k]!=='boolean'))return null;
   const error=exhibits.includes(x.fb)&&!win(x.stmt,x.fb,x.stage);
   const justUnlocked=second&&x.fb==='unlock'&&x.audit!==0&&x.stmt===st(SECOND).targetStatementId&&x.presses>0;
   if(second&&x.audit&&!x.presses)return null;
-  if(!(justUnlocked||x.fb===null||x.fb==='empty'||(x.fb==='press'&&x.presses>0)||error))return null;
-  if(x.notice!==null&&(!x.seen.length||(error&&!x.seen.includes(wrong(x.stmt,x.fb)))))return null;
+  if(!(justUnlocked||(third&&x.fb==='opening'&&x.stmt===sentences[0])||x.fb===null||x.fb==='empty'||(x.fb==='press'&&x.presses>0)||error))return null;
+  if(x.notice!==null&&x.notice!=='arrange'&&(!x.seen.length||(error&&!x.seen.includes(wrong(x.stmt,x.fb)))))return null;
   if(x.seen.length===3&&(!error||!x.notice))return null;
   return x;
  }
@@ -5321,6 +5331,16 @@ const city91 = (() => {
  const facts=()=>new Set(['fact_ps_signal_upgrade']);
  const argKey=ids=>'argument/'+ids.slice().sort().join('/');
  const slotsOK=(a,full=false)=>Array.isArray(a)&&a.length===3&&a.every(k=>cards().includes(k)||(!full&&k===null))&&new Set(a.filter(Boolean)).size===a.filter(Boolean).length;
+ function isArgumentCharge(key){
+  if(typeof key!=='string'||!key.startsWith('argument/'))return false;
+  const ids=key.slice(9).split('/');
+  if(!slotsOK(ids,true)||argKey(ids)!==key)return false;
+  const r=evaluateForge(st(SECOND),ids,facts(),'B');return !r.ok&&r.priority>=2;
+ }
+ function liveCharge(key){
+  const [a,...b]=key.split('/');
+  return JSON.stringify(a==='argument'?[1,'argument',...b]:[[STAGE,SECOND,THIRD].findIndex(stage=>sm(stage).includes(a)),'objection',a,...b]);
+ }
  function validForge(x){
   if(Object.keys(x).length!==17||x.stage!==SECOND||x.base?.phase!=='cross'||x.base.stage!==SECOND||
     !decode(JSON.stringify(x.base))||!x.base.audit||x.base.stmt!==st(SECOND).targetStatementId||
@@ -5333,10 +5353,7 @@ const city91 = (() => {
   if(x.spent-x.base.spent<3-x.base.seen.length&&!x.base.seen.every(k=>x.seen.includes(k)))return false;
   if(!x.seen.every(k=>{
     if(x.base.seen.includes(k))return true;
-    if(typeof k!=='string'||!k.startsWith('argument/'))return false;
-    const ids=k.slice(9).split('/');
-    if(!slotsOK(ids,true)||argKey(ids)!==k)return false;
-    const r=evaluateForge(st(SECOND),ids,facts(),'B');return !r.ok&&r.priority>=2;
+    return isArgumentCharge(k);
   }))return false;
   const failed=x.last;
   if(failed!==null){
@@ -5393,8 +5410,7 @@ const city91 = (() => {
   state.phase='forge';state.room='present';state.witnessCornered=true;state.judgeExpr='impressed';
   state.forgeSlots=x.slots.slice();state.activeSlotIdx=x.active;state.deckOrders[SECOND]=x.deck.slice();
   state.clerkDismissed=x.guide;state.sideTab=x.side;state.mobileDrawerOpen=x.drawer;state.spent=x.spent;
-  const decodeSeen=k=>{const [a,...b]=k.split('/');return JSON.stringify(a==='argument'?[1,'argument',...b]:[sm(STAGE).includes(a)?0:1,'objection',a,...b])};
-  state.credit={remaining:3-x.seen.length,notice:x.notice,seen:new Set(x.seen.map(decodeSeen))};
+  state.credit={remaining:3-x.seen.length,notice:x.notice,seen:new Set(x.seen.map(liveCharge))};
   state.feedback={kind:'unlock',witnessLine:st(SECOND).breakDialogue?.witness,text:st(SECOND).breakDialogue?.chair};
   if(x.last){
    const r=evaluateForge(st(SECOND),x.last.slots,facts(),x.last.mode);
@@ -5416,13 +5432,13 @@ const city91 = (() => {
    if(count===3)return null;
    switch(a.kind){
    case 'stmt': if(!sm(x.stage).includes(a.id))return null;n.stmt=a.id;n.fb=null;break;
-   case 'select': if(!ev(x.audit).includes(a.id))return null;if(a.id===AUDIT)n.audit=2;n.selected=x.selected===a.id?null:a.id;n.lastError=false;break;
-   case 'ally': if(x.ally!==null||!['lin','chen'].includes(a.id))return null;n.ally=a.id;if(x.stage===SECOND)n.helpAt=1;break;
+   case 'select': if(!ev(x.audit,x.stage).includes(a.id))return null;if(a.id===AUDIT)n.audit=2;if(a.id===RETAIL)n.retailNew=false;n.selected=x.selected===a.id?null:a.id;n.lastError=false;break;
+   case 'ally': if(x.ally!==null||!['lin','chen'].includes(a.id))return null;n.ally=a.id;if(x.stage!==STAGE)n.helpAt=x.stage===SECOND?1:2;break;
    case 'hold': n.guide=true;n.presses++;n.fb='press';n.room='press';
     if(x.stage===SECOND&&x.stmt===st(SECOND).targetStatementId&&!x.audit){n.audit=1;n.fb='unlock'}break;
    case 'empty': n.fb='empty';n.notice=null;break;
    case 'present': {
-    if(!ev(x.audit).includes(a.id))return null;
+    if(!ev(x.audit,x.stage).includes(a.id))return null;
     // Fence durably BEFORE the original handler can save a ruling or win.
     if(win(x.stmt,a.id,x.stage)&&x.stage===SECOND)return enterForge(x,n.rev);
     if(win(x.stmt,a.id,x.stage))return {v:1,caseId:CASE,stage:x.stage,phase:'boundary',attempt:x.attempt,rev:n.rev};
@@ -5437,19 +5453,21 @@ const city91 = (() => {
  }
  function restore(x){
   if(x.phase==='forge'){restoreForge(x);return}
-  const second=x.stage===SECOND,s=st(x.stage).statements.find(v=>v.id===x.stmt);
-  if(second){
-   state.stageIdx=1;applyAutoUnlocks(1);
-   const first=st();state.recordDiffs=[{stageId:STAGE,topic:first.topic,original:first.recordDiff.original,revised:first.recordDiff.revised}];
+  const later=x.stage!==STAGE,s=st(x.stage).statements.find(v=>v.id===x.stmt);
+  if(later){
+   state.stageIdx=x.stage===SECOND?1:2;applyAutoUnlocks(1);
+   state.recordDiffs=c().stages.slice(0,state.stageIdx).map(p=>({stageId:p.id,topic:p.topic,original:p.recordDiff.original,revised:p.recordDiff.revised}));
+   if(x.stage===THIRD){applyAutoUnlocks(2);if(!x.retailNew)state.newEvIds.delete(RETAIL)}
    if(x.audit){state.unlockedEv.add(AUDIT);state.revealedFacts.add('fact_ps_signal_upgrade');if(x.audit===1)state.newEvIds.add(AUDIT)}
   }
   state.stmtIdx=sm(x.stage).indexOf(x.stmt);state.selectedEvId=x.selected;
-  state.ally=x.ally;state.tip=second?x.helpAt:x.ally===null?null:0;state.spent=x.spent;state.presses=x.presses;
+  state.ally=x.ally;state.tip=later?x.helpAt:x.ally===null?null:0;state.spent=x.spent;state.presses=x.presses;
   state.sideTab=x.side;state.mobileDrawerOpen=x.drawer;state.clerkDismissed=x.guide;
   state.room=x.room;state.lastForgeError=x.lastError;
-  state.credit={remaining:3-x.seen.length,notice:x.notice,seen:new Set(x.seen.map(k=>JSON.stringify([sm(STAGE).includes(k.split('/')[0])?0:1,'objection',...k.split('/')])) )};
+  state.credit={remaining:3-x.seen.length,notice:x.notice,seen:new Set(x.seen.map(liveCharge))};
   state.feedback=null;state.judgeExpr='neutral';
-  if(x.fb==='unlock'){state.feedback={kind:'unlock',question:s.pressQuestion,text:s.pressReply,unlockedIds:[AUDIT],alreadyInFile:false};state.judgeExpr='thinking'}
+  if(x.fb==='opening')state.feedback={kind:'unlock',text:st(THIRD).openingNote};
+  else if(x.fb==='unlock'){state.feedback={kind:'unlock',question:s.pressQuestion,text:s.pressReply,unlockedIds:[AUDIT],alreadyInFile:false};state.judgeExpr='thinking'}
   else if(x.fb==='press'){state.feedback={kind:'press',question:s.pressQuestion,text:s.pressReply,unlockedIds:[],alreadyInFile:!!s.unlocksEvidenceIds?.length}}
   else if(x.fb==='empty'){state.feedback={kind:'error',text:{zh:'请先在案卷中选中一份材料，再点击“异议！”。',en:'Select a record in the Case File first.'}}}
   else if(x.fb){state.feedback={kind:'error',speaker:'witness',text:s.wrongEvidenceFeedback[x.fb]||s.wrongEvidenceFeedback.default};state.judgeExpr=x.notice?'stern':'neutral'}
@@ -5469,16 +5487,16 @@ const city91 = (() => {
    return navigator.locks.request(KEY,fn);
   }).catch(onError).finally(()=>{busy=false});
  }
- function panel(mode,expected){
+ function panel(mode,expected,awaitingCount=0){
   epoch++;
   document.querySelector('#city91-panel')?.remove();
   const dialog=document.createElement('dialog');dialog.id='city91-panel';dialog.className='paper';
-  const stageTwo=expected&&decode(expected)?.stage===SECOND;
+  const stage=expected&&decode(expected)?.stage,stageTwo=stage===SECOND,stageThree=stage===THIRD;
   const argument=expected&&decode(expected)?.phase==='forge';
   const msg={afterForge:ui('上次已开始提交第二轮陈词，不能从这里核实裁定是否保存。此处不恢复后续阶段，也不会重复提交。','Submission of the round-two argument started. This checkpoint cannot confirm that the ruling was saved. Later stages cannot be resumed here; nothing will be submitted again.'),
-   resume:argument?ui('找到第三案第二轮陈词草稿。继续选牌，不会自动提交。','Your round-two argument draft is saved. Continue choosing cards; nothing will be submitted automatically.'):stageTwo?ui('找到第三案第二轮「地铁拥挤」的质证记录。','Resume Case 03, round two: the Line 2 hearing.'):ui('找到第三案第一轮的庭审记录。','Your first cross-examination in Case 03 is saved.'),
+   resume:argument?ui('找到第三案第二轮陈词草稿。继续选牌，不会自动提交。','Your round-two argument draft is saved. Continue choosing cards; nothing will be submitted automatically.'):stageThree?ui('找到第三案第三轮「商铺营收」的质证记录。','Resume Case 03, round three: the shop revenue hearing.'):stageTwo?ui('找到第三案第二轮「地铁拥挤」的质证记录。','Resume Case 03, round two: the Line 2 hearing.'):ui('找到第三案第一轮的庭审记录。','Your first cross-examination in Case 03 is saved.'),
    boundary:stageTwo?ui('上次已开始第二轮陈词，此处不保存组牌或后续阶段，也不会重新举证。','You reached the round-two argument. Card choices and later stages are not saved here; no evidence will be resubmitted.'):ui('上次已开始裁定；此处不保存后续阶段，也不会重新提交。','The last attempt reached a ruling submission. Later stages are not saved here; nothing will be resubmitted.'),
-   missingAward:ui('暂时核对不到第一轮裁定的完整记录。第二轮存档保持原样；请重新检查，或返回大厅。','The first ruling cannot be verified. Your round-two checkpoint is unchanged. Check again or return to the hub.'),
+   missingAward:awaitingCount===2?ui('暂时无法核对前两轮裁定。仍停在本轮裁定页；重新检查不会提交陈词。','Both earlier rulings cannot yet be verified. Your ruling stays here; checking again does not submit the argument.'):stageThree?ui('无法核对前两轮裁定。第三轮存档未变。','The earlier rulings cannot be verified. Your round-three checkpoint is unchanged.'):ui('暂时核对不到第一轮裁定的完整记录。第二轮存档保持原样；请重新检查，或返回大厅。','The first ruling cannot be verified. Your round-two checkpoint is unchanged. Check again or return to the hub.'),
    rulingBlocked:ui('无法确认裁定和胜诉记录都已保存，因此不进入下一阶段。已保存的记录会保留，不会自动再次提交。','Could not confirm both the ruling and the win were saved. The next stage will not open. Existing records are kept; nothing is resubmitted automatically.'),
    missing:ui('有迹象表明第三案有过存档或保存尝试，但现在读不到记录。不会新建或替换记录；你可以重新检查，或返回大厅。','There is evidence of an earlier Case 03 checkpoint or save attempt, but the checkpoint cannot be read now. No new checkpoint will replace it. Check again or return to the hub.'),
    unverified:ui('没有读到第三案的记录。可能是第一次玩，也可能是旧记录暂时读不到。如果选择开始并保存新一轮，可能会替换暂时看不到的旧记录。','No Case 03 checkpoint is visible. This may be your first visit, or an older checkpoint may be unreadable. Starting and saving a new round could replace an unseen checkpoint.'),
@@ -5497,7 +5515,9 @@ const city91 = (() => {
      // A second-round checkpoint can only exist after both first-ruling writes
      // were confirmed. A null read here is never evidence of a safe empty ledger.
      const {j,b}=readLedgers();
-     if((mode==='missingAward'||stageTwo)&&(j.before===null||b.before===null))throw Error('unreadable earned ledger');
+     if((mode==='missingAward'||stageTwo||stageThree)&&(j.before===null||b.before===null))throw Error('unreadable earned ledger');
+     verifyObservedThird(j,b);
+     if(stageThree||awaitingCount)checkFirstAward({j,b},awaitingCount||2);
      journal=j.value;book=b.value;
     }
     catch{p.textContent=ui('仍无法安全读取两份记录。请稍后重试，或关闭本页。不会覆盖原记录。','The two records still cannot be safely read. Try again later or close this tab. Nothing will be overwritten.');return}
@@ -5508,7 +5528,15 @@ const city91 = (() => {
   const button=(i,label,fn)=>{const b=document.createElement('button');b.id='city91-'+i;b.className='btn-secondary';b.textContent=label;b.onclick=fn;dialog.append(b)};
   if(mode==='resume')button('resume',ui('接着审理',argument?'Continue argument':'Continue cross-examination'),()=>begin(expected,false,close));
   if(mode==='missing'||mode==='unverified'||mode==='missingAward'){
-   button('recheck',ui('重新检查','Check again'),()=>{close();enter()});
+   button('recheck',ui('重新检查','Check again'),()=>{
+    if(awaitingCount){
+     // We already witnessed these awards in this tab. Do not downgrade that
+     // knowledge to the pre-award 'afterForge' fence when a read is stale.
+     try{checkFirstAward(undefined,awaitingCount)}catch{return}
+     close();render(true);document.querySelector('#btn-next-stage')?.focus({preventScroll:true});return;
+    }
+    close();enter()
+   });
    if(mode==='unverified')button('new',ui('开始并保存新一轮','Start and save a new round'),()=>begin(null,true,close,true));
   }else if(mode==='confirm'){
    button('confirm',ui('确认重新开始','Confirm restart'),()=>begin(expected,true,close));
@@ -5522,12 +5550,17 @@ const city91 = (() => {
  }
  function offer(s){
   noteRecord();const x=decode(s);
-  if(x?.stage===SECOND&&['cross','forge'].includes(x.phase)){
-   try{checkFirstAward()}catch{panel('missingAward',s);return}
+  if(x&&x.stage!==STAGE&&['cross','forge'].includes(x.phase)){
+   try{checkFirstAward(undefined,x.stage===THIRD?2:1)}catch{panel('missingAward',s);return}
   }
   panel(!x?'invalid':['boundary','afterForge'].includes(x.phase)?x.phase:'resume',s);
  }
- function fail(){const fenced=['boundary','afterForge'].includes(session?.phase),last=raw;session=null;document.getElementById('present-cancel')?.click();panel(fenced?'rulingBlocked':'blocked',last)}
+ function fail(){failWitnessed(0)}
+ function failWitnessed(prior){
+  const fenced=prior>0||['boundary','afterForge'].includes(session?.phase),last=raw;
+  session=null;document.getElementById('present-cancel')?.click();
+  panel(fenced?'rulingBlocked':'blocked',last,prior);
+ }
  function begin(expected,fresh,close,allowUnverified=false){
   const seq=epoch,screen=state.screen;
   locked(()=>{
@@ -5541,7 +5574,7 @@ const city91 = (() => {
    }else if(current!==expected)throw Error('stale entry');
    const x=fresh?make():decode(expected);
    if(!x||!['cross','forge'].includes(x.phase))throw Error('not resumable');
-   if(!fresh&&x.stage===SECOND){try{checkFirstAward()}catch{close?.();panel('missingAward',expected);return}}
+   if(!fresh&&x.stage!==STAGE){try{checkFirstAward(undefined,x.stage===THIRD?2:1)}catch{close?.();panel('missingAward',expected);return}}
    if(fresh)save(x);else{raw=expected;session=x}
    close?.();startTrialCase(c(),null,x);
   },fail)
@@ -5578,20 +5611,23 @@ const city91 = (() => {
   wrap.city91=true;b.onclick=wrap;
  }
  function trial(){
-  if(state.screen==='trial'&&state.caseData===c()&&state.stageIdx===0&&state.phase==='resolved'){
+  if(state.screen==='trial'&&state.caseData===c()&&[0,1].includes(state.stageIdx)&&state.phase==='resolved'){
    const b=document.getElementById('btn-next-stage');if(!b)return;
-   const original=b.onclick,expected=raw,offeredAt=epoch;
+   const original=b.onclick,expected=raw,offeredAt=epoch,idx=state.stageIdx,third=idx===1;
    b.onclick=()=>locked(()=>{
-    if(offeredAt!==epoch||!b.isConnected||state.screen!=='trial'||state.caseData!==c()||state.stageIdx!==0||state.phase!=='resolved')return;
-    if(!session||session.stage!==STAGE||session.phase!=='boundary'||localStorage.getItem(KEY)!==expected)throw Error('stale round');
-    try{checkFirstAward()}catch{panel('missingAward',expected);return}
-    const n={...make(),attempt:session.attempt,rev:session.rev+1,stage:SECOND,stmt:sm(SECOND)[0],
+    if(offeredAt!==epoch||!b.isConnected||state.screen!=='trial'||state.caseData!==c()||state.stageIdx!==idx||state.phase!=='resolved')return;
+    if(!session||session.stage!==(third?SECOND:STAGE)||session.phase!==(third?'afterForge':'boundary')||localStorage.getItem(KEY)!==expected)throw Error('stale round');
+    try{checkFirstAward(undefined,idx+1)}catch{panel('missingAward',expected,third?2:0);return}
+    const stage=third?THIRD:SECOND;
+    const n={...make(),attempt:session.attempt,rev:session.rev+1,stage,stmt:sm(stage)[0],
      selected:state.selectedEvId,ally:state.ally,helpAt:state.tip,spent:state.spent,presses:state.presses,
-     seen:[...state.credit.seen].map(k=>{const [i,kind,a,b]=JSON.parse(k);if(i!==0||kind!=='objection')throw Error('unknown charge');return wrong(a,b)}),
-     side:state.sideTab,drawer:state.mobileDrawerOpen,guide:state.clerkDismissed,room:state.room,notice:state.credit.notice,audit:0};
+     seen:[...state.credit.seen].map(k=>{const [i,kind,...ids]=JSON.parse(k);if(third&&i===1&&kind==='argument')return argKey(ids);
+      if(i<0||i>idx||kind!=='objection')throw Error('unknown charge');return wrong(...ids)}),
+     side:state.sideTab,drawer:state.mobileDrawerOpen,guide:state.clerkDismissed,room:state.room,notice:state.credit.notice,audit:third?(state.newEvIds.has(AUDIT)?1:2):0,
+     ...(third?{fb:'opening',retailNew:true}:{})};
     save(n);original.call(b);
     document.querySelector('[data-sidx].active')?.focus({preventScroll:true});
-   },fail);return;
+   },()=>failWitnessed(idx+1));return;
   }
   if(!scope())return;
   const by=(i,f)=>bind(document.getElementById(i),f);
@@ -5631,17 +5667,20 @@ const city91 = (() => {
      b.value?.v!==1||!['wins','stamps','built'].every(f=>Array.isArray(b.value[f])))throw Error('unrecognized ledger');
   return {j,b};
  }
- function checkFirstAward(ledgers=readLedgers()){
-  const {j,b}=ledgers,k=CASE+'/'+STAGE,r=j.value.cases[k];
-  if(!Array.isArray(r)||r.length!==5||!r.every(x=>typeof x?.en==='string'&&typeof x.zh==='string')||!b.value.wins.includes(k))throw Error('missing prior ruling');
+ function checkFirstAward(ledgers=readLedgers(),count=1){
+  const {j,b}=ledgers;
+  for(const stage of [STAGE,SECOND].slice(0,count)){const k=CASE+'/'+stage,r=j.value.cases[k];
+  if(!Array.isArray(r)||r.length!==5||!r.every(x=>typeof x?.en==='string'&&typeof x.zh==='string')||!b.value.wins.includes(k))throw Error('missing prior ruling');}
   journal=j.value;book=b.value;
  }
  function recordFirstRuling(stage){
   const second=stage===st(SECOND)&&state.phase==='forge';
-  if(!scope()||(!second&&stage!==st()))return false;
+  const third=stage===st(THIRD);
+  if(!scope()||(!second&&!third&&stage!==st()))return false;
   if(session?.phase!==(second?'afterForge':'boundary')||localStorage.getItem(KEY)!==raw)throw Error('unconfirmed ruling fence');
   const {j,b}=readLedgers(),k=CASE+'/'+stage.id;
-  if(second)checkFirstAward({j,b});
+  verifyObservedThird(j,b);
+  if(second||third)checkFirstAward({j,b},third?2:1);
   const addRuling=!Object.hasOwn(j.value.cases,k),addWin=!b.value.wins.includes(k);
   if(addRuling)j.value.cases[k]=rulingRecord(stage,c());
   else{
@@ -5652,10 +5691,23 @@ const city91 = (() => {
   const pattern=storyGuideMap[k],addFirst=pattern&&!Object.hasOwn(j.value.first,pattern);
   if(addFirst){const [title,stage,claim,record,fix]=j.value.cases[k];j.value.first[pattern]={title,stage,claim,record,fix}}
   if(addWin)b.value.wins.push(k);
+  const observe=s=>{
+   if(!third)return;
+   if(s===b)thirdWin=true;
+   else thirdJournal={row:JSON.stringify(j.value.cases[k]),first:pattern&&JSON.stringify(j.value.first[pattern])};
+  };
   const check=s=>{if(localStorage.getItem(s.key)!==s.before)throw Error('ledger changed')};
   const store=(s,changed)=>{
-   check(s);if(!changed)return;
-   const encoded=JSON.stringify(s.value);localStorage.setItem(s.key,encoded);s.before=encoded;check(s);
+   check(s);if(!changed){observe(s);return}
+   const encoded=JSON.stringify(s.value);
+   try{localStorage.setItem(s.key,encoded)}
+   catch(e){
+    // A provider may throw after writing. If the old bytes cannot actually
+    // be confirmed, guard the possible write rather than syncing an older store.
+    if(third){let old=false;try{old=localStorage.getItem(s.key)===s.before}catch{}if(!old)observe(s)}
+    throw e;
+   }
+   observe(s);s.before=encoded;check(s);
   };
   // Fresh snapshots preserve unrelated saves from other tabs. Confirm the journal
   // first: old versions backfill a missing journal from wins, never the reverse.
@@ -5675,7 +5727,15 @@ const city91 = (() => {
    save(n);fn();
   },fail)
  }
- return {editDraft,commitForge,expectsFirstRuling:()=>decode(localStorage.getItem(KEY))?.stage===SECOND,isCase:x=>x===c(),enter,restore,trial,side,bind,wrapped,recordFirstRuling};
+ return {editDraft,commitForge,expectedPriorCount:wins=>{
+  const x=decode(localStorage.getItem(KEY));
+  if(x?.stage===THIRD){
+   // This fence alone does not prove a third award. But this path never
+   // writes its win before confirming its journal record, even after a retry.
+   return x.phase==='boundary'&&wins.includes(CASE+'/'+THIRD)?3:2;
+  }
+  return x?.stage===SECOND?1:0;
+ },isCase:x=>x===c(),enter,restore,trial,side,bind,wrapped,recordFirstRuling};
 })();
 
 function startTrialCase(cData,lead=null,citySnapshot=null) {
@@ -7266,7 +7326,7 @@ function saveRuling(st,c=state.caseData){
 // Stage legacy migration in memory: an unreadable or unsupported ledger is not a new game.
 // Remember observed presence across recovery attempts, without writing another storage key.
 const observedEarnedKeys=new Set();
-let observedSecondRound=false;
+let observedPriorCount=0;
 function bootEarnedRecords(){
  const B='debate29_book',J='debate293_journal',WIN='case_phantom_surge/ps_s1';
  const read=key=>{
@@ -7287,10 +7347,10 @@ function bootEarnedRecords(){
     j?.v!==1||!['stats','first','history','flags','cases'].every(k=>map(j[k])))throw Error('unsupported earned record');
  // A confirmed round-two fence proves these stores and its first ruling already existed.
  // Do not use the old 2.9.2 upgrade to silently synthesize that missing ruling.
- const row=j.cases[WIN],firstAward=b.wins.includes(WIN)&&Array.isArray(row)&&row.length===5&&
-  row.every(x=>typeof x?.en==='string'&&typeof x.zh==='string');
- if(!firstAward&&(observedSecondRound||city91.expectsFirstRuling())){
-  observedSecondRound=true;throw Error('previous ruling unavailable');
+ observedPriorCount=Math.max(observedPriorCount,city91.expectedPriorCount(b.wins));
+ for(const k of [WIN,'case_phantom_surge/ps_s2','case_phantom_surge/ps_s3'].slice(0,observedPriorCount)){
+  const row=j.cases[k];
+  if(!b.wins.includes(k)||!Array.isArray(row)||row.length!==5||!row.every(x=>typeof x?.en==='string'&&typeof x.zh==='string'))throw Error('previous ruling unavailable');
  }
  let changed=false;
  for(const key of b.wins){
