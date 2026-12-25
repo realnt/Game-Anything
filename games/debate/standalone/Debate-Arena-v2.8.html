@@ -5262,7 +5262,7 @@ const city91 = (() => {
  const c=()=>BUILTIN_CASES.find(x=>x.id===CASE), st=(stage=STAGE)=>c().stages.find(s=>s.id===stage);
  const sm=(stage=STAGE)=>st(stage).statements.map(x=>x.id);
  const ev=(audit=0)=>c().evidence.filter(x=>x.initial||(audit&&x.id===AUDIT)).map(x=>x.id);
- const scope=()=>state.screen==='trial'&&state.caseData===c()&&[0,1].includes(state.stageIdx)&&state.phase==='cross';
+ const scope=()=>state.screen==='trial'&&state.caseData===c()&&[0,1].includes(state.stageIdx)&&(state.phase==='cross'||(state.stageIdx===1&&state.phase==='forge'));
  const id=()=>crypto.randomUUID(), wrong=(a,b)=>a+'/'+b, win=(a,b,stage)=>a===st(stage).targetStatementId&&b===st(stage).requiredEvidenceId;
  // A one-bit, tab-local observation, not a backup or proof that a missing save is gone.
  const file=location.protocol==='file:', observedKey=KEY+':seen';
@@ -5293,6 +5293,8 @@ const city91 = (() => {
   const nat=n=>Number.isSafeInteger(n)&&n>=0&&n<Number.MAX_SAFE_INTEGER;
   if(!x||x.v!==1||x.caseId!==CASE||![STAGE,SECOND].includes(x.stage)||!st(x.stage)||
     typeof x.attempt!=='string'||!/^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(x.attempt)||!nat(x.rev))return null;
+  if(x.phase==='afterForge')return x.stage===SECOND&&x.rev>2&&Object.keys(x).length===6?x:null;
+  if(x.phase==='forge')return validForge(x)?x:null;
   if(x.phase==='boundary')return x.rev>0&&Object.keys(x).length===6?x:null;
   const second=x.stage===SECOND;
   if(second&&(![0,1,2].includes(x.audit)||![null,0,1].includes(x.helpAt)||(x.helpAt===null)!==(x.ally===null)||x.rev<2))return null;
@@ -5313,7 +5315,94 @@ const city91 = (() => {
   if(x.seen.length===3&&(!error||!x.notice))return null;
   return x;
  }
+ // Keep the last valid cross checkpoint, plus a small argument draft. Drafts
+ // are data, never queued actions. A stored mistake is rendered, not retried.
+ const cards=()=>st(SECOND).counterForge.cards.map(c=>c.id);
+ const facts=()=>new Set(['fact_ps_signal_upgrade']);
+ const argKey=ids=>'argument/'+ids.slice().sort().join('/');
+ const slotsOK=(a,full=false)=>Array.isArray(a)&&a.length===3&&a.every(k=>cards().includes(k)||(!full&&k===null))&&new Set(a.filter(Boolean)).size===a.filter(Boolean).length;
+ function validForge(x){
+  if(Object.keys(x).length!==17||x.stage!==SECOND||x.base?.phase!=='cross'||x.base.stage!==SECOND||
+    !decode(JSON.stringify(x.base))||!x.base.audit||x.base.stmt!==st(SECOND).targetStatementId||
+    x.attempt!==x.base.attempt||x.rev<=x.base.rev||!slotsOK(x.slots)||![0,1,2].includes(x.active)||
+    !Array.isArray(x.deck)||x.deck.length!==cards().length||new Set(x.deck).size!==x.deck.length||!x.deck.every(k=>cards().includes(k))||
+    !['evidence','records'].includes(x.side)||typeof x.drawer!=='boolean'||typeof x.guide!=='boolean'||
+    !Array.isArray(x.seen)||x.seen.length>3||new Set(x.seen).size!==x.seen.length||
+    !Number.isSafeInteger(x.spent)||x.spent<x.base.spent||x.spent-x.base.spent>x.rev-x.base.rev||
+    (x.spent-x.seen.length)%3!==0||x.spent<x.seen.length||![null,'spent','repeat','arrange'].includes(x.notice))return false;
+  if(x.spent-x.base.spent<3-x.base.seen.length&&!x.base.seen.every(k=>x.seen.includes(k)))return false;
+  if(!x.seen.every(k=>{
+    if(x.base.seen.includes(k))return true;
+    if(typeof k!=='string'||!k.startsWith('argument/'))return false;
+    const ids=k.slice(9).split('/');
+    if(!slotsOK(ids,true)||argKey(ids)!==k)return false;
+    const r=evaluateForge(st(SECOND),ids,facts(),'B');return !r.ok&&r.priority>=2;
+  }))return false;
+  const failed=x.last;
+  if(failed!==null){
+   if(!failed||Object.keys(failed).length!==2||!slotsOK(failed.slots,true)||!['A','B'].includes(failed.mode))return false;
+   const r=evaluateForge(st(SECOND),failed.slots,facts(),failed.mode);
+   if(r.ok)return false;
+   if(x.notice==='arrange'&&(!r.misplaced&&r.priority>=2))return false;
+   if(['spent','repeat'].includes(x.notice)&&(!x.seen.includes(argKey(failed.slots))||r.misplaced||r.priority<2))return false;
+  }else if(x.notice!==x.base.notice||x.spent!==x.base.spent||JSON.stringify(x.seen)!==JSON.stringify(x.base.seen))return false;
+  return x.seen.length<3||!!failed&&['spent','repeat'].includes(x.notice);
+ }
+ function enterForge(x,rev){
+  return {v:1,caseId:CASE,stage:SECOND,phase:'forge',attempt:x.attempt,rev,base:x,
+   deck:getDeck(st(SECOND)).slice(),slots:[null,null,null],active:0,side:x.side,
+   drawer:false,guide:x.guide,seen:x.seen.slice(),spent:x.spent,notice:x.notice,last:null};
+ }
+ // One selector shared by the live controls and the saved draft.
+ function editDraft(slots,active,a,mode){
+  const s=slots.slice();
+  if(a.kind==='clear')return {slots:[null,null,null],active:0};
+  if(a.kind==='slot'){s[a.id]=null;if(mode==='A')active=a.id}
+  if(a.kind==='card'){
+   const pos=s.indexOf(a.id);
+   if(pos!==-1){s[pos]=null;if(mode==='A')active=pos}
+   else{
+    const at=mode==='A'&&s[active]===null?active:s.indexOf(null);
+    if(at!==-1){s[at]=a.id;const empty=s.indexOf(null);if(mode==='A'&&empty!==-1)active=empty}
+   }
+  }
+  return {slots:s,active};
+ }
+ function forgeNext(x,a){
+  const n={...x,rev:x.rev+1};
+  if(a.kind==='tab')n.side=a.id;
+  else if(a.kind==='drawer')n.drawer=a.id;
+  else if(a.kind==='guide')n.guide=true;
+  else if(a.kind==='resume'&&x.seen.length===3){n.seen=[];n.notice=null}
+  else if(x.seen.length===3)return null;
+  else if(['clear','card','slot'].includes(a.kind))Object.assign(n,editDraft(x.slots,x.active,a,getStageMode(1)));
+  else if(a.kind==='submit'){
+   if(x.slots.includes(null))return null;
+   const mode=getStageMode(1),r=evaluateForge(st(SECOND),x.slots,facts(),mode);
+   if(r.ok)return {v:1,caseId:CASE,stage:SECOND,phase:'afterForge',attempt:x.attempt,rev:n.rev};
+   n.last={slots:x.slots.slice(),mode};n.notice='arrange';
+   if(!r.misplaced&&r.priority>=2){
+    const k=argKey(x.slots),fresh=!x.seen.includes(k);
+    n.notice=fresh?'spent':'repeat';if(fresh){n.seen=[...x.seen,k];n.spent++}
+   }
+  }else return null;
+  return n;
+ }
+ function restoreForge(x){
+  restore(x.base);
+  state.phase='forge';state.room='present';state.witnessCornered=true;state.judgeExpr='impressed';
+  state.forgeSlots=x.slots.slice();state.activeSlotIdx=x.active;state.deckOrders[SECOND]=x.deck.slice();
+  state.clerkDismissed=x.guide;state.sideTab=x.side;state.mobileDrawerOpen=x.drawer;state.spent=x.spent;
+  const decodeSeen=k=>{const [a,...b]=k.split('/');return JSON.stringify(a==='argument'?[1,'argument',...b]:[sm(STAGE).includes(a)?0:1,'objection',a,...b])};
+  state.credit={remaining:3-x.seen.length,notice:x.notice,seen:new Set(x.seen.map(decodeSeen))};
+  state.feedback={kind:'unlock',witnessLine:st(SECOND).breakDialogue?.witness,text:st(SECOND).breakDialogue?.chair};
+  if(x.last){
+   const r=evaluateForge(st(SECOND),x.last.slots,facts(),x.last.mode);
+   state.feedback={kind:'error',speaker:r.speaker,text:r.msg};state.judgeExpr=x.notice?'stern':'neutral';state.lastForgeError=true;
+  }
+ }
  function next(x,a){
+  if(x.phase==='forge')return forgeNext(x,a);
   if(x.phase!=='cross')return null;
   const n={...x,seen:x.seen.slice(),rev:x.rev+1};
   const count=x.seen.length;
@@ -5335,6 +5424,7 @@ const city91 = (() => {
    case 'present': {
     if(!ev(x.audit).includes(a.id))return null;
     // Fence durably BEFORE the original handler can save a ruling or win.
+    if(win(x.stmt,a.id,x.stage)&&x.stage===SECOND)return enterForge(x,n.rev);
     if(win(x.stmt,a.id,x.stage))return {v:1,caseId:CASE,stage:x.stage,phase:'boundary',attempt:x.attempt,rev:n.rev};
     const w=wrong(x.stmt,a.id),fresh=!n.seen.includes(w);
     if(fresh){n.seen.push(w);n.spent++}
@@ -5346,6 +5436,7 @@ const city91 = (() => {
   return n;
  }
  function restore(x){
+  if(x.phase==='forge'){restoreForge(x);return}
   const second=x.stage===SECOND,s=st(x.stage).statements.find(v=>v.id===x.stmt);
   if(second){
    state.stageIdx=1;applyAutoUnlocks(1);
@@ -5383,7 +5474,9 @@ const city91 = (() => {
   document.querySelector('#city91-panel')?.remove();
   const dialog=document.createElement('dialog');dialog.id='city91-panel';dialog.className='paper';
   const stageTwo=expected&&decode(expected)?.stage===SECOND;
-  const msg={resume:stageTwo?ui('找到第三案第二轮「地铁拥挤」的质证记录。','Resume Case 03, round two: the Line 2 hearing.'):ui('找到第三案第一轮的庭审记录。','Your first cross-examination in Case 03 is saved.'),
+  const argument=expected&&decode(expected)?.phase==='forge';
+  const msg={afterForge:ui('上次已开始提交第二轮陈词，不能从这里核实裁定是否保存。此处不恢复后续阶段，也不会重复提交。','Submission of the round-two argument started. This checkpoint cannot confirm that the ruling was saved. Later stages cannot be resumed here; nothing will be submitted again.'),
+   resume:argument?ui('找到第三案第二轮陈词草稿。继续选牌，不会自动提交。','Your round-two argument draft is saved. Continue choosing cards; nothing will be submitted automatically.'):stageTwo?ui('找到第三案第二轮「地铁拥挤」的质证记录。','Resume Case 03, round two: the Line 2 hearing.'):ui('找到第三案第一轮的庭审记录。','Your first cross-examination in Case 03 is saved.'),
    boundary:stageTwo?ui('上次已开始第二轮陈词，此处不保存组牌或后续阶段，也不会重新举证。','You reached the round-two argument. Card choices and later stages are not saved here; no evidence will be resubmitted.'):ui('上次已开始裁定；此处不保存后续阶段，也不会重新提交。','The last attempt reached a ruling submission. Later stages are not saved here; nothing will be resubmitted.'),
    missingAward:ui('暂时核对不到第一轮裁定的完整记录。第二轮存档保持原样；请重新检查，或返回大厅。','The first ruling cannot be verified. Your round-two checkpoint is unchanged. Check again or return to the hub.'),
    rulingBlocked:ui('无法确认裁定和胜诉记录都已保存，因此不进入下一阶段。已保存的记录会保留，不会自动再次提交。','Could not confirm both the ruling and the win were saved. The next stage will not open. Existing records are kept; nothing is resubmitted automatically.'),
@@ -5404,7 +5497,7 @@ const city91 = (() => {
      // A second-round checkpoint can only exist after both first-ruling writes
      // were confirmed. A null read here is never evidence of a safe empty ledger.
      const {j,b}=readLedgers();
-     if(mode==='missingAward'&&(j.before===null||b.before===null))throw Error('unreadable earned ledger');
+     if((mode==='missingAward'||stageTwo)&&(j.before===null||b.before===null))throw Error('unreadable earned ledger');
      journal=j.value;book=b.value;
     }
     catch{p.textContent=ui('仍无法安全读取两份记录。请稍后重试，或关闭本页。不会覆盖原记录。','The two records still cannot be safely read. Try again later or close this tab. Nothing will be overwritten.');return}
@@ -5413,7 +5506,7 @@ const city91 = (() => {
    if(mode==='missing'||mode==='unverified')document.querySelector('[data-story="2"]')?.focus({preventScroll:true})
   };
   const button=(i,label,fn)=>{const b=document.createElement('button');b.id='city91-'+i;b.className='btn-secondary';b.textContent=label;b.onclick=fn;dialog.append(b)};
-  if(mode==='resume')button('resume',ui('接着审理','Continue cross-examination'),()=>begin(expected,false,close));
+  if(mode==='resume')button('resume',ui('接着审理',argument?'Continue argument':'Continue cross-examination'),()=>begin(expected,false,close));
   if(mode==='missing'||mode==='unverified'||mode==='missingAward'){
    button('recheck',ui('重新检查','Check again'),()=>{close();enter()});
    if(mode==='unverified')button('new',ui('开始并保存新一轮','Start and save a new round'),()=>begin(null,true,close,true));
@@ -5429,12 +5522,12 @@ const city91 = (() => {
  }
  function offer(s){
   noteRecord();const x=decode(s);
-  if(x?.stage===SECOND&&x.phase==='cross'){
+  if(x?.stage===SECOND&&['cross','forge'].includes(x.phase)){
    try{checkFirstAward()}catch{panel('missingAward',s);return}
   }
-  panel(!x?'invalid':x.phase==='boundary'?'boundary':'resume',s);
+  panel(!x?'invalid':['boundary','afterForge'].includes(x.phase)?x.phase:'resume',s);
  }
- function fail(){const fenced=session?.phase==='boundary';session=null;document.getElementById('present-cancel')?.click();panel(fenced?'rulingBlocked':'blocked')}
+ function fail(){const fenced=['boundary','afterForge'].includes(session?.phase),last=raw;session=null;document.getElementById('present-cancel')?.click();panel(fenced?'rulingBlocked':'blocked',last)}
  function begin(expected,fresh,close,allowUnverified=false){
   const seq=epoch,screen=state.screen;
   locked(()=>{
@@ -5447,7 +5540,7 @@ const city91 = (() => {
     if(kind==='missing'||(kind==='unverified'&&!allowUnverified)){close?.();panel(kind);return}
    }else if(current!==expected)throw Error('stale entry');
    const x=fresh?make():decode(expected);
-   if(!x||x.phase!=='cross')throw Error('not resumable');
+   if(!x||!['cross','forge'].includes(x.phase))throw Error('not resumable');
    if(!fresh&&x.stage===SECOND){try{checkFirstAward()}catch{close?.();panel('missingAward',expected);return}}
    if(fresh)save(x);else{raw=expected;session=x}
    close?.();startTrialCase(c(),null,x);
@@ -5476,7 +5569,8 @@ const city91 = (() => {
     save(n);
     original.call(b,e);
     if(keyboard&&scope()&&document.activeElement===document.body&&!document.querySelector('dialog[open]')){
-     const focus=b.isConnected?b:(document.querySelector('#resume-stage')||document.querySelector('[data-sidx].active'));
+     const similar=b.dataset.cid?document.querySelector('[data-cid="'+CSS.escape(b.dataset.cid)+'"]'):b.dataset.slot?document.querySelector('[data-slot="'+b.dataset.slot+'"]'):null;
+     const focus=b.isConnected?b:similar||(document.querySelector('#resume-stage')||document.querySelector('[data-sidx].active'));
      focus?.focus({preventScroll:true});
     }
    },fail)
@@ -5501,6 +5595,12 @@ const city91 = (() => {
   }
   if(!scope())return;
   const by=(i,f)=>bind(document.getElementById(i),f);
+  if(state.phase==='forge'){
+   document.querySelectorAll('[data-slot]').forEach(b=>bind(b,()=>({kind:'slot',id:+b.dataset.slot})));
+   document.querySelectorAll('[data-cid]').forEach(b=>bind(b,()=>({kind:'card',id:b.dataset.cid})));
+   by('btn-clear-forge',()=>({kind:'clear'}));by('resume-stage',()=>({kind:'resume'}));
+   by('btn-dismiss-clerk',()=>({kind:'guide'}));return;
+  }
   document.querySelectorAll('[data-sidx]').forEach(b=>bind(b,()=>({kind:'stmt',id:sm(session?.stage)[+b.dataset.sidx]})));
   document.querySelectorAll('[data-ally]').forEach(b=>bind(b,()=>({kind:'ally',id:b.dataset.ally})));
   by('btn-prev',()=>({kind:'stmt',id:sm(session?.stage)[state.stmtIdx-1]}));by('btn-next',()=>({kind:'stmt',id:sm(session?.stage)[state.stmtIdx+1]}));
@@ -5531,21 +5631,26 @@ const city91 = (() => {
      b.value?.v!==1||!['wins','stamps','built'].every(f=>Array.isArray(b.value[f])))throw Error('unrecognized ledger');
   return {j,b};
  }
- function checkFirstAward(){
-  const {j,b}=readLedgers(),k=CASE+'/'+STAGE,r=j.value.cases[k];
+ function checkFirstAward(ledgers=readLedgers()){
+  const {j,b}=ledgers,k=CASE+'/'+STAGE,r=j.value.cases[k];
   if(!Array.isArray(r)||r.length!==5||!r.every(x=>typeof x?.en==='string'&&typeof x.zh==='string')||!b.value.wins.includes(k))throw Error('missing prior ruling');
   journal=j.value;book=b.value;
  }
  function recordFirstRuling(stage){
-  if(!scope()||stage!==st())return false;
-  if(session?.phase!=='boundary'||localStorage.getItem(KEY)!==raw)throw Error('unconfirmed ruling fence');
-  const {j,b}=readLedgers(),k=CASE+'/'+STAGE;
+  const second=stage===st(SECOND)&&state.phase==='forge';
+  if(!scope()||(!second&&stage!==st()))return false;
+  if(session?.phase!==(second?'afterForge':'boundary')||localStorage.getItem(KEY)!==raw)throw Error('unconfirmed ruling fence');
+  const {j,b}=readLedgers(),k=CASE+'/'+stage.id;
+  if(second)checkFirstAward({j,b});
   const addRuling=!Object.hasOwn(j.value.cases,k),addWin=!b.value.wins.includes(k);
   if(addRuling)j.value.cases[k]=rulingRecord(stage,c());
   else{
    const old=j.value.cases[k];
    if(!Array.isArray(old)||old.length!==5||!old.every(x=>typeof x?.en==='string'&&typeof x.zh==='string'))throw Error('unrecognized prior ruling');
   }
+  // Keep the original first-seen precedent semantics without a separate write.
+  const pattern=storyGuideMap[k],addFirst=pattern&&!Object.hasOwn(j.value.first,pattern);
+  if(addFirst){const [title,stage,claim,record,fix]=j.value.cases[k];j.value.first[pattern]={title,stage,claim,record,fix}}
   if(addWin)b.value.wins.push(k);
   const check=s=>{if(localStorage.getItem(s.key)!==s.before)throw Error('ledger changed')};
   const store=(s,changed)=>{
@@ -5554,11 +5659,23 @@ const city91 = (() => {
   };
   // Fresh snapshots preserve unrelated saves from other tabs. Confirm the journal
   // first: old versions backfill a missing journal from wins, never the reverse.
-  check(b);store(j,addRuling);store(b,addWin);check(j);check(b);
+  check(b);store(j,addRuling||addFirst);store(b,addWin);check(j);check(b);
   journal=j.value;book=b.value;
   return true;
  }
- return {expectsFirstRuling:()=>decode(localStorage.getItem(KEY))?.stage===SECOND,isCase:x=>x===c(),enter,restore,trial,side,bind,wrapped,recordFirstRuling};
+ function commitForge(fn){
+  if(!scope()||state.phase!=='forge'){fn();return}
+  const expected=raw,opened=epoch,attempt=session?.attempt;
+  locked(()=>{
+   if(opened!==epoch||!scope()||state.phase!=='forge')return;
+   if(!attempt||session?.attempt!==attempt||session?.phase!=='forge'||raw!==expected||localStorage.getItem(KEY)!==expected)throw Error('stale draft');
+   if(JSON.stringify(state.forgeSlots)!==JSON.stringify(session.slots))throw Error('draft mismatch');
+   try{checkFirstAward()}catch{panel('missingAward',expected);return}
+   const n=next(session,{kind:'submit'});if(!n)return;
+   save(n);fn();
+  },fail)
+ }
+ return {editDraft,commitForge,expectsFirstRuling:()=>decode(localStorage.getItem(KEY))?.stage===SECOND,isCase:x=>x===c(),enter,restore,trial,side,bind,wrapped,recordFirstRuling};
 })();
 
 function startTrialCase(cData,lead=null,citySnapshot=null) {
@@ -5593,7 +5710,7 @@ function startTrialCase(cData,lead=null,citySnapshot=null) {
  Audio.gavel();Audio.theme(0);
  render();
  runTypewriter(`“${t(cData.stages[state.stageIdx].statements[state.stmtIdx].text)}”`);
- if(citySnapshot?.rev)document.querySelector("#resume-stage,[data-sidx].active")?.focus({preventScroll:true});
+ if(citySnapshot?.rev)document.querySelector("#resume-stage,[data-slot].target-active,[data-slot],[data-sidx].active")?.focus({preventScroll:true});
  }
 
  function applyAutoUnlocks(idx) {
@@ -5855,7 +5972,8 @@ function confirmPresentation(evId, opener) {
  return { ok: true, orderedCards: [claimCard, evCard, reasonCard] };
  }
 
- function submitForge() {
+ function submitForge() {city91.commitForge(submitForgeNow)}
+ function submitForgeNow() {
  const st = state.caseData.stages[state.stageIdx];
  const mode = getStageMode(state.stageIdx);
  const slog = ensureLog(st.id);
@@ -7915,26 +8033,13 @@ function renderTrial(preserveText) {
  };
 
  const mode = getStageMode(state.stageIdx);
- document.querySelectorAll("[data-slot]").forEach(b => b.onclick = () => {
- Audio.click(); const idx = Number(b.dataset.slot);
- if (state.forgeSlots[idx] !== null) { state.forgeSlots[idx] = null; if (mode === "A") state.activeSlotIdx = idx; }
- else if (mode === "A") state.activeSlotIdx = idx;
- render(true);
- });
- document.querySelectorAll("[data-cid]").forEach(b => b.onclick = () => {
- Audio.click(); const cid = b.dataset.cid; const pos = state.forgeSlots.indexOf(cid);
- if (pos !== -1) { state.forgeSlots[pos] = null; if (mode === "A") state.activeSlotIdx = pos; }
- else if (mode === "A") {
- const target = state.forgeSlots[state.activeSlotIdx] === null ? state.activeSlotIdx : state.forgeSlots.indexOf(null);
- if (target !== -1) { state.forgeSlots[target] = cid; const n = state.forgeSlots.findIndex(x => x === null); if (n !== -1) state.activeSlotIdx = n; }
- } else {
- const e = state.forgeSlots.findIndex(x => x === null);
- if (e !== -1) state.forgeSlots[e] = cid;
- }
- render(true);
- });
- const clr = document.getElementById("btn-clear-forge");
- if (clr) clr.onclick = () => { Audio.click(); state.forgeSlots = [null, null, null]; state.activeSlotIdx = 0; render(true); };
+ const edit=a=>{
+  Audio.click();const d=city91.editDraft(state.forgeSlots,state.activeSlotIdx,a,mode);
+  state.forgeSlots=d.slots;state.activeSlotIdx=d.active;render(true);
+ };
+ document.querySelectorAll("[data-slot]").forEach(b=>b.onclick=()=>edit({kind:'slot',id:+b.dataset.slot}));
+ document.querySelectorAll("[data-cid]").forEach(b=>b.onclick=()=>edit({kind:'card',id:b.dataset.cid}));
+ const clr=document.getElementById("btn-clear-forge");if(clr)clr.onclick=()=>edit({kind:'clear'});
  const sub = document.getElementById("btn-submit-forge");
  if (sub) sub.onclick = beforeRuling;
  const nxt = document.getElementById("btn-next-stage");

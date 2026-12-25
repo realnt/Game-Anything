@@ -96,10 +96,10 @@ def run(browser,path,web,mode):
   submit('ev_sensors');shield(0);reload();shield(0);p.locator('#resume-stage').click();shield(3);assert snap()['spent']==3 and snap()['audit']==2
   evidence('ev_subway');p.keyboard.press('Escape');expect(p.locator('#present-confirm')).to_have_count(0);assert snap()['phase']=='cross'
   if not web and p.locator('#side-col').evaluate("e=>e.classList.contains('open')"):close_drawer()
-  submit('ev_subway');expect(p.locator('[data-cid]').first).to_be_visible();assert snap()['phase']=='boundary' and snap()['stage']=='ps_s2'
+  submit('ev_subway');expect(p.locator('[data-cid]').first).to_be_visible();assert snap()['phase']=='forge' and snap()['stage']=='ps_s2'
   after=raw();assert after[1:]==before[1:]
-  p.reload();enter();expect(p.locator('#city91-panel')).to_be_visible();expect(p.locator('#city91-resume')).to_have_count(0)
-  assert raw()==after and not errors;print('PASS stage2 help, prior award, shields, cross, audit, bilingual reload, repeat, recess, forge fence',web,flush=True)
+  reload();expect(p.locator('[data-cid]').first).to_be_visible();expect(p.locator('#btn-submit-forge')).to_be_disabled()
+  assert raw()==after and not errors;print('PASS stage2 help, prior award, shields, cross, audit, bilingual reload, repeat, recess, empty forge draft',web,flush=True)
 if __name__=='__main__':
  a=argparse.ArgumentParser();a.add_argument('web',type=Path);a.add_argument('offline',type=Path);a.add_argument('--chrome',required=True);a.add_argument('--before',type=Path);args=a.parse_args()
  with sync_playwright() as pw:
