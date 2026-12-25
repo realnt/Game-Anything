@@ -5351,27 +5351,36 @@ const city91 = (() => {
   const dialog=document.createElement('dialog');dialog.id='city91-panel';dialog.className='paper';
   const msg={resume:ui('找到第三案第一轮的庭审记录。','Your first cross-examination in Case 03 is saved.'),
    boundary:ui('上次已开始裁定；此处不保存后续阶段，也不会重新提交。','The last attempt reached a ruling submission. Later stages are not saved here; nothing will be resubmitted.'),
+   rulingBlocked:ui('无法确认裁定和胜诉记录都已保存，因此不进入下一阶段。已保存的记录会保留，不会自动再次提交。','Could not confirm both the ruling and the win were saved. The next stage will not open. Existing records are kept; nothing is resubmitted automatically.'),
    invalid:ui('无法读取这份庭审记录，原记录未被替换。','This checkpoint cannot be used. It has not been replaced.'),
    blocked:ui('无法确认当前记录。停止本次操作；回大厅重新打开以核对最新进度。','The current checkpoint could not be confirmed. Stop here and reopen from the hub to check the latest progress.'),
    confirm:ui('只替换第三案第一轮的续审记录？已获裁定和结局不变。','Replace only this first-round checkpoint? Earned rulings and endings stay intact.')};
   dialog.setAttribute('aria-label',ui('第三案续审','Case 03 checkpoint'));
   const p=document.createElement('p');p.textContent=msg[mode];dialog.append(p);
   const close=()=>{dialog.close();dialog.remove()};
-  const back=()=>{epoch++;close();session=null;state.screen='hub';render()};
+  const back=()=>{
+   if(mode==='rulingBlocked'){
+    // Legacy actions persist whole in-memory stores. Do not let a later unrelated
+    // ruling overwrite a partial durable write (or another tab's edits).
+    try{const {j,b}=readLedgers();journal=j.value;book=b.value}
+    catch{p.textContent=ui('仍无法安全读取两份记录。请稍后重试，或关闭本页。不会覆盖原记录。','The two records still cannot be safely read. Try again later or close this tab. Nothing will be overwritten.');return}
+   }
+   epoch++;close();session=null;state.screen='hub';render()
+  };
   const button=(i,label,fn)=>{const b=document.createElement('button');b.id='city91-'+i;b.className='btn-secondary';b.textContent=label;b.onclick=fn;dialog.append(b)};
   if(mode==='resume')button('resume',ui('接着审理','Continue cross-examination'),()=>begin(expected,false,close));
   if(mode==='confirm'){
    button('confirm',ui('确认重新开始','Confirm restart'),()=>begin(expected,true,close));
    button('cancel',ui('取消','Cancel'),()=>{close();offer(expected)});
-  }else if(mode!=='blocked'){
+  }else if(mode!=='blocked'&&mode!=='rulingBlocked'){
    button('restart',ui('重新开始第一轮','Restart first round'),()=>{close();panel('confirm',expected)});
   }
-  button('back',ui('返回大厅','Back to hub'),back);
+  button('back',mode==='rulingBlocked'?ui('核对记录并返回大厅','Check records and return to hub'):ui('返回大厅','Back to hub'),back);
   dialog.addEventListener('cancel',e=>{e.preventDefault();if(mode==='confirm'){close();offer(expected)}else back()});
   document.body.append(dialog);dialog.showModal();dialog.querySelector('button').focus();
  }
  function offer(s){const x=decode(s);panel(!x?'invalid':x.phase==='boundary'?'boundary':'resume',s)}
- function fail(){session=null;document.getElementById('present-cancel')?.click();panel('blocked')}
+ function fail(){const fenced=session?.phase==='boundary';session=null;document.getElementById('present-cancel')?.click();panel(fenced?'rulingBlocked':'blocked')}
  function begin(expected,fresh,close){
   const seq=epoch,screen=state.screen;
   locked(()=>{
@@ -5426,7 +5435,44 @@ const city91 = (() => {
   persist('tab-evidence',{kind:'tab',id:'evidence'});persist('tab-records',{kind:'tab',id:'records'});
   persist('btn-close-drawer',{kind:'drawer',id:false});persist('drawer-backdrop',{kind:'drawer',id:false});
  }
- return {isCase:x=>x===c(),enter,restore,trial,side,bind,wrapped};
+ // Only this fenced, original ruling needs confirmed effects. Keep the established
+ // IDs and exact first-record text; never replay, undo, or fill a missing later award.
+ function readLedgers(){
+  const J='debate293_journal', B='debate29_book';
+  const read=(key,empty)=>{
+   const before=localStorage.getItem(key);
+   return {key,before,value:before===null?empty:JSON.parse(before)};
+  };
+  const j=read(J,{v:1,stats:{},first:{},history:{},flags:{},cases:{}});
+  const b=read(B,{v:1,wins:[],stamps:[],built:[]});
+  const map=x=>x!==null&&typeof x==='object'&&!Array.isArray(x);
+  if(j.value?.v!==1||!['stats','first','history','flags','cases'].every(f=>map(j.value[f]))||
+     b.value?.v!==1||!['wins','stamps','built'].every(f=>Array.isArray(b.value[f])))throw Error('unrecognized ledger');
+  return {j,b};
+ }
+ function recordFirstRuling(stage){
+  if(!scope()||stage!==st())return false;
+  if(session?.phase!=='boundary'||localStorage.getItem(KEY)!==raw)throw Error('unconfirmed ruling fence');
+  const {j,b}=readLedgers(),k=CASE+'/'+STAGE;
+  const addRuling=!Object.hasOwn(j.value.cases,k),addWin=!b.value.wins.includes(k);
+  if(addRuling)j.value.cases[k]=rulingRecord(stage,c());
+  else{
+   const old=j.value.cases[k];
+   if(!Array.isArray(old)||old.length!==5||!old.every(x=>typeof x?.en==='string'&&typeof x.zh==='string'))throw Error('unrecognized prior ruling');
+  }
+  if(addWin)b.value.wins.push(k);
+  const check=s=>{if(localStorage.getItem(s.key)!==s.before)throw Error('ledger changed')};
+  const store=(s,changed)=>{
+   check(s);if(!changed)return;
+   const encoded=JSON.stringify(s.value);localStorage.setItem(s.key,encoded);s.before=encoded;check(s);
+  };
+  // Fresh snapshots preserve unrelated saves from other tabs. Confirm the journal
+  // first: old versions backfill a missing journal from wins, never the reverse.
+  check(b);store(j,addRuling);store(b,addWin);check(j);check(b);
+  journal=j.value;book=b.value;
+  return true;
+ }
+ return {isCase:x=>x===c(),enter,restore,trial,side,bind,wrapped,recordFirstRuling};
 })();
 
 function startTrialCase(cData,lead=null,citySnapshot=null) {
@@ -5745,8 +5791,9 @@ function confirmPresentation(evId, opener) {
  }
 
  function finishStage(st, orderedCards) {
- Audio.gavel();
- Audio.theme(3);saveRuling(st);if(BUILTIN_CASES.includes(state.caseData))earn('wins',state.caseData.id+'/'+st.id);
+ const alreadyRecorded=city91.recordFirstRuling(st);
+ Audio.gavel();Audio.theme(3);
+ if(!alreadyRecorded){saveRuling(st);if(BUILTIN_CASES.includes(state.caseData))earn('wins',state.caseData.id+'/'+st.id)}
  flushTypewriter();
  state.phase = "resolved";state.judgeExpr="impressed";
  state.feedback = null;
@@ -6368,7 +6415,7 @@ function readBook(){
  }catch{}
  return {v:1,wins:[],stamps:[],built:[]}
 }
-const book=readBook();
+let book=readBook();
 function earn(key,value){
  if(!book[key].includes(value)){
   book[key].push(value);
@@ -6994,7 +7041,7 @@ function loadJournal(){
  }catch{}
  return {v:1,stats:{},first:{},history:{},flags:{},cases:{}}
 }
-const journal=loadJournal();
+let journal=loadJournal();
 function persist(){try{localStorage.setItem('debate293_journal',JSON.stringify(journal))}catch{}}
 const both=s=>({zh:s.split('|')[0],en:s.split('|')[1]});
 function snapshot(key,title,stage,claim,record,fix){
@@ -7014,11 +7061,12 @@ const storyGuideMap={
  'case_four_day/fd_s3':'false_dilemma',
  'case_four_day/fd_s4':'appeal_tradition'
 };
+function rulingRecord(st,c){return [c.title,st.topic,st.recordDiff.original,c.evidence.find(e=>e.id===st.requiredEvidenceId).desc,st.recordDiff.revised]}
 function saveRuling(st,c=state.caseData){
  const i=BUILTIN_CASES.indexOf(c);
  if(i<0)return;
  const key=c.id+'/'+st.id;
- const data=[c.title,st.topic,st.recordDiff.original,c.evidence.find(e=>e.id===st.requiredEvidenceId).desc,st.recordDiff.revised];
+ const data=rulingRecord(st,c);
  if(!journal.cases[key])journal.cases[key]=data;
  const pattern=storyGuideMap[key];
  if(pattern)snapshot(pattern,...data);
