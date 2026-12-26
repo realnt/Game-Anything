@@ -5271,6 +5271,7 @@ const city91 = (() => {
  // A real third ruling can reach the journal even if saving the win fails.
  // Retain per-store positive evidence until a safe return; never invent its missing peer.
  const receipts=new Map();
+ let winningDraft=null, winningMode=null, completionFloor={flag:false,stamp:false};
  function verifyObserved(j,b){
   for(const [k,receipt] of receipts){const p=storyGuideMap[k];
    if(receipt.win&&!b.value.wins.includes(k))throw Error('earlier confirmed win missing');
@@ -5307,6 +5308,17 @@ const city91 = (() => {
   if(x.phase==='afterForge'){
    const receipt=x.stage===FOURTH&&['pendingJ','j','pendingB','jb'].includes(x.receipt);
    return combo(x.stage)&&x.rev>(x.stage===FOURTH?5:2)&&Object.keys(x).length===(receipt?7:6)?x:null;
+  }
+  if(x.phase==='council'){
+   const d=x.draft, order=x.order, r=x.route, a=x.answer, size=r===0?4:3;
+   if(Object.keys(x).length!==13||x.stage!==FOURTH||d?.stage!==FOURTH||d.phase!=='forge'||!validForge(d)||
+      d.attempt!==x.attempt||d.rev>=x.rev||!slotsOK(FOURTH,d.slots,true)||!['A','B'].includes(x.mode)||
+      !evaluateForge(st(FOURTH),d.slots,facts(FOURTH),x.mode).ok||!['flag','stamp','path','ready'].includes(x.entry)||
+      !Array.isArray(order)||!['none','pending','saved'].includes(x.vote))return null;
+   if(r===null)return a===null&&order.length===0&&x.vote==='none'?x:null;
+   if(x.entry!=='ready'||![0,1].includes(r)||order.length!==size||new Set(order).size!==size||!order.every(i=>Number.isInteger(i)&&i>=0&&i<size)||
+      !(a===null||order.includes(a))||((a===0||(r===0&&a===3))!==(x.vote!=='none')))return null;
+   return x;
   }
   if(x.phase==='forge')return validForge(x)?x:null;
   if(x.phase==='boundary')return x.rev>0&&Object.keys(x).length===6?x:null;
@@ -5460,6 +5472,11 @@ const city91 = (() => {
   return n;
  }
  function restore(x){
+  if(x.phase==='council'){
+   restoreForge(x.draft);state.phase='ending';state.feedback=null;state.mobileDrawerOpen=false;
+   state.recordDiffs=c().stages.map(p=>({stageId:p.id,topic:p.topic,original:p.recordDiff.original,revised:p.recordDiff.revised}));
+   state.cityDecision={route:x.route,answer:x.answer,order:x.order.slice()};return;
+  }
   if(x.phase==='forge'){restoreForge(x);return}
   const later=x.stage!==STAGE,s=st(x.stage).statements.find(v=>v.id===x.stmt);
   if(later){
@@ -5502,8 +5519,9 @@ const city91 = (() => {
   const dialog=document.createElement('dialog');dialog.id='city91-panel';dialog.className='paper';
   const stage=expected&&decode(expected)?.stage,stageTwo=stage===SECOND,stageThree=stage===THIRD,stageFour=stage===FOURTH;
   const argument=expected&&decode(expected)?.phase==='forge';
-  const msg={afterForge:stageFour?ui('上次已开始提交结案陈词。这里不能确定裁定已保存，不会再次提交或恢复表决。','Submission of the closing argument started. This checkpoint cannot confirm the ruling or resume the vote; nothing will be resubmitted.'):ui('上次已开始提交第二轮陈词，不能从这里核实裁定是否保存。此处不恢复后续阶段，也不会重复提交。','Submission of the round-two argument started. This checkpoint cannot confirm that the ruling was saved. Later stages cannot be resumed here; nothing will be submitted again.'),
-   resume:argument&&stageFour?ui('找到第四轮结案陈词草稿，继续组牌，不会自动提交。','Your closing argument is saved. Continue choosing cards; nothing will be submitted.'):argument?ui('找到第三案第二轮陈词草稿。继续选牌，不会自动提交。','Your round-two argument draft is saved. Continue choosing cards; nothing will be submitted automatically.'):stageFour?ui('找到第三案第四轮急救车通行的质证记录。','Resume Case 03, round four: the emergency access hearing.'):stageThree?ui('找到第三案第三轮「商铺营收」的质证记录。','Resume Case 03, round three: the shop revenue hearing.'):stageTwo?ui('找到第三案第二轮「地铁拥挤」的质证记录。','Resume Case 03, round two: the Line 2 hearing.'):ui('找到第三案第一轮的庭审记录。','Your first cross-examination in Case 03 is saved.'),
+  const council=expected&&decode(expected)?.phase==='council';
+  const msg={councilHold:ui('尚无法核对市议会进度。不会重投或补发奖励。如果两个页面都改过记录，请关闭旧页面，再刷新核对。','Council progress cannot yet be verified. No votes or awards will be replayed. If two tabs edited a record, close the older one and reload to check again.'),afterForge:stageFour?ui('上次已开始提交结案陈词。这里不能确定裁定已保存，不会再次提交或恢复表决。','Submission of the closing argument started. This checkpoint cannot confirm the ruling or resume the vote; nothing will be resubmitted.'):ui('上次已开始提交第二轮陈词，不能从这里核实裁定是否保存。此处不恢复后续阶段，也不会重复提交。','Submission of the round-two argument started. This checkpoint cannot confirm that the ruling was saved. Later stages cannot be resumed here; nothing will be submitted again.'),
+   resume:council?ui('找到第三案市议会的记录。继续上次的调查或纪要，不会自动投票。','Your Case 03 council record is saved. Continue the inquiry or minutes; no vote will be cast automatically.'):argument&&stageFour?ui('找到第四轮结案陈词草稿，继续组牌，不会自动提交。','Your closing argument is saved. Continue choosing cards; nothing will be submitted.'):argument?ui('找到第三案第二轮陈词草稿。继续选牌，不会自动提交。','Your round-two argument draft is saved. Continue choosing cards; nothing will be submitted automatically.'):stageFour?ui('找到第三案第四轮急救车通行的质证记录。','Resume Case 03, round four: the emergency access hearing.'):stageThree?ui('找到第三案第三轮「商铺营收」的质证记录。','Resume Case 03, round three: the shop revenue hearing.'):stageTwo?ui('找到第三案第二轮「地铁拥挤」的质证记录。','Resume Case 03, round two: the Line 2 hearing.'):ui('找到第三案第一轮的庭审记录。','Your first cross-examination in Case 03 is saved.'),
    boundary:stageTwo?ui('上次已开始第二轮陈词，此处不保存组牌或后续阶段，也不会重新举证。','You reached the round-two argument. Card choices and later stages are not saved here; no evidence will be resubmitted.'):ui('上次已开始裁定；此处不保存后续阶段，也不会重新提交。','The last attempt reached a ruling submission. Later stages are not saved here; nothing will be resubmitted.'),
    missingAward:awaitingCount===3||stageFour?ui('暂时核对不到前三轮的完整裁定；不会推进或重新提交。','The first three rulings cannot be verified. Nothing will advance or be resubmitted.'):awaitingCount===2?ui('暂时无法核对前两轮裁定。仍停在本轮裁定页；重新检查不会提交陈词。','Both earlier rulings cannot yet be verified. Your ruling stays here; checking again does not submit the argument.'):stageThree?ui('无法核对前两轮裁定。第三轮存档未变。','The earlier rulings cannot be verified. Your round-three checkpoint is unchanged.'):ui('暂时核对不到第一轮裁定的完整记录。第二轮存档保持原样；请重新检查，或返回大厅。','The first ruling cannot be verified. Your round-two checkpoint is unchanged. Check again or return to the hub.'),
    rulingBlocked:ui('无法确认裁定和胜诉记录都已保存，因此不进入下一阶段。已保存的记录会保留，不会自动再次提交。','Could not confirm both the ruling and the win were saved. The next stage will not open. Existing records are kept; nothing is resubmitted automatically.'),
@@ -5517,7 +5535,7 @@ const city91 = (() => {
   dialog.setAttribute('aria-describedby',p.id);
   const close=()=>{dialog.close();dialog.remove()};
   const back=()=>{
-   if(mode==='rulingBlocked'||mode==='missingAward'){
+   if(mode==='rulingBlocked'||mode==='missingAward'||mode==='councilHold'){
     // Legacy actions persist whole in-memory stores. Do not let a later unrelated
     // ruling overwrite a partial durable write (or another tab's edits).
     try{
@@ -5525,8 +5543,8 @@ const city91 = (() => {
      // were confirmed. A null read here is never evidence of a safe empty ledger.
      const {j,b}=readLedgers();
      if((mode==='missingAward'||stageTwo||stageThree||stageFour)&&(j.before===null||b.before===null))throw Error('unreadable earned ledger');
-     verifyObserved(j,b);
-     if(stageFour||stageThree||awaitingCount)checkFirstAward({j,b},awaitingCount||(stageFour?3:2));
+     verifyObserved(j,b);protectCompletion(decode(localStorage.getItem(KEY)),j.value,b.value);
+     if(stageFour||stageThree||awaitingCount)checkFirstAward({j,b},awaitingCount||(council?4:stageFour?3:2));
      journal=j.value;book=b.value;
     }
     catch{p.textContent=ui('仍无法安全读取两份记录。请稍后重试，或关闭本页。不会覆盖原记录。','The two records still cannot be safely read. Try again later or close this tab. Nothing will be overwritten.');return}
@@ -5535,8 +5553,8 @@ const city91 = (() => {
    if(mode==='missing'||mode==='unverified')document.querySelector('[data-story="2"]')?.focus({preventScroll:true})
   };
   const button=(i,label,fn)=>{const b=document.createElement('button');b.id='city91-'+i;b.className='btn-secondary';b.textContent=label;b.onclick=fn;dialog.append(b)};
-  if(mode==='resume')button('resume',ui('接着审理',argument?'Continue argument':'Continue cross-examination'),()=>begin(expected,false,close));
-  if(mode==='missing'||mode==='unverified'||mode==='missingAward'){
+  if(mode==='resume')button('resume',ui('接着审理',council?'Continue council':argument?'Continue argument':'Continue cross-examination'),()=>begin(expected,false,close));
+  if(mode==='missing'||mode==='unverified'||mode==='missingAward'||mode==='councilHold'){
    button('recheck',ui('重新检查','Check again'),()=>{
     if(awaitingCount){
      // We already witnessed these awards in this tab. Do not downgrade that
@@ -5546,6 +5564,15 @@ const city91 = (() => {
     }
     close();enter()
    });
+   if(mode==='councilHold'){
+    // A missing path/ending is not proof that it never landed. A separate,
+    // deliberate restart may replace the case checkpoint, never the prize stores.
+    try{
+     const x=decode(expected),stores=readLedgers();if(x?.phase!=='council')throw Error();
+     protectCompletion(x,stores.j.value,stores.b.value);checkFirstAward(stores,4);
+     button('restart',ui('重新开始第一轮','Restart first round'),()=>{close();panel('confirm',expected)});
+    }catch{}
+   }
    if(mode==='unverified')button('new',ui('开始并保存新一轮','Start and save a new round'),()=>begin(null,true,close,true));
   }else if(mode==='confirm'){
    button('confirm',ui('确认重新开始','Confirm restart'),()=>begin(expected,true,close));
@@ -5559,6 +5586,9 @@ const city91 = (() => {
  }
  function offer(s){
   noteRecord();const x=decode(s);
+  if(x?.phase==='council'){
+   try{checkCouncil(x)}catch{panel('councilHold',s);return}
+  }
   if(x&&x.stage!==STAGE&&['cross','forge'].includes(x.phase)){
    try{checkFirstAward(undefined,index(x.stage))}catch{panel('missingAward',s);return}
   }
@@ -5581,9 +5611,14 @@ const city91 = (() => {
     const kind=absence();
     if(kind==='missing'||(kind==='unverified'&&!allowUnverified)){close?.();panel(kind);return}
    }else if(current!==expected)throw Error('stale entry');
-   const x=fresh?make():decode(expected);
-   if(!x||!['cross','forge'].includes(x.phase))throw Error('not resumable');
-   if(!fresh&&x.stage!==STAGE){try{checkFirstAward(undefined,index(x.stage))}catch{close?.();panel('missingAward',expected);return}}
+   const previous=decode(expected);
+   if(fresh&&previous?.phase==='council'){
+    const stores=readLedgers();protectCompletion(previous,stores.j.value,stores.b.value);checkFirstAward(stores,4);
+   }
+   const x=fresh?make():previous;
+   if(!x||!['cross','forge','council'].includes(x.phase))throw Error('not resumable');
+   if(!fresh&&x.phase==='council'){try{checkCouncil(x)}catch{close?.();panel('councilHold',expected);return}}
+   if(!fresh&&x.phase!=='council'&&x.stage!==STAGE){try{checkFirstAward(undefined,index(x.stage))}catch{close?.();panel('missingAward',expected);return}}
    if(fresh)save(x);else{raw=expected;session=x}
    close?.();startTrialCase(c(),null,x);
   },fail)
@@ -5621,6 +5656,32 @@ const city91 = (() => {
   wrap.city91=true;b.onclick=wrap;
  }
  function trial(){
+  if(state.screen==='trial'&&state.caseData===c()&&state.stageIdx===3&&state.phase==='resolved'){
+   const b=document.getElementById('btn-next-stage');if(!b)return;
+   const expected=raw,offered=epoch;
+   b.onclick=()=>locked(()=>{
+    if(offered!==epoch||!b.isConnected||state.screen!=='trial'||state.caseData!==c()||state.stageIdx!==3||state.phase!=='resolved'||b!==document.getElementById('btn-next-stage'))return;
+    if(session?.phase!=='afterForge'||session.receipt!=='jb'||!winningDraft||localStorage.getItem(KEY)!==expected)throw Error('stale council entry');
+    const ledgers=readLedgers();checkFirstAward(ledgers,4);
+    const n={v:1,caseId:CASE,stage:FOURTH,phase:'council',attempt:session.attempt,rev:session.rev+1,
+     draft:winningDraft,mode:winningMode,entry:'flag',route:null,order:[],answer:null,vote:'none'};
+    save(n);protectIntent(n);
+    const {j,b:bookStore}=ledgers;
+    const put=(store,change)=>{
+     if(localStorage.getItem(KEY)!==raw||localStorage.getItem(store.key)!==store.before)throw Error('changed before completion');
+     if(!change())return;
+     const value=JSON.stringify(store.value);localStorage.setItem(store.key,value);
+     if(localStorage.getItem(store.key)!==value)throw Error('unconfirmed completion');store.before=value;
+    };
+    put(j,()=>{if(j.value.flags[CASE]===true)return false;j.value.flags[CASE]=true;return true});
+    if(!n.draft.spent){
+     setPart({entry:'stamp'});protectIntent(session);
+     put(bookStore,()=>{const k=CASE+'/clean';if(bookStore.value.stamps.includes(k))return false;bookStore.value.stamps.push(k);return true});
+    }
+    setPart({entry:'path'});markBit('debate28_path_3');setPart({entry:'ready'});checkCouncil(session);
+    advanceStage();document.querySelector('[data-inquiry]')?.focus({preventScroll:true});
+   },councilFail);return;
+  }
   if(state.screen==='trial'&&state.caseData===c()&&[0,1,2].includes(state.stageIdx)&&state.phase==='resolved'){
    const b=document.getElementById('btn-next-stage');if(!b)return;
    const original=b.onclick,expected=raw,offeredAt=epoch,idx=state.stageIdx,third=idx===1,fourth=idx===2;
@@ -5677,12 +5738,37 @@ const city91 = (() => {
      b.value?.v!==1||!['wins','stamps','built'].every(f=>Array.isArray(b.value[f])))throw Error('unrecognized ledger');
   return {j,b};
  }
+ // A four-win snapshot alone says nothing about other cases. The game's
+ // older writers serialize the entire in-memory journal/book. Never replace
+ // either with a plausible but older council read, even on a menu/Back/restart.
+ // Unknown fields and edits of known mutable entries have no revision clock:
+ // accept additions, but stop on an ambiguous change rather than guessing.
+ function coversKnown(old,value){
+  if(old===null||typeof old!=='object')return old===value;
+  if(!value||typeof value!=='object'||Array.isArray(old)!==Array.isArray(value))return false;
+  if(Array.isArray(old))return old.length===value.length&&old.every((v,i)=>coversKnown(v,value[i]));
+  return Object.keys(old).every(k=>Object.hasOwn(value,k)&&coversKnown(old[k],value[k]));
+ }
+ function validateCouncilStores(j,b){
+  if(!journal||!book)throw Error('no known earned records');
+  if(!coversKnown(journal,j.value))throw Error('journal receipt changed');
+  for(const k of Object.keys(book)){
+   if(!Object.hasOwn(b.value,k))throw Error('missing book field');
+   const keep=['wins','stamps','built'].includes(k)?book[k].every(id=>b.value[k].includes(id)):coversKnown(book[k],b.value[k]);
+   if(!keep)throw Error('book receipt changed');
+  }
+ }
  function checkFirstAward(ledgers=readLedgers(),count=1){
   const {j,b}=ledgers;
   verifyObserved(j,b);
   for(const stage of stages.slice(0,count)){const k=CASE+'/'+stage,r=j.value.cases[k];
   if(!Array.isArray(r)||r.length!==5||!r.every(x=>typeof x?.en==='string'&&typeof x.zh==='string')||!b.value.wins.includes(k))throw Error('missing prior ruling');}
-  journal=j.value;book=b.value;
+  if(count===4){
+   validateCouncilStores(j,b);
+   // Completion may mutate these local snapshots next. A write not yet
+   // confirmed must not leak through an alias into a later legacy writer.
+   journal=JSON.parse(j.before);book=JSON.parse(b.before);
+  }else{journal=j.value;book=b.value}
  }
  function recordFirstRuling(stage){
   const isForge=combo(stage.id)&&state.phase==='forge';
@@ -5755,16 +5841,61 @@ const city91 = (() => {
    if(JSON.stringify(state.forgeSlots)!==JSON.stringify(session.slots))throw Error('draft mismatch');
    try{checkFirstAward(undefined,index(session.stage))}catch{panel('missingAward',expected);return}
    const n=next(session,{kind:'submit'});if(!n)return;
+   if(n.phase==='afterForge'&&session.stage===FOURTH){winningDraft=session;winningMode=getStageMode(3)}
    save(n);fn();
   },fail)
  }
- return {editDraft,commitForge,bootProof:wins=>{
+ // Only an explicit learner action may create a flag, stamp, campaign path or ending.
+ // A pending marker is an intent, not evidence: reads never retry the write.
+ function protectIntent(x){
+  if(x?.phase==='council'){completionFloor.flag=true;
+   if(!x.draft.spent&&x.entry!=='flag')completionFloor.stamp=true;}
+ }
+ function protectCompletion(x,j,b){
+  protectIntent(x);
+  if((completionFloor.flag&&j.flags[CASE]!==true)||(completionFloor.stamp&&!b.stamps.includes(CASE+'/clean')))throw Error('completion receipt unavailable');
+ }
+ function checkCouncil(x){
+  const {j,b}=readLedgers();protectCompletion(x,j.value,b.value);checkFirstAward({j,b},4);
+  if((!x.draft.spent&&!b.value.stamps.includes(CASE+'/clean'))||localStorage.getItem('debate28_path_3')!=='1'||
+     (x.vote!=='none'&&localStorage.getItem('debate28_city_'+x.route)!=='1'))throw Error('council action not confirmed');
+ }
+ function markBit(key){
+  const before=localStorage.getItem(key);if(before==='1')return;
+  if(before!==null||Object.hasOwn(localStorage,key))throw Error('unrecognized or hidden mark');
+  localStorage.setItem(key,'1');if(localStorage.getItem(key)!=='1')throw Error('unconfirmed mark');
+ }
+ function setPart(part){
+  if(!session||localStorage.getItem(KEY)!==raw)throw Error('stale council checkpoint');save({...session,...part,rev:session.rev+1});
+ }
+ function councilFail(){
+  // Retain the attempted receipt even if following acknowledgement or readback failed.
+  if(session?.phase==='council')protectIntent(session);
+  if(session?.phase!=='council'){failWitnessed(4);return}
+  panel('councilHold',raw);
+ }
+ function councilAction(host,decision,supports,renderChoice){
+  const expected=raw,epochAt=epoch;
+  locked(()=>{
+   // Background screens retain connected DOM. Do not commit an action queued on
+   // an earlier screen, even if that hidden DOM is still connected when our turn comes.
+   if(epochAt!==epoch||state.screen!=='trial'||state.caseData!==c()||state.stageIdx!==3||
+      state.phase!=='ending'||!host.isConnected||host!==document.querySelector('#stage-col .city-vote'))return;
+   if(session?.phase!=='council'||expected!==raw||localStorage.getItem(KEY)!==expected)throw Error('stale council');
+   checkCouncil(session);
+   setPart({...decision,entry:'ready',vote:supports?'pending':'none'});
+   if(supports){markBit('debate28_city_'+decision.route);setPart({vote:'saved'});}
+   state.cityDecision=decision;renderChoice();
+  },councilFail);
+ }
+ return {editDraft,commitForge,councilAction,protectCompletion,bootProof:wins=>{
   const value=localStorage.getItem(KEY);
   // Case entry already recognizes a remembered checkpoint even when file:
   // hides all keys on reload. Apply the same positive evidence before any
   // legacy global writer can treat the two missing ledgers as a fresh game.
   if(value===null&&absence()==='missing')throw Error('known checkpoint unavailable');
   const x=decode(value);
+  if(x?.phase==='council'){protectIntent(x);return {count:4,j4:true}}
   if(x?.stage===FOURTH){
    const receipt=x.phase==='afterForge'?x.receipt:undefined;
    // A pending operation may have reached storage even without read-back.
@@ -5814,6 +5945,7 @@ function startTrialCase(cData,lead=null,citySnapshot=null) {
  Audio.gavel();Audio.theme(0);
  render();
  runTypewriter(`“${t(cData.stages[state.stageIdx].statements[state.stmtIdx].text)}”`);
+ if(citySnapshot?.phase==='council'){document.querySelector('#city-outcome,#city-minute-prompt,[data-inquiry]')?.focus({preventScroll:true});return}
  if(citySnapshot?.rev)document.querySelector("#resume-stage,[data-slot].target-active,[data-slot],[data-sidx].active")?.focus({preventScroll:true});
  }
 
@@ -7393,7 +7525,7 @@ function bootEarnedRecords(){
     j?.v!==1||!['stats','first','history','flags','cases'].every(k=>map(j[k])))throw Error('unsupported earned record');
  // A confirmed round-two fence proves these stores and its first ruling already existed.
  // Do not use the old 2.9.2 upgrade to silently synthesize that missing ruling.
- const proof=city91.bootProof(b.wins);
+ const proof=city91.bootProof(b.wins);city91.protectCompletion(null,j,b);
  observedPriorCount=Math.max(observedPriorCount,proof.count);observedFourthJournal||=proof.j4;
  if(observedFourthJournal){
   const row=j.cases['case_phantom_surge/ps_s4'];
@@ -7778,13 +7910,26 @@ function renderHub() {
   `<div class="ruling-note" id="city-outcome" tabindex="-1"><b>${r.ending}</b><p>${answer.text}</p><p>${answer.next}</p></div><button class="btn-secondary" id="city-again">${ui('换一项调查','Try the other inquiry')}</button>`:
   `<p id="city-minute-prompt" tabindex="-1">${ui('哪句话可以写进会议纪要？','What can go in the minutes?')}</p>${d.order.map(i=>`<button class="btn-secondary" aria-pressed="${d.answer===i}" data-minute="${i}">${r.minutes[i].text}</button>`).join('')}${answer?.question?`<p role="alert">${answer.question}</p>`:''}`}`}
   <small>${ui('已解锁结局','Endings unlocked')} ${seen.length}/2 · ${seen.map(x=>x.ending).join(' · ')}</small>`;
+  const embedded=state.screen==='trial'&&city91.isCase(state.caseData)&&state.phase==='ending';
   function choose(i){
+   if(embedded){
+    const decision={route:i,answer:null,order:shuffle([...routes[i].minutes.keys()])};
+    city91.councilAction(host,decision,false,()=>{cityVote(host);host.querySelector('#city-minute-prompt').focus()});return;
+   }
    d.route=i;d.answer=null;d.order=shuffle([...routes[i].minutes.keys()]);
    cityVote(host);
    host.querySelector('#city-minute-prompt').focus()
   }
   host.querySelectorAll('[data-inquiry]').forEach(b=>b.onclick=()=>choose(+b.dataset.inquiry));
   host.querySelectorAll('[data-minute]').forEach(b=>b.onclick=()=>{
+   if(embedded){
+    const answer=+b.dataset.minute,supports=!!r.minutes[answer].next;
+    city91.councilAction(host,{route:d.route,order:d.order.slice(),answer},supports,()=>{
+     if(supports)Audio.fanfare();cityVote(host);
+     host.querySelector(supports?'#city-outcome':`[data-minute="${answer}"]`).focus({preventScroll:true});
+     host.querySelector('[role=alert],#city-outcome')?.scrollIntoView({block:'nearest'});
+    });return;
+   }
    d.answer=+b.dataset.minute;
    const supports=r.minutes[d.answer].next;
    if(supports){
@@ -7818,8 +7963,8 @@ function renderTrial(preserveText) {
  if(!state.credit.remaining){recess(col);city91.trial();return}
  if(state.phase==="review"){renderCheck(col);renderSide();return}
  if (state.phase === "ending") {
- if(BUILTIN_CASES.includes(c)){journal.flags[c.id]=true;persist()}
- if(!state.spent&&BUILTIN_CASES.includes(c))earn('stamps',c.id+'/clean');
+ if(!city91.isCase(c)&&BUILTIN_CASES.includes(c)){journal.flags[c.id]=true;persist()}
+ if(!city91.isCase(c)&&!state.spent&&BUILTIN_CASES.includes(c))earn('stamps',c.id+'/clean');
  col.innerHTML = `
  <div class="ruling-card" style="border-color:var(--gold);">
  <h2 style="color:var(--gold); font-size:1.3rem;">${school?ui("听证结束 · 修正记录","Hearing complete · Revision record"):ui("庭审结束 · 修正记录","Trial complete · Revision record")}</h2>
@@ -7863,7 +8008,6 @@ function renderTrial(preserveText) {
    col.querySelector('#to-four').onclick=()=>openHearing()
  }
  if(c.id==='case_phantom_surge'){
-  campaignWin(3);
   col.querySelector('.ruling-card').insertAdjacentHTML('afterbegin','<section class="city-vote"></section>');
   cityVote(col.querySelector('.city-vote'))
  }
