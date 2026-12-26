@@ -25,7 +25,10 @@ with sync_playwright() as p:
             if w < 768:
                 hit('#btn-mob-ev')
             hit('[data-pres-ev=ev_' + x + ']')
-            if g.locator('#present-submit').count(): hit('#present-submit')
+            if g.locator('#present-submit').count():
+                hit('#present-submit')
+                # City 03 persists its fence before closing; this is not the later quote dialog.
+                g.locator('#present-confirm').wait_for(state='detached')
             if g.locator('dialog.paper').count():
                 if g.locator('#joint-title').count():
                     g.locator('[data-field="0"]').click()
@@ -140,6 +143,8 @@ with sync_playwright() as p:
         hit('#argue')
         hit('[data-plan="1"]')
         hit('#next-city')
+        if offline: hit('#city91-new')  # isolated fresh profile, explicit offline start
+        g.locator('[data-ally]').first.wait_for(state='visible')
         assert g.locator('[data-ally]').count()==2
         ally = 'chen' if en else 'lin'
         hit(f'[data-ally="{ally}"]')

@@ -4866,9 +4866,10 @@ function editPlayer(root){
  /* =====================================================================
  2. AUDIO & SHOUT BANNERS
  ===================================================================== */
+ function startupPreference(key){try{return localStorage.getItem(key)}catch{return null}}
  const Audio = (() => {
  let ctx = null;const sounding=new Set();
- let muted = localStorage.getItem("debate28_muted") === "true";
+ let muted = startupPreference("debate28_muted") === "true";
  function ensure() {
  if (muted) return null;
  if (!ctx) {
@@ -4997,9 +4998,9 @@ function editPlayer(root){
  let customCases = [];
  try { customCases = JSON.parse(localStorage.getItem("debate28_custom_cases") || "[]"); } catch (e) {}
 
- let lang = localStorage.getItem("debate28_lang") === "en" ? "en" : "zh";
- let textSpeed = localStorage.getItem("debate28_speed") || "normal";
- let abConfig = localStorage.getItem("debate28_ab") || "AB";
+ let lang = startupPreference("debate28_lang") === "en" ? "en" : "zh";
+ let textSpeed = startupPreference("debate28_speed") || "normal";
+ let abConfig = startupPreference("debate28_ab") || "AB";
 
  const t = (obj) => !obj ? "" : (typeof obj === "string" ? obj : (obj[lang] ?? obj.zh ?? obj.en ?? ""));
  const ui = (zh, en) => (lang === "zh" ? zh : en);
@@ -5253,7 +5254,667 @@ function recess(col){
  };
  renderSide();
 }
-function startTrialCase(cData,lead=null) {
+// #91: original Case 03 / four city hearing stages. Store decisions as IDs,
+// never translated HTML, an open confirmation, or a command to replay.
+const city91 = (() => {
+ const KEY='debate91_city_cross_v1', CASE='case_phantom_surge', STAGE='ps_s1', SECOND='ps_s2', THIRD='ps_s3', FOURTH='ps_s4', CHARTER='ev_emergency', RETAIL='ev_retail', AUDIT='ev_subway';
+ const stages=[STAGE,SECOND,THIRD,FOURTH], index=s=>stages.indexOf(s), combo=s=>s===SECOND||s===FOURTH;
+ const wrapped=new WeakSet();
+ const c=()=>BUILTIN_CASES.find(x=>x.id===CASE), st=(stage=STAGE)=>c().stages.find(s=>s.id===stage);
+ const sm=(stage=STAGE)=>st(stage).statements.map(x=>x.id);
+ const ev=(audit=0,stage=STAGE,charter=0)=>c().evidence.filter(x=>x.initial||(audit&&x.id===AUDIT)||(index(stage)>=2&&x.id===RETAIL)||(stage===FOURTH&&charter&&x.id===CHARTER)).map(x=>x.id);
+ const scope=()=>state.screen==='trial'&&state.caseData===c()&&[0,1,2,3].includes(state.stageIdx)&&(state.phase==='cross'||(combo(stages[state.stageIdx])&&state.phase==='forge'));
+ const id=()=>crypto.randomUUID(), wrong=(a,b)=>a+'/'+b, win=(a,b,stage)=>a===st(stage).targetStatementId&&b===st(stage).requiredEvidenceId;
+ // A one-bit, tab-local observation, not a backup or proof that a missing save is gone.
+ const file=location.protocol==='file:', observedKey=KEY+':seen';
+ let observed=false,raw,session=null,busy=false,epoch=0;
+ // A real third ruling can reach the journal even if saving the win fails.
+ // Retain per-store positive evidence until a safe return; never invent its missing peer.
+ const receipts=new Map();
+ let winningDraft=null, winningMode=null, completionFloor={flag:false,stamp:false};
+ function verifyObserved(j,b){
+  for(const [k,receipt] of receipts){const p=storyGuideMap[k];
+   if(receipt.win&&!b.value.wins.includes(k))throw Error('earlier confirmed win missing');
+   if(receipt.row&&(JSON.stringify(j.value.cases[k])!==receipt.row||
+      (receipt.first&&JSON.stringify(j.value.first[p])!==receipt.first)))throw Error('earlier confirmed ruling missing');
+  }
+ }
+ function noteRecord(){
+  observed=true;
+  try{if(sessionStorage.getItem(observedKey)!=='1')sessionStorage.setItem(observedKey,'1')}catch{}
+ }
+ function absence(){
+  if(observed)return 'missing';
+  // The getter may falsely report null even though this exact storage key is still
+  // listed. Use positive evidence only; neither a missing property nor a tab hint is a backup.
+  let uncertain=file;
+  try{if(Object.hasOwn(localStorage,KEY)){noteRecord();return 'missing'}}catch{uncertain=true}
+  try{
+   if(sessionStorage.getItem(observedKey)==='1'){observed=true;return 'missing'}
+  }catch{uncertain=true}
+  return uncertain?'unverified':'new';
+ }
+ function make(){
+  return {v:1,caseId:CASE,stage:STAGE,phase:'cross',attempt:id(),rev:0,
+   stmt:sm()[0],selected:null,ally:null,seen:[],spent:0,presses:0,fb:null,notice:null,
+   room:'idle',side:'evidence',drawer:false,guide:localStorage.getItem('debate28_guide_seen')==='1',lastError:false};
+ }
+ function decode(s){
+  if(typeof s!=='string'||s.length>4096)return null;
+  let x;try{x=JSON.parse(s)}catch{return null}
+  const nat=n=>Number.isSafeInteger(n)&&n>=0&&n<Number.MAX_SAFE_INTEGER;
+  if(!x||x.v!==1||x.caseId!==CASE||!stages.includes(x.stage)||!st(x.stage)||
+    typeof x.attempt!=='string'||!/^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(x.attempt)||!nat(x.rev))return null;
+  if(x.phase==='afterForge'){
+   const receipt=x.stage===FOURTH&&['pendingJ','j','pendingB','jb'].includes(x.receipt);
+   return combo(x.stage)&&x.rev>(x.stage===FOURTH?5:2)&&Object.keys(x).length===(receipt?7:6)?x:null;
+  }
+  if(x.phase==='council'){
+   const d=x.draft, order=x.order, r=x.route, a=x.answer, size=r===0?4:3;
+   if(Object.keys(x).length!==13||x.stage!==FOURTH||d?.stage!==FOURTH||d.phase!=='forge'||!validForge(d)||
+      d.attempt!==x.attempt||d.rev>=x.rev||!slotsOK(FOURTH,d.slots,true)||!['A','B'].includes(x.mode)||
+      !evaluateForge(st(FOURTH),d.slots,facts(FOURTH),x.mode).ok||!['flag','stamp','path','ready'].includes(x.entry)||
+      !Array.isArray(order)||!['none','pending','saved'].includes(x.vote))return null;
+   if(r===null)return a===null&&order.length===0&&x.vote==='none'?x:null;
+   if(x.entry!=='ready'||![0,1].includes(r)||order.length!==size||new Set(order).size!==size||!order.every(i=>Number.isInteger(i)&&i>=0&&i<size)||
+      !(a===null||order.includes(a))||((a===0||(r===0&&a===3))!==(x.vote!=='none')))return null;
+   return x;
+  }
+  if(x.phase==='forge')return validForge(x)?x:null;
+  if(x.phase==='boundary')return x.rev>0&&Object.keys(x).length===6?x:null;
+  const second=x.stage===SECOND,third=x.stage===THIRD,fourth=x.stage===FOURTH;
+  if(second&&(![0,1,2].includes(x.audit)||![null,0,1].includes(x.helpAt)||(x.helpAt===null)!==(x.ally===null)||x.rev<2))return null;
+  if(third&&(![1,2].includes(x.audit)||typeof x.retailNew!=='boolean'||![null,0,1,2].includes(x.helpAt)||(x.helpAt===null)!==(x.ally===null)||x.rev<5||!x.presses))return null;
+  if(fourth&&(![1,2].includes(x.audit)||typeof x.retailNew!=='boolean'||![0,1,2].includes(x.charter)||![null,0,1,2,3].includes(x.helpAt)||(x.helpAt===null)!==(x.ally===null)||x.rev<6||!x.presses))return null;
+  const sentences=sm(x.stage), exhibits=ev(x.audit,x.stage,x.charter);
+  const errors=(stage,ids)=>sm(stage).flatMap(a=>ids.filter(b=>!win(a,b,stage)).map(b=>wrong(a,b)));
+  const whiffs=[...errors(STAGE,ev()),...(second||third||fourth?errors(SECOND,ev(x.audit)):[]),...(third||fourth?errors(THIRD,ev(x.audit,THIRD)):[]),...(fourth?errors(FOURTH,exhibits):[])];
+  if(x.phase!=='cross'||Object.keys(x).length!==(fourth?23:third?22:second?21:19)||!sentences.includes(x.stmt)||
+   !(x.selected===null||exhibits.includes(x.selected))||![null,'lin','chen'].includes(x.ally)||
+   !Array.isArray(x.seen)||new Set(x.seen).size!==x.seen.length||x.seen.length>3||!x.seen.every(k=>whiffs.includes(k)||((third||fourth)&&isArgumentCharge(k,SECOND)))||
+   !nat(x.spent)||!nat(x.presses)||x.spent<x.seen.length||(x.spent-x.seen.length)%3||x.spent+x.presses>x.rev||
+   !((third||fourth)?[null,'spent','repeat','arrange']:[null,'spent','repeat']).includes(x.notice)||!['idle','press','present'].includes(x.room)||
+   !['evidence','records'].includes(x.side)||['drawer','guide','lastError'].some(k=>typeof x[k]!=='boolean'))return null;
+  const error=exhibits.includes(x.fb)&&!win(x.stmt,x.fb,x.stage);
+  const justUnlocked=(second||fourth)&&x.fb==='unlock'&&(fourth?x.charter:x.audit)!==0&&x.stmt===st(x.stage).targetStatementId&&x.presses>0;
+  if(second&&x.audit&&!x.presses)return null;
+  if(!(justUnlocked||(third&&x.fb==='opening'&&x.stmt===sentences[0])||x.fb===null||x.fb==='empty'||(x.fb==='press'&&x.presses>0)||error))return null;
+  if(x.notice!==null&&x.notice!=='arrange'&&(!x.seen.length||(error&&!x.seen.includes(wrong(x.stmt,x.fb)))))return null;
+  if(x.seen.length===3&&(!error||!x.notice))return null;
+  return x;
+ }
+ // Keep the last valid cross checkpoint, plus a small argument draft. Drafts
+ // are data, never queued actions. A stored mistake is rendered, not retried.
+ const cards=stage=>st(stage).counterForge.cards.map(c=>c.id);
+ const facts=stage=>new Set(stage===FOURTH?['fact_ps_signal_upgrade','fact_ps_charter4']:['fact_ps_signal_upgrade']);
+ const argKey=ids=>'argument/'+ids.slice().sort().join('/');
+ const slotsOK=(stage,a,full=false)=>Array.isArray(a)&&a.length===3&&a.every(k=>cards(stage).includes(k)||(!full&&k===null))&&new Set(a.filter(Boolean)).size===a.filter(Boolean).length;
+ function isArgumentCharge(key,stage){
+  if(typeof key!=='string'||!key.startsWith('argument/'))return false;
+  const ids=key.slice(9).split('/');
+  if(!slotsOK(stage,ids,true)||argKey(ids)!==key)return false;
+  const r=evaluateForge(st(stage),ids,facts(stage),'B');return !r.ok&&r.priority>=2;
+ }
+ function liveCharge(key){
+  const [a,...b]=key.split('/');
+  return JSON.stringify(a==='argument'?[b.every(k=>cards(FOURTH).includes(k))?3:1,'argument',...b]:[stages.findIndex(stage=>sm(stage).includes(a)),'objection',a,...b]);
+ }
+ function validForge(x){
+  const stage=x.stage;
+  if(Object.keys(x).length!==17||!combo(stage)||x.base?.phase!=='cross'||x.base.stage!==stage||
+    !decode(JSON.stringify(x.base))||!(stage===FOURTH?x.base.charter:x.base.audit)||x.base.stmt!==st(stage).targetStatementId||
+    x.attempt!==x.base.attempt||x.rev<=x.base.rev||!slotsOK(stage,x.slots)||![0,1,2].includes(x.active)||
+    !Array.isArray(x.deck)||x.deck.length!==cards(stage).length||new Set(x.deck).size!==x.deck.length||!x.deck.every(k=>cards(stage).includes(k))||
+    !['evidence','records'].includes(x.side)||typeof x.drawer!=='boolean'||typeof x.guide!=='boolean'||
+    !Array.isArray(x.seen)||x.seen.length>3||new Set(x.seen).size!==x.seen.length||
+    !Number.isSafeInteger(x.spent)||x.spent<x.base.spent||x.spent-x.base.spent>x.rev-x.base.rev||
+    (x.spent-x.seen.length)%3!==0||x.spent<x.seen.length||![null,'spent','repeat','arrange'].includes(x.notice))return false;
+  if(x.spent-x.base.spent<3-x.base.seen.length&&!x.base.seen.every(k=>x.seen.includes(k)))return false;
+  if(!x.seen.every(k=>{
+    if(x.base.seen.includes(k))return true;
+    return isArgumentCharge(k,stage);
+  }))return false;
+  const failed=x.last;
+  if(failed!==null){
+   if(!failed||Object.keys(failed).length!==2||!slotsOK(stage,failed.slots,true)||!['A','B'].includes(failed.mode))return false;
+   const r=evaluateForge(st(stage),failed.slots,facts(stage),failed.mode);
+   if(r.ok)return false;
+   if(x.notice==='arrange'&&(!r.misplaced&&r.priority>=2))return false;
+   if(['spent','repeat'].includes(x.notice)&&(!x.seen.includes(argKey(failed.slots))||r.misplaced||r.priority<2))return false;
+  }else if(x.notice!==x.base.notice||x.spent!==x.base.spent||JSON.stringify(x.seen)!==JSON.stringify(x.base.seen))return false;
+  return x.seen.length<3||!!failed&&['spent','repeat'].includes(x.notice);
+ }
+ function enterForge(x,rev){
+  return {v:1,caseId:CASE,stage:x.stage,phase:'forge',attempt:x.attempt,rev,base:x,
+   deck:getDeck(st(x.stage)).slice(),slots:[null,null,null],active:0,side:x.side,
+   drawer:false,guide:x.guide,seen:x.seen.slice(),spent:x.spent,notice:x.notice,last:null};
+ }
+ // One selector shared by the live controls and the saved draft.
+ function editDraft(slots,active,a,mode){
+  const s=slots.slice();
+  if(a.kind==='clear')return {slots:[null,null,null],active:0};
+  if(a.kind==='slot'){s[a.id]=null;if(mode==='A')active=a.id}
+  if(a.kind==='card'){
+   const pos=s.indexOf(a.id);
+   if(pos!==-1){s[pos]=null;if(mode==='A')active=pos}
+   else{
+    const at=mode==='A'&&s[active]===null?active:s.indexOf(null);
+    if(at!==-1){s[at]=a.id;const empty=s.indexOf(null);if(mode==='A'&&empty!==-1)active=empty}
+   }
+  }
+  return {slots:s,active};
+ }
+ function forgeNext(x,a){
+  const n={...x,rev:x.rev+1};
+  if(a.kind==='tab')n.side=a.id;
+  else if(a.kind==='drawer')n.drawer=a.id;
+  else if(a.kind==='guide')n.guide=true;
+  else if(a.kind==='resume'&&x.seen.length===3){n.seen=[];n.notice=null}
+  else if(x.seen.length===3)return null;
+  else if(['clear','card','slot'].includes(a.kind))Object.assign(n,editDraft(x.slots,x.active,a,getStageMode(index(x.stage))));
+  else if(a.kind==='submit'){
+   if(x.slots.includes(null))return null;
+   const mode=getStageMode(index(x.stage)),r=evaluateForge(st(x.stage),x.slots,facts(x.stage),mode);
+   if(r.ok)return {v:1,caseId:CASE,stage:x.stage,phase:'afterForge',attempt:x.attempt,rev:n.rev};
+   n.last={slots:x.slots.slice(),mode};n.notice='arrange';
+   if(!r.misplaced&&r.priority>=2){
+    const k=argKey(x.slots),fresh=!x.seen.includes(k);
+    n.notice=fresh?'spent':'repeat';if(fresh){n.seen=[...x.seen,k];n.spent++}
+   }
+  }else return null;
+  return n;
+ }
+ function restoreForge(x){
+  restore(x.base);
+  state.phase='forge';state.room='present';state.witnessCornered=true;state.judgeExpr='impressed';
+  state.forgeSlots=x.slots.slice();state.activeSlotIdx=x.active;state.deckOrders[x.stage]=x.deck.slice();
+  state.clerkDismissed=x.guide;state.sideTab=x.side;state.mobileDrawerOpen=x.drawer;state.spent=x.spent;
+  state.credit={remaining:3-x.seen.length,notice:x.notice,seen:new Set(x.seen.map(liveCharge))};
+  state.feedback={kind:'unlock',witnessLine:st(x.stage).breakDialogue?.witness,text:st(x.stage).breakDialogue?.chair};
+  if(x.last){
+   const r=evaluateForge(st(x.stage),x.last.slots,facts(x.stage),x.last.mode);
+   state.feedback={kind:'error',speaker:r.speaker,text:r.msg};state.judgeExpr=x.notice?'stern':'neutral';state.lastForgeError=true;
+  }
+ }
+ function next(x,a){
+  if(x.phase==='forge')return forgeNext(x,a);
+  if(x.phase!=='cross')return null;
+  const n={...x,seen:x.seen.slice(),rev:x.rev+1};
+  const count=x.seen.length;
+  if(a.kind==='tab'){n.side=a.id}
+  else if(a.kind==='drawer'){n.drawer=a.id}
+  else if(a.kind==='guide'){n.guide=true}
+  else if(a.kind==='resume'){
+   if(count!==3)return null;
+   n.seen=[];n.notice=null;
+  }else{
+   if(count===3)return null;
+   switch(a.kind){
+   case 'stmt': if(!sm(x.stage).includes(a.id))return null;n.stmt=a.id;n.fb=null;break;
+   case 'select': if(!ev(x.audit,x.stage,x.charter).includes(a.id))return null;if(a.id===AUDIT)n.audit=2;if(a.id===RETAIL)n.retailNew=false;if(a.id===CHARTER)n.charter=2;n.selected=x.selected===a.id?null:a.id;n.lastError=false;break;
+   case 'ally': if(x.ally!==null||!['lin','chen'].includes(a.id))return null;n.ally=a.id;if(x.stage!==STAGE)n.helpAt=index(x.stage);break;
+   case 'hold': n.guide=true;n.presses++;n.fb='press';n.room='press';
+    if(x.stage===SECOND&&x.stmt===st(SECOND).targetStatementId&&!x.audit){n.audit=1;n.fb='unlock'}
+    if(x.stage===FOURTH&&x.stmt===st(FOURTH).targetStatementId&&!x.charter){n.charter=1;n.fb='unlock'}break;
+   case 'empty': n.fb='empty';n.notice=null;break;
+   case 'present': {
+    if(!ev(x.audit,x.stage,x.charter).includes(a.id))return null;
+    // Fence durably BEFORE the original handler can save a ruling or win.
+    if(win(x.stmt,a.id,x.stage)&&combo(x.stage))return enterForge(x,n.rev);
+    if(win(x.stmt,a.id,x.stage))return {v:1,caseId:CASE,stage:x.stage,phase:'boundary',attempt:x.attempt,rev:n.rev};
+    const w=wrong(x.stmt,a.id),fresh=!n.seen.includes(w);
+    if(fresh){n.seen.push(w);n.spent++}
+    n.guide=true;n.notice=fresh?'spent':'repeat';n.fb=a.id;n.room='present';n.drawer=false;n.lastError=true;break;
+   }
+   default:return null;
+   }
+  }
+  return n;
+ }
+ function restore(x){
+  if(x.phase==='council'){
+   restoreForge(x.draft);state.phase='ending';state.feedback=null;state.mobileDrawerOpen=false;
+   state.recordDiffs=c().stages.map(p=>({stageId:p.id,topic:p.topic,original:p.recordDiff.original,revised:p.recordDiff.revised}));
+   state.cityDecision={route:x.route,answer:x.answer,order:x.order.slice()};return;
+  }
+  if(x.phase==='forge'){restoreForge(x);return}
+  const later=x.stage!==STAGE,s=st(x.stage).statements.find(v=>v.id===x.stmt);
+  if(later){
+   state.stageIdx=index(x.stage);applyAutoUnlocks(1);
+   state.recordDiffs=c().stages.slice(0,state.stageIdx).map(p=>({stageId:p.id,topic:p.topic,original:p.recordDiff.original,revised:p.recordDiff.revised}));
+   if(state.stageIdx>=2){applyAutoUnlocks(2);if(!x.retailNew)state.newEvIds.delete(RETAIL)}
+   if(x.stage===FOURTH&&x.charter){state.unlockedEv.add(CHARTER);state.revealedFacts.add('fact_ps_charter4');if(x.charter===1)state.newEvIds.add(CHARTER)}
+   if(x.audit){state.unlockedEv.add(AUDIT);state.revealedFacts.add('fact_ps_signal_upgrade');if(x.audit===1)state.newEvIds.add(AUDIT)}
+  }
+  state.stmtIdx=sm(x.stage).indexOf(x.stmt);state.selectedEvId=x.selected;
+  state.ally=x.ally;state.tip=later?x.helpAt:x.ally===null?null:0;state.spent=x.spent;state.presses=x.presses;
+  state.sideTab=x.side;state.mobileDrawerOpen=x.drawer;state.clerkDismissed=x.guide;
+  state.room=x.room;state.lastForgeError=x.lastError;
+  state.credit={remaining:3-x.seen.length,notice:x.notice,seen:new Set(x.seen.map(liveCharge))};
+  state.feedback=null;state.judgeExpr='neutral';
+  if(x.fb==='opening')state.feedback={kind:'unlock',text:st(THIRD).openingNote};
+  else if(x.fb==='unlock'){state.feedback={kind:'unlock',question:s.pressQuestion,text:s.pressReply,unlockedIds:[x.stage===FOURTH?CHARTER:AUDIT],alreadyInFile:false};state.judgeExpr='thinking'}
+  else if(x.fb==='press'){state.feedback={kind:'press',question:s.pressQuestion,text:s.pressReply,unlockedIds:[],alreadyInFile:!!s.unlocksEvidenceIds?.length}}
+  else if(x.fb==='empty'){state.feedback={kind:'error',text:{zh:'请先在案卷中选中一份材料，再点击“异议！”。',en:'Select a record in the Case File first.'}}}
+  else if(x.fb){state.feedback={kind:'error',speaker:'witness',text:s.wrongEvidenceFeedback[x.fb]||s.wrongEvidenceFeedback.default};state.judgeExpr=x.notice?'stern':'neutral'}
+ }
+ function save(x){
+  const value=JSON.stringify(x);
+  if(!decode(value))throw Error('invalid checkpoint');
+  noteRecord(); // A write may land even when confirmation fails.
+  localStorage.setItem(KEY,value);
+  if(localStorage.getItem(KEY)!==value)throw Error('unconfirmed write');
+  raw=value;session=x;
+ }
+ function locked(fn,onError){
+  if(busy)return;busy=true;
+  Promise.resolve().then(()=>{
+   if(!navigator.locks?.request)throw Error('no lock');
+   return navigator.locks.request(KEY,fn);
+  }).catch(onError).finally(()=>{busy=false});
+ }
+ function panel(mode,expected,awaitingCount=0){
+  epoch++;
+  document.querySelector('#city91-panel')?.remove();
+  const dialog=document.createElement('dialog');dialog.id='city91-panel';dialog.className='paper';
+  const stage=expected&&decode(expected)?.stage,stageTwo=stage===SECOND,stageThree=stage===THIRD,stageFour=stage===FOURTH;
+  const argument=expected&&decode(expected)?.phase==='forge';
+  const council=expected&&decode(expected)?.phase==='council';
+  const msg={councilHold:ui('尚无法核对市议会进度。不会重投或补发奖励。如果两个页面都改过记录，请关闭旧页面，再刷新核对。','Council progress cannot yet be verified. No votes or awards will be replayed. If two tabs edited a record, close the older one and reload to check again.'),afterForge:stageFour?ui('上次已开始提交结案陈词。这里不能确定裁定已保存，不会再次提交或恢复表决。','Submission of the closing argument started. This checkpoint cannot confirm the ruling or resume the vote; nothing will be resubmitted.'):ui('上次已开始提交第二轮陈词，不能从这里核实裁定是否保存。此处不恢复后续阶段，也不会重复提交。','Submission of the round-two argument started. This checkpoint cannot confirm that the ruling was saved. Later stages cannot be resumed here; nothing will be submitted again.'),
+   resume:council?ui('找到第三案市议会的记录。继续上次的调查或纪要，不会自动投票。','Your Case 03 council record is saved. Continue the inquiry or minutes; no vote will be cast automatically.'):argument&&stageFour?ui('找到第四轮结案陈词草稿，继续组牌，不会自动提交。','Your closing argument is saved. Continue choosing cards; nothing will be submitted.'):argument?ui('找到第三案第二轮陈词草稿。继续选牌，不会自动提交。','Your round-two argument draft is saved. Continue choosing cards; nothing will be submitted automatically.'):stageFour?ui('找到第三案第四轮急救车通行的质证记录。','Resume Case 03, round four: the emergency access hearing.'):stageThree?ui('找到第三案第三轮「商铺营收」的质证记录。','Resume Case 03, round three: the shop revenue hearing.'):stageTwo?ui('找到第三案第二轮「地铁拥挤」的质证记录。','Resume Case 03, round two: the Line 2 hearing.'):ui('找到第三案第一轮的庭审记录。','Your first cross-examination in Case 03 is saved.'),
+   boundary:stageTwo?ui('上次已开始第二轮陈词，此处不保存组牌或后续阶段，也不会重新举证。','You reached the round-two argument. Card choices and later stages are not saved here; no evidence will be resubmitted.'):ui('上次已开始裁定；此处不保存后续阶段，也不会重新提交。','The last attempt reached a ruling submission. Later stages are not saved here; nothing will be resubmitted.'),
+   missingAward:awaitingCount===3||stageFour?ui('暂时核对不到前三轮的完整裁定；不会推进或重新提交。','The first three rulings cannot be verified. Nothing will advance or be resubmitted.'):awaitingCount===2?ui('暂时无法核对前两轮裁定。仍停在本轮裁定页；重新检查不会提交陈词。','Both earlier rulings cannot yet be verified. Your ruling stays here; checking again does not submit the argument.'):stageThree?ui('无法核对前两轮裁定。第三轮存档未变。','The earlier rulings cannot be verified. Your round-three checkpoint is unchanged.'):ui('暂时核对不到第一轮裁定的完整记录。第二轮存档保持原样；请重新检查，或返回大厅。','The first ruling cannot be verified. Your round-two checkpoint is unchanged. Check again or return to the hub.'),
+   rulingBlocked:ui('无法确认裁定和胜诉记录都已保存，因此不进入下一阶段。已保存的记录会保留，不会自动再次提交。','Could not confirm both the ruling and the win were saved. The next stage will not open. Existing records are kept; nothing is resubmitted automatically.'),
+   missing:ui('有迹象表明第三案有过存档或保存尝试，但现在读不到记录。不会新建或替换记录；你可以重新检查，或返回大厅。','There is evidence of an earlier Case 03 checkpoint or save attempt, but the checkpoint cannot be read now. No new checkpoint will replace it. Check again or return to the hub.'),
+   unverified:ui('没有读到第三案的记录。可能是第一次玩，也可能是旧记录暂时读不到。如果选择开始并保存新一轮，可能会替换暂时看不到的旧记录。','No Case 03 checkpoint is visible. This may be your first visit, or an older checkpoint may be unreadable. Starting and saving a new round could replace an unseen checkpoint.'),
+   invalid:ui('无法读取这份庭审记录，原记录未被替换。','This checkpoint cannot be used. It has not been replaced.'),
+   blocked:ui('无法确认当前记录。停止本次操作；回大厅重新打开以核对最新进度。','The current checkpoint could not be confirmed. Stop here and reopen from the hub to check the latest progress.'),
+   confirm:ui('从第三案第一轮重新开始，替换本案的续审记录？已获裁定和结局不变。','Restart Case 03 from round one and replace its checkpoint? Earned rulings and endings stay intact.')};
+  dialog.setAttribute('aria-label',ui('第三案续审','Case 03 checkpoint'));
+  const p=document.createElement('p');p.id='city91-message';p.textContent=msg[mode];dialog.append(p);
+  dialog.setAttribute('aria-describedby',p.id);
+  const close=()=>{dialog.close();dialog.remove()};
+  const back=()=>{
+   if(mode==='rulingBlocked'||mode==='missingAward'||mode==='councilHold'){
+    // Legacy actions persist whole in-memory stores. Do not let a later unrelated
+    // ruling overwrite a partial durable write (or another tab's edits).
+    try{
+     // A second-round checkpoint can only exist after both first-ruling writes
+     // were confirmed. A null read here is never evidence of a safe empty ledger.
+     const {j,b}=readLedgers();
+     if((mode==='missingAward'||stageTwo||stageThree||stageFour)&&(j.before===null||b.before===null))throw Error('unreadable earned ledger');
+     verifyObserved(j,b);protectCompletion(decode(localStorage.getItem(KEY)),j.value,b.value);
+     if(stageFour||stageThree||awaitingCount)checkFirstAward({j,b},awaitingCount||(council?4:stageFour?3:2));
+     journal=j.value;book=b.value;
+    }
+    catch{p.textContent=ui('仍无法安全读取两份记录。请稍后重试，或关闭本页。不会覆盖原记录。','The two records still cannot be safely read. Try again later or close this tab. Nothing will be overwritten.');return}
+   }
+   epoch++;close();session=null;state.screen='hub';render();
+   if(mode==='missing'||mode==='unverified')document.querySelector('[data-story="2"]')?.focus({preventScroll:true})
+  };
+  const button=(i,label,fn)=>{const b=document.createElement('button');b.id='city91-'+i;b.className='btn-secondary';b.textContent=label;b.onclick=fn;dialog.append(b)};
+  if(mode==='resume')button('resume',ui('接着审理',council?'Continue council':argument?'Continue argument':'Continue cross-examination'),()=>begin(expected,false,close));
+  if(mode==='missing'||mode==='unverified'||mode==='missingAward'||mode==='councilHold'){
+   button('recheck',ui('重新检查','Check again'),()=>{
+    if(awaitingCount){
+     // We already witnessed these awards in this tab. Do not downgrade that
+     // knowledge to the pre-award 'afterForge' fence when a read is stale.
+     try{checkFirstAward(undefined,awaitingCount)}catch{return}
+     close();render(true);document.querySelector('#btn-next-stage')?.focus({preventScroll:true});return;
+    }
+    close();enter()
+   });
+   if(mode==='councilHold'){
+    // A missing path/ending is not proof that it never landed. A separate,
+    // deliberate restart may replace the case checkpoint, never the prize stores.
+    try{
+     const x=decode(expected),stores=readLedgers();if(x?.phase!=='council')throw Error();
+     protectCompletion(x,stores.j.value,stores.b.value);checkFirstAward(stores,4);
+     button('restart',ui('重新开始第一轮','Restart first round'),()=>{close();panel('confirm',expected)});
+    }catch{}
+   }
+   if(mode==='unverified')button('new',ui('开始并保存新一轮','Start and save a new round'),()=>begin(null,true,close,true));
+  }else if(mode==='confirm'){
+   button('confirm',ui('确认重新开始','Confirm restart'),()=>begin(expected,true,close));
+   button('cancel',ui('取消','Cancel'),()=>{close();offer(expected)});
+  }else if(mode!=='blocked'&&mode!=='rulingBlocked'){
+   button('restart',ui('重新开始第一轮','Restart first round'),()=>{close();panel('confirm',expected)});
+  }
+  button('back',mode==='rulingBlocked'?ui('核对记录并返回大厅','Check records and return to hub'):ui('返回大厅','Back to hub'),back);
+  dialog.addEventListener('cancel',e=>{e.preventDefault();if(mode==='confirm'){close();offer(expected)}else back()});
+  document.body.append(dialog);dialog.showModal();dialog.querySelector('button').focus();
+ }
+ function offer(s){
+  noteRecord();const x=decode(s);
+  if(x?.phase==='council'){
+   try{checkCouncil(x)}catch{panel('councilHold',s);return}
+  }
+  if(x&&x.stage!==STAGE&&['cross','forge'].includes(x.phase)){
+   try{checkFirstAward(undefined,index(x.stage))}catch{panel('missingAward',s);return}
+  }
+  panel(!x?'invalid':['boundary','afterForge'].includes(x.phase)?x.phase:'resume',s);
+ }
+ function fail(){failWitnessed(0)}
+ function failWitnessed(prior){
+  const fenced=prior>0||['boundary','afterForge'].includes(session?.phase),last=raw;
+  session=null;document.getElementById('present-cancel')?.click();
+  panel(fenced?'rulingBlocked':'blocked',last,prior);
+ }
+ function begin(expected,fresh,close,allowUnverified=false){
+  const seq=epoch,screen=state.screen;
+  locked(()=>{
+   if(seq!==epoch||screen!==state.screen)return;
+   const current=localStorage.getItem(KEY);
+   if(expected===null){
+    // Re-evaluate the gate inside the same lock that will create the record.
+    if(current!==null){close?.();offer(current);return}
+    const kind=absence();
+    if(kind==='missing'||(kind==='unverified'&&!allowUnverified)){close?.();panel(kind);return}
+   }else if(current!==expected)throw Error('stale entry');
+   const previous=decode(expected);
+   if(fresh&&previous?.phase==='council'){
+    const stores=readLedgers();protectCompletion(previous,stores.j.value,stores.b.value);checkFirstAward(stores,4);
+   }
+   const x=fresh?make():previous;
+   if(!x||!['cross','forge','council'].includes(x.phase))throw Error('not resumable');
+   if(!fresh&&x.phase==='council'){try{checkCouncil(x)}catch{close?.();panel('councilHold',expected);return}}
+   if(!fresh&&x.phase!=='council'&&x.stage!==STAGE){try{checkFirstAward(undefined,index(x.stage))}catch{close?.();panel('missingAward',expected);return}}
+   if(fresh)save(x);else{raw=expected;session=x}
+   close?.();startTrialCase(c(),null,x);
+  },fail)
+ }
+ function enter(){
+  epoch++;session=null;
+  try{
+   const s=localStorage.getItem(KEY);
+   if(s!==null){offer(s);return}
+   const kind=absence();if(kind==='new')begin(null,true);else panel(kind);
+  }catch{fail()}
+ }
+ function bind(b,action,revalidate=null){
+  if(!b||!scope()||typeof b.onclick!=='function')return;
+  const original=b.onclick;if(original.city91)return;
+  wrapped.add(b);const wrap=function(e){
+   if(!scope())return original.call(this,e);
+   const a=action();if(!a){return original.call(this,e)}
+   const expected=raw,attempt=session?.attempt,keyboard=e.detail===0;
+   if(!attempt){fail();return}
+   locked(()=>{
+    if(!b.isConnected||!scope()||!session||session.attempt!==attempt)return;
+    if(revalidate&&!revalidate())return;
+    if(expected!==raw||localStorage.getItem(KEY)!==expected)throw Error('stale action');
+    const n=next(session,a);if(!n)return;
+    save(n);
+    original.call(b,e);
+    if(keyboard&&scope()&&document.activeElement===document.body&&!document.querySelector('dialog[open]')){
+     const similar=b.dataset.cid?document.querySelector('[data-cid="'+CSS.escape(b.dataset.cid)+'"]'):b.dataset.slot?document.querySelector('[data-slot="'+b.dataset.slot+'"]'):null;
+     const focus=b.isConnected?b:similar||(document.querySelector('#resume-stage')||document.querySelector('[data-sidx].active'));
+     focus?.focus({preventScroll:true});
+    }
+   },fail)
+  };
+  wrap.city91=true;b.onclick=wrap;
+ }
+ function trial(){
+  if(state.screen==='trial'&&state.caseData===c()&&state.stageIdx===3&&state.phase==='resolved'){
+   const b=document.getElementById('btn-next-stage');if(!b)return;
+   const expected=raw,offered=epoch;
+   b.onclick=()=>locked(()=>{
+    if(offered!==epoch||!b.isConnected||state.screen!=='trial'||state.caseData!==c()||state.stageIdx!==3||state.phase!=='resolved'||b!==document.getElementById('btn-next-stage'))return;
+    if(session?.phase!=='afterForge'||session.receipt!=='jb'||!winningDraft||localStorage.getItem(KEY)!==expected)throw Error('stale council entry');
+    const ledgers=readLedgers();checkFirstAward(ledgers,4);
+    const n={v:1,caseId:CASE,stage:FOURTH,phase:'council',attempt:session.attempt,rev:session.rev+1,
+     draft:winningDraft,mode:winningMode,entry:'flag',route:null,order:[],answer:null,vote:'none'};
+    save(n);protectIntent(n);
+    const {j,b:bookStore}=ledgers;
+    const put=(store,change)=>{
+     if(localStorage.getItem(KEY)!==raw||localStorage.getItem(store.key)!==store.before)throw Error('changed before completion');
+     if(!change())return;
+     const value=JSON.stringify(store.value);localStorage.setItem(store.key,value);
+     if(localStorage.getItem(store.key)!==value)throw Error('unconfirmed completion');store.before=value;
+    };
+    put(j,()=>{if(j.value.flags[CASE]===true)return false;j.value.flags[CASE]=true;return true});
+    if(!n.draft.spent){
+     setPart({entry:'stamp'});protectIntent(session);
+     put(bookStore,()=>{const k=CASE+'/clean';if(bookStore.value.stamps.includes(k))return false;bookStore.value.stamps.push(k);return true});
+    }
+    setPart({entry:'path'});markBit('debate28_path_3');setPart({entry:'ready'});checkCouncil(session);
+    advanceStage();document.querySelector('[data-inquiry]')?.focus({preventScroll:true});
+   },councilFail);return;
+  }
+  if(state.screen==='trial'&&state.caseData===c()&&[0,1,2].includes(state.stageIdx)&&state.phase==='resolved'){
+   const b=document.getElementById('btn-next-stage');if(!b)return;
+   const original=b.onclick,expected=raw,offeredAt=epoch,idx=state.stageIdx,third=idx===1,fourth=idx===2;
+   b.onclick=()=>locked(()=>{
+    if(offeredAt!==epoch||!b.isConnected||state.screen!=='trial'||state.caseData!==c()||state.stageIdx!==idx||state.phase!=='resolved')return;
+    if(!session||session.stage!==stages[idx]||session.phase!==(third?'afterForge':'boundary')||localStorage.getItem(KEY)!==expected)throw Error('stale round');
+    try{checkFirstAward(undefined,idx+1)}catch{panel('missingAward',expected,idx+1);return}
+    const stage=stages[idx+1];
+    const n={...make(),attempt:session.attempt,rev:session.rev+1,stage,stmt:sm(stage)[0],
+     selected:state.selectedEvId,ally:state.ally,helpAt:state.tip,spent:state.spent,presses:state.presses,
+     seen:[...state.credit.seen].map(k=>{const [i,kind,...ids]=JSON.parse(k);if((third||fourth)&&i===1&&kind==='argument')return argKey(ids);
+      if(i<0||i>idx||kind!=='objection')throw Error('unknown charge');return wrong(...ids)}),
+     side:state.sideTab,drawer:state.mobileDrawerOpen,guide:state.clerkDismissed,room:state.room,notice:state.credit.notice,audit:(third||fourth)?(state.newEvIds.has(AUDIT)?1:2):0,
+     ...(third?{fb:'opening',retailNew:true}:fourth?{retailNew:state.newEvIds.has(RETAIL),charter:0}:{})};
+    save(n);original.call(b);
+    document.querySelector('[data-sidx].active')?.focus({preventScroll:true});
+   },()=>failWitnessed(idx+1));return;
+  }
+  if(!scope())return;
+  const by=(i,f)=>bind(document.getElementById(i),f);
+  if(state.phase==='forge'){
+   document.querySelectorAll('[data-slot]').forEach(b=>bind(b,()=>({kind:'slot',id:+b.dataset.slot})));
+   document.querySelectorAll('[data-cid]').forEach(b=>bind(b,()=>({kind:'card',id:b.dataset.cid})));
+   by('btn-clear-forge',()=>({kind:'clear'}));by('resume-stage',()=>({kind:'resume'}));
+   by('btn-dismiss-clerk',()=>({kind:'guide'}));return;
+  }
+  document.querySelectorAll('[data-sidx]').forEach(b=>bind(b,()=>({kind:'stmt',id:sm(session?.stage)[+b.dataset.sidx]})));
+  document.querySelectorAll('[data-ally]').forEach(b=>bind(b,()=>({kind:'ally',id:b.dataset.ally})));
+  by('btn-prev',()=>({kind:'stmt',id:sm(session?.stage)[state.stmtIdx-1]}));by('btn-next',()=>({kind:'stmt',id:sm(session?.stage)[state.stmtIdx+1]}));
+  by('btn-hold',()=>({kind:'hold'}));by('resume-stage',()=>({kind:'resume'}));by('btn-dismiss-clerk',()=>({kind:'guide'}));
+  by('btn-obj',()=>state.selectedEvId?null:innerWidth<768?{kind:'drawer',id:true}:{kind:'empty'});
+  by('btn-mob-ev',()=>({kind:'drawer',id:true}));
+ }
+ function side(){
+  if(!scope())return;
+  document.querySelectorAll('[data-sel-ev]').forEach(b=>bind(b,()=>({kind:'select',id:b.dataset.selEv})));
+  const persist=(i,a)=>bind(document.getElementById(i),()=>a);
+  persist('tab-evidence',{kind:'tab',id:'evidence'});persist('tab-records',{kind:'tab',id:'records'});
+  persist('btn-close-drawer',{kind:'drawer',id:false});persist('drawer-backdrop',{kind:'drawer',id:false});
+ }
+ // Only this fenced, original ruling needs confirmed effects. Keep the established
+ // IDs and exact first-record text; never replay, undo, or fill a missing later award.
+ function readLedgers(){
+  const J='debate293_journal', B='debate29_book';
+  const read=(key,empty)=>{
+   const before=localStorage.getItem(key);
+   if(before===null&&Object.hasOwn(localStorage,key))throw Error('listed ledger unavailable');
+   return {key,before,value:before===null?empty:JSON.parse(before)};
+  };
+  const j=read(J,{v:1,stats:{},first:{},history:{},flags:{},cases:{}});
+  const b=read(B,{v:1,wins:[],stamps:[],built:[]});
+  const map=x=>x!==null&&typeof x==='object'&&!Array.isArray(x);
+  if(j.value?.v!==1||!['stats','first','history','flags','cases'].every(f=>map(j.value[f]))||
+     b.value?.v!==1||!['wins','stamps','built'].every(f=>Array.isArray(b.value[f])))throw Error('unrecognized ledger');
+  return {j,b};
+ }
+ // A four-win snapshot alone says nothing about other cases. The game's
+ // older writers serialize the entire in-memory journal/book. Never replace
+ // either with a plausible but older council read, even on a menu/Back/restart.
+ // Unknown fields and edits of known mutable entries have no revision clock:
+ // accept additions, but stop on an ambiguous change rather than guessing.
+ function coversKnown(old,value){
+  if(old===null||typeof old!=='object')return old===value;
+  if(!value||typeof value!=='object'||Array.isArray(old)!==Array.isArray(value))return false;
+  if(Array.isArray(old))return old.length===value.length&&old.every((v,i)=>coversKnown(v,value[i]));
+  return Object.keys(old).every(k=>Object.hasOwn(value,k)&&coversKnown(old[k],value[k]));
+ }
+ function validateCouncilStores(j,b){
+  if(!journal||!book)throw Error('no known earned records');
+  if(!coversKnown(journal,j.value))throw Error('journal receipt changed');
+  for(const k of Object.keys(book)){
+   if(!Object.hasOwn(b.value,k))throw Error('missing book field');
+   const keep=['wins','stamps','built'].includes(k)?book[k].every(id=>b.value[k].includes(id)):coversKnown(book[k],b.value[k]);
+   if(!keep)throw Error('book receipt changed');
+  }
+ }
+ function checkFirstAward(ledgers=readLedgers(),count=1){
+  const {j,b}=ledgers;
+  verifyObserved(j,b);
+  for(const stage of stages.slice(0,count)){const k=CASE+'/'+stage,r=j.value.cases[k];
+  if(!Array.isArray(r)||r.length!==5||!r.every(x=>typeof x?.en==='string'&&typeof x.zh==='string')||!b.value.wins.includes(k))throw Error('missing prior ruling');}
+  if(count===4){
+   validateCouncilStores(j,b);
+   // Completion may mutate these local snapshots next. A write not yet
+   // confirmed must not leak through an alias into a later legacy writer.
+   journal=JSON.parse(j.before);book=JSON.parse(b.before);
+  }else{journal=j.value;book=b.value}
+ }
+ function recordFirstRuling(stage){
+  const isForge=combo(stage.id)&&state.phase==='forge';
+  const third=stage===st(THIRD);
+  if(!scope()||(!isForge&&!third&&stage!==st()))return false;
+  if(session?.phase!==(isForge?'afterForge':'boundary')||localStorage.getItem(KEY)!==raw)throw Error('unconfirmed ruling fence');
+  const {j,b}=readLedgers(),k=CASE+'/'+stage.id;
+  verifyObserved(j,b);
+  if(index(stage.id)>0)checkFirstAward({j,b},index(stage.id));
+  const addRuling=!Object.hasOwn(j.value.cases,k),addWin=!b.value.wins.includes(k);
+  if(addRuling)j.value.cases[k]=rulingRecord(stage,c());
+  else{
+   const old=j.value.cases[k];
+   if(!Array.isArray(old)||old.length!==5||!old.every(x=>typeof x?.en==='string'&&typeof x.zh==='string'))throw Error('unrecognized prior ruling');
+  }
+  // Keep the original first-seen precedent semantics without a separate write.
+  const pattern=storyGuideMap[k],addFirst=pattern&&!Object.hasOwn(j.value.first,pattern);
+  if(addFirst){const [title,stage,claim,record,fix]=j.value.cases[k];j.value.first[pattern]={title,stage,claim,record,fix}}
+  if(addWin)b.value.wins.push(k);
+  // Cross-store writes are not atomic. A pending marker is an intent, never
+  // a grant: a new tab may only leave recovery after reading the real store.
+  // A throwing setItem may have landed even when getItem returns old bytes.
+  const mark=receipt=>{
+   if(stage.id!==FOURTH||session?.receipt===receipt)return;
+   if(!session||localStorage.getItem(KEY)!==raw)throw Error('checkpoint changed during ruling');
+   const n={...session,rev:session.rev+1};
+   if(receipt)n.receipt=receipt;else delete n.receipt;
+   save(n);
+  };
+  // These minima protect the current tab too. They are conditions for safe
+  // re-entry to legacy writers, not awards or an instruction to replay.
+  const requireLedger=s=>{
+   if(index(stage.id)<2)return;
+   const r=receipts.get(k)||{};receipts.set(k,r);
+   if(s===b)r.win=true;
+   else{r.row=JSON.stringify(j.value.cases[k]);r.first=pattern&&JSON.stringify(j.value.first[pattern])}
+  };
+  const observe=s=>{requireLedger(s);mark(s===b?'jb':'j')};
+  const check=s=>{if(localStorage.getItem(s.key)!==s.before)throw Error('ledger changed')};
+  const store=(s,changed)=>{
+   check(s);if(!changed){observe(s);return}
+   const encoded=JSON.stringify(s.value);
+   // Write and confirm intent BEFORE touching this ledger. If the later
+   // acknowledgement cannot be stored, this intent still fences cold boots.
+   mark(s===j?'pendingJ':'pendingB');
+   if(stage.id===FOURTH)requireLedger(s);
+   try{localStorage.setItem(s.key,encoded)}
+   catch(e){
+    // A provider may throw after writing. If the old bytes cannot actually
+    // be confirmed, guard the possible write rather than syncing an older store.
+    // W4 cannot distinguish refusal-before-write from throw-after-write
+    // plus a stale previous read. Its pre-written intent MUST remain.
+    if(stage.id===THIRD){let old=false;try{old=localStorage.getItem(s.key)===s.before}catch{}if(!old)observe(s)}
+    throw e;
+   }
+   observe(s);s.before=encoded;check(s);
+  };
+  // Fresh snapshots preserve unrelated saves from other tabs. Confirm the journal
+  // first: old versions backfill a missing journal from wins, never the reverse.
+  check(b);store(j,addRuling||addFirst);store(b,addWin);check(j);check(b);
+  journal=j.value;book=b.value;
+  return true;
+ }
+ function commitForge(fn){
+  if(!scope()||state.phase!=='forge'){fn();return}
+  const expected=raw,opened=epoch,attempt=session?.attempt;
+  locked(()=>{
+   if(opened!==epoch||!scope()||state.phase!=='forge')return;
+   if(!attempt||session?.attempt!==attempt||session?.phase!=='forge'||raw!==expected||localStorage.getItem(KEY)!==expected)throw Error('stale draft');
+   if(JSON.stringify(state.forgeSlots)!==JSON.stringify(session.slots))throw Error('draft mismatch');
+   try{checkFirstAward(undefined,index(session.stage))}catch{panel('missingAward',expected);return}
+   const n=next(session,{kind:'submit'});if(!n)return;
+   if(n.phase==='afterForge'&&session.stage===FOURTH){winningDraft=session;winningMode=getStageMode(3)}
+   save(n);fn();
+  },fail)
+ }
+ // Only an explicit learner action may create a flag, stamp, campaign path or ending.
+ // A pending marker is an intent, not evidence: reads never retry the write.
+ function protectIntent(x){
+  if(x?.phase==='council'){completionFloor.flag=true;
+   if(!x.draft.spent&&x.entry!=='flag')completionFloor.stamp=true;}
+ }
+ function protectCompletion(x,j,b){
+  protectIntent(x);
+  if((completionFloor.flag&&j.flags[CASE]!==true)||(completionFloor.stamp&&!b.stamps.includes(CASE+'/clean')))throw Error('completion receipt unavailable');
+ }
+ function checkCouncil(x){
+  const {j,b}=readLedgers();protectCompletion(x,j.value,b.value);checkFirstAward({j,b},4);
+  if((!x.draft.spent&&!b.value.stamps.includes(CASE+'/clean'))||localStorage.getItem('debate28_path_3')!=='1'||
+     (x.vote!=='none'&&localStorage.getItem('debate28_city_'+x.route)!=='1'))throw Error('council action not confirmed');
+ }
+ function markBit(key){
+  const before=localStorage.getItem(key);if(before==='1')return;
+  if(before!==null||Object.hasOwn(localStorage,key))throw Error('unrecognized or hidden mark');
+  localStorage.setItem(key,'1');if(localStorage.getItem(key)!=='1')throw Error('unconfirmed mark');
+ }
+ function setPart(part){
+  if(!session||localStorage.getItem(KEY)!==raw)throw Error('stale council checkpoint');save({...session,...part,rev:session.rev+1});
+ }
+ function councilFail(){
+  // Retain the attempted receipt even if following acknowledgement or readback failed.
+  if(session?.phase==='council')protectIntent(session);
+  if(session?.phase!=='council'){failWitnessed(4);return}
+  panel('councilHold',raw);
+ }
+ function councilAction(host,decision,supports,renderChoice){
+  const expected=raw,epochAt=epoch;
+  locked(()=>{
+   // Background screens retain connected DOM. Do not commit an action queued on
+   // an earlier screen, even if that hidden DOM is still connected when our turn comes.
+   if(epochAt!==epoch||state.screen!=='trial'||state.caseData!==c()||state.stageIdx!==3||
+      state.phase!=='ending'||!host.isConnected||host!==document.querySelector('#stage-col .city-vote'))return;
+   if(session?.phase!=='council'||expected!==raw||localStorage.getItem(KEY)!==expected)throw Error('stale council');
+   checkCouncil(session);
+   setPart({...decision,entry:'ready',vote:supports?'pending':'none'});
+   if(supports){markBit('debate28_city_'+decision.route);setPart({vote:'saved'});}
+   state.cityDecision=decision;renderChoice();
+  },councilFail);
+ }
+ return {editDraft,commitForge,councilAction,protectCompletion,bootProof:wins=>{
+  const value=localStorage.getItem(KEY);
+  // Case entry already recognizes a remembered checkpoint even when file:
+  // hides all keys on reload. Apply the same positive evidence before any
+  // legacy global writer can treat the two missing ledgers as a fresh game.
+  if(value===null&&absence()==='missing')throw Error('known checkpoint unavailable');
+  const x=decode(value);
+  if(x?.phase==='council'){protectIntent(x);return {count:4,j4:true}}
+  if(x?.stage===FOURTH){
+   const receipt=x.phase==='afterForge'?x.receipt:undefined;
+   // A pending operation may have reached storage even without read-back.
+   // Demand the possible result before any legacy whole-ledger write, but
+   // never add a missing result or label it a win.
+   const fourthWin=x.phase==='afterForge'&&(receipt==='jb'||receipt==='pendingB'||wins.includes(CASE+'/'+FOURTH));
+   return {count:fourthWin?4:3,j4:fourthWin||receipt==='j'||receipt==='pendingJ'};
+  }
+  if(x?.stage===THIRD){
+   // This fence alone does not prove a third award. But this path never
+   // writes its win before confirming its journal record, even after a retry.
+   return {count:x.phase==='boundary'&&wins.includes(CASE+'/'+THIRD)?3:2};
+  }
+  return {count:x?.stage===SECOND?1:0};
+ },isCase:x=>x===c(),enter,restore,trial,side,bind,wrapped,recordFirstRuling};
+})();
+
+function startTrialCase(cData,lead=null,citySnapshot=null) {
+ if(city91.isCase(cData)&&!citySnapshot){city91.enter();return}
  state.notice=null;state.ally=null;state.lead=lead;state.room="idle";state.tip=null;state.spent=0;state.presses=0;
  resetCredibility();state.cityDecision=null;
  state.check=null;
@@ -5280,9 +5941,12 @@ function startTrialCase(cData,lead=null) {
  state.lastForgeError = false;
  state.telemetry = { build:"2.9.7",initialLanguage:lang,caseId: cData.id, startedAt: new Date().toISOString(), abConfig, langSwitches: 0, stages: {} };
  applyAutoUnlocks(0);
+ if(citySnapshot)city91.restore(citySnapshot);
  Audio.gavel();Audio.theme(0);
  render();
- runTypewriter(`“${t(cData.stages[0].statements[0].text)}”`);
+ runTypewriter(`“${t(cData.stages[state.stageIdx].statements[state.stmtIdx].text)}”`);
+ if(citySnapshot?.phase==='council'){document.querySelector('#city-outcome,#city-minute-prompt,[data-inquiry]')?.focus({preventScroll:true});return}
+ if(citySnapshot?.rev)document.querySelector("#resume-stage,[data-slot].target-active,[data-slot],[data-sidx].active")?.focus({preventScroll:true});
  }
 
  function applyAutoUnlocks(idx) {
@@ -5444,6 +6108,9 @@ function confirmPresentation(evId, opener) {
   }
   finish(true);
  };
+ const pairReady=()=>selected.size===2&&(evId!==st.requiredEvidenceId||(selected.has(0)&&selected.has(1)));
+ if(c.id==='case_phantom_surge'&&st.id==='ps_s4')city91.bind(d.querySelector('#quote-field'),()=>pairReady()?{kind:'present',id:evId}:null,pairReady);
+ else city91.bind(d.querySelector('#present-submit'),()=>({kind:'present',id:evId}));
  document.body.append(d);
  if(typeof d.showModal==='function')d.showModal(); else d.open=true;
  d.querySelector('#present-cancel').focus({preventScroll:true});
@@ -5543,7 +6210,8 @@ function confirmPresentation(evId, opener) {
  return { ok: true, orderedCards: [claimCard, evCard, reasonCard] };
  }
 
- function submitForge() {
+ function submitForge() {city91.commitForge(submitForgeNow)}
+ function submitForgeNow() {
  const st = state.caseData.stages[state.stageIdx];
  const mode = getStageMode(state.stageIdx);
  const slog = ensureLog(st.id);
@@ -5565,8 +6233,9 @@ function confirmPresentation(evId, opener) {
  }
 
  function finishStage(st, orderedCards) {
- Audio.gavel();
- Audio.theme(3);saveRuling(st);if(BUILTIN_CASES.includes(state.caseData))earn('wins',state.caseData.id+'/'+st.id);
+ const alreadyRecorded=city91.recordFirstRuling(st);
+ Audio.gavel();Audio.theme(3);
+ if(!alreadyRecorded){saveRuling(st);if(BUILTIN_CASES.includes(state.caseData))earn('wins',state.caseData.id+'/'+st.id)}
  flushTypewriter();
  state.phase = "resolved";state.judgeExpr="impressed";
  state.feedback = null;
@@ -6181,15 +6850,9 @@ function campaignSummary(){
  <p>${ui('校园辩题','School debates')} · ${clubDone.length}/9　${ui('配对证据与推理，回应质疑。更多案件可自由挑战。','Pair evidence with reasons and answer challenges. More cases are open to everyone.')}</p></section>`;
 }
 // Local progress is keyed by stable case and stage IDs. Read only built-in text.
-function readBook(){
- try{
-  const b=JSON.parse(localStorage.getItem('debate29_book'));
-  if(b?.v===1 && ['wins','stamps','built'].every(k=>Array.isArray(b[k])))return b;
- }catch{}
- return {v:1,wins:[],stamps:[],built:[]}
-}
-const book=readBook();
+let book, ledgerBootReady=false;
 function earn(key,value){
+ if(!ledgerBootReady)return;
  if(!book[key].includes(value)){
   book[key].push(value);
   try{localStorage.setItem('debate29_book',JSON.stringify(book))}catch{}
@@ -6686,6 +7349,7 @@ document.addEventListener('keydown',e=>{
 document.addEventListener('click',e=>{
  const b=e.target.closest('button');
  if(!b||e.detail||!b.closest('#arena-view,#hub-view,#stage-col'))return;
+ if(city91.wrapped.has(b)&&state.screen==='trial'&&city91.isCase(state.caseData)&&[0,1].includes(state.stageIdx)&&state.phase==='cross')return;
  // These controls restore their own focus after a rerender.
  if(b.matches('[data-inquiry],[data-minute],#city-again,.stmt-topic,.stage-four-hold'))return;
  const kind=b.dataset.kind;
@@ -6806,15 +7470,8 @@ const lessons=kits.concat(kits.map((k,i)=>[siblings[i],k[1],[k[2][2],[secondLine
 const skillOrder=[0,4,1,5,2,6,3,7];
 const familyFor=id=>flawFamilies.find(f=>f.ids.includes(id));
 const escText=s=>String(s??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;');
-function loadJournal(){
- try{
- const obj=JSON.parse(localStorage.getItem('debate293_journal'));
- if(obj?.v===1&&['stats','first','history','flags','cases'].every(k=>obj[k]&&typeof obj[k]==='object'))return obj
- }catch{}
- return {v:1,stats:{},first:{},history:{},flags:{},cases:{}}
-}
-const journal=loadJournal();
-function persist(){try{localStorage.setItem('debate293_journal',JSON.stringify(journal))}catch{}}
+let journal;
+function persist(){if(ledgerBootReady)try{localStorage.setItem('debate293_journal',JSON.stringify(journal))}catch{}}
 const both=s=>({zh:s.split('|')[0],en:s.split('|')[1]});
 function snapshot(key,title,stage,claim,record,fix){
  if(!key||journal.first[key])return;
@@ -6833,22 +7490,85 @@ const storyGuideMap={
  'case_four_day/fd_s3':'false_dilemma',
  'case_four_day/fd_s4':'appeal_tradition'
 };
+function rulingRecord(st,c){return [c.title,st.topic,st.recordDiff.original,c.evidence.find(e=>e.id===st.requiredEvidenceId).desc,st.recordDiff.revised]}
 function saveRuling(st,c=state.caseData){
  const i=BUILTIN_CASES.indexOf(c);
  if(i<0)return;
  const key=c.id+'/'+st.id;
- const data=[c.title,st.topic,st.recordDiff.original,c.evidence.find(e=>e.id===st.requiredEvidenceId).desc,st.recordDiff.revised];
+ const data=rulingRecord(st,c);
  if(!journal.cases[key])journal.cases[key]=data;
  const pattern=storyGuideMap[key];
  if(pattern)snapshot(pattern,...data);
  persist()
 }
-// Preserve the recorded win order on the first upgrade from 2.9.2.
-for(const key of book.wins){
- if(typeof key!=='string'||journal.cases[key])continue;
- const [cid,sid]=key.split('/'),c=BUILTIN_CASES.find(x=>x.id===cid);
- const j=c?.stages.findIndex(st=>st.id===sid);
- if(j>=0)saveRuling(c.stages[j],c)
+// Stage legacy migration in memory: an unreadable or unsupported ledger is not a new game.
+// Remember observed presence across recovery attempts, without writing another storage key.
+const observedEarnedKeys=new Set();
+let observedPriorCount=0,observedFourthJournal=false;
+function bootEarnedRecords(){
+ const B='debate29_book',J='debate293_journal',WIN='case_phantom_surge/ps_s1';
+ const read=key=>{
+  const listed=Object.hasOwn(localStorage,key);
+  if(listed)observedEarnedKeys.add(key);
+  const v=localStorage.getItem(key);
+  if(v!==null)observedEarnedKeys.add(key);
+  else if(observedEarnedKeys.has(key)||Object.hasOwn(localStorage,key))throw Error('ledger temporarily unreadable');
+  return v;
+ };
+ // Read both before interpreting either; no empty fallback after an invalid read.
+ for(const key of [B,J])if(Object.hasOwn(localStorage,key))observedEarnedKeys.add(key);
+ const oldB=read(B),oldJ=read(J);
+ const b=oldB===null?{v:1,wins:[],stamps:[],built:[]}:JSON.parse(oldB);
+ const j=oldJ===null?{v:1,stats:{},first:{},history:{},flags:{},cases:{}}:JSON.parse(oldJ);
+ const map=x=>x!==null&&typeof x==='object'&&!Array.isArray(x);
+ if(b?.v!==1||!['wins','stamps','built'].every(k=>Array.isArray(b[k]))||
+    j?.v!==1||!['stats','first','history','flags','cases'].every(k=>map(j[k])))throw Error('unsupported earned record');
+ // A confirmed round-two fence proves these stores and its first ruling already existed.
+ // Do not use the old 2.9.2 upgrade to silently synthesize that missing ruling.
+ const proof=city91.bootProof(b.wins);city91.protectCompletion(null,j,b);
+ observedPriorCount=Math.max(observedPriorCount,proof.count);observedFourthJournal||=proof.j4;
+ if(observedFourthJournal){
+  const row=j.cases['case_phantom_surge/ps_s4'];
+  if(!Array.isArray(row)||row.length!==5||!row.every(x=>typeof x?.en==='string'&&typeof x.zh==='string'))throw Error('fourth journal receipt unavailable');
+ }
+ for(const k of [WIN,'case_phantom_surge/ps_s2','case_phantom_surge/ps_s3','case_phantom_surge/ps_s4'].slice(0,observedPriorCount)){
+  const row=j.cases[k];
+  if(!b.wins.includes(k)||!Array.isArray(row)||row.length!==5||!row.every(x=>typeof x?.en==='string'&&typeof x.zh==='string'))throw Error('previous ruling unavailable');
+ }
+ let changed=false;
+ for(const key of b.wins){
+  if(typeof key!=='string'||j.cases[key])continue;
+  const [cid,sid]=key.split('/'),c=BUILTIN_CASES.find(x=>x.id===cid),st=c?.stages.find(x=>x.id===sid);
+  if(!st)continue;
+  const data=rulingRecord(st,c),pattern=storyGuideMap[key];
+  j.cases[key]=data;changed=true;
+  if(pattern&&!j.first[pattern]){
+   const [title,stage,claim,record,fix]=data;j.first[pattern]={title,stage,claim,record,fix};
+  }
+ }
+ // Check snapshots before the one optional write; check its readback before allowing play.
+ if(read(B)!==oldB||read(J)!==oldJ)throw Error('earned records changed');
+ if(changed){
+  const encoded=JSON.stringify(j);
+  localStorage.setItem(J,encoded);observedEarnedKeys.add(J);
+  if(read(J)!==encoded||read(B)!==oldB)throw Error('migration not confirmed');
+ }
+ book=b;journal=j;ledgerBootReady=true;
+}
+function openAfterLedgerCheck(){
+ try{bootEarnedRecords()}catch{
+  let d=document.getElementById('ledger-boot-panel');
+  if(d){d.querySelector('[role="status"]').textContent=ui('仍无法核对记录，请稍后重试。','Records still cannot be verified. Try again later.');return}
+  d=document.createElement('dialog');d.id='ledger-boot-panel';d.className='paper';
+  d.setAttribute('aria-labelledby','ledger-boot-title');
+  const title=document.createElement('h2');title.id='ledger-boot-title';title.textContent=ui('暂时无法核对学习记录','Learning records could not be verified');
+  const msg=document.createElement('p');msg.textContent=ui('为避免用空记录覆盖以前的进度，已暂停进入游戏。请重新检查，或关闭本页。','Play is paused to avoid replacing earlier progress with an empty record. Check again, or close this tab.');
+  const status=document.createElement('p');status.setAttribute('role','status');
+  const btn=document.createElement('button');btn.id='ledger-boot-recheck';btn.className='btn-primary';btn.textContent=ui('重新检查','Check again');btn.onclick=openAfterLedgerCheck;
+  d.addEventListener('cancel',e=>e.preventDefault());d.append(title,msg,status,btn);document.body.append(d);d.showModal();btn.focus();return
+ }
+ const d=document.getElementById('ledger-boot-panel');if(d){d.close();d.remove()}
+ render();if(d)document.getElementById('open-hub-btn')?.focus({preventScroll:true});
 }
 function archiveRow(x){
  const read=k=>escText(t(x?.[k]));
@@ -7190,13 +7910,26 @@ function renderHub() {
   `<div class="ruling-note" id="city-outcome" tabindex="-1"><b>${r.ending}</b><p>${answer.text}</p><p>${answer.next}</p></div><button class="btn-secondary" id="city-again">${ui('换一项调查','Try the other inquiry')}</button>`:
   `<p id="city-minute-prompt" tabindex="-1">${ui('哪句话可以写进会议纪要？','What can go in the minutes?')}</p>${d.order.map(i=>`<button class="btn-secondary" aria-pressed="${d.answer===i}" data-minute="${i}">${r.minutes[i].text}</button>`).join('')}${answer?.question?`<p role="alert">${answer.question}</p>`:''}`}`}
   <small>${ui('已解锁结局','Endings unlocked')} ${seen.length}/2 · ${seen.map(x=>x.ending).join(' · ')}</small>`;
+  const embedded=state.screen==='trial'&&city91.isCase(state.caseData)&&state.phase==='ending';
   function choose(i){
+   if(embedded){
+    const decision={route:i,answer:null,order:shuffle([...routes[i].minutes.keys()])};
+    city91.councilAction(host,decision,false,()=>{cityVote(host);host.querySelector('#city-minute-prompt').focus()});return;
+   }
    d.route=i;d.answer=null;d.order=shuffle([...routes[i].minutes.keys()]);
    cityVote(host);
    host.querySelector('#city-minute-prompt').focus()
   }
   host.querySelectorAll('[data-inquiry]').forEach(b=>b.onclick=()=>choose(+b.dataset.inquiry));
   host.querySelectorAll('[data-minute]').forEach(b=>b.onclick=()=>{
+   if(embedded){
+    const answer=+b.dataset.minute,supports=!!r.minutes[answer].next;
+    city91.councilAction(host,{route:d.route,order:d.order.slice(),answer},supports,()=>{
+     if(supports)Audio.fanfare();cityVote(host);
+     host.querySelector(supports?'#city-outcome':`[data-minute="${answer}"]`).focus({preventScroll:true});
+     host.querySelector('[role=alert],#city-outcome')?.scrollIntoView({block:'nearest'});
+    });return;
+   }
    d.answer=+b.dataset.minute;
    const supports=r.minutes[d.answer].next;
    if(supports){
@@ -7227,11 +7960,11 @@ function renderTrial(preserveText) {
  document.getElementById("stage-topic").textContent = `${t(c.title)} · ${t(st.topic)}`;
 
  const col = document.getElementById("stage-col");
- if(!state.credit.remaining){recess(col);return}
+ if(!state.credit.remaining){recess(col);city91.trial();return}
  if(state.phase==="review"){renderCheck(col);renderSide();return}
  if (state.phase === "ending") {
- if(BUILTIN_CASES.includes(c)){journal.flags[c.id]=true;persist()}
- if(!state.spent&&BUILTIN_CASES.includes(c))earn('stamps',c.id+'/clean');
+ if(!city91.isCase(c)&&BUILTIN_CASES.includes(c)){journal.flags[c.id]=true;persist()}
+ if(!city91.isCase(c)&&!state.spent&&BUILTIN_CASES.includes(c))earn('stamps',c.id+'/clean');
  col.innerHTML = `
  <div class="ruling-card" style="border-color:var(--gold);">
  <h2 style="color:var(--gold); font-size:1.3rem;">${school?ui("听证结束 · 修正记录","Hearing complete · Revision record"):ui("庭审结束 · 修正记录","Trial complete · Revision record")}</h2>
@@ -7275,7 +8008,6 @@ function renderTrial(preserveText) {
    col.querySelector('#to-four').onclick=()=>openHearing()
  }
  if(c.id==='case_phantom_surge'){
-  campaignWin(3);
   col.querySelector('.ruling-card').insertAdjacentHTML('afterbegin','<section class="city-vote"></section>');
   cityVote(col.querySelector('.city-vote'))
  }
@@ -7283,7 +8015,7 @@ function renderTrial(preserveText) {
  return;
  }
 
- if(state.stageIdx===0&&state.phase==='cross'&&!state.clerkDismissed)localStorage.setItem('debate28_guide_seen','1');
+ if(state.stageIdx===0&&state.phase==='cross'&&!state.clerkDismissed&&(!city91.isCase(c)||localStorage.getItem('debate28_guide_seen')!=='1'))localStorage.setItem('debate28_guide_seen','1');
  const clerkHtml = (state.stageIdx === 0 && state.phase === "cross" && !state.clerkDismissed) ? `
  <div class="clerk-guide">
  <div>
@@ -7437,7 +8169,7 @@ function renderTrial(preserveText) {
  bindCampus(col);
  const ask=col.querySelector('#ask-lin');
  if(ask)ask.onclick=()=>{if(state.tip===null){state.tip=state.stageIdx;render(true)}};
- renderSide();
+ renderSide();city91.trial();
  }
 
  function renderSide() {
@@ -7496,6 +8228,7 @@ function renderTrial(preserveText) {
  `).join("")
  : `<div style="color:var(--text-muted); font-size:0.84rem; padding:0.5rem;">${ui("尚无修正记录。", "No revisions yet.")}</div>`;
  }
+ city91.side();
  }
 
  function pressFirstStageFour(event){
@@ -7555,26 +8288,13 @@ function renderTrial(preserveText) {
  };
 
  const mode = getStageMode(state.stageIdx);
- document.querySelectorAll("[data-slot]").forEach(b => b.onclick = () => {
- Audio.click(); const idx = Number(b.dataset.slot);
- if (state.forgeSlots[idx] !== null) { state.forgeSlots[idx] = null; if (mode === "A") state.activeSlotIdx = idx; }
- else if (mode === "A") state.activeSlotIdx = idx;
- render(true);
- });
- document.querySelectorAll("[data-cid]").forEach(b => b.onclick = () => {
- Audio.click(); const cid = b.dataset.cid; const pos = state.forgeSlots.indexOf(cid);
- if (pos !== -1) { state.forgeSlots[pos] = null; if (mode === "A") state.activeSlotIdx = pos; }
- else if (mode === "A") {
- const target = state.forgeSlots[state.activeSlotIdx] === null ? state.activeSlotIdx : state.forgeSlots.indexOf(null);
- if (target !== -1) { state.forgeSlots[target] = cid; const n = state.forgeSlots.findIndex(x => x === null); if (n !== -1) state.activeSlotIdx = n; }
- } else {
- const e = state.forgeSlots.findIndex(x => x === null);
- if (e !== -1) state.forgeSlots[e] = cid;
- }
- render(true);
- });
- const clr = document.getElementById("btn-clear-forge");
- if (clr) clr.onclick = () => { Audio.click(); state.forgeSlots = [null, null, null]; state.activeSlotIdx = 0; render(true); };
+ const edit=a=>{
+  Audio.click();const d=city91.editDraft(state.forgeSlots,state.activeSlotIdx,a,mode);
+  state.forgeSlots=d.slots;state.activeSlotIdx=d.active;render(true);
+ };
+ document.querySelectorAll("[data-slot]").forEach(b=>b.onclick=()=>edit({kind:'slot',id:+b.dataset.slot}));
+ document.querySelectorAll("[data-cid]").forEach(b=>b.onclick=()=>edit({kind:'card',id:b.dataset.cid}));
+ const clr=document.getElementById("btn-clear-forge");if(clr)clr.onclick=()=>edit({kind:'clear'});
  const sub = document.getElementById("btn-submit-forge");
  if (sub) sub.onclick = beforeRuling;
  const nxt = document.getElementById("btn-next-stage");
@@ -7881,7 +8601,7 @@ function openSettingsModal() {
  document.getElementById("drawer-backdrop").onclick = () => { state.mobileDrawerOpen = false; renderSide(); };
  window.addEventListener("resize", () => { if (state.screen === "trial") renderSide(); });
 
- render();
+ openAfterLedgerCheck();
  })();
  </script>
 </body>
